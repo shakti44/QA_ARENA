@@ -40,9 +40,10 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
     if (!sb) return;
     const onError = (e: unknown) => setError(e instanceof Error ? e.message : "Couldn't save to your account");
     let current: string | null = null;
+    let active = true; // React dev mode mounts effects twice; the discarded copy must not sync or set state
 
     async function signedIn(session: Session) {
-      if (current === session.user.id) return;
+      if (!active || current === session.user.id) return;
       current = session.user.id;
       setRemote(apiRemote(onError));
       try {
@@ -51,10 +52,11 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
         replaceSynced(await api<SyncedState>("/me/sync", { method: "POST", body: { completed, answers, bookmarks } }));
         setMe(await api<Me>("/me"));
         setError(null);
-      } catch (e) { onError(e); }
-      setStatus("signed-in");
+      } catch (e) { if (active) onError(e); }
+      if (active) setStatus("signed-in");
     }
     function signedOut() {
+      if (!active) return;
       if (current) resetStore(); // the next person on this device starts clean
       current = null;
       setRemote(null);
@@ -62,9 +64,12 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
       setStatus("signed-out");
     }
 
-    sb.auth.getSession().then(({ data }) => (data.session ? signedIn(data.session) : signedOut()));
-    const { data } = sb.auth.onAuthStateChange((_event, session) => { if (session) signedIn(session); else signedOut(); });
-    return () => data.subscription.unsubscribe();
+    // onAuthStateChange fires INITIAL_SESSION first, so it covers both the restored session and later sign-ins.
+    // Supabase advises not awaiting its own calls inside this callback, so the work is deferred.
+    const { data } = sb.auth.onAuthStateChange((_event, session) => {
+      setTimeout(() => (session ? signedIn(session) : signedOut()), 0);
+    });
+    return () => { active = false; data.subscription.unsubscribe(); };
   }, []);
 
   const signOut = useCallback(async () => { await supabase()?.auth.signOut(); }, []);

@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { DifficultyBadge } from "@/components/ui/badge";
 import { useLocalStore } from "@/lib/local-store";
 import { cn } from "@/lib/utils";
+import { SavedWhere } from "@/components/account/saved-where";
 import { McqCard, renderInline, type McqView } from "./mcq-card";
 
 type Mode = "practice" | "quick" | "mock";
@@ -87,7 +88,7 @@ export function QuizRunner({ questions }: { questions: McqView[] }) {
             Correct: <span className="font-mono text-fg-hi">{rightCount}</span>
             {answeredCount > 0 && <span className="text-fg-lo"> ({Math.round((rightCount / answeredCount) * 100)}%)</span>}
           </p>
-          <p className="mt-1 text-[11px] text-fg-lo">Saved on this device.</p>
+          <SavedWhere className="mt-1 text-[11px] text-fg-lo" />
         </div>
         <Filter title="Show">
           <Chip active={status === "all"} onClick={() => setStatus("all")} label="All questions" />

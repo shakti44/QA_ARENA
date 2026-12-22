@@ -141,3 +141,16 @@ qa-arena/
 ├── README.md
 └── CLAUDE.md
 ```
+
+## Accounts and progress sync (Phase 3)
+
+* **Sign-in** is Supabase Auth in the browser (email + password, email confirmation). The FastAPI backend verifies
+  each access token against the project's public ES256 keys (JWKS) and creates `users` + `user_profiles` on first
+  sight, safely when several first requests arrive together.
+* **Progress** (completed lessons, current answers, bookmarks) is kept in the browser for instant UI. When signed in,
+  every change is also sent to the API (`lib/account.tsx` → `lib/local-store.ts` `setRemote`). On sign-in the browser's
+  progress is merged into the account (`POST /me/sync`, the account wins on conflicts) and the account's state is loaded
+  back, so a new device shows the same progress. Signing out clears the browser copy.
+* **Scoring** happens on the server: the client sends only the chosen option. Every answer is also kept in
+  `question_attempts` (history for analytics and Phase 6 XP); `question_states` is what the UI shows.
+* **Public profiles** (`/u/<username>`) show real counts from the database and can be made private.

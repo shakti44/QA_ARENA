@@ -56,3 +56,12 @@ async def test_rejects_anon_role(client):
 
 def test_secret_is_long():
     assert len(SECRET) >= 32
+
+
+async def test_concurrent_first_requests_create_one_user(client, auth):
+    import asyncio
+    import uuid as _uuid
+    headers = auth(sub=str(_uuid.uuid4()), email="racer@example.com")
+    responses = await asyncio.gather(*[client.get("/me", headers=headers) for _ in range(6)])
+    assert [r.status_code for r in responses] == [200] * 6
+    assert len({r.json()["username"] for r in responses}) == 1

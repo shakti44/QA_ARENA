@@ -9,7 +9,7 @@ competition platform for QA engineers.
 |---|---|---|
 | 1 | PDF inventory, architecture, DB design, UI plan | ✅ done (see `docs/`) |
 | 2 | Frontend pages and components | 🚧 in progress: landing, learning hub (all 223 lessons across 14 tracks), multiple-choice interview practice (537 questions) done |
-| 3 | FastAPI backend, PostgreSQL, auth, profiles | 🚧 in progress: API, migrations, tests and sign-in/profile pages written; see [backend/README.md](backend/README.md) |
+| 3 | FastAPI backend, PostgreSQL, auth, profiles | ✅ done: Supabase sign-in, synced progress, profile settings, public skill profiles; 23 API tests; checked end to end in the browser |
 | 4 | Ingestion pipeline + admin review | — |
 | 5 | Manual playground + code execution engine | — (needs Docker) |
 | 6 | Scoring, XP, leaderboards, achievements | — |
@@ -82,3 +82,11 @@ Homebrew has no prebuilt PostgreSQL for this Mac, so development uses the prebui
 .local/pgsql/bin/pg_ctl -D .local/pgdata -l .local/pg.log -o "-c listen_addresses=localhost" start
 ```
 Stop it with the same command and `stop`. Any PostgreSQL 15+ works: point `DATABASE_URL` at it.
+
+## Accounts (Supabase)
+
+Put the project URL and publishable key in `frontend/.env.local` (`NEXT_PUBLIC_SUPABASE_URL`,
+`NEXT_PUBLIC_SUPABASE_ANON_KEY`) and the URL in `backend/.env` (`SUPABASE_URL`). Both files are git-ignored.
+In Supabase, set Authentication → URL Configuration → Site URL to the site's address and add `<site>/**` to
+Redirect URLs, so confirmation emails link back. Without these values the site runs without accounts and keeps
+progress in the browser.

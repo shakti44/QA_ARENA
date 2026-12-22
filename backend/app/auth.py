@@ -14,7 +14,9 @@ import certifi
 import jwt
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from sqlalchemy import func, select
+from sqlalchemy import func, select, update
+from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from .config import Settings, get_settings
@@ -78,16 +80,35 @@ async def current_user(
     except ValueError as exc:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid subject") from exc
 
-    user = await session.get(User, user_id)
-    if user is None:
-        email = claims.get("email")
-        meta = claims.get("user_metadata") or {}
-        name = (meta.get("full_name") or meta.get("name") or (email or "QA tester").split("@")[0])[:80]
-        user = User(id=user_id, email=email)
-        user.profile = UserProfile(username=await _unique_username(session, _username_base(email)), display_name=name)
-        session.add(user)
-    else:
-        user.last_seen_at = func.now()
+    if await session.get(User, user_id) is None:
+        await _create_user(session, user_id, claims)
+    await session.execute(update(User).where(User.id == user_id).values(last_seen_at=func.now()))
     await session.commit()
-    await session.refresh(user)
+    user = await session.get(User, user_id, populate_existing=True)
+    assert user is not None
     return user
+
+
+async def _create_user(session: AsyncSession, user_id: UUID, claims: dict) -> None:
+    """First sight of a Supabase user. Safe when several first requests arrive at once: the user row is inserted
+    with ON CONFLICT DO NOTHING, and only the request that created it adds the profile."""
+    email = claims.get("email")
+    meta = claims.get("user_metadata") or {}
+    name = (meta.get("full_name") or meta.get("name") or (email or "QA tester").split("@")[0])[:80]
+    created = await session.scalar(
+        insert(User).values(id=user_id, email=email).on_conflict_do_nothing(index_elements=["id"]).returning(User.id))
+    if created is None:
+        await session.rollback()
+        return
+    base = _username_base(email)
+    for attempt in range(5):
+        username = await _unique_username(session, base)
+        try:
+            async with session.begin_nested():
+                await session.execute(insert(UserProfile).values(user_id=user_id, username=username, display_name=name))
+            break
+        except IntegrityError:
+            if attempt == 4:
+                raise
+            base = f"{base[:20]}_{secrets.token_hex(2)}"
+    await session.commit()
