@@ -297,6 +297,30 @@ Tasks still count only requests to ShopLite, and Python automation stays offline
   each flavour fail.
 
 
+## Virtual QA Lab: SQL Testing Lab
+
+* **Data:** `backend/app/lab/sql/data.py` builds the shop database (customers, products, orders, order_items,
+  payments) as one SQL script from a seed. Every copy plants each kind of problem at least twice: missing emails,
+  duplicate customers (email differs only in case or spaces), a free product and negative stock, orphan orders,
+  orders without items, impossible quantities, shipped orders with missing or earlier ship dates, stored totals
+  that don't match their items, and overpaid orders. The **practice** copy is sent to the browser
+  (`GET /lab/sql/info`); the **hidden** copy (another seed) never leaves the server.
+* **In the browser:** sql.js (SQLite in WebAssembly) is copied to `public/sqljs` by `scripts/copy-sqljs.mjs` and runs
+  in `public/sql-worker.js`. Each run loads a fresh copy; the page terminates the worker after 5 seconds.
+* **Grading:** `backend/app/lab/sql/tasks.py` holds 12 tasks with our reference SQL. Reference answers run in the API
+  process with the stdlib `sqlite3`, on our own data only. Learner SQL runs only in the execution sandbox, as a
+  `python` job (`grade.py`) that loads both copies and runs the SQL with a progress-handler time limit and an
+  authorizer: query tasks may only read; ATTACH, DETACH and PRAGMA are always refused. Query results are compared
+  as unordered rows (numbers to 2 decimals); data-fix tasks compare the `checks` queries' results. Score: 50 for
+  the practice copy, 50 for the hidden copy. Only the practice copy's rows are returned to the learner.
+* **XP:** `lab_task` completions with slug `sql:<task>`, in the **Database testing** skill area; badges "Data
+  detective" (one task) and "Data doctor" (all tasks). `tests/test_sqllab.py` runs every reference answer and a
+  typical wrong answer per task through the real sandbox, and checks that answers listing the practice copy's ids
+  fail on the hidden copy.
+* **macOS dev sandbox:** Python's own modules link to Homebrew libraries (SQLite, OpenSSL, xz, zstd, mpdecimal).
+  The runner finds their folders with `otool` and allows reading them, so `sqlite3`, `ssl`, `lzma` and `decimal`
+  load inside the sandbox (`test_standard_library_modules_load`).
+
 ## Virtual QA Lab: Mobile Testing Lab
 
 * **One model, two views:** each QuickBite screen is an element tree. It renders to HTML for the phone frame

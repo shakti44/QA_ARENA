@@ -9,7 +9,7 @@ PUBLIC_PAGES = [
     "/", "/login", "/register", "/learn", "/learn/python-for-testers", "/interview", "/interview/api-testing",
     "/challenges", "/challenges/count-log-levels", "/lab", "/lab/api", "/lab/web", "/lab/web/playground",
     "/lab/web/playground/iframes", "/lab/web/hunt-signup-form", "/lab/mobile", "/lab/mobile/elements",
-    "/lab/mobile/elements/swipe", "/leaderboard", "/bookmarks",
+    "/lab/mobile/elements/swipe", "/lab/sql", "/leaderboard", "/bookmarks",
 ]
 
 
@@ -22,7 +22,7 @@ def test_page_loads_cleanly(watched, base_url, path):
     assert watched.problems == []
 
 
-@pytest.mark.parametrize("path", ["/", "/learn/python-for-testers", "/challenges", "/lab/api", "/lab/mobile/elements/scrolling", "/leaderboard", "/bookmarks"])
+@pytest.mark.parametrize("path", ["/", "/learn/python-for-testers", "/challenges", "/lab/api", "/lab/mobile/elements/scrolling", "/lab/sql", "/leaderboard", "/bookmarks"])
 def test_no_sideways_scroll_on_phones(page, base_url, path):
     page.set_viewport_size({"width": 375, "height": 812})
     page.goto(base_url + path)
@@ -108,4 +108,28 @@ def test_bookmarks_page_lists_saved_questions(watched, base_url):
     watched.get_by_role("button", name="Remove bookmark: What is OAuth 2.0?").click()
     expect(watched.get_by_text("1 saved question")).to_be_visible()
     expect(watched.get_by_role("region", name=re.compile("^API Testing"))).to_have_count(0)
+    assert watched.problems == []
+
+
+def _type_sql(page, sql):
+    page.locator(".monaco-editor").first.click()
+    page.keyboard.press("ControlOrMeta+a")
+    page.keyboard.insert_text(sql)
+    page.keyboard.press("ControlOrMeta+Enter")  # also checks the shortcut runs the current text
+
+
+def test_sql_lab_runs_queries_in_the_browser(watched, base_url):
+    watched.goto(base_url + "/lab/sql")
+    expect(watched.locator(".monaco-editor").first).to_be_visible(timeout=20_000)
+    watched.get_by_role("button", name=re.compile("Customers you can't email")).click()
+    expect(watched.get_by_role("heading", name="Customers you can't email")).to_be_visible()
+    expect(watched.get_by_role("region", name="SQL editor").get_by_role("link", name="Sign in")).to_be_visible()  # signed out: Submit needs an account
+    _type_sql(watched, "SELECT id, name FROM customers WHERE email IS NULL OR email = ''")
+    expect(watched.get_by_role("table", name="Result 1").locator("tbody tr")).to_have_count(2, timeout=15_000)
+    _type_sql(watched, "DELETE FROM customers; SELECT COUNT(*) FROM customers")
+    expect(watched.get_by_role("table", name="Result 1")).to_contain_text("0")
+    _type_sql(watched, "SELECT COUNT(*) FROM customers")  # every run starts from a fresh copy
+    expect(watched.get_by_role("table", name="Result 1")).to_contain_text("19")
+    _type_sql(watched, "WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n) SELECT COUNT(*) FROM n")
+    expect(watched.get_by_role("alert").filter(has_text="was stopped")).to_be_visible(timeout=15_000)
     assert watched.problems == []

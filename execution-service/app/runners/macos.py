@@ -1,4 +1,5 @@
 """Local development runner: macOS sandbox-exec + resource limits. Not for production (use the Docker runner)."""
+import functools
 import json
 import os
 import shutil
@@ -35,6 +36,29 @@ def _python_runtime() -> tuple[Path, Path]:
         raise RuntimeError(f"No Python runtime at {venv}; see .env.example")
     base = Path(os.path.realpath(python)).parent.parent  # the interpreter's own install
     return python, base
+
+
+@functools.cache
+def _linked_libs(base: str) -> tuple[str, ...]:
+    """Folders of the non-system libraries the interpreter's own modules link to (Homebrew's SQLite, OpenSSL, xz,
+    zstd, mpdecimal…), so `import sqlite3` and friends load inside the sandbox. Read-only; found with otool."""
+    otool = shutil.which("otool")
+    dirs: set[str] = set()
+    if otool:
+        for so in Path(base).glob("**/lib-dynload/*.so"):
+            out = subprocess.run([otool, "-L", str(so)], capture_output=True, text=True).stdout
+            for line in out.splitlines()[1:]:
+                lib = line.strip().split(" ")[0]
+                if lib.startswith("/") and not lib.startswith(("/usr/lib", "/System")):
+                    dirs |= {str(Path(lib).parent), str(Path(os.path.realpath(lib)).parent)}
+    return tuple(sorted(dirs))
+
+
+def _profile(path: Path, extra_reads: tuple[str, ...]) -> str:
+    text = path.read_text()
+    if extra_reads:
+        text += "\n(allow file-read* " + " ".join(f'(subpath "{d}")' for d in extra_reads if '"' not in d) + ")\n"
+    return text
 
 
 def _free_ports(n: int) -> list[int]:
@@ -79,10 +103,12 @@ class MacSandboxRunner:
         if job.kind == "java":
             jh = _java_home()
             params = {"RUNTIME": jh, "RUNTIME2": jh}
+            libs: tuple[str, ...] = ()
             steps = plan(job, python="", java_bin=str(jh / "bin"))
         else:
             python, base = _python_runtime()
             params = {"RUNTIME": base, "RUNTIME2": python.parent.parent.resolve()}
+            libs = _linked_libs(str(base))
             steps = plan(job, python=str(python), java_bin="")
         browser = job.kind == "browser"
         extra_env: dict = {}
@@ -120,7 +146,8 @@ class MacSandboxRunner:
                 "RLIMIT_CORE": (0, 0),
                 "RLIMIT_NPROC": (nproc, nproc),
             }
-            sandbox = ["sandbox-exec", "-f", str(BROWSER_PROFILE if browser else PROFILE), "-D", f"WORK={work}",
+            profile = _profile(BROWSER_PROFILE if browser else PROFILE, libs)
+            sandbox = ["sandbox-exec", "-p", profile, "-D", f"WORK={work}",
                        *[x for k, v in params.items() for x in ("-D", f"{k}={v}")]]
             argv = [sys.executable, "-I", str(LAUNCH), json.dumps(limits), "--", shutil.which("sandbox-exec"), *sandbox[1:], *step.argv]
             env = {"PATH": "/usr/bin:/bin", "HOME": str(work), "TMPDIR": str(work), "LANG": "C.UTF-8",

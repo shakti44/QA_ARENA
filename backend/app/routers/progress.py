@@ -11,6 +11,7 @@ from ..auth import current_user, optional_user
 from ..challenges import CATEGORIES as CHALLENGE_CATEGORIES
 from ..db import get_session
 from ..lab.mobile.missions import APPIUM_TASKS
+from ..lab.sql.tasks import TASKS as SQL_TASKS
 from ..lab.tasks import TASKS as API_TASKS
 from ..models import Challenge, Completion, Mission, User, UserProfile, XpEvent
 
@@ -53,6 +54,7 @@ async def _titles(session: AsyncSession, events) -> dict[tuple[str, str], str]:
         titles |= {("mission", s): t for s, t in await session.execute(select(Mission.slug, Mission.title).where(Mission.slug.in_(ms)))}
     titles |= {("lab_task", t.slug): t.title for t in API_TASKS}
     titles |= {("lab_task", f"mobile:{t.slug}"): t.title for t in APPIUM_TASKS}
+    titles |= {("lab_task", f"sql:{t.slug}"): t.title for t in SQL_TASKS}
     return titles
 
 
@@ -71,7 +73,7 @@ async def _summary(session: AsyncSession, user_id) -> dict:
         "streak": {"current": current, "longest": longest},
         "categories": [{"slug": k, "name": scoring.CATEGORIES[k], "xp": v} for k, v in cats.items()],
         "counts": {k: m[k] for k in ("challenges_solved", "bugs_found", "missions_perfect", "lessons", "correct_answers", "mocks", "daily_solved")}
-                  | {"lab_tasks": m["api_tasks"] + m["appium_tasks"]},
+                  | {"lab_tasks": m["api_tasks"] + m["appium_tasks"] + m["sql_tasks"]},
         "activity": _heatmap(act),
     }
 

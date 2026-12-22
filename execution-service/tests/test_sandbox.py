@@ -20,6 +20,16 @@ def test_python_runs_with_stdin(run):
     assert r["status"] == "ok" and r["stdout"].strip() == "6"
 
 
+def test_standard_library_modules_load(run):
+    """sqlite3, decimal, lzma and hashlib link to native libraries; they must load inside the sandbox."""
+    code = ("import sqlite3, decimal, lzma, hashlib\n"
+            "print(sqlite3.connect(':memory:').execute('select 6*7').fetchone()[0], decimal.Decimal('1.1') + 1, "
+            "len(lzma.compress(b'x')) > 0, hashlib.sha256(b'').hexdigest()[:4])\n")
+    r = run("python", {"main.py": code})
+    assert r["status"] == "ok", r["stderr"]
+    assert r["stdout"].split() == ["42", "2.1", "True", "e3b0"]
+
+
 def test_python_error_is_reported(run):
     r = run("python", {"main.py": "1/0"})
     assert r["status"] == "error" and "ZeroDivisionError" in r["stderr"]

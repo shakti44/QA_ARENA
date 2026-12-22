@@ -14,6 +14,7 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Third-party runtime copied from node_modules by scripts/copy-pyodide.mjs
     "public/pyodide/**",
+    "public/sqljs/**",
   ]),
 ]);
 

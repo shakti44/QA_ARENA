@@ -40,5 +40,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 public/pyodide/
+public/sqljs/
 .lesson-check/
 .content-export/

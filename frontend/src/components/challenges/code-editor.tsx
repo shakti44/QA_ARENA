@@ -1,6 +1,6 @@
 "use client";
 import Editor, { loader, type OnMount } from "@monaco-editor/react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 let configured: Promise<void> | null = null;
 /** Load Monaco from our own bundle (no CDN), with its editor worker. */
@@ -22,13 +22,17 @@ function configure() {
 }
 
 export function CodeEditor({ value, language, onChange, onRun, readOnly }: {
-  value: string; language: string; onChange?: (v: string) => void; onRun?: () => void; readOnly?: boolean;
+  value: string; language: string; onChange?: (v: string) => void; onRun?: (current: string) => void; readOnly?: boolean;
 }) {
   const [ready, setReady] = useState(false);
+  // The keyboard command is registered once, at mount, so it calls the latest onRun through a ref, and passes the
+  // editor's text as it is right now (a shortcut pressed straight after typing can beat React's re-render).
+  const runRef = useRef(onRun);
+  useEffect(() => { runRef.current = onRun; }, [onRun]);
   useEffect(() => { configure().then(() => setReady(true)); }, []);
 
   const mount: OnMount = (editor, monaco) => {
-    if (onRun) editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter, () => onRun());
+    if (onRun) editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter, () => runRef.current?.(editor.getValue()));
   };
 
   if (!ready) return <div className="h-full w-full animate-pulse bg-[#0b0b0d]" aria-label="Loading editor" />;

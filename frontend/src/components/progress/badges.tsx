@@ -1,10 +1,10 @@
 "use client";
-import { BookOpen, Brain, Bug, CalendarCheck, Code2, Flame, Languages, Lock, Send, ShieldCheck, Smartphone, Sparkles, Star, Timer, Zap } from "lucide-react";
+import { BookOpen, Brain, Bug, CalendarCheck, Code2, Database, Flame, Languages, Lock, Send, ShieldCheck, Smartphone, Sparkles, Star, Timer, Zap } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { BadgeItem, NewBadge, Tier } from "@/lib/progress";
 
 const ICONS = { code: Code2, languages: Languages, bug: Bug, shield: ShieldCheck, send: Send, smartphone: Smartphone, book: BookOpen,
-  brain: Brain, timer: Timer, calendar: CalendarCheck, flame: Flame, zap: Zap, star: Star } as const;
+  brain: Brain, timer: Timer, calendar: CalendarCheck, flame: Flame, zap: Zap, star: Star, database: Database } as const;
 export const TIER: Record<Tier, { ring: string; text: string; label: string }> = {
   bronze: { ring: "border-[#b87333]/50 bg-[#b87333]/10", text: "text-[#d4925a]", label: "Bronze" },
   silver: { ring: "border-slate-300/40 bg-slate-300/10", text: "text-slate-200", label: "Silver" },

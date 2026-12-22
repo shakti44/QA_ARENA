@@ -18,6 +18,7 @@ CATEGORIES = {
     "api": "API testing",
     "manual": "Manual testing",
     "mobile": "Mobile testing",
+    "database": "Database testing",
 }
 DAILY_BONUS = 10
 PERIODS = ("all", "month", "week")
@@ -34,6 +35,8 @@ async def category_for(session: AsyncSession, source: str, slug: str) -> str:
     if source == "mission":
         m = await session.get(Mission, slug)
         return "mobile" if m is not None and m.app == "quickbite" else "manual"
+    if slug.startswith("sql:"):
+        return "database"
     return "mobile" if slug.startswith("mobile:") else "api"
 
 

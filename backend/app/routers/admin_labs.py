@@ -7,6 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..db import get_session
 from ..lab.mobile.missions import APPIUM_TASKS, LOCATOR_MISSIONS, QUICKBITE_HUNT
+from ..lab.sql.tasks import TASKS as SQL_TASKS
 from ..lab.tasks import TASKS as API_TASKS
 from ..lab.web.missions import ALL as WEB_MISSIONS
 from ..lab.web.missions import BugHunt
@@ -43,11 +44,13 @@ async def overview(_: User = Depends(require_admin), session: AsyncSession = Dep
                          "technique": m.technique, "active": row.active if row else True, "seeded": row is not None,
                          "attempts": s.get("attempts", 0), "learners": s.get("learners", 0), "avg_score": s.get("avg_score"),
                          "perfect": s.get("perfect", 0)})
-    done = dict((await session.execute(select(Completion.slug, func.count()).where(Completion.kind == "lab_task")
+    done = dict((await session.execute(select(Completion.slug, func.count()).where(Completion.kind == "lab_task", Completion.best_score == 100)
                                        .group_by(Completion.slug))).all())
     tasks = [{"lab": "api", "slug": t.slug, "title": t.title, "level": t.level, "xp": t.xp, "learners_done": done.get(t.slug, 0)} for t in API_TASKS]
     tasks += [{"lab": "mobile", "slug": t.slug, "title": t.title, "level": t.difficulty, "xp": t.xp,
                "learners_done": done.get(f"mobile:{t.slug}", 0)} for t in APPIUM_TASKS]
+    tasks += [{"lab": "sql", "slug": t.slug, "title": t.title, "level": t.level, "xp": t.xp,
+               "learners_done": done.get(f"sql:{t.slug}", 0)} for t in SQL_TASKS]
     return {"missions": missions, "tasks": tasks}
 
 

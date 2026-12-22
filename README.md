@@ -13,10 +13,11 @@ competition platform for QA engineers.
 | 4 | Ingestion pipeline + admin review | ✅ done: reusable PDF ingestion (37 documents, 3,501 items extracted with duplicate and quality flags), admin upload and review queue, publishing reviewed items as original questions; 30 API tests; checked in the browser |
 | 5 | Code execution engine + coding challenges | ✅ engine and challenges done: sandboxed execution service (Python, pytest, Java), 36 challenges (including 16 classic interview problems in three levels, and Selenium/Playwright challenges that run in a real headless browser), coding workspace with Monaco, scoring and XP; 52 API + 15 sandbox tests. Docker runner tested in CI. Manual testing moves into the Virtual QA Lab |
 | Lab 1 | Virtual QA Lab: API Testing Lab | ✅ Postman-style request builder against ShopLite (a private practice API per learner), auth types, assertions, 12 checked tasks with XP, Python requests automation in the sandbox, 3 scored API automation challenges |
-| Lab 2 | Virtual QA Lab: Web Testing Lab | ✅ Element playground: 24 automation practice pages with Playwright and Selenium tests (Python, TypeScript, Java), all run by `e2e/`. 3 server-rendered sample apps (sign-up form, store, bank) with 20 planted bugs, bug-hunt missions scored on reproduced bugs and report quality, 2 test-design missions (BVA, partitions), XP. Playwright on these apps waits for browsers in the sandbox |
+| Lab 2 | Virtual QA Lab: Web Testing Lab | ✅ Element playground: 24 automation practice pages with Playwright and Selenium tests (Python, TypeScript, Java), all run by `e2e/`. 3 server-rendered sample apps (sign-up form, store, bank) with 20 planted bugs, bug-hunt missions scored on reproduced bugs and report quality, 2 test-design missions (BVA, partitions), XP. Selenium and Playwright coding challenges run against a practice shop in a real headless browser |
+| Lab 4 | Virtual QA Lab: SQL Testing Lab | ✅ A messy shop database (customers, products, orders, items, payments) queried with real SQLite in the browser; 12 data-quality tasks in three levels (missing data, orphans, duplicates, bad dates, totals that don't add up, overpayments, and two data fixes), graded in the sandbox against the practice copy and a hidden copy with different data; XP in a new Database testing skill area |
 | Lab 3 | Virtual QA Lab: Mobile Testing Lab | ✅ QuickBite on a simulated Android/iOS phone (rotation, offline, permissions, background/resume), 8 planted mobile bugs, an inspector with UiAutomator2/XCUITest page source, 2 locator missions, 5 Appium tasks and a playground whose Appium Python tests really run in the sandbox. Element playground: TouchKit, 11 gesture and element screens with Android/iOS Appium tests, all run by the backend tests. Real emulators/devices plug in through a provider interface later |
 | Lab admin | Admin panel for labs and challenges | ✅ `/admin/labs`: switch missions on/off, real submission stats, which planted bugs learners find, every report. `/admin/challenges`: switch any challenge on/off, create and edit custom function challenges whose expected outputs come from the admin's reference solution run in the sandbox (Java reference optional, must agree) |
-| 6 | Scoring, XP, leaderboards, achievements | ✅ XP ledger (`xp_events`) written whenever scored work earns XP; weekly, monthly, all-time and per-skill leaderboards; a daily challenge with a +10 bonus; streaks; 23 badges awarded from real records; dashboard, progress analytics (weekly XP, skill areas, activity heatmap) and richer public profiles; 104 API tests; checked in the browser |
+| 6 | Scoring, XP, leaderboards, achievements | ✅ XP ledger (`xp_events`) written whenever scored work earns XP; weekly, monthly, all-time and per-skill leaderboards; a daily challenge with a +10 bonus; streaks; 25 badges awarded from real records; dashboard, progress analytics (weekly XP, skill areas, activity heatmap) and richer public profiles; 104 API tests; checked in the browser |
 | 7 | Security/E2E testing, deployment prep | ✅ security suite (sign-in and admin checks on every private route, headers, SSRF, bad input; 82 tests), CSP and security headers on site and API, dependency audits clean, 32 end-to-end browser journeys (dev and production builds), Dockerfiles, compose + HTTPS, CI on GitHub Actions running the sandbox for real on Docker. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |
 
 ## Layout
@@ -143,6 +144,15 @@ iframes, shadow DOM, windows, alerts, drag and drop, hover, keyboard, toasts, wa
 uploads, downloads, broken links). Each page shows a working test in Playwright (Python, TypeScript) and Selenium
 (Python, Java). Learners run these from their own machine; they earn no XP. Every snippet is run against the real
 pages with `e2e/check_playground.sh` (setup in [e2e/README.md](e2e/README.md)); run it after any playground change.
+
+## Virtual QA Lab: SQL Testing Lab
+
+`/lab/sql`. A small online-shop database with planted data problems. Learners query it with SQLite compiled to
+WebAssembly (sql.js, self-hosted in `public/sqljs`, run in a Web Worker that is stopped after 5 seconds); every run
+starts from a fresh copy. Tasks are graded on the server: the learner's SQL runs in the execution sandbox against
+the practice copy and a hidden copy built by the same generator with another seed, so an answer has to find the
+problem rather than list known ids. Query tasks are read-only; data-fix tasks are checked by comparing tables
+afterwards.
 
 ## Virtual QA Lab: Mobile Testing Lab
 

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Globe, Smartphone, Waypoints } from "lucide-react";
+import { ArrowRight, Database, Globe, Smartphone, Waypoints } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 export const metadata: Metadata = { title: "Virtual QA Lab" };
@@ -14,12 +14,17 @@ const LABS = [
   {
     href: "/lab/web", icon: Globe, title: "Web Testing Lab", ready: true,
     summary: "Working web apps with planted bugs: a sign-up form, an online store and a bank. Hunt the bugs and file real bug reports, or design boundary and partition test data.",
-    points: ["3 bug hunts, 20 planted bugs, scored reports", "2 test-design missions (BVA, partitions)", "Playwright runs once browsers are available in the sandbox"],
+    points: ["3 bug hunts, 20 planted bugs, scored reports", "2 test-design missions (BVA, partitions)", "An element playground with Selenium and Playwright snippets"],
   },
   {
     href: "/lab/mobile", icon: Smartphone, title: "Mobile Testing Lab", ready: true,
     summary: "QuickBite on a simulated Android or iOS phone: rotation, offline, permissions, background and resume. Inspect the page source, write locators and run Appium tests in Python.",
     points: ["A mobile bug hunt with 8 device-specific bugs", "2 locator missions checked against real page source", "5 Appium tasks that really run, plus a playground"],
+  },
+  {
+    href: "/lab/sql", icon: Database, title: "SQL Testing Lab", ready: true,
+    summary: "A messy online-shop database you query right in your browser. Find orphan orders, duplicate customers, impossible quantities and totals that don't add up, then write the data fixes.",
+    points: ["12 data-quality tasks, Beginner to Advanced", "Graded on your copy and a hidden copy with different data", "Runs on real SQLite, in your browser"],
   },
 ];
 
@@ -31,7 +36,7 @@ export default function Page() {
         <h1 className="text-3xl font-semibold tracking-tight text-fg-hi">Practise on real systems, not slides</h1>
         <p className="max-w-2xl text-fg-mid">Hands-on testing environments. Everything you send and run is real: real HTTP semantics, real assertions, real test runs in an isolated sandbox.</p>
       </header>
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2">
         {LABS.map((l) => {
           const body = (
             <div className="flex h-full flex-col gap-3 rounded-xl border border-line bg-bg-1 p-5 transition-colors group-hover:border-accent/50">

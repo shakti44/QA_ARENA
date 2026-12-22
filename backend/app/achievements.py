@@ -8,6 +8,7 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from . import scoring
+from .lab.sql.tasks import TASKS as SQL_TASKS
 from .lab.tasks import TASKS as API_TASKS
 from .models import (Achievement, BugReport, Completion, LessonProgress, ManualTestSubmission, MockInterview, QuestionState,
                      Submission, UserAchievement, XpEvent)
@@ -34,6 +35,8 @@ BADGES = [
     Badge("first-request", "First request", "Complete an API Testing Lab task.", "send", "bronze", "api_tasks", 1),
     Badge("api-explorer", "API explorer", "Complete every API Testing Lab task.", "send", "silver", "api_tasks", len(API_TASKS)),
     Badge("hello-device", "Hello, device", "Complete an Appium task in the Mobile Testing Lab.", "smartphone", "bronze", "appium_tasks", 1),
+    Badge("data-detective", "Data detective", "Complete a SQL Testing Lab task.", "database", "bronze", "sql_tasks", 1),
+    Badge("data-doctor", "Data doctor", "Complete every SQL Testing Lab task.", "database", "silver", "sql_tasks", len(SQL_TASKS)),
     Badge("bookworm", "Bookworm", "Complete 10 lessons.", "book", "bronze", "lessons", 10),
     Badge("scholar", "Scholar", "Complete 50 lessons.", "book", "silver", "lessons", 50),
     Badge("sharp-mind", "Sharp mind", "Answer 50 interview questions correctly.", "brain", "bronze", "correct_answers", 50),
@@ -47,7 +50,7 @@ BADGES = [
     Badge("xp-100", "Getting started", "Earn 100 XP.", "zap", "bronze", "xp", 100),
     Badge("xp-500", "Rising tester", "Earn 500 XP.", "zap", "silver", "xp", 500),
     Badge("xp-2000", "QA veteran", "Earn 2,000 XP.", "zap", "gold", "xp", 2000),
-    Badge("all-rounder", "All-rounder", "Earn XP in all five skill areas.", "star", "gold", "categories", len(scoring.CATEGORIES)),
+    Badge("all-rounder", "All-rounder", "Earn XP in every skill area.", "star", "gold", "categories", len(scoring.CATEGORIES)),
 ]
 BY_SLUG = {b.slug: b for b in BADGES}
 
@@ -67,7 +70,7 @@ async def metrics(session: AsyncSession, user_id) -> dict[str, int]:
     bugs = select(func.count()).select_from(
         select(ManualTestSubmission.mission_slug, BugReport.matched_bug).join(BugReport, BugReport.submission_id == ManualTestSubmission.id)
         .where(ManualTestSubmission.user_id == user_id, BugReport.matched_bug.is_not(None)).distinct().subquery())
-    lab = lambda cond: select(func.count()).select_from(Completion).where(Completion.user_id == user_id, Completion.kind == "lab_task", cond)  # noqa: E731
+    lab = lambda *cond: select(func.count()).select_from(Completion).where(Completion.user_id == user_id, Completion.kind == "lab_task", *cond)  # noqa: E731
     cats = await scoring.xp_by_category(session, user_id)
     _, longest = scoring.streaks(await scoring.all_active_days(session, user_id))
     return {
@@ -77,8 +80,9 @@ async def metrics(session: AsyncSession, user_id) -> dict[str, int]:
         "bugs_found": await count(bugs) or 0,
         "missions_perfect": await count(select(func.count()).select_from(Completion).where(
             Completion.user_id == user_id, Completion.kind == "mission", Completion.best_score == 100)) or 0,
-        "api_tasks": await count(lab(Completion.slug.not_like("mobile:%"))) or 0,
+        "api_tasks": await count(lab(Completion.slug.not_like("mobile:%"), Completion.slug.not_like("sql:%"))) or 0,
         "appium_tasks": await count(lab(Completion.slug.like("mobile:%"))) or 0,
+        "sql_tasks": await count(lab(Completion.slug.like("sql:%"))) or 0,
         "lessons": await count(select(func.count()).select_from(LessonProgress).where(LessonProgress.user_id == user_id)) or 0,
         "correct_answers": await count(select(func.count()).select_from(QuestionState).where(
             QuestionState.user_id == user_id, QuestionState.is_correct)) or 0,
