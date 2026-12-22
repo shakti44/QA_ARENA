@@ -16,3 +16,4 @@ ingestion/data/*.json
 .DS_Store
 # Reference-PDF extraction (verbatim third-party text): admin/internal only
 ingestion/data/
+.local/

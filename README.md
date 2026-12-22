@@ -9,7 +9,7 @@ competition platform for QA engineers.
 |---|---|---|
 | 1 | PDF inventory, architecture, DB design, UI plan | ✅ done (see `docs/`) |
 | 2 | Frontend pages and components | 🚧 in progress: landing, learning hub (all 223 lessons across 14 tracks), multiple-choice interview practice (537 questions) done |
-| 3 | FastAPI + Postgres + Supabase Auth | — |
+| 3 | FastAPI backend, PostgreSQL, auth, profiles | 🚧 in progress: API, migrations, tests and sign-in/profile pages written; see [backend/README.md](backend/README.md) |
 | 4 | Ingestion pipeline + admin review | — |
 | 5 | Manual playground + code execution engine | — (needs Docker) |
 | 6 | Scoring, XP, leaderboards, achievements | — |
@@ -72,3 +72,13 @@ The reference PDFs live in the parent folder and are opened read-only.
 
 Node 20+, Python 3.11+, Java 17+, Docker (for Postgres, Redis and the execution sandbox), and a Supabase project.
 Copy `.env.example` to `.env` and fill it in. Secrets are never committed.
+
+## Local PostgreSQL without Homebrew
+
+Homebrew has no prebuilt PostgreSQL for this Mac, so development uses the prebuilt binaries from the
+`@embedded-postgres/darwin-x64` npm package, unpacked into `qa-arena/.local/` (git-ignored):
+
+```bash
+.local/pgsql/bin/pg_ctl -D .local/pgdata -l .local/pg.log -o "-c listen_addresses=localhost" start
+```
+Stop it with the same command and `stop`. Any PostgreSQL 15+ works: point `DATABASE_URL` at it.

@@ -26,7 +26,8 @@ ROOT = Path(__file__).resolve().parents[1]
 @pytest.fixture(scope="session", autouse=True)
 async def database():
     async with engine.begin() as conn:
-        await conn.execute(text("drop schema public cascade; create schema public"))
+        await conn.execute(text("drop schema public cascade"))
+        await conn.execute(text("create schema public"))
     subprocess.run([sys.executable, "-m", "alembic", "upgrade", "head"], cwd=ROOT, check=True, env=os.environ.copy())
     async with SessionLocal() as s:
         await seed(s)
