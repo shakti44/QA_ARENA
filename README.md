@@ -13,7 +13,7 @@ competition platform for QA engineers.
 | 4 | Ingestion pipeline + admin review | ✅ done: reusable PDF ingestion (37 documents, 3,501 items extracted with duplicate and quality flags), admin upload and review queue, publishing reviewed items as original questions; 30 API tests; checked in the browser |
 | 5 | Code execution engine + coding challenges | ✅ engine and challenges done: sandboxed execution service (Python, pytest, Java), 17 challenges, coding workspace with Monaco, scoring and XP; 52 API + 15 sandbox tests. Docker runner written but untested (no Docker here). Manual testing moves into the Virtual QA Lab |
 | Lab 1 | Virtual QA Lab: API Testing Lab | ✅ Postman-style request builder against ShopLite (a private practice API per learner), auth types, assertions, 12 checked tasks with XP, Python requests automation in the sandbox, 3 scored API automation challenges |
-| Lab 2 | Virtual QA Lab: Web Testing Lab | ✅ 3 server-rendered sample apps (sign-up form, store, bank) with 20 planted bugs, bug-hunt missions scored on reproduced bugs and report quality, 2 test-design missions (BVA, partitions), XP. Playwright on these apps waits for browsers in the sandbox |
+| Lab 2 | Virtual QA Lab: Web Testing Lab | ✅ Element playground: 24 automation practice pages with Playwright and Selenium tests (Python, TypeScript, Java), all run by `e2e/`. 3 server-rendered sample apps (sign-up form, store, bank) with 20 planted bugs, bug-hunt missions scored on reproduced bugs and report quality, 2 test-design missions (BVA, partitions), XP. Playwright on these apps waits for browsers in the sandbox |
 | Lab 3 | Virtual QA Lab: Mobile Testing Lab | ✅ QuickBite on a simulated Android/iOS phone (rotation, offline, permissions, background/resume), 8 planted mobile bugs, an inspector with UiAutomator2/XCUITest page source, 2 locator missions, 5 Appium tasks and a playground whose Appium Python tests really run in the sandbox. Real emulators/devices plug in through a provider interface later |
 | Lab admin | Admin panel for labs and challenges | ✅ `/admin/labs`: switch missions on/off, real submission stats, which planted bugs learners find, every report. `/admin/challenges`: switch any challenge on/off, create and edit custom function challenges whose expected outputs come from the admin's reference solution run in the sandbox (Java reference optional, must agree) |
 | 6 | Scoring, XP, leaderboards, achievements | ✅ XP ledger (`xp_events`) written whenever scored work earns XP; weekly, monthly, all-time and per-skill leaderboards; a daily challenge with a +10 bonus; streaks; 23 badges awarded from real records; dashboard, progress analytics (weekly XP, skill areas, activity heatmap) and richer public profiles; 104 API tests; checked in the browser |
@@ -26,6 +26,7 @@ competition platform for QA engineers.
 - `execution-service/`: sandboxed code runners (Phase 5)
 - `database/`: seeds and migration notes
 - `ingestion/`: PDF inventory prototype
+- `e2e/`: runs every element playground snippet against the app ([e2e/README.md](e2e/README.md))
 - `docs/`: [Architecture](docs/ARCHITECTURE.md) · [Content inventory](docs/CONTENT_INVENTORY.md) · [UI plan](docs/UI_DESIGN_PLAN.md)
 
 ## Run the frontend
@@ -130,6 +131,12 @@ sandbox, where a `requests` adapter answers ShopLite in-process and every other 
 iframe on the lab page. The apps are a **CodeCamp** sign-up form, a **ShopLite** store and **PayEasy** banking.
 Each learner gets a private copy in memory. **Deploy the API on a different origin from the site**: that origin
 boundary is what stops a sample app reaching the QA Arena page or its session.
+
+**Element playground** (`/lab/web/playground`): 24 practice pages for automation (form controls, tables,
+iframes, shadow DOM, windows, alerts, drag and drop, hover, keyboard, toasts, waits, infinite scroll, dynamic ids,
+uploads, downloads, broken links). Each page shows a working test in Playwright (Python, TypeScript) and Selenium
+(Python, Java). Learners run these from their own machine; they earn no XP. Every snippet is run against the real
+pages with `e2e/check_playground.sh` (setup in [e2e/README.md](e2e/README.md)); run it after any playground change.
 
 ## Virtual QA Lab: Mobile Testing Lab
 

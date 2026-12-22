@@ -134,6 +134,7 @@ qa-arena/
 ├── execution-service/   Redis worker + per-language runner images
 │   └── {worker,runners/python,runners/java,runners/browser,fixtures}
 ├── database/            seed data, SQL helpers, migration notes
+├── e2e/                 element playground checker (Playwright + Selenium, Python/TS/Java)
 ├── ingestion/           Phase-1 inventory prototype (moves into backend/app/ingestion in Phase 4)
 ├── docs/                ARCHITECTURE.md · CONTENT_INVENTORY.md · UI_DESIGN_PLAN.md
 ├── docker-compose.yml   postgres · redis · backend · worker (Phase 3)
@@ -258,6 +259,23 @@ Tasks still count only requests to ShopLite, and Python automation stays offline
   - a value table with accept/reject for test design;
   - scored results per report or row.
 * **Not yet:** Playwright automation of these apps (needs browsers in the sandbox, so Docker).
+
+### Element playground
+
+* **What:** `/lab/web/playground` and `/lab/web/playground/[slug]`, 24 static pages, one per kind of element,
+  inside the Web Testing Lab (not a separate lab). Each has a live widget, tasks, tips and a working test in four
+  flavours. Content lives in `frontend/src/content/playground/`, widgets in `components/lab/playground/widgets/`.
+* **Stable hooks:** widgets use fixed ids and texts that the snippets rely on (except the dynamic-ids page, on
+  purpose). They render only after hydration (`#playground[data-ready]`), so no test can click a dead button.
+  `/playground-status/[code]` returns fixed 200/301/404/500 responses for the broken-links page.
+* **Runs on the learner's machine:** browser tests can't run in our sandbox yet, so the snippets are for
+  learners to run locally against the site. Nothing here is scored or earns XP. A “Mark as automated” tick is
+  kept in the learner's browser only.
+* **Every snippet is executed:** `e2e/check_playground.sh` exports the snippets and the setup files shown on the
+  page (`frontend/scripts/export-playground.mjs`), then runs Playwright for Python (pytest-playwright),
+  Playwright Test for TypeScript (typechecked first), Selenium for Python (pytest) and Selenium for Java
+  (JUnit 5 via the console launcher, no Maven) against the running app. All 96 pass. Breaking a widget makes
+  each flavour fail.
 
 
 ## Virtual QA Lab: Mobile Testing Lab

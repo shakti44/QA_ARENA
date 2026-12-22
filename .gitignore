@@ -17,3 +17,10 @@ ingestion/data/*.json
 # Reference-PDF extraction (verbatim third-party text): admin/internal only
 ingestion/data/
 .local/
+
+# element playground checker output
+.playground-export/
+e2e/.generated/
+e2e/node_modules/
+e2e/.java-libs/
+test-results/

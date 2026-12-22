@@ -1,0 +1,9 @@
+{
+  "name": "qa-arena-e2e",
+  "private": true,
+  "description": "Runs the element playground's TypeScript snippets (see README.md)",
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "^22"
+  }
+}
