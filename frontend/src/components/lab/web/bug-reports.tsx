@@ -30,7 +30,7 @@ export function ReportForm({ mission, initial, onSave, onCancel }: {
     <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); if (ready) { onSave(r); if (!initial) setR(blank(mission)); } }}>
       <label className="block space-y-1">
         <span className="text-[12px] text-fg-mid">Title</span>
-        <input className={input} value={r.title} onChange={(e) => set({ title: e.target.value })} placeholder="e.g. Age 17 is accepted on the sign-up form" maxLength={200} />
+        <input className={input} value={r.title} onChange={(e) => set({ title: e.target.value })} placeholder="A short summary: what is wrong, and where" maxLength={200} />
       </label>
       <div className="grid grid-cols-2 gap-2">
         {sel("Page", r.area, mission.areas ?? [], (area) => set({ area }))}

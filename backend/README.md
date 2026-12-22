@@ -139,3 +139,37 @@ Definitions live in `app/challenges/` (server-side, so hidden cases never reach 
   and best scores and XP go to `completions` with `kind = 'mission'`.
 * `tests/test_weblab.py` reproduces every planted bug through real HTTP requests and checks that perfect
   reports score 100.
+
+## Mobile Testing Lab
+
+* `app/lab/mobile/ui.py`: screens are element trees (`N`). One tree renders to the phone's HTML **and** to
+  Appium page source (UiAutomator2 XML on Android, XCUITest XML on iOS), so the inspector shows what's on screen.
+* `quickbite.py`: the app, its device state (platform, orientation, network, background, permissions) and
+  8 planted bugs. Each bug calls `ws.trip` when it really happens.
+* `device.py`: `Device`, the one class that both the HTML phone and Appium scripts drive.
+* `locators.py`: the supported strategies, evaluated on the page source:
+  - id and accessibility id;
+  - XPath (lxml) and class name;
+  - `-android uiautomator` (UiSelector subset);
+  - `-ios predicate string` (AND, ==, CONTAINS, BEGINSWITH, ENDSWITH, LIKE, [c]).
+* `missions.py`: the QuickBite hunt (reuses web hunt scoring), the Android and iOS locator missions, and
+  5 Appium tasks.
+  - **Locator scoring:** a locator must match exactly the target element. Brittle locators (positions,
+    class name) score less.
+  - **Appium tasks:** checked from a journal of driver commands and the final device state.
+* `appium_run.py`: ships the app files plus a `conftest.py` into the sandbox. The conftest registers
+  `appium.*` and `selenium.*` modules (Remote, AppiumBy, options, waits, expected conditions, exceptions,
+  stale-element detection) over an in-process `Device`. The journal line carries a per-run nonce.
+* `providers.py`: where tests can run. Only the simulated phone is available; emulator, iOS simulator and
+  device-cloud providers are described for later.
+
+| Endpoint | What it does |
+|---|---|
+| `GET /lab/mobile/info`, `GET /lab/mobile/missions`, `GET /lab/mobile/missions/{slug}` | Providers, strategies and missions (no answers) |
+| `POST /lab/mobile/session` | This learner's phone token |
+| `GET/POST /lab/mobile/device/{token}/…` | The phone's screen (HTML), links and form actions |
+| `POST /lab/mobile/device/{token}/control/{action}` | back, rotate, network, background, resume, permissions, android, ios |
+| `POST /lab/mobile/device/{token}/reset` | Reinstall: starting data, forgets reproduced bugs |
+| `GET …/source`, `POST …/locate` | Page source and locator matches, for the device or a fixed scene (`/lab/mobile/scenes/{platform}/{scene}`) |
+| `POST /lab/mobile/missions/{slug}/submit`, `GET …/mine` | Score a hunt or locator mission |
+| `POST /lab/mobile/appium/run` | Run Appium tests in the sandbox; with `task`, check it and award XP once |

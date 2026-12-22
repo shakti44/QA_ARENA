@@ -144,7 +144,7 @@ export function WebMission({ slug }: { slug: string }) {
   );
 }
 
-function ResultBanner({ result, isHunt }: { result: HuntResult | DesignResult; isHunt: boolean }) {
+export function ResultBanner({ result, isHunt }: { result: HuntResult | DesignResult; isHunt: boolean }) {
   return (
     <div className="mb-4 rounded-lg border border-accent/30 bg-accent/10 p-3 text-[13px]">
       <div className="flex items-center gap-2 font-medium text-accent-hi">

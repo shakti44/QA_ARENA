@@ -9,3 +9,4 @@ httpx>=0.28
 certifi>=2024.0
 pypdf>=5.0
 python-multipart>=0.0.20
+lxml>=5.3

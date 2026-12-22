@@ -13,7 +13,8 @@ competition platform for QA engineers.
 | 4 | Ingestion pipeline + admin review | ✅ done: reusable PDF ingestion (37 documents, 3,501 items extracted with duplicate and quality flags), admin upload and review queue, publishing reviewed items as original questions; 30 API tests; checked in the browser |
 | 5 | Code execution engine + coding challenges | ✅ engine and challenges done: sandboxed execution service (Python, pytest, Java), 17 challenges, coding workspace with Monaco, scoring and XP; 52 API + 15 sandbox tests. Docker runner written but untested (no Docker here). Manual testing moves into the Virtual QA Lab |
 | Lab 1 | Virtual QA Lab: API Testing Lab | ✅ Postman-style request builder against ShopLite (a private practice API per learner), auth types, assertions, 12 checked tasks with XP, Python requests automation in the sandbox, 3 scored API automation challenges |
-| Lab 2 | Virtual QA Lab: Web Testing Lab | ✅ 3 server-rendered sample apps (sign-up form, store, bank) with 20 planted bugs, bug-hunt missions scored on reproduced bugs and report quality, 2 test-design missions (BVA, partitions), XP. Playwright on these apps waits for browsers in the sandbox. Mobile lab next |
+| Lab 2 | Virtual QA Lab: Web Testing Lab | ✅ 3 server-rendered sample apps (sign-up form, store, bank) with 20 planted bugs, bug-hunt missions scored on reproduced bugs and report quality, 2 test-design missions (BVA, partitions), XP. Playwright on these apps waits for browsers in the sandbox |
+| Lab 3 | Virtual QA Lab: Mobile Testing Lab | ✅ QuickBite on a simulated Android/iOS phone (rotation, offline, permissions, background/resume), 8 planted mobile bugs, an inspector with UiAutomator2/XCUITest page source, 2 locator missions, 5 Appium tasks and a playground whose Appium Python tests really run in the sandbox. Real emulators/devices plug in through a provider interface later |
 | 6 | Scoring, XP, leaderboards, achievements | — |
 | 7 | Security/E2E testing, deployment prep | — |
 
@@ -128,3 +129,18 @@ sandbox, where a `requests` adapter answers ShopLite in-process and every other 
 iframe on the lab page. The apps are a **CodeCamp** sign-up form, a **ShopLite** store and **PayEasy** banking.
 Each learner gets a private copy in memory. **Deploy the API on a different origin from the site**: that origin
 boundary is what stops a sample app reaching the QA Arena page or its session.
+
+## Virtual QA Lab: Mobile Testing Lab
+
+`/lab/mobile`. **QuickBite**, a food-delivery app, runs on a simulated phone served by the API
+(`/lab/mobile/device/<token>/…`).
+* **Device controls:** Back, rotate, network, Home/Resume, revoke permissions, reinstall, Android/iOS.
+* **What it offers:**
+  - a bug hunt (8 device-specific bugs, scored like the web hunts);
+  - two locator missions (Android, iOS), checked against the real page source;
+  - five Appium tasks and a playground.
+* **Appium tests:** these run in the code sandbox against an in-process copy of the phone, through small
+  `appium` / `selenium` client modules that implement the common Appium commands. They are the same Python
+  you'd run against a real Appium server.
+* **Real devices:** real emulators and device clouds are listed as providers but not available yet
+  (`backend/app/lab/mobile/providers.py`).

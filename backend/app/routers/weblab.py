@@ -131,10 +131,15 @@ async def submit(slug: str, body: SubmitIn, user: User = Depends(current_user), 
     m = BY_SLUG.get(slug)
     if m is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "No such mission")
+    return await submit_mission(m, set(APPS[m.app].AREAS) if isinstance(m, BugHunt) else set(), body, user, session)
+
+
+async def submit_mission(m, areas: set[str], body: SubmitIn, user: User, session: AsyncSession) -> dict:
+    """Scores and stores a bug hunt or test-design submission (shared with the Mobile Testing Lab)."""
+    slug = m.slug
     if isinstance(m, BugHunt):
         if not body.reports:
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Add at least one bug report before submitting.")
-        areas = set(APPS[m.app].AREAS)
         if any(r.area not in areas for r in body.reports):
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Every report needs a page of this app.")
         ws = core.for_key(f"u:{user.id}")
@@ -167,6 +172,10 @@ async def submit(slug: str, body: SubmitIn, user: User = Depends(current_user), 
 async def mine(slug: str, user: User = Depends(current_user), session: AsyncSession = Depends(get_session)):
     if slug not in BY_SLUG:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "No such mission")
+    return await mine_for(slug, user, session)
+
+
+async def mine_for(slug: str, user: User, session: AsyncSession) -> dict:
     subs = (await session.scalars(select(ManualTestSubmission).where(ManualTestSubmission.user_id == user.id, ManualTestSubmission.mission_slug == slug)
                                   .order_by(ManualTestSubmission.created_at.desc()).limit(10))).all()
     best = await session.get(Completion, (user.id, "mission", slug))

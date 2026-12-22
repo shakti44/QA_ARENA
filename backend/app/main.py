@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .config import get_settings
-from .routers import admin, challenges, lab, me, public, weblab
+from .routers import admin, challenges, lab, me, mobilelab, public, weblab
 
 settings = get_settings()
 app = FastAPI(title="QA Arena API", version="0.3.0")
@@ -14,3 +14,4 @@ app.include_router(admin.router)
 app.include_router(challenges.router)
 app.include_router(lab.router)
 app.include_router(weblab.router)
+app.include_router(mobilelab.router)

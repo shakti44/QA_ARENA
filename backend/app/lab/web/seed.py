@@ -3,14 +3,23 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ...models import Mission
+from ..mobile.missions import LOCATOR_MISSIONS, QUICKBITE_HUNT
 from .missions import ALL, rubric
 
 
+def _mobile_rubric(m) -> dict:
+    return {"targets": [{"key": t.key, "scene": t.scene, "label": t.label, "element": t.node_id, "nth": t.nth, "points": t.points}
+                        for t in m.targets], "platform": m.platform}
+
+
 async def seed_missions(session: AsyncSession) -> int:
-    for n, m in enumerate(ALL):
+    """Web and Mobile lab missions (bug hunts, test design, locator missions)."""
+    everything = [*ALL, QUICKBITE_HUNT, *LOCATOR_MISSIONS.values()]
+    for n, m in enumerate(everything):
+        detail = _mobile_rubric(m) if m.slug in LOCATOR_MISSIONS else rubric(m)
         row = {"slug": m.slug, "title": m.title, "technique": m.technique, "difficulty": m.difficulty, "summary": m.summary,
-               "brief": m.brief, "requirements": m.requirements, "app": m.app, "rubric": {"kind": m.kind, **rubric(m)},
+               "brief": m.brief, "requirements": m.requirements, "app": m.app, "rubric": {"kind": m.kind, **detail},
                "xp": m.xp, "sort_order": n, "active": True}
         stmt = insert(Mission).values(**row)
         await session.execute(stmt.on_conflict_do_update(index_elements=["slug"], set_={k: stmt.excluded[k] for k in row if k != "slug"}))
-    return len(ALL)
+    return len(everything)

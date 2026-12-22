@@ -279,11 +279,11 @@ def score_design(m: TestDesign, rows: list[dict]) -> dict:
     return {"score": min(100, points), "rows": results, "covered": covered, "missed": missed, "correct": correct, "total_rows": len(rows)}
 
 
-def public(m: BugHunt | TestDesign) -> dict:
+def public(m: BugHunt | TestDesign, areas: list[str] | None = None) -> dict:
     base = {"slug": m.slug, "title": m.title, "kind": m.kind, "app": m.app, "difficulty": m.difficulty, "summary": m.summary,
             "brief": m.brief, "requirements": m.requirements, "technique": m.technique, "xp": m.xp}
     if isinstance(m, BugHunt):
-        base |= {"areas": APPS[m.app].AREAS, "categories": CATEGORIES, "severities": SEVERITIES, "priorities": PRIORITIES,
+        base |= {"areas": areas or APPS[m.app].AREAS, "categories": CATEGORIES, "severities": SEVERITIES, "priorities": PRIORITIES,
                  "bug_count": len(m.bugs), "max_reports": MAX_REPORTS}
     else:
         base |= {"field_label": m.field_label, "max_rows": MAX_ROWS, "exact_values": not m.strip}

@@ -219,8 +219,7 @@ qa-arena/
 * **Frontend:** `/lab` (hub) and `/lab/api` (task list, API reference, history, request builder with params,
   headers, auth, body and assertions, response viewer with a "save token" helper, request-to-Python export,
   and a Monaco automation editor).
-* **Next:** the Mobile Testing Lab (in-browser device frames, with a device-provider interface for real
-  emulators and devices later).
+* **Mobile Testing Lab:** see the section below.
 
 ## API lab: public practice APIs
 
@@ -259,3 +258,24 @@ Tasks still count only requests to ShopLite, and Python automation stays offline
   - a value table with accept/reject for test design;
   - scored results per report or row.
 * **Not yet:** Playwright automation of these apps (needs browsers in the sandbox, so Docker).
+
+
+## Virtual QA Lab: Mobile Testing Lab
+
+* **One model, two views:** each QuickBite screen is an element tree. It renders to HTML for the phone frame
+  and to Appium page source for the inspector, locator missions and Appium scripts. What learners see and
+  what their locators query can't drift apart.
+* **Device state is on the server:**
+  - platform, orientation, network, background and permissions all live there;
+  - the phone frame's controls are API calls;
+  - mobile-specific bugs (rotation, offline, permissions, resume) are recorded only when they really happen.
+* **Appium without an emulator:**
+  - learners' tests run in the code sandbox, with no network, against an in-process `Device`;
+  - a `conftest.py` provides `appium` and `selenium` modules that implement the common client API;
+  - no execution result is invented: the tests really run, pass and fail.
+  - Screenshots aren't available on the simulated phone, and the API says so.
+* **Real devices later:** `providers.py` defines the provider interface (simulated now; Android emulator,
+  iOS simulator and device cloud later). Learner code is ordinary Appium Python, so moving to a real Appium
+  server changes the provider, not the tests.
+* **Isolation:** like the web lab, the phone's HTML is served from the API's origin into an iframe, with a
+  strict CSP and escaped input.

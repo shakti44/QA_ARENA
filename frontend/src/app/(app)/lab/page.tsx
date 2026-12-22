@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Virtual QA Lab" };
 const LABS = [
   {
     href: "/lab/api", icon: Waypoints, title: "API Testing Lab", ready: true,
-    summary: "A Postman-style request builder against ShopLite, your own private practice API. GET to DELETE, headers, Bearer, Basic and API-key auth, JSON bodies, assertions and response times. Then automate it all with Python requests and pytest.",
+    summary: "A Postman-style request builder against ShopLite, your own private practice API, and well-known public practice APIs. GET to DELETE, headers, Bearer, Basic and API-key auth, JSON bodies, assertions and response times. Then automate it all with Python requests and pytest.",
     points: ["12 guided tasks, checked against what you really sent", "Python automation that runs in a sandbox", "3 scored automation challenges"],
   },
   {
@@ -17,9 +17,9 @@ const LABS = [
     points: ["3 bug hunts, 20 planted bugs, scored reports", "2 test-design missions (BVA, partitions)", "Playwright runs once browsers are available in the sandbox"],
   },
   {
-    href: null, icon: Smartphone, title: "Mobile Testing Lab", ready: false,
-    summary: "Interactive Android and iOS device frames: navigation, forms, permissions and gestures, with Appium and Python.",
-    points: ["Device simulator in the browser", "Built to connect real devices and emulators later"],
+    href: "/lab/mobile", icon: Smartphone, title: "Mobile Testing Lab", ready: true,
+    summary: "QuickBite on a simulated Android or iOS phone: rotation, offline, permissions, background and resume. Inspect the page source, write locators and run Appium tests in Python.",
+    points: ["A mobile bug hunt with 8 device-specific bugs", "2 locator missions checked against real page source", "5 Appium tasks that really run, plus a playground"],
   },
 ];
 
