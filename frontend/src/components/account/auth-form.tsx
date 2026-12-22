@@ -47,7 +47,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
     setBusy(false);
     if (res.error) return setError(res.error.message);
     if (register && !res.data.session) return setCheckEmail(true);
-    router.push("/learn");
+    router.push(safeNext());
   }
 
   return (
@@ -77,4 +77,10 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
       {hint && <span className="block text-xs text-fg-lo">{hint}</span>}
     </label>
   );
+}
+
+/** Where to go after signing in: a same-site path from ?next=, otherwise the learning hub. */
+function safeNext(): string {
+  const next = new URLSearchParams(window.location.search).get("next");
+  return next && next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/\\") ? next : "/learn";
 }

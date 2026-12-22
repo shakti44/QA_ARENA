@@ -266,3 +266,173 @@ class ExtractedItem(Base):
         Index("ix_extracted_items_fingerprint", "fingerprint"),
         Index("ix_extracted_items_document", "document_id", "page"),
     )
+
+
+# ───────────── Phase 5: coding challenges and manual testing missions ─────────────
+# Definitions live in app/challenges and app/missions (server-side, so hidden tests and rubrics never ship
+# to the browser) and are upserted by `python -m app.seed`.
+
+class Challenge(Base):
+    __tablename__ = "challenges"
+
+    slug: Mapped[str] = mapped_column(String(80), primary_key=True)
+    title: Mapped[str] = mapped_column(String(160), nullable=False)
+    category: Mapped[str] = mapped_column(String(40), nullable=False)
+    difficulty: Mapped[str] = mapped_column(String(20), nullable=False)
+    kind: Mapped[str] = mapped_column(String(20), nullable=False)  # function | pytest | reference
+    languages: Mapped[list[str]] = mapped_column(ARRAY(String(20)), nullable=False)
+    summary: Mapped[str] = mapped_column(Text, nullable=False)
+    statement: Mapped[str] = mapped_column(Text, nullable=False)
+    starter: Mapped[dict] = mapped_column(JSONB, nullable=False)  # {language: code}
+    spec: Mapped[dict] = mapped_column(JSONB, server_default="{}", nullable=False)  # function signature etc.
+    executable: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    not_executable_reason: Mapped[str | None] = mapped_column(Text)
+    reference_solution: Mapped[dict | None] = mapped_column(JSONB)  # shown only for non-executable challenges
+    xp: Mapped[int] = mapped_column(Integer, nullable=False)
+    plan: Mapped[str] = mapped_column(String(20), server_default="free", nullable=False)
+    sort_order: Mapped[int] = mapped_column(Integer, server_default="0", nullable=False)
+    source_type: Mapped[str] = mapped_column(String(20), server_default="original", nullable=False)
+    active: Mapped[bool] = mapped_column(Boolean, server_default="true", nullable=False)
+
+    __table_args__ = (
+        CheckConstraint("kind in ('function', 'pytest', 'reference')", name="ck_challenges_kind"),
+        CheckConstraint("difficulty in ('Beginner', 'Intermediate', 'Advanced', 'Expert')", name="ck_challenges_difficulty"),
+        CheckConstraint("plan in ('free', 'premium', 'business')", name="ck_challenges_plan"),
+        Index("ix_challenges_category", "category", "sort_order"),
+    )
+
+
+class ChallengeTestCase(Base):
+    """A case is either input/expected (function challenges) or a module version (pytest challenges:
+    `reference` must pass the learner's tests, each `mutant` must fail them). Hidden cases never leave the server."""
+    __tablename__ = "challenge_test_cases"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    challenge_slug: Mapped[str] = mapped_column(ForeignKey("challenges.slug", ondelete="CASCADE"), nullable=False)
+    ordinal: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    kind: Mapped[str] = mapped_column(String(20), nullable=False)  # io | reference | mutant
+    hidden: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    input: Mapped[list | None] = mapped_column(JSONB)
+    expected: Mapped[object | None] = mapped_column(JSONB)
+    code: Mapped[str | None] = mapped_column(Text)
+    note: Mapped[str | None] = mapped_column(Text)  # what the case checks; shown once passed (hidden) or always (visible)
+
+    __table_args__ = (
+        UniqueConstraint("challenge_slug", "ordinal", name="uq_challenge_test_cases_ordinal"),
+        CheckConstraint("kind in ('io', 'reference', 'mutant')", name="ck_challenge_test_cases_kind"),
+    )
+
+
+class Submission(Base):
+    __tablename__ = "submissions"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    challenge_slug: Mapped[str] = mapped_column(ForeignKey("challenges.slug", ondelete="CASCADE"), nullable=False)
+    language: Mapped[str] = mapped_column(String(20), nullable=False)
+    mode: Mapped[str] = mapped_column(String(10), nullable=False)  # run | submit
+    code: Mapped[str] = mapped_column(Text, nullable=False)
+    status: Mapped[str] = mapped_column(String(20), nullable=False)  # passed | failed | error | compile_error | timeout | unavailable
+    passed: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    total: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    score: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    xp_awarded: Mapped[int] = mapped_column(Integer, server_default="0", nullable=False)
+    duration_ms: Mapped[int] = mapped_column(Integer, nullable=False)
+    created_at: Mapped[datetime] = created_at()
+
+    results: Mapped[list["ExecutionResult"]] = relationship(order_by="ExecutionResult.ordinal", lazy="selectin",
+                                                            cascade="all, delete-orphan")
+
+    __table_args__ = (
+        CheckConstraint("mode in ('run', 'submit')", name="ck_submissions_mode"),
+        CheckConstraint("score between 0 and 100", name="ck_submissions_score"),
+        Index("ix_submissions_user_challenge", "user_id", "challenge_slug", "created_at"),
+        Index("ix_submissions_created", "created_at"),
+    )
+
+
+class ExecutionResult(Base):
+    __tablename__ = "execution_results"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    submission_id: Mapped[int] = mapped_column(ForeignKey("submissions.id", ondelete="CASCADE"), nullable=False)
+    test_case_id: Mapped[int | None] = mapped_column(ForeignKey("challenge_test_cases.id", ondelete="SET NULL"))
+    ordinal: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    hidden: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    passed: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    status: Mapped[str] = mapped_column(String(20), nullable=False)
+    actual: Mapped[object | None] = mapped_column(JSONB)  # kept for visible cases only
+    output: Mapped[str | None] = mapped_column(Text)  # stdout/stderr, visible cases only
+
+
+class Mission(Base):
+    __tablename__ = "missions"
+
+    slug: Mapped[str] = mapped_column(String(80), primary_key=True)
+    title: Mapped[str] = mapped_column(String(160), nullable=False)
+    technique: Mapped[str] = mapped_column(String(60), nullable=False)
+    difficulty: Mapped[str] = mapped_column(String(20), nullable=False)
+    summary: Mapped[str] = mapped_column(Text, nullable=False)
+    brief: Mapped[str] = mapped_column(Text, nullable=False)
+    requirements: Mapped[list[str]] = mapped_column(ARRAY(Text), nullable=False)
+    app: Mapped[str] = mapped_column(String(40), nullable=False)  # which practice app the page embeds
+    rubric: Mapped[dict] = mapped_column(JSONB, nullable=False)  # server-only: planted bugs, coverage checks
+    xp: Mapped[int] = mapped_column(Integer, nullable=False)
+    plan: Mapped[str] = mapped_column(String(20), server_default="free", nullable=False)
+    sort_order: Mapped[int] = mapped_column(Integer, server_default="0", nullable=False)
+    active: Mapped[bool] = mapped_column(Boolean, server_default="true", nullable=False)
+
+
+class ManualTestSubmission(Base):
+    __tablename__ = "manual_test_submissions"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    mission_slug: Mapped[str] = mapped_column(ForeignKey("missions.slug", ondelete="CASCADE"), nullable=False)
+    test_cases: Mapped[list] = mapped_column(JSONB, nullable=False)
+    score: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    breakdown: Mapped[dict] = mapped_column(JSONB, nullable=False)
+    xp_awarded: Mapped[int] = mapped_column(Integer, server_default="0", nullable=False)
+    created_at: Mapped[datetime] = created_at()
+
+    bug_reports: Mapped[list["BugReport"]] = relationship(order_by="BugReport.id", lazy="selectin", cascade="all, delete-orphan")
+
+    __table_args__ = (Index("ix_manual_test_submissions_user", "user_id", "mission_slug", "created_at"),)
+
+
+class BugReport(Base):
+    __tablename__ = "bug_reports"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    submission_id: Mapped[int] = mapped_column(ForeignKey("manual_test_submissions.id", ondelete="CASCADE"), nullable=False)
+    title: Mapped[str] = mapped_column(Text, nullable=False)
+    steps: Mapped[str] = mapped_column(Text, nullable=False)
+    expected: Mapped[str] = mapped_column(Text, nullable=False)
+    actual: Mapped[str] = mapped_column(Text, nullable=False)
+    severity: Mapped[str] = mapped_column(String(20), nullable=False)
+    priority: Mapped[str] = mapped_column(String(20), nullable=False)
+    matched_bug: Mapped[str | None] = mapped_column(String(60))  # key of the planted bug it found
+
+    __table_args__ = (
+        CheckConstraint("severity in ('Critical', 'High', 'Medium', 'Low')", name="ck_bug_reports_severity"),
+        CheckConstraint("priority in ('P1', 'P2', 'P3', 'P4')", name="ck_bug_reports_priority"),
+    )
+
+
+class Completion(Base):
+    """Best result per learner per challenge or mission. XP is granted only for improving on it,
+    so resubmitting the same answer earns nothing. Leaderboards (Phase 6) read from here."""
+    __tablename__ = "completions"
+
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    kind: Mapped[str] = mapped_column(String(20), primary_key=True)  # challenge | mission
+    slug: Mapped[str] = mapped_column(String(80), primary_key=True)
+    best_score: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    xp_earned: Mapped[int] = mapped_column(Integer, nullable=False)
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # first time at 100
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+
+    __table_args__ = (
+        CheckConstraint("kind in ('challenge', 'mission')", name="ck_completions_kind"),
+        Index("ix_completions_updated", "updated_at"),
+    )

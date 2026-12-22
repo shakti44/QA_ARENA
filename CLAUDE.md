@@ -13,3 +13,4 @@
 - Design tokens: see `docs/UI_DESIGN_PLAN.md` (near-black canvas, emerald #10B981 accent, Geist Sans/Mono).
 - Lessons (`frontend/src/content/lessons/`) and interview questions (`frontend/src/content/mcq/`) are written in our own words, never copied from the reference files. Interview practice is multiple choice; each question should link to the lesson that teaches it (`learn`).
 - Run `cd frontend && npm run check-lessons` after any content change: it runs every Python/Java/SQL sample and every "What does this print?" question. Code that needs tools we can't run (Selenium, Playwright, Appium, JMeter…) must be marked `needs`.
+- Challenge definitions (and their hidden cases) live in `backend/app/challenges/`, never in the frontend. Expected outputs come from reference solutions; `backend/tests/test_challenges.py` must pass (it runs every reference solution and model test suite through the real sandbox).

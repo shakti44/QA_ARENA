@@ -9,7 +9,10 @@ from pathlib import Path
 
 TEST_DB = os.environ.get("TEST_DATABASE_URL", "postgresql+asyncpg://localhost:5432/qa_arena_test")
 SECRET = "test-secret-" + "x" * 32
-os.environ.update(DATABASE_URL=TEST_DB, SUPABASE_JWT_SECRET=SECRET, SUPABASE_URL="")
+EXEC_PORT = 8101
+EXEC_TOKEN = "exec-test-" + uuid.uuid4().hex
+os.environ.update(DATABASE_URL=TEST_DB, SUPABASE_JWT_SECRET=SECRET, SUPABASE_URL="",
+                  EXEC_URL=f"http://127.0.0.1:{EXEC_PORT}", EXEC_TOKEN=EXEC_TOKEN)
 
 import httpx  # noqa: E402
 import jwt  # noqa: E402
@@ -52,3 +55,28 @@ def auth():
     def _auth(**kw) -> dict:
         return {"Authorization": f"Bearer {make_token(**kw)}"}
     return _auth
+
+
+EXEC_DIR = ROOT.parent / "execution-service"
+
+
+@pytest.fixture(scope="session")
+def execution_service():
+    """A real execution service (macOS sandbox runner) for tests that run code."""
+    uvicorn = EXEC_DIR / ".venv" / "bin" / "uvicorn"
+    if sys.platform != "darwin" or not uvicorn.exists():
+        pytest.skip("execution service not set up (see execution-service/README.md)")
+    env = {**os.environ, "EXEC_TOKEN": EXEC_TOKEN, "EXEC_RUNNER": "macos-sandbox", "EXEC_PYTHON_RUNTIME": ".runtime", "MAX_CONCURRENT": "4"}
+    proc = subprocess.Popen([str(uvicorn), "app.main:app", "--port", str(EXEC_PORT), "--log-level", "warning"], cwd=EXEC_DIR, env=env)
+    for _ in range(100):
+        try:
+            if httpx.get(f"http://127.0.0.1:{EXEC_PORT}/health", timeout=1).json().get("ok"):
+                break
+        except httpx.HTTPError:
+            time.sleep(0.1)
+    else:
+        proc.kill()
+        pytest.fail("execution service didn't start")
+    yield
+    proc.terminate()
+    proc.wait()

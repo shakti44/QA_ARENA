@@ -1,0 +1,19 @@
+;; Sandbox for one code run on macOS (local development runner).
+;; Reads: system libraries, the language runtime and the run's own folder. Writes: the run's folder only.
+;; No network. Process creation is also capped to zero by RLIMIT_NPROC in the runner.
+(version 1)
+(deny default)
+(allow process-exec)
+(deny process-fork)
+(allow signal (target self))
+(allow sysctl-read)
+(allow mach-lookup (global-name "com.apple.system.opendirectoryd.libinfo"))
+(allow file-read-metadata)
+(allow file-read*
+  (literal "/")
+  (subpath "/usr/lib") (subpath "/usr/share") (subpath "/System") (subpath "/private/etc")
+  (subpath "/private/var/db/timezone") (subpath "/private/var/db/dyld") (subpath "/dev")
+  (subpath (param "RUNTIME")) (subpath (param "RUNTIME2")) (subpath (param "WORK")))
+(allow file-write* (subpath (param "WORK")))
+(allow file-write-data (literal "/dev/null"))
+(deny network*)

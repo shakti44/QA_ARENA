@@ -1,0 +1,118 @@
+"""Challenges run through a real execution service. Reference solutions must pass every case in both
+languages, our model test suites must catch every planted bug, and hidden data must never be returned."""
+import json
+import uuid
+
+import pytest
+
+from app.challenges import BY_SLUG, coding, pytest_challenges
+
+pytestmark = pytest.mark.usefixtures("execution_service")
+
+
+@pytest.fixture
+def learner(auth):
+    return auth(sub=str(uuid.uuid4()), email=f"coder{uuid.uuid4().hex[:6]}@example.com")
+
+
+async def submit(client, headers, slug, code, language="python", mode="submit"):
+    r = await client.post(f"/challenges/{slug}/{mode}", headers=headers, json={"language": language, "code": code})
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+async def test_catalogue_hides_hidden_cases(client):
+    listing = (await client.get("/challenges")).json()
+    assert len(listing) == len(BY_SLUG) and {c["category"] for c in listing} >= {"coding", "pytest", "selenium"}
+    detail = (await client.get("/challenges/validate-email")).json()
+    assert len(detail["examples"]) == 2 and detail["hidden_cases"] == 21
+    raw = json.dumps(detail)
+    assert "x" * 65 not in raw and "user@localhost" not in raw  # hidden inputs
+    assert detail["signatures"]["java"] == "public static boolean isValidEmail(String email)"
+    pt = (await client.get("/challenges/test-checkout-pricing")).json()
+    assert "round(price" not in json.dumps(pt) and pt["test_file"] == "test_pricing.py"  # module source stays hidden
+
+
+@pytest.mark.parametrize("challenge", coding.ALL, ids=lambda c: c.slug)
+async def test_reference_solutions_pass_in_both_languages(client, learner, challenge):
+    py = await submit(client, learner, challenge.slug, challenge.solution_py)
+    assert py["status"] == "passed" and py["score"] == 100, py
+    java = await submit(client, learner, challenge.slug, challenge.solution_java, "java")
+    assert java["status"] == "passed" and java["score"] == 100, java
+
+
+@pytest.mark.parametrize("challenge", pytest_challenges.ALL, ids=lambda c: c.slug)
+async def test_model_tests_catch_every_planted_bug(client, learner, challenge):
+    r = await submit(client, learner, challenge.slug, challenge.model_tests)
+    assert r["status"] == "passed" and r["passed"] == len(challenge.mutants), r
+    assert all(c["note"] for c in r["cases"])  # caught bugs are explained
+
+
+async def test_run_shows_visible_cases_only(client, learner):
+    code = "def boundary_values(low, high):\n    print('debug', low)\n    return [low, high]\n"
+    r = await submit(client, learner, "boundary-values", code, mode="run")
+    assert r["mode"] == "run" and r["total"] == 2 and r["passed"] == 0
+    first = r["cases"][0]
+    assert first["input"] == [1, 100] and first["expected"] == [0, 1, 2, 99, 100, 101] and first["actual"] == [1, 100]
+    assert first["output"].strip() == "debug 1" and first["status"] == "wrong_answer"
+
+
+async def test_submit_never_reveals_hidden_inputs(client, learner):
+    code = "def is_valid_email(email):\n    print('INPUT', email)\n    raise RuntimeError(email)\n"
+    r = await submit(client, learner, "validate-email", code)
+    hidden = [c for c in r["cases"] if c["hidden"]]
+    assert len(hidden) == 21 and not any(c["passed"] for c in hidden)
+    for c in hidden:
+        assert c["input"] is None and c["expected"] is None and c["actual"] is None and c["output"] is None and c["error"] is None
+    assert "localhost" not in json.dumps(r)
+
+
+async def test_partial_score_and_xp_only_for_improvement(client, learner):
+    half = "def compare_versions(a, b):\n    return (a > b) - (a < b)\n"  # string comparison: right only sometimes
+    first = await submit(client, learner, "compare-versions", half)
+    assert 0 < first["score"] < 100 and first["xp_awarded"] == 30 * first["score"] // 100
+    again = await submit(client, learner, "compare-versions", half)
+    assert again["xp_awarded"] == 0
+    full = await submit(client, learner, "compare-versions", BY_SLUG["compare-versions"].solution_py)
+    assert full["score"] == 100 and full["xp_awarded"] == 30 - first["xp_awarded"] and full["best_score"] == 100
+    mine = (await client.get("/challenges/compare-versions/mine", headers=learner)).json()
+    assert mine["completed"] and mine["xp_earned"] == 30 and len(mine["attempts"]) == 3
+
+
+async def test_errors_are_reported_honestly(client, learner):
+    syntax = await submit(client, learner, "pass-rate", "def pass_rate(s):\n    return (\n", mode="run")
+    assert syntax["status"] == "error" and "SyntaxError" in syntax["log"]
+    loop = await submit(client, learner, "pass-rate", "def pass_rate(s):\n    while True:\n        pass\n", mode="run")
+    assert {c["status"] for c in loop["cases"]} == {"timeout"}
+    java = await submit(client, learner, "pass-rate", "class Solution { public static double passRate(String s) { return 0; } }", "java", mode="run")
+    assert java["status"] == "compile_error" and "public static double passRate" in java["log"]
+    assert "Main.java" not in java["log"]
+
+
+async def test_pytest_rules(client, learner):
+    bad = await submit(client, learner, "test-password-policy", "def test_x():\n    assert open('password.py').read()\n", mode="run")
+    assert bad["status"] == "invalid" and "open" in bad["message"]
+    imports = await submit(client, learner, "test-password-policy", "import os\ndef test_x():\n    pass\n", mode="run")
+    assert imports["status"] == "invalid"
+    failing = await submit(client, learner, "test-password-policy",
+                           "from password import check_password\ndef test_a():\n    assert check_password('x') == []\n"
+                           "def test_b():\n    pass\ndef test_c():\n    pass\n")
+    assert failing["status"] == "failed" and failing["score"] == 0 and "correct module" in failing["message"]
+    assert "1 failed" in failing["log"]
+
+
+async def test_reference_challenges_are_not_executable(client, learner):
+    d = (await client.get("/challenges/selenium-login-page-object")).json()
+    assert d["executable"] is False and "browser" in d["not_executable_reason"] and "LoginPage" in d["reference_solution"]["python"]
+    r = await client.post("/challenges/selenium-login-page-object/run", headers=learner, json={"language": "python", "code": "x"})
+    assert r.status_code == 409
+
+
+async def test_needs_sign_in(client):
+    r = await client.post("/challenges/boundary-values/run", json={"language": "python", "code": "x"})
+    assert r.status_code == 401
+
+
+async def test_too_few_tests_is_not_a_failure(client, learner):
+    r = await submit(client, learner, "test-password-policy", BY_SLUG["test-password-policy"].starter, mode="run")
+    assert r["status"] == "invalid" and "at least 3" in r["message"] and "1 passed" in r["log"]

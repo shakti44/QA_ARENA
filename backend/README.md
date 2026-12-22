@@ -48,6 +48,10 @@ They sign tokens the way Supabase's legacy HS256 tokens look, so no Supabase pro
 | `POST/DELETE /me/answers/{question_id}` | Answer (scored on the server) / clear for "Try again" |
 | `PUT/DELETE /me/bookmarks/{question_id}` | Bookmark a question |
 | `POST /me/mock-interviews` | Submit a finished mock interview; scored on the server |
+| `GET /challenges`, `GET /challenges/{slug}` | Catalogue; detail with starter code and visible examples only |
+| `POST /challenges/{slug}/run` | Run against the visible examples (signed in, 15 runs a minute) |
+| `POST /challenges/{slug}/submit` | Run every case; score, store the submission, award XP for improvement only |
+| `GET /challenges/{slug}/mine`, `GET /me/completions` | Own attempts and best scores |
 | `GET /questions/published` | Questions published from reviewed reference items (no source details) |
 | `GET /admin/summary`, `GET /admin/documents` | Review counts; imported documents (admins only, for all `/admin`) |
 | `POST /admin/documents` | Upload a PDF (50 MB max); extracted in the background |
@@ -71,3 +75,24 @@ They sign tokens the way Supabase's legacy HS256 tokens look, so no Supabase pro
 
 Run `python -m app.ingest <files or folders> [--reprocess] [--no-ocr]`, or upload in `/admin`.
 Grant review access with `python -m app.admin_cli grant <username> [--role reviewer]`.
+
+## Coding challenges
+
+Definitions live in `app/challenges/` (server-side, so hidden cases never reach the browser) and are upserted by
+`python -m app.seed`.
+
+* **Function challenges** (`coding.py`): Python and Java. Expected outputs are computed from our reference
+  solution at seed time, never typed by hand. A harness calls the learner's function once per case and prints
+  a report after a random marker; the backend compares results. Hidden cases return only pass/fail and their
+  category. Java compile errors that point at the generated harness are replaced with the expected signature,
+  because the harness source contains the inputs.
+* **Pytest challenges** (`pytest_challenges.py`): the learner writes tests. They must pass against the
+  correct module, then each hidden mutant (a planted bug) is run; score = bugs caught. Test files are checked
+  first: no file access, introspection, dynamic code or imports beyond pytest and standard maths/text modules.
+* **Model-answer challenges** (`reference.py`): Selenium, Playwright and Appium need a browser or device in the
+  sandbox, so `executable = false`; the page says so and offers a model answer.
+
+`tests/test_challenges.py` starts a real execution service and checks:
+- every reference solution passes in both languages;
+- every model test suite catches all of its planted bugs;
+- hidden inputs never appear in a response.

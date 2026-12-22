@@ -16,7 +16,7 @@ const NAV: NavItem[] = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard, ready: false },
   { href: "/learn", label: "Learning hub", icon: BookOpen, ready: true },
   { href: "/interview", label: "Interview practice", icon: Mic, ready: true },
-  { href: "/challenges", label: "Coding challenges", icon: Code2, ready: false },
+  { href: "/challenges", label: "Coding challenges", icon: Code2, ready: true },
   { href: "/playground", label: "Manual playground", icon: FlaskConical, ready: false },
   { href: "/leaderboard", label: "Leaderboard", icon: Trophy, ready: false },
   { href: "/bookmarks", label: "Bookmarks", icon: Bookmark, ready: false },

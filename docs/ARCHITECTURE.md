@@ -176,3 +176,26 @@ qa-arena/
   Admin link and pages only when `/me` reports `is_admin`. Grant with `python -m app.admin_cli`.
 * **Current import (2026-12-22):** 37 unique PDFs (5 identical copies skipped), 3,501 items pending review.
   Four files yielded no questions (cheat-sheet style, no Q&A numbering).
+
+## Code execution and challenges (Phase 5)
+
+* **Execution service** (`execution-service/`, port 8100): a separate FastAPI process. The backend sends it a job
+  (files, kind, limits) with a shared token; it never receives expected answers. Two runners behind one
+  interface:
+  - `docker` for production: no network, read-only root, CPU, memory, process and time caps,
+    unprivileged user.
+  - `macos-sandbox` for local development: `sandbox-exec` profile plus rlimits and a memory watchdog.
+
+  Each run gets a fresh temporary folder that is deleted afterwards.
+* **Tables:**
+  - `challenges` and `challenge_test_cases` (`io`, `reference` or `mutant`, with a `hidden` flag);
+  - `submissions` and `execution_results` (per case; actual output stored only for visible cases);
+  - `completions` (best score and XP per learner per challenge or mission; XP is paid only for
+    improvement). Phase 6 leaderboards read `completions`.
+* **Run vs submit:** Run uses visible examples and shows inputs, expected and actual values, and printed output.
+  Submit uses every case; hidden cases report only pass/fail and their category.
+* **Not executable yet:** Selenium, Playwright and Appium challenges (no browser or device in the sandbox), marked
+  `executable = false` with a model answer.
+* **Frontend:** `/challenges` (catalogue with filters and best scores) and `/challenges/[slug]` (problem, Monaco
+  editor self-hosted from `monaco-editor`, console with results and output, submission history, drafts in
+  `localStorage`).

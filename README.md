@@ -11,7 +11,7 @@ competition platform for QA engineers.
 | 2 | Frontend pages and components | 🚧 in progress: landing, learning hub (all 223 lessons across 14 tracks), multiple-choice interview practice (537 questions) done |
 | 3 | FastAPI backend, PostgreSQL, auth, profiles | ✅ done: Supabase sign-in, synced progress, profile settings, public skill profiles; 23 API tests; checked end to end in the browser |
 | 4 | Ingestion pipeline + admin review | ✅ done: reusable PDF ingestion (37 documents, 3,501 items extracted with duplicate and quality flags), admin upload and review queue, publishing reviewed items as original questions; 30 API tests; checked in the browser |
-| 5 | Manual playground + code execution engine | — (needs Docker) |
+| 5 | Code execution engine + coding challenges | ✅ engine and challenges done: sandboxed execution service (Python, pytest, Java), 17 challenges, coding workspace with Monaco, scoring and XP; 52 API + 15 sandbox tests. Docker runner written but untested (no Docker here). Manual testing moves into the Virtual QA Lab (next) |
 | 6 | Scoring, XP, leaderboards, achievements | — |
 | 7 | Security/E2E testing, deployment prep | — |
 
@@ -98,3 +98,16 @@ Put the project URL and publishable key in `frontend/.env.local` (`NEXT_PUBLIC_S
 In Supabase, set Authentication → URL Configuration → Site URL to the site's address and add `<site>/**` to
 Redirect URLs, so confirmation emails link back. Without these values the site runs without accounts and keeps
 progress in the browser.
+
+## Coding challenges (Phase 5)
+
+Three processes in development:
+
+```bash
+cd execution-service && .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8100   # sandboxed runner
+cd backend && .venv/bin/uvicorn app.main:app --port 8000                               # API
+cd frontend && npm run dev                                                             # site
+```
+
+`backend/.env` and `execution-service/.env` need the same `EXEC_TOKEN`. See `execution-service/README.md`.
+Without the execution service, challenges still load, and Run/Submit say the runner is offline.

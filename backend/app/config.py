@@ -19,6 +19,10 @@ class Settings(BaseSettings):
     supabase_jwt_secret: str = ""
     supabase_jwt_audience: str = "authenticated"
 
+    # Execution service (../execution-service). Learner code is only ever sent there, never run here.
+    exec_url: str = "http://127.0.0.1:8100"
+    exec_token: str = ""
+
     @field_validator("cors_origins", mode="before")
     @classmethod
     def split_origins(cls, v):
