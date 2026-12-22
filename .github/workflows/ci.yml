@@ -17,8 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     defaults: {run: {working-directory: frontend}}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: {node-version: 22, cache: npm, cache-dependency-path: frontend/package-lock.json}
       - run: npm ci
       - run: npm run lint
@@ -31,16 +31,18 @@ jobs:
     runs-on: ubuntu-latest
     defaults: {run: {working-directory: execution-service}}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: {python-version: "3.13"}
       - name: Build sandbox images
         run: |
           docker build -t qa-arena-exec-python:1 -f docker/python.Dockerfile docker
           docker build -t qa-arena-exec-java:1 -f docker/java.Dockerfile docker
       - run: python -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
-      - run: .venv/bin/pytest -q
+      - run: .venv/bin/pytest -q -rf --junitxml=report.xml
         env: {EXEC_RUNNER: docker}
+      - if: failure()
+        run: python ../.github/scripts/annotate.py report.xml
 
   backend:
     runs-on: ubuntu-latest
@@ -54,8 +56,8 @@ jobs:
       TEST_DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/qa_arena_test
       EXEC_RUNNER: docker
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: {python-version: "3.13"}
       - name: Build sandbox images
         working-directory: execution-service
@@ -70,13 +72,16 @@ jobs:
       - working-directory: backend
         run: .venv/bin/pip-audit -r requirements.txt
       - working-directory: backend
-        run: .venv/bin/pytest -q
+        run: .venv/bin/pytest -q -rf --junitxml=report.xml
+      - if: failure()
+        working-directory: backend
+        run: python ../.github/scripts/annotate.py report.xml
 
   images:
     # The deployable images build.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: docker build -t qa-arena-api backend
       - run: docker build -t qa-arena-exec execution-service
       - run: docker build -t qa-arena-web --build-arg NEXT_PUBLIC_API_BASE_URL=https://api.example.com frontend
