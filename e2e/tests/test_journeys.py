@@ -9,7 +9,7 @@ PUBLIC_PAGES = [
     "/", "/login", "/register", "/learn", "/learn/python-for-testers", "/interview", "/interview/api-testing",
     "/challenges", "/challenges/count-log-levels", "/lab", "/lab/api", "/lab/web", "/lab/web/playground",
     "/lab/web/playground/iframes", "/lab/web/hunt-signup-form", "/lab/mobile", "/lab/mobile/elements",
-    "/lab/mobile/elements/swipe", "/leaderboard",
+    "/lab/mobile/elements/swipe", "/leaderboard", "/bookmarks",
 ]
 
 
@@ -22,7 +22,7 @@ def test_page_loads_cleanly(watched, base_url, path):
     assert watched.problems == []
 
 
-@pytest.mark.parametrize("path", ["/", "/learn/python-for-testers", "/challenges", "/lab/api", "/lab/mobile/elements/scrolling", "/leaderboard"])
+@pytest.mark.parametrize("path", ["/", "/learn/python-for-testers", "/challenges", "/lab/api", "/lab/mobile/elements/scrolling", "/leaderboard", "/bookmarks"])
 def test_no_sideways_scroll_on_phones(page, base_url, path):
     page.set_viewport_size({"width": 375, "height": 812})
     page.goto(base_url + path)
@@ -87,4 +87,25 @@ def test_phone_swipe_moves_the_carousel(watched, base_url):
     x, y = box["x"] + box["width"] / 2, box["y"] + 30
     watched.mouse.move(x, y); watched.mouse.down(); watched.mouse.move(x - 150, y, steps=8); watched.mouse.up()
     expect(frame.get_by_text("2 / 4")).to_be_visible()
+    assert watched.problems == []
+
+
+def test_bookmarks_page_lists_saved_questions(watched, base_url):
+    watched.goto(base_url + "/bookmarks")
+    expect(watched.get_by_text("No bookmarks yet")).to_be_visible()
+    for qid in ["sdp-01", "sda-02"]:
+        watched.goto(f"{base_url}/interview/q/{qid}")
+        watched.get_by_role("button", name="Bookmark", exact=True).click()
+        expect(watched.get_by_role("button", name="Remove bookmark")).to_be_visible()
+    watched.goto(base_url + "/bookmarks")
+    expect(watched.get_by_text("2 saved questions")).to_be_visible()
+    expect(watched.get_by_role("region", name=re.compile("^Python & Pytest"))).to_contain_text("staticmethod")
+    expect(watched.get_by_role("region", name=re.compile("^API Testing"))).to_contain_text("OAuth 2.0")
+    watched.get_by_role("region", name=re.compile("^API Testing")).get_by_role("link", name="Practise these").click()
+    expect(watched).to_have_url(f"{base_url}/interview/api-testing?show=saved")
+    expect(watched.get_by_role("button", name="Bookmarked")).to_have_attribute("aria-pressed", "true")
+    watched.goto(base_url + "/bookmarks")
+    watched.get_by_role("button", name="Remove bookmark: What is OAuth 2.0?").click()
+    expect(watched.get_by_text("1 saved question")).to_be_visible()
+    expect(watched.get_by_role("region", name=re.compile("^API Testing"))).to_have_count(0)
     assert watched.problems == []

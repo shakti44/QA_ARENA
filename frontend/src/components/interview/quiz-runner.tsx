@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState, useRef } from "react";
+import { useSearchParams } from "next/navigation";
 import { ArrowLeft, ArrowRight, Bookmark, CheckCircle2, ChevronRight, Circle, Clock, ListChecks, RotateCcw, Shuffle, Timer, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DifficultyBadge } from "@/components/ui/badge";
@@ -34,7 +35,7 @@ export function QuizRunner({ questions: bundled, category, lessons }: { question
   const { answers, bookmarks, answerMcq, recordMock } = useLocalStore();
   const [topic, setTopic] = useState<string | null>(null);
   const [diff, setDiff] = useState<string | null>(null);
-  const [status, setStatus] = useState<"all" | "new" | "wrong" | "saved">("all");
+  const [status, setStatus] = useState<"all" | "new" | "wrong" | "saved">(useSearchParams().get("show") === "saved" ? "saved" : "all");
   const [session, setSession] = useState<Session | null>(null);
   const [finished, setFinished] = useState(false);
   const finishedRef = useRef(false);
@@ -341,7 +342,7 @@ function Filter({ title, children }: { title: string; children: React.ReactNode 
 
 function Chip({ active, onClick, label, count }: { active: boolean; onClick: () => void; label: string; count?: number }) {
   return (
-    <button onClick={onClick}
+    <button onClick={onClick} aria-pressed={active}
       className={cn("flex h-8 items-center justify-between gap-3 rounded-md px-2.5 text-left text-[13px] transition-colors",
         active ? "bg-accent/10 text-accent-hi" : "text-fg-mid hover:bg-bg-2 hover:text-fg-hi")}>
       <span className="truncate">{label}</span>{count !== undefined && <span className="font-mono text-[11px] text-fg-lo">{count}</span>}

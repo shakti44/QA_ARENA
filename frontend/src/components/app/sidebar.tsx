@@ -22,7 +22,7 @@ const NAV: NavItem[] = [
   { href: "/challenges", label: "Coding challenges", icon: Code2, ready: true },
   { href: "/lab", label: "Virtual QA Lab", icon: FlaskConical, ready: true },
   { href: "/leaderboard", label: "Leaderboard", icon: Trophy, ready: true },
-  { href: "/bookmarks", label: "Bookmarks", icon: Bookmark, ready: false },
+  { href: "/bookmarks", label: "Bookmarks", icon: Bookmark, ready: true },
   { href: "/progress", label: "Progress", icon: BarChart3, ready: true },
 ];
 

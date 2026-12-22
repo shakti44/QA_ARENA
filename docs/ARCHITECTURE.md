@@ -92,7 +92,8 @@
   a "Study this" link to the lesson that teaches it, so the learning hub is the knowledge base behind the bank.
   Modes: practice in order, Quick 10, and a 15-question / 15-minute mock interview whose results appear only at the end.
   Options are shuffled with a seed from the question id (`content/shuffle.ts`), so the right answer isn't always in
-  the same position yet stays stable between visits. Answers and bookmarks are saved on the device until accounts exist.
+  the same position yet stays stable between visits. Answers and bookmarks are saved on the device and, when signed in, on the account. `/bookmarks` lists saved
+  questions by skill (a compact index, not the full bank) with a "Practise these" link to `/interview/<skill>?show=saved`.
 * **Reference-file extraction** (`frontend/src/data/content.json`, `lib/content.ts`): kept for the future admin review
   workflow only. It is no longer shown on learner pages, because the extracted answers are verbatim text from the
   reference files.
