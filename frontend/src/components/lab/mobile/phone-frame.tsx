@@ -9,9 +9,9 @@ import type { DeviceState, Platform } from "@/lib/mobilelab";
 const SIZE = { portrait: "w-[300px] h-[620px]", landscape: "w-[620px] h-[300px]" };
 
 /** A phone-shaped frame around a screen served by the API (a different origin, so the app can't reach this page). */
-export function PhoneShell({ src, platform, orientation, nonce, frameRef, children }: {
+export function PhoneShell({ src, platform, orientation, nonce, frameRef, label = "QuickBite", children }: {
   src: string; platform: Platform; orientation: "portrait" | "landscape"; nonce: number;
-  frameRef?: React.RefObject<HTMLIFrameElement | null>; children?: React.ReactNode;
+  frameRef?: React.RefObject<HTMLIFrameElement | null>; label?: string; children?: React.ReactNode;
 }) {
   const ios = platform === "ios";
   return (
@@ -21,7 +21,7 @@ export function PhoneShell({ src, platform, orientation, nonce, frameRef, childr
         <div className={cn("relative overflow-hidden bg-white", SIZE[orientation], ios ? "rounded-[34px]" : "rounded-[20px]")}>
           {ios && orientation === "portrait" && <div className="pointer-events-none absolute left-1/2 top-1.5 z-10 h-5 w-24 -translate-x-1/2 rounded-full bg-black" />}
           {!ios && orientation === "portrait" && <div className="pointer-events-none absolute left-1/2 top-2 z-10 size-3 -translate-x-1/2 rounded-full bg-black" />}
-          <iframe key={nonce} ref={frameRef} src={src} title="QuickBite on the simulated phone" referrerPolicy="no-referrer"
+          <iframe key={nonce} ref={frameRef} src={src} title={`${label} on the simulated phone`} referrerPolicy="no-referrer"
             className={cn("size-full border-0", ios && orientation === "portrait" && "pt-6")} />
           {children}
         </div>
@@ -30,28 +30,29 @@ export function PhoneShell({ src, platform, orientation, nonce, frameRef, childr
   );
 }
 
-export function PhoneFrame({ base, state, setState, onError }: {
-  base: string; state: DeviceState | null; setState: (s: DeviceState) => void; onError: (m: string) => void;
+/** `base` is the device's API path: /lab/mobile/device/<token> (QuickBite) or /lab/mobile/kit/<token> (TouchKit).
+ * `start` is the in-app path the phone opens first, such as /go/scroll. */
+export function PhoneFrame({ base, state, setState, onError, start, label }: {
+  base: string; state: DeviceState | null; setState: (s: DeviceState) => void; onError: (m: string) => void; start?: string; label?: string;
 }) {
   const root = `${API_BASE}${base}`;
   const frame = useRef<HTMLIFrameElement>(null);
   const [nonce, setNonce] = useState(0);
   const [busy, setBusy] = useState<string | null>(null);
-  const token = base.split("/").pop();
 
   useEffect(() => {
     const onMessage = (e: MessageEvent) => {
       if (e.source !== frame.current?.contentWindow || typeof e.data !== "object" || e.data?.type !== "qa-lab-nav") return;
-      labApi<DeviceState>(`/lab/mobile/device/${token}/state`).then(setState).catch(() => {});
+      labApi<DeviceState>(`${base}/state`).then(setState).catch(() => {});
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, [token, setState]);
+  }, [base, setState]);
 
   async function control(action: string, path = "control/" + action) {
     setBusy(action);
     try {
-      setState(await labApi<DeviceState>(`/lab/mobile/device/${token}/${path}`, { method: "POST" }));
+      setState(await labApi<DeviceState>(`${base}/${path}`, { method: "POST" }));
       setNonce((n) => n + 1);
     } catch (e) {
       onError((e as Error).message);
@@ -71,7 +72,8 @@ export function PhoneFrame({ base, state, setState, onError }: {
           </button>
         ))}
       </div>
-      <PhoneShell src={`${root}/screen`} platform={state.platform} orientation={state.orientation} nonce={nonce} frameRef={frame}>
+      <PhoneShell src={nonce === 0 && start ? `${root}${start}` : `${root}/screen`} platform={state.platform} orientation={state.orientation}
+        nonce={nonce} frameRef={frame} label={label}>
         {state.backgrounded && <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-black/50 py-1 text-center text-[11px] text-white">App in background</div>}
       </PhoneShell>
       <div className="flex flex-wrap justify-center gap-0.5 rounded-xl border border-line bg-bg-1 p-1" aria-label="Device controls">

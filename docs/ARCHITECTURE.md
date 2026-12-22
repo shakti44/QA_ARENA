@@ -298,6 +298,28 @@ Tasks still count only requests to ShopLite, and Python automation stays offline
 * **Isolation:** like the web lab, the phone's HTML is served from the API's origin into an iframe, with a
   strict CSP and escaped input.
 
+### Mobile element playground (TouchKit)
+
+* **A second app on the same phone:** `Device(app=...)` runs QuickBite or TouchKit (`touchkit.py`). Both
+  implement the same small interface (`State`, `screen`, `dialog`, `act`, `go`, `device`); TouchKit adds
+  `gesture()`. Routes are registered per app: `/lab/mobile/device/<token>/…` (QuickBite) and
+  `/lab/mobile/kit/<token>/…` (TouchKit), sharing one workspace token. An Appium session gets TouchKit when its
+  capabilities name `com.qaarena.touchkit` (`appPackage`, `bundleId` or `app`); QuickBite stays the default.
+* **Gestures are app actions:** swipe, longpress and drag go through `Device.gesture`, which offers them to the
+  touched element and then its ancestors. Swipe directions are the finger's. The phone frame posts them to
+  `/act/gesture` from one inline script (pointer events). The Appium client maps `mobile:` commands (Android
+  `scrollGesture`, `swipeGesture`, `longClickGesture`, `dragGesture`, `clickGesture`; iOS `scroll`, `swipe`,
+  `touchAndHold`, `dragFromToForDuration`, `alert`), `driver.swipe/tap/drag_and_drop/scroll`, and W3C pointer
+  actions onto the same call. Coordinates are hit-tested against page-source bounds.
+* **Modelled phone behaviour:** long lists only build on-screen rows (so finding an off-screen row needs a
+  scroll); the keyboard opens on typing and marks elements under it as not displayed; Android toasts appear as
+  `android.widget.Toast`; app alerts and OS permission prompts block the app until answered; iOS picker wheels
+  and sliders take `send_keys`.
+* **Content and checks:** `playground.py` holds tasks, tips and an Android and iOS test per screen, served by
+  `GET /lab/mobile/playground`. `tests/test_mobile_playground.py` runs all 22 in the sandbox and checks one
+  fails when its expectation is wrong. The frontend (`/lab/mobile/elements`) shows the phone, the inspector and
+  the test in the editor; runs are unscored.
+
 ## Lab and challenge admin
 
 * **What stays in code:** lab apps, planted bugs, mission rubrics and built-in challenges live in

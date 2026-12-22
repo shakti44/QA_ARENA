@@ -12,7 +12,7 @@ from ..config import Settings, get_settings
 from ..db import get_session
 from ..execution import ExecutionUnavailable
 from ..lab.availability import inactive_missions, require_active
-from ..lab.mobile import providers, quickbite
+from ..lab.mobile import playground, providers, quickbite, touchkit
 from ..lab.mobile.appium_run import run_tests
 from ..lab.mobile.device import Device
 from ..lab.mobile.locators import STRATEGIES, LocatorError, find, xpath_of
@@ -36,10 +36,10 @@ def _expired(headers):
                         "This practice session has expired. Reload the lab page to start a new one.</p>", 404, headers=headers)
 
 
-def _device(ws) -> Device:
-    d = ws.apps.get(APP)
+def _device(ws, app: str = APP) -> Device:
+    d = ws.apps.get(app)
     if d is None:
-        d = ws.apps[APP] = Device(ws)
+        d = ws.apps[app] = Device(ws, app=app)
     return d
 
 
@@ -47,7 +47,8 @@ def _state(d: Device) -> dict:
     s = d.state
     root, title, _, _ = d.roots()
     return {"platform": s.platform, "orientation": s.orientation, "online": s.online, "backgrounded": s.backgrounded,
-            "screen": d.screen_name(), "title": title, "dialog": s.dialog, "logged_in": s.logged_in}
+            "screen": d.screen_name(), "title": title, "dialog": s.dialog, "logged_in": getattr(s, "logged_in", True),
+            "keyboard": d.keyboard_shown()}
 
 
 # ── catalogue ────────────────────────────────────────────────────────────────
@@ -108,39 +109,41 @@ def _ws(token: str):
     return ws
 
 
-@router.get("/device/{token}/state")
-async def device_state(token: str):
-    ws = _ws(token)
-    with ws.lock:
-        return _state(_device(ws))
+# QuickBite lives under /device/{token}/…, TouchKit (the element playground's app) under /kit/{token}/….
+PREFIX = {APP: "device", touchkit.APP: "kit"}
+Action = Literal["back", "rotate", "network", "background", "resume", "permissions", "android", "ios"]
 
 
-@router.post("/device/{token}/control/{action}")
-async def control(token: str, action: Literal["back", "rotate", "network", "background", "resume", "permissions", "android", "ios"]):
+async def device_state(token: str, app: str = APP):
     ws = _ws(token)
     with ws.lock:
-        d = _device(ws)
+        return _state(_device(ws, app))
+
+
+async def control(token: str, action: Action, app: str = APP):
+    ws = _ws(token)
+    with ws.lock:
+        d = _device(ws, app)
         err = d.device(action)
         if err:
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, err)
         return _state(d)
 
 
-@router.post("/device/{token}/reset")
-async def reset(token: str):
+async def reset(token: str, app: str = APP):
     ws = _ws(token)
     with ws.lock:
-        platform = ws.apps[APP].state.platform if APP in ws.apps else "android"
-        ws.reset(APP)
-        d = ws.apps[APP] = Device(ws, platform=platform)
+        platform = ws.apps[app].state.platform if app in ws.apps else "android"
+        if app == APP:
+            ws.reset(APP)
+        d = ws.apps[app] = Device(ws, platform=platform, app=app)
         return _state(d)
 
 
-@router.get("/device/{token}/source")
-async def source(token: str):
+async def source(token: str, app: str = APP):
     ws = _ws(token)
     with ws.lock:
-        d = _device(ws)
+        d = _device(ws, app)
         return {"xml": d.source()[0], **_state(d)}
 
 
@@ -160,34 +163,33 @@ def _locate(d: Device, body: LocateIn) -> dict:
                         for el in found[:20]]}
 
 
-@router.post("/device/{token}/locate")
-async def locate(token: str, body: LocateIn):
+async def locate(token: str, body: LocateIn, app: str = APP):
     ws = _ws(token)
     with ws.lock:
-        return _locate(_device(ws), body)
+        return _locate(_device(ws, app), body)
 
 
 def _render(d: Device, base: str) -> str:
     root, title, tabs, dlg = d.roots()
     s = d.state
+    named = {"app_key": d.app.APP, "app_label": getattr(d.app, "LABEL", "QuickBite")}
     if root is None:
         return document(None, base=base, platform=s.platform, orientation=s.orientation, online=s.online, path="/background",
-                        title="Home screen", tabbar=None, dialog=None)
+                        title="Home screen", tabbar=None, dialog=None, **named)
     return document(root, base=base, platform=s.platform, orientation=s.orientation, online=s.online, path="/" + d.screen_name(),
-                    title=title, tabbar=tabs, dialog=dlg, scroll=not (s.top[0] == "checkout" and s.orientation == "landscape"))
+                    title=title, tabbar=tabs, dialog=dlg, scroll=not (s.top[0] == "checkout" and s.orientation == "landscape"), **named)
 
 
-@router.api_route("/device/{token}/{path:path}", methods=["GET", "POST"], response_class=HTMLResponse, include_in_schema=False)
-async def phone(token: str, path: str, request: Request, settings: Settings = Depends(get_settings)):
+async def phone(token: str, path: str, request: Request, settings: Settings = Depends(get_settings), app: str = APP):
     """The phone's screen (HTML shown inside the device frame). Links and forms come back here."""
     headers = _frame_headers(settings)
     ws = core.for_token(token)
     if ws is None:
         return _expired(headers)
-    base = f"/lab/mobile/device/{token}"
+    base = f"/lab/mobile/{PREFIX[app]}/{token}"
     bits = [b for b in path.split("/") if b]
     with ws.lock:
-        d = _device(ws)
+        d = _device(ws, app)
         if request.method == "POST" and len(bits) == 2 and bits[0] == "act":
             form = {k: str(v)[:500] for k, v in (await request.form()).items() if isinstance(v, str)}
             d.act(bits[1], form)
@@ -196,6 +198,47 @@ async def phone(token: str, path: str, request: Request, settings: Settings = De
             d.open(f"/{bits[0]}/{bits[1]}" + (f"?{request.url.query}" if request.url.query else ""))
             return RedirectResponse(base + "/screen", status_code=303, headers=headers)
         return HTMLResponse(_render(d, base), headers=headers)
+
+
+def _routes(app: str):
+    """Registers state/control/reset/source/locate/screen routes for one app."""
+    pre = f"/{PREFIX[app]}/{{token}}"
+
+    async def _state_r(token: str):
+        return await device_state(token, app)
+
+    async def _control_r(token: str, action: Action):
+        return await control(token, action, app)
+
+    async def _reset_r(token: str):
+        return await reset(token, app)
+
+    async def _source_r(token: str):
+        return await source(token, app)
+
+    async def _locate_r(token: str, body: LocateIn):
+        return await locate(token, body, app)
+
+    async def _phone_r(token: str, path: str, request: Request, settings: Settings = Depends(get_settings)):
+        return await phone(token, path, request, settings, app)
+
+    router.add_api_route(pre + "/state", _state_r, methods=["GET"], name=f"{app}_state")
+    router.add_api_route(pre + "/control/{action}", _control_r, methods=["POST"], name=f"{app}_control")
+    router.add_api_route(pre + "/reset", _reset_r, methods=["POST"], name=f"{app}_reset")
+    router.add_api_route(pre + "/source", _source_r, methods=["GET"], name=f"{app}_source")
+    router.add_api_route(pre + "/locate", _locate_r, methods=["POST"], name=f"{app}_locate")
+    router.add_api_route(pre + "/{path:path}", _phone_r, methods=["GET", "POST"], response_class=HTMLResponse,
+                         include_in_schema=False, name=f"{app}_phone")
+
+
+_routes(APP)
+_routes(touchkit.APP)
+
+
+@router.get("/playground")
+async def playground_list():
+    """The mobile element playground: TouchKit screens with tasks, tips and Appium tests (all run by our tests)."""
+    return {"app": {"package": touchkit.PACKAGE, "bundle_id": touchkit.BUNDLE}, "elements": playground.public()}
 
 
 # ── locator scenes (read-only screens for locator missions) ──────────────────

@@ -36,7 +36,7 @@ def _uiautomator(root, value: str):
             except re.error as e:
                 raise LocatorError(f"Bad regular expression in {name}: {e}") from e
             tests.append(lambda el, a=a, rx=rx: rx.fullmatch(el.get(a) or "") is not None)
-        elif name in ("clickable", "enabled", "checked", "checkable") and flag:
+        elif name in ("clickable", "enabled", "checked", "checkable", "scrollable") and flag:
             tests.append(lambda el, a=name, f=flag: el.get(a) == f)
         elif name == "instance" and num:
             instance = int(num)

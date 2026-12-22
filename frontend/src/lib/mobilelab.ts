@@ -68,3 +68,7 @@ def test_login_screen(driver):
     driver.find_element(AppiumBy.ID, "sign_in_button").click()
     assert "notifications" in driver.find_element(AppiumBy.ID, "permission_message").text
 `;
+
+/** Mobile element playground (TouchKit screens), from GET /lab/mobile/playground. */
+export type MobileElement = { slug: string; screen: string; title: string; summary: string; tasks: string[]; tips: string[]; android: string; ios: string };
+export type MobilePlayground = { app: { package: string; bundle_id: string }; elements: MobileElement[] };

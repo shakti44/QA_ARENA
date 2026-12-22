@@ -20,10 +20,11 @@ class Provider:
 
 
 PROVIDERS = [
-    Provider("simulated", "QuickBite simulated phone", ["android", "ios"], True,
-             "A simulated Android/iOS phone running QuickBite, built into the lab. Supports the common Appium commands: "
-             "finding elements (id, accessibility id, XPath, UiAutomator, iOS predicates), tap, type, back, rotation, "
-             "network, background and resume, page source and waits."),
+    Provider("simulated", "Simulated phone", ["android", "ios"], True,
+             "A simulated Android/iOS phone running QuickBite or TouchKit, built into the lab. Supports the common Appium "
+             "commands: finding elements (id, accessibility id, XPath, UiAutomator incl. UiScrollable, iOS predicates), "
+             "tap, type, back, rotation, network, background and resume, page source, waits, gestures (mobile: commands, "
+             "swipe, W3C actions), alerts and the keyboard."),
     Provider("android-emulator", "Android emulator", ["android"], False,
              "A real Android emulator with an Appium server, running in a container next to the code sandbox.",
              "Needs Docker with hardware virtualisation on the execution host."),

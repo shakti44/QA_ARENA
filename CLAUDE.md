@@ -16,4 +16,5 @@
 - Lab apps, planted bugs and mission answers live in `backend/app/lab/` (web and mobile) and are never returned by public endpoints. Each planted bug must call `ws.trip` only when it really shows itself; `tests/test_weblab.py` and `tests/test_mobilelab.py` reproduce every one.
 - Challenge definitions (and their hidden cases) live in `backend/app/challenges/`, never in the frontend. Expected outputs come from reference solutions; `backend/tests/test_challenges.py` must pass (it runs every reference solution and model test suite through the real sandbox).
 - Element playground snippets (`frontend/src/content/playground/`) must pass `e2e/check_playground.sh` in all four flavours. Keep widget ids and texts stable; change a snippet and its widget together.
+- Mobile element playground tests (`backend/app/lab/mobile/playground.py`) must pass `tests/test_mobile_playground.py` on Android and iOS. TouchKit screens and their tests change together.
 - XP is granted only through `_record_best` / `scoring.grant` (which write the `xp_events` ledger). Leaderboards, streaks and badges read stored records; never add XP or badges from the browser.

@@ -41,7 +41,7 @@ function useDevice(status: string) {
   return { base, state, setState, error, setError };
 }
 
-function Header({ title, difficulty, technique, xp, score, children }: { title: string; difficulty?: string; technique: string; xp?: number; score?: number | null; children?: React.ReactNode }) {
+export function Header({ title, difficulty, technique, xp, score, children }: { title: string; difficulty?: string; technique: string; xp?: number; score?: number | null; children?: React.ReactNode }) {
   return (
     <header className="flex flex-wrap items-center gap-2 border-b border-line px-3 py-2">
       <Link href="/lab/mobile" className="rounded-md p-1.5 text-fg-lo hover:bg-bg-2 hover:text-fg-hi" aria-label="All mobile missions"><ArrowLeft className="size-4" /></Link>
@@ -58,7 +58,7 @@ function Header({ title, difficulty, technique, xp, score, children }: { title: 
   );
 }
 
-function Tabs<T extends string>({ tabs, tab, setTab }: { tabs: [T, string][]; tab: T; setTab: (t: T) => void }) {
+export function Tabs<T extends string>({ tabs, tab, setTab }: { tabs: [T, string][]; tab: T; setTab: (t: T) => void }) {
   return (
     <div role="tablist" className="flex gap-1 border-b border-line p-1.5">
       {tabs.map(([id, label]) => (
@@ -69,7 +69,7 @@ function Tabs<T extends string>({ tabs, tab, setTab }: { tabs: [T, string][]; ta
   );
 }
 
-const SHELL = "flex min-h-[calc(100dvh-3.5rem)] flex-col bg-bg-0 lg:h-[calc(100dvh-3.5rem)] lg:min-h-0";
+export const SHELL = "flex min-h-[calc(100dvh-3.5rem)] flex-col bg-bg-0 lg:h-[calc(100dvh-3.5rem)] lg:min-h-0";
 
 export function MobileMission({ slug }: { slug: string }) {
   const [m, setM] = useState<Any | null>(null);
