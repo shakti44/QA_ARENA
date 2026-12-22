@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Database, Globe, Smartphone, Waypoints } from "lucide-react";
+import { ArrowRight, Database, Globe, Layers, Smartphone, Waypoints } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 export const metadata: Metadata = { title: "Virtual QA Lab" };
@@ -55,6 +55,16 @@ export default function Page() {
             : <div key={l.title} aria-disabled="true" className="opacity-75">{body}</div>;
         })}
       </div>
+      <Link href="/lab/capstone" className="group block">
+        <div className="flex flex-col gap-3 rounded-xl border border-accent/30 bg-gradient-to-br from-accent/10 to-bg-1 p-5 transition-colors group-hover:border-accent/60 md:flex-row md:items-center">
+          <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-accent/30 bg-bg-2"><Layers className="size-5 text-accent" /></span>
+          <div className="space-y-1">
+            <div className="flex items-center gap-2"><h2 className="text-lg font-semibold text-fg-hi">Capstone: make the UI, API and database agree</h2><Badge tone="warn">Advanced</Badge></div>
+            <p className="text-[13.5px] leading-6 text-fg-mid">One shop, three views. Compare the store pages, the JSON API and the database, and find the six places where one layer is wrong. Your copy is unique to you.</p>
+          </div>
+          <span className="inline-flex shrink-0 items-center gap-1 text-[13px] font-medium text-accent-hi md:ml-auto">Start the capstone <ArrowRight className="size-3.5" /></span>
+        </div>
+      </Link>
     </div>
   );
 }

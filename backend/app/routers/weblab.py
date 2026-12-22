@@ -14,10 +14,13 @@ from ..config import Settings, get_settings
 from ..db import get_session
 from ..lab.availability import inactive_missions, require_active
 from ..lab.web import core
+from ..lab import capstone
 from ..lab.web.missions import APPS, BY_SLUG, MAX_REPORTS, MAX_ROWS, BugHunt, public, score_design, score_hunt
 from ..models import BugReport, Completion, ManualTestSubmission, User
 from .. import achievements
 from .challenges import _record_best
+
+SERVED = {**APPS, capstone.APP: capstone}  # sample apps served in frames: the web lab apps and the capstone store
 
 router = APIRouter(prefix="/lab/web", tags=["lab"])
 
@@ -79,7 +82,7 @@ def _frame_headers(settings: Settings) -> dict[str, str]:
 @router.post("/apps/{token}/{app}/reset", status_code=204)
 async def reset_app(token: str, app: str):
     ws = core.for_token(token)
-    if ws is None or app not in APPS:
+    if ws is None or app not in SERVED:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Unknown app session")
     with ws.lock:
         ws.reset(app)
@@ -88,7 +91,7 @@ async def reset_app(token: str, app: str):
 @router.api_route("/apps/{token}/{app}/{path:path}", methods=["GET", "POST"], response_class=HTMLResponse, include_in_schema=False)
 async def serve_app(token: str, app: str, path: str, request: Request, settings: Settings = Depends(get_settings)):
     ws = core.for_token(token)
-    module = APPS.get(app)
+    module = SERVED.get(app)
     headers = _frame_headers(settings)
     if ws is None or module is None:
         return HTMLResponse("<!DOCTYPE html><title>Session expired</title><p style='font-family:system-ui;padding:24px'>"

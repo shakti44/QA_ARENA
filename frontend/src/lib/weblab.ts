@@ -28,4 +28,4 @@ export type DesignResult = {
   new_achievements?: import("./progress").NewBadge[];
 };
 
-export const APP_HOSTS: Record<string, string> = { signup: "codecamp.qa-arena.test", shop: "shop.qa-arena.test", bank: "payeasy.qa-arena.test" };
+export const APP_HOSTS: Record<string, string> = { signup: "codecamp.qa-arena.test", shop: "shop.qa-arena.test", bank: "payeasy.qa-arena.test", agree: "ledgerlane.qa-arena.test" };

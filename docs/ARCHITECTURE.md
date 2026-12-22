@@ -269,6 +269,20 @@ Tasks still count only requests to ShopLite, and Python automation stays offline
 * `tests/test_api_hunt.py` reproduces every bug through the send endpoint, checks nothing matches before it's
   reproduced, and checks v1 still keeps the contract for the same requests.
 
+## Virtual QA Lab: capstone (UI, API and database agree)
+
+* `/lab/capstone`. One shop (LedgerLane: 10 products, 8 orders) shown three ways: store pages served like the web lab
+  apps (`/lab/web/apps/{token}/agree/…`), a JSON API (`/lab/capstone/api/…`) and its database as SQL that the browser
+  loads into SQLite (`/lab/capstone/db`). Each learner's copy comes from a random seed kept in their lab workspace;
+  "New shop" makes a new one.
+* `backend/app/lab/capstone.py`: `truth(seed)` is the real data; `plants(seed)` picks six fields (two per layer) where
+  that one layer shows a different value; `view(seed, layer)` applies them. Learners submit record, id, field and the
+  wrong layer. Full credit for each right finding, half for the right field with the wrong layer, the first finding
+  about a field that agrees is free and each one after costs 5 points. XP goes to Database testing.
+* The plants never leave the server: the only way to find them is to compare the layers.
+  `tests/test_capstone.py` checks, over 40 seeds, that every planted field differs in exactly its one layer and
+  nothing else differs.
+
 ## Virtual QA Lab: Web Testing Lab
 
 * **Sample apps are real, server-rendered web apps** (`backend/app/lab/web/`) with planted bugs. The bugs live

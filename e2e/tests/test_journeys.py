@@ -9,7 +9,7 @@ PUBLIC_PAGES = [
     "/", "/login", "/register", "/learn", "/learn/python-for-testers", "/interview", "/interview/api-testing",
     "/challenges", "/challenges/count-log-levels", "/lab", "/lab/api", "/lab/web", "/lab/web/playground",
     "/lab/web/playground/iframes", "/lab/web/hunt-signup-form", "/lab/mobile", "/lab/mobile/elements",
-    "/lab/mobile/elements/swipe", "/lab/sql", "/leaderboard", "/bookmarks",
+    "/lab/mobile/elements/swipe", "/lab/sql", "/lab/capstone", "/leaderboard", "/bookmarks",
 ]
 
 
@@ -22,7 +22,7 @@ def test_page_loads_cleanly(watched, base_url, path):
     assert watched.problems == []
 
 
-@pytest.mark.parametrize("path", ["/", "/learn/python-for-testers", "/challenges", "/lab/api", "/lab/mobile/elements/scrolling", "/lab/sql", "/leaderboard", "/bookmarks"])
+@pytest.mark.parametrize("path", ["/", "/learn/python-for-testers", "/challenges", "/lab/api", "/lab/mobile/elements/scrolling", "/lab/sql", "/lab/capstone", "/leaderboard", "/bookmarks"])
 def test_no_sideways_scroll_on_phones(page, base_url, path):
     page.set_viewport_size({"width": 375, "height": 812})
     page.goto(base_url + path)
@@ -147,4 +147,21 @@ def test_api_bug_hunt_sends_to_the_buggy_v2_api(watched, base_url):
     expect(watched.get_by_role("link", name="Sign in to submit")).to_be_visible()
     watched.get_by_role("button", name="Report a bug").click()
     expect(watched.get_by_role("combobox").filter(has_text="Product details")).to_have_count(1)
+    assert watched.problems == []
+
+
+def test_capstone_shows_the_shop_three_ways(watched, base_url):
+    watched.goto(base_url + "/lab/capstone")
+    store = watched.frame_locator("iframe")
+    expect(store.get_by_role("heading", name="Products")).to_be_visible(timeout=15_000)
+    watched.get_by_role("tab", name="API").click()
+    watched.get_by_role("button", name="/orders/7001").click()
+    expect(watched.get_by_text('"id": 7001')).to_be_visible(timeout=15_000)
+    watched.get_by_role("tab", name="Database").click()
+    watched.get_by_role("button", name="Run", exact=True).click()
+    expect(watched.get_by_role("table", name="Database result 1").get_by_role("row")).to_have_count(11, timeout=15_000)
+    watched.get_by_label("Id").first.fill("3")
+    watched.get_by_role("button", name="Add a finding").click()
+    expect(watched.get_by_label("Remove finding")).to_have_count(2)
+    expect(watched.get_by_role("link", name="Sign in to submit")).to_be_visible()
     assert watched.problems == []

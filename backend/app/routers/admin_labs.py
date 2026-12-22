@@ -7,6 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..db import get_session
 from ..lab.api_hunt import API_HUNT
+from ..lab.capstone import CAPSTONE
 from ..lab.mobile.missions import APPIUM_TASKS, LOCATOR_MISSIONS, QUICKBITE_HUNT
 from ..lab.sql.tasks import TASKS as SQL_TASKS
 from ..lab.tasks import TASKS as API_TASKS
@@ -18,7 +19,7 @@ from .admin import require_admin
 router = APIRouter(prefix="/admin/labs", tags=["admin"])
 
 DEFS = {m.slug: ("web", m) for m in WEB_MISSIONS} | {QUICKBITE_HUNT.slug: ("mobile", QUICKBITE_HUNT)} | \
-       {m.slug: ("mobile", m) for m in LOCATOR_MISSIONS.values()} | {API_HUNT.slug: ("api", API_HUNT)}
+       {m.slug: ("mobile", m) for m in LOCATOR_MISSIONS.values()} | {API_HUNT.slug: ("api", API_HUNT)} | {CAPSTONE.slug: ("capstone", CAPSTONE)}
 
 
 async def _mission_stats(session: AsyncSession) -> dict[str, dict]:
@@ -105,6 +106,9 @@ async def mission_detail(slug: str, _: User = Depends(require_admin), session: A
                 right[r["key"]] = right.get(r["key"], 0) + bool(r.get("correct"))
         out["targets"] = [{"key": t.key, "label": t.label, "scene": t.scene, "element": t.node_id or "(system alert button)",
                            "points": t.points, "correct_in_recent": right.get(t.key, 0)} for t in m.targets]
+    elif m is CAPSTONE:
+        out["requirements"] = list(m.requirements)
+        out["plants"] = "Six per learner, from the learner's own seed (two per layer); see app/lab/capstone.py."
     else:
         out["coverage"] = [{"key": c.key, "label": c.label, "points": c.points} for c in m.coverage]
 

@@ -36,6 +36,8 @@ async def category_for(session: AsyncSession, source: str, slug: str) -> str:
         m = await session.get(Mission, slug)
         if m is not None and m.app == "shoplite-v2":
             return "api"
+        if m is not None and m.app == "agree":
+            return "database"
         return "mobile" if m is not None and m.app == "quickbite" else "manual"
     if slug.startswith("sql:"):
         return "database"
