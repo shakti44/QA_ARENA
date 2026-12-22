@@ -269,6 +269,18 @@ Tasks still count only requests to ShopLite, and Python automation stays offline
 * `tests/test_api_hunt.py` reproduces every bug through the send endpoint, checks nothing matches before it's
   reproduced, and checks v1 still keeps the contract for the same requests.
 
+## Smart revision (spaced repetition)
+
+* `/revision`. Every interview question a learner has answered (any mode) or bookmarked joins revision. Leitner boxes
+  with waits of 0, 1, 3, 7, 16, 35 and 90 days (`backend/app/revision.py`, mirrored in `frontend/src/lib/revision.ts`;
+  `tests/test_revision.py` checks they match). A wrong answer goes back to box 0 (again today); a right answer *when the
+  card is due* moves it one box along; right answers before it's due don't. "I know this" jumps to the top box.
+* Signed in: `review_cards` table, enrolled lazily on `GET /me/revision` from the latest non-review attempt per question
+  plus bookmarks; `POST /me/revision/{id}` scores on the server and records a `review` attempt (counts as activity for
+  streaks; no XP, so it can't be farmed). Signed out: the same schedule in the browser's local store.
+* Full questions for the due ids come from `POST /api/mcq` (a Next route over the built-in bank) plus admin-published
+  questions, so the page doesn't ship all 641 questions.
+
 ## Virtual QA Lab: capstone (UI, API and database agree)
 
 * `/lab/capstone`. One shop (LedgerLane: 10 products, 8 orders) shown three ways: store pages served like the web lab

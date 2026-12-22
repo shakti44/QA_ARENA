@@ -4,6 +4,7 @@ import { ArrowRight, BookOpen, Code2, FlaskConical, Flame, Mic, Trophy, Zap } fr
 import { useAccount } from "@/lib/account";
 import { fmt, SOURCE_LABEL } from "@/lib/progress";
 import { BadgeIcon, NewBadges } from "./badges";
+import { RevisionNudge } from "@/components/revision/revision-nudge";
 import { DailyCard } from "./daily-card";
 import { SignInPrompt, StatCard, useMyProgress } from "./progress-view";
 
@@ -33,6 +34,7 @@ export function DashboardView() {
         <StatCard icon={Flame} label="Streak" value={`${stats.streak.current} day${stats.streak.current === 1 ? "" : "s"}`} sub={stats.streak.current ? "Keep it going today" : "Do something scored today to start one"} />
         <StatCard icon={Code2} label="Challenges solved" value={stats.counts.challenges_solved} />
       </section>
+      <RevisionNudge />
       <div className="grid gap-4 lg:grid-cols-[3fr_2fr]">
         <DailyCard />
         <div className="rounded-xl border border-line bg-bg-1 p-5">

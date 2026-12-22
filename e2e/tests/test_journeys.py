@@ -9,7 +9,7 @@ PUBLIC_PAGES = [
     "/", "/login", "/register", "/learn", "/learn/python-for-testers", "/interview", "/interview/api-testing",
     "/challenges", "/challenges/count-log-levels", "/lab", "/lab/api", "/lab/web", "/lab/web/playground",
     "/lab/web/playground/iframes", "/lab/web/hunt-signup-form", "/lab/mobile", "/lab/mobile/elements",
-    "/lab/mobile/elements/swipe", "/lab/sql", "/lab/capstone", "/leaderboard", "/bookmarks",
+    "/lab/mobile/elements/swipe", "/lab/sql", "/lab/capstone", "/revision", "/leaderboard", "/bookmarks",
 ]
 
 
@@ -22,7 +22,7 @@ def test_page_loads_cleanly(watched, base_url, path):
     assert watched.problems == []
 
 
-@pytest.mark.parametrize("path", ["/", "/learn/python-for-testers", "/challenges", "/lab/api", "/lab/mobile/elements/scrolling", "/lab/sql", "/lab/capstone", "/leaderboard", "/bookmarks"])
+@pytest.mark.parametrize("path", ["/", "/learn/python-for-testers", "/challenges", "/lab/api", "/lab/mobile/elements/scrolling", "/lab/sql", "/lab/capstone", "/revision", "/leaderboard", "/bookmarks"])
 def test_no_sideways_scroll_on_phones(page, base_url, path):
     page.set_viewport_size({"width": 375, "height": 812})
     page.goto(base_url + path)
@@ -164,4 +164,37 @@ def test_capstone_shows_the_shop_three_ways(watched, base_url):
     watched.get_by_role("button", name="Add a finding").click()
     expect(watched.get_by_label("Remove finding")).to_have_count(2)
     expect(watched.get_by_role("link", name="Sign in to submit")).to_be_visible()
+    assert watched.problems == []
+
+
+def test_smart_revision_in_this_browser(watched, base_url):
+    watched.goto(base_url + "/revision")
+    expect(watched.get_by_text("Nothing to revise yet")).to_be_visible()
+    # answer one question, bookmark another: both join revision
+    watched.goto(f"{base_url}/interview/q/sdp-01")
+    watched.get_by_role("radiogroup", name="Answer options").get_by_role("radio").first.click()
+    verdict = watched.get_by_text(re.compile(r"^(Correct|Not quite\. The answer is [A-F]\.)$")).first
+    expect(verdict).to_be_visible()
+    first_right = verdict.inner_text() == "Correct"
+    watched.goto(f"{base_url}/interview/q/sda-02")
+    watched.get_by_role("button", name="Bookmark", exact=True).click()
+    watched.goto(base_url + "/revision")
+    due = 1 if first_right else 2  # a right answer waits a day; a wrong one and a bookmark are due now
+    expect(watched.get_by_role("heading", name=f"{due} question{'s' if due > 1 else ''} to revise")).to_be_visible()
+    watched.get_by_role("button", name="Start review").click()
+    misses = 0
+    for _ in range(due):
+        watched.get_by_role("radiogroup", name="Answer options").get_by_role("radio").first.click()
+        v = watched.get_by_text(re.compile(r"^(Correct|Not quite\. The answer is [A-F]\.)$")).first
+        expect(v).to_be_visible()
+        misses += v.inner_text() != "Correct"
+        watched.get_by_role("button", name=re.compile("^(Next question|Finish)")).click()
+    expect(watched.get_by_text("Review done")).to_be_visible()
+    watched.get_by_role("button", name="Back to revision").click()
+    expect(watched.get_by_text("Reviewed today").locator("..").locator("..")).to_contain_text(str(due))
+    if misses:
+        expect(watched.get_by_role("heading", name=f"{misses} question{'s' if misses > 1 else ''} to revise")).to_be_visible()
+    else:
+        expect(watched.get_by_text("All caught up")).to_be_visible()
+    expect(watched.get_by_role("main").get_by_role("link", name="Sign in")).to_have_attribute("href", "/login?next=/revision")
     assert watched.problems == []

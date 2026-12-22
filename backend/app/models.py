@@ -178,7 +178,7 @@ class QuestionAttempt(Base):
     created_at: Mapped[datetime] = created_at()
 
     __table_args__ = (
-        CheckConstraint("mode in ('practice', 'quick', 'mock', 'single', 'import')", name="ck_question_attempts_mode"),
+        CheckConstraint("mode in ('practice', 'quick', 'mock', 'single', 'import', 'review')", name="ck_question_attempts_mode"),
         Index("ix_question_attempts_user_created", "user_id", "created_at"),
     )
 
@@ -192,6 +192,25 @@ class QuestionState(Base):
     chosen_option: Mapped[int] = mapped_column(SmallInteger, nullable=False)
     is_correct: Mapped[bool] = mapped_column(Boolean, nullable=False)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
+
+
+class ReviewCard(Base):
+    """Smart revision: when a question is next due for this learner, and how well they know it (see app/revision.py)."""
+    __tablename__ = "review_cards"
+
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    question_id: Mapped[str] = mapped_column(ForeignKey("questions.id", ondelete="CASCADE"), primary_key=True)
+    box: Mapped[int] = mapped_column(SmallInteger, nullable=False, default=0)
+    due_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    reviews: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    lapses: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    last_reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = created_at()
+
+    __table_args__ = (
+        CheckConstraint("box between 0 and 6", name="ck_review_cards_box"),
+        Index("ix_review_cards_user_due", "user_id", "due_at"),
+    )
 
 
 class Bookmark(Base):

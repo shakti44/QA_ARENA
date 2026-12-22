@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useSyncExternalStore } from "react";
+import { afterReview, firstSeen, INTERVALS_DAYS, MAX_BOX, type Card } from "./revision";
 
 // Progress store. The page always reads and writes this device copy, so the UI updates instantly.
 // When a learner is signed in, `setRemote` is given an object that also saves each change to their account
@@ -11,8 +12,35 @@ type Store = {
   completed: string[];
   /** Interview practice: chosen option index per question id. */
   answers: Record<string, number>;
+  /** Smart revision for signed-out learners (signed-in learners keep theirs on the server). */
+  reviews: Record<string, Card>;
+  /** Reviews done per UTC day, "YYYY-MM-DD" -> count (only today's is kept). */
+  reviewLog: Record<string, number>;
 };
-const EMPTY: Store = { bookmarks: [], assessed: {}, completed: [], answers: {} };
+const EMPTY: Store = { bookmarks: [], assessed: {}, completed: [], answers: {}, reviews: {}, reviewLog: {} };
+const today = () => new Date().toISOString().slice(0, 10);
+
+/** Signed-out revision: add answered and bookmarked questions that have no card yet. `correct` gives each answer's result. */
+export function enrolLocal(correct: Record<string, boolean>) {
+  const s = read();
+  const reviews = { ...s.reviews };
+  let added = false;
+  for (const [id, ok] of Object.entries(correct)) if (!reviews[id]) { reviews[id] = firstSeen(ok); added = true; }
+  for (const id of s.bookmarks) if (!reviews[id]) { reviews[id] = firstSeen(false); added = true; }
+  if (added) write({ ...s, reviews });
+}
+export function reviewLocal(id: string, correct: boolean) {
+  const s = read();
+  const card = s.reviews[id] ?? firstSeen(false);
+  const d = today();
+  write({ ...s, reviews: { ...s.reviews, [id]: afterReview(card, correct) }, reviewLog: { [d]: (s.reviewLog[d] ?? 0) + 1 } });
+}
+export function knownLocal(id: string) {
+  const s = read();
+  const card = s.reviews[id] ?? firstSeen(true);
+  write({ ...s, reviews: { ...s.reviews, [id]: { ...card, box: MAX_BOX, due: Date.now() + INTERVALS_DAYS[MAX_BOX] * 86_400_000 } } });
+}
+export const reviewedTodayLocal = () => read().reviewLog[today()] ?? 0;
 
 let cache: Store | null = null;
 const listeners = new Set<() => void>();

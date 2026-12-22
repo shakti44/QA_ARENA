@@ -4,7 +4,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 Experience = Literal["0-2", "3-5", "6-9", "10+"]
-AnswerMode = Literal["practice", "quick", "mock", "single"]
+AnswerMode = Literal["practice", "quick", "mock", "single"]  # "review" attempts come only from /me/revision
 
 
 class ProfileOut(BaseModel):
