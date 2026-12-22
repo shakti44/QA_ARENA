@@ -133,3 +133,18 @@ def test_sql_lab_runs_queries_in_the_browser(watched, base_url):
     _type_sql(watched, "WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n) SELECT COUNT(*) FROM n")
     expect(watched.get_by_role("alert").filter(has_text="was stopped")).to_be_visible(timeout=15_000)
     assert watched.problems == []
+
+
+def test_api_bug_hunt_sends_to_the_buggy_v2_api(watched, base_url):
+    watched.goto(base_url + "/lab/api")
+    watched.get_by_role("tab", name="Bug hunt").click()
+    watched.get_by_role("button", name="Point the request at v2").click()
+    url = watched.get_by_label("Request URL")
+    expect(url).to_have_value("{{v2Url}}/products")
+    url.fill("{{v2Url}}/products/999")
+    watched.get_by_role("button", name="Send", exact=True).click()
+    expect(watched.get_by_text("KeyError: 999").first).to_be_visible(timeout=15_000)  # the planted 500
+    expect(watched.get_by_role("link", name="Sign in to submit")).to_be_visible()
+    watched.get_by_role("button", name="Report a bug").click()
+    expect(watched.get_by_role("combobox").filter(has_text="Product details")).to_have_count(1)
+    assert watched.problems == []

@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { useAccount } from "@/lib/account";
 import { ApiError } from "@/lib/api";
 import {
-  BASE_URL, finalHeaders, labApi, METHODS, resolveUrl, runAssertions, toPython, uid,
+  BASE_URL, V2_URL, finalHeaders, labApi, METHODS, resolveUrl, runAssertions, toPython, uid,
   type Endpoint, type LabInfo, type LabRequest, type LabResponse, type LabTask, type Method,
 } from "@/lib/lab";
 import { RequestPanel, type ReqTab } from "./request-panel";
@@ -76,7 +76,7 @@ export function ApiLab() {
   }, [status]);
   useEffect(refreshTasks, [refreshTasks]);
 
-  const vars = useMemo(() => ({ baseUrl: BASE_URL, ...(token ? { token } : {}) }), [token]);
+  const vars = useMemo(() => ({ baseUrl: BASE_URL, v2Url: V2_URL, ...(token ? { token } : {}) }), [token]);
   const results = useMemo(() => (res ? runAssertions(req.assertions, res) : []), [res, req.assertions]);
   const set = (patch: Partial<LabRequest>) => setReq((r) => ({ ...r, ...patch }));
   const url = resolveUrl(req, vars);
@@ -162,6 +162,7 @@ export function ApiLab() {
         <div className="grid flex-1 lg:min-h-0 lg:grid-cols-[320px_minmax(0,1fr)]">
           <div className="h-80 overflow-hidden border-b border-line lg:h-auto lg:min-h-0 lg:border-b-0">
             <SidePanel tasks={tasks} info={info} history={history} onCheck={check} checking={checking} feedback={feedback} signedIn={signedIn}
+              onTarget={(url) => { set({ url }); setRes(null); setError(null); }}
               onEndpoint={loadEndpoint} onHistory={(h) => { setReq(h.req); setRes(null); setError(null); }}
               onClearHistory={() => { setHistory([]); localStorage.removeItem(HISTORY_KEY); }} />
           </div>

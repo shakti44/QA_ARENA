@@ -255,6 +255,20 @@ calls, so they are guarded against server-side request forgery:
 
 Tasks still count only requests to ShopLite, and Python automation stays offline.
 
+### API bug hunt (ShopLite v2)
+
+* `backend/app/lab/buggy_api.py`: `BuggyAPI` is `PracticeAPI` with 9 planted bugs, served at
+  `https://v2.api.qa-arena.test` (`{{v2Url}}` in the request builder) through the same `/lab/api/send`. One
+  instance per learner, made on first use. Each bug calls `trip(key)` only when a response really shows it (a second
+  page that skips an item, `sort=-price` ascending, a 500 with a stack trace, a negative price accepted, create
+  answering 200, a customer deleting, a deleted product still listed, reading someone else's order, a coupon on the
+  first line only). Trips go into the learner's web-lab workspace under app `shoplite-v2`, so the hunt reuses the web
+  hunts' scoring (`score_hunt`) and storage (`submit_mission`). v2 requests aren't logged for the guided v1 tasks.
+* `backend/app/lab/api_hunt.py` defines the mission (contract, areas, bugs); routes are `/lab/api/missions/…`.
+  Mission XP goes to the API testing skill area. `/lab/api/reset` also forgets reproduced v2 bugs.
+* `tests/test_api_hunt.py` reproduces every bug through the send endpoint, checks nothing matches before it's
+  reproduced, and checks v1 still keeps the contract for the same requests.
+
 ## Virtual QA Lab: Web Testing Lab
 
 * **Sample apps are real, server-rendered web apps** (`backend/app/lab/web/`) with planted bugs. The bugs live

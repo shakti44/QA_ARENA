@@ -6,6 +6,7 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..db import get_session
+from ..lab.api_hunt import API_HUNT
 from ..lab.mobile.missions import APPIUM_TASKS, LOCATOR_MISSIONS, QUICKBITE_HUNT
 from ..lab.sql.tasks import TASKS as SQL_TASKS
 from ..lab.tasks import TASKS as API_TASKS
@@ -17,7 +18,7 @@ from .admin import require_admin
 router = APIRouter(prefix="/admin/labs", tags=["admin"])
 
 DEFS = {m.slug: ("web", m) for m in WEB_MISSIONS} | {QUICKBITE_HUNT.slug: ("mobile", QUICKBITE_HUNT)} | \
-       {m.slug: ("mobile", m) for m in LOCATOR_MISSIONS.values()}
+       {m.slug: ("mobile", m) for m in LOCATOR_MISSIONS.values()} | {API_HUNT.slug: ("api", API_HUNT)}
 
 
 async def _mission_stats(session: AsyncSession) -> dict[str, dict]:

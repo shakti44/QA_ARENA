@@ -3,6 +3,7 @@ import { API_BASE, ApiError } from "./api";
 import { supabase } from "./supabase";
 
 export const BASE_URL = "https://api.qa-arena.test";
+export const V2_URL = "https://v2.api.qa-arena.test"; // ShopLite v2, the bug-hunt API
 export const METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"] as const;
 export type Method = (typeof METHODS)[number];
 

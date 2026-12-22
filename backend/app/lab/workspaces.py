@@ -20,6 +20,7 @@ class Workspace:
     used: float = field(default_factory=time.monotonic)
     lock: threading.Lock = field(default_factory=threading.Lock)
     recent: deque = field(default_factory=lambda: deque(maxlen=120))
+    v2: object | None = None  # ShopLite v2 (buggy_api.BuggyAPI), made on first use
 
 
 _spaces: "OrderedDict[str, Workspace]" = OrderedDict()

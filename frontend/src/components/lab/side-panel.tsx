@@ -4,6 +4,7 @@ import { CheckCircle2, ChevronDown, Circle, Loader2, Trash2 } from "lucide-react
 import { Badge } from "@/components/ui/badge";
 import { Markdown } from "@/components/markdown";
 import { cn } from "@/lib/utils";
+import { ApiHunt } from "./api-hunt";
 import { DIFFICULTY_TONE } from "@/lib/challenges";
 import type { Endpoint, LabInfo, LabRequest, LabTask, Method } from "@/lib/lab";
 
@@ -14,23 +15,24 @@ export const METHOD_TONE: Record<string, string> = {
 
 export type HistoryItem = { id: string; method: Method; url: string; status: number; at: number; req: LabRequest };
 
-export function SidePanel({ tasks, info, history, onCheck, checking, feedback, onEndpoint, onHistory, onClearHistory, signedIn }: {
+export function SidePanel({ tasks, info, history, onCheck, checking, feedback, onEndpoint, onHistory, onClearHistory, onTarget, signedIn }: {
   tasks: LabTask[] | null; info: LabInfo | null; history: HistoryItem[]; onCheck: (slug: string) => void; checking: string | null;
   feedback: Record<string, { passed: boolean; message: string }>; onEndpoint: (e: Endpoint) => void; onHistory: (h: HistoryItem) => void;
-  onClearHistory: () => void; signedIn: boolean;
+  onClearHistory: () => void; onTarget: (url: string) => void; signedIn: boolean;
 }) {
-  const [tab, setTab] = useState<"tasks" | "api" | "history">("tasks");
+  const [tab, setTab] = useState<"tasks" | "api" | "history" | "hunt">("tasks");
   const [open, setOpen] = useState<string | null>(null);
   const done = tasks?.filter((t) => t.done || feedback[t.slug]?.passed).length ?? 0;
   return (
     <aside className="flex h-full min-h-0 flex-col border-line bg-bg-1/40 lg:border-r">
       <div role="tablist" className="flex gap-1 border-b border-line p-1.5">
-        {([["tasks", "Tasks"], ["api", "API reference"], ["history", "History"]] as const).map(([id, label]) => (
+        {([["tasks", "Tasks"], ["api", "Reference"], ["history", "History"], ["hunt", "Bug hunt"]] as const).map(([id, label]) => (
           <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}
-            className={cn("flex-1 rounded-md px-2 py-1.5 text-[12.5px]", tab === id ? "bg-bg-2 text-fg-hi" : "text-fg-lo hover:text-fg-hi")}>{label}</button>
+            className={cn("min-w-0 flex-1 truncate rounded-md px-1.5 py-1.5 text-[12.5px]", tab === id ? "bg-bg-2 text-fg-hi" : "text-fg-lo hover:text-fg-hi")}>{label}</button>
         ))}
       </div>
       <div className="min-h-0 flex-1 overflow-auto p-2">
+        {tab === "hunt" && <ApiHunt signedIn={signedIn} onTarget={onTarget} />}
         {tab === "tasks" && (
           <div className="space-y-1.5">
             {tasks && (

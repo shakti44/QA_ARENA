@@ -9,7 +9,7 @@ const LABS = [
   {
     href: "/lab/api", icon: Waypoints, title: "API Testing Lab", ready: true,
     summary: "A Postman-style request builder against ShopLite, your own private practice API, and well-known public practice APIs. GET to DELETE, headers, Bearer, Basic and API-key auth, JSON bodies, assertions and response times. Then automate it all with Python requests and pytest.",
-    points: ["12 guided tasks, checked against what you really sent", "Python automation that runs in a sandbox", "3 scored automation challenges"],
+    points: ["12 guided tasks, checked against what you really sent", "A bug hunt on ShopLite v2: 9 planted API bugs", "Python automation that runs in a sandbox, plus 3 scored challenges"],
   },
   {
     href: "/lab/web", icon: Globe, title: "Web Testing Lab", ready: true,

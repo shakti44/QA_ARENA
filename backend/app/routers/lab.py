@@ -15,7 +15,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from ..auth import current_user, optional_user
 from ..db import get_session
 from ..execution import ExecutionUnavailable
-from ..lab import public_apis, workspaces
+from ..lab import buggy_api, public_apis, workspaces
+from ..lab.api_hunt import API_HUNT
+from ..lab.web import core
+from ..lab.web.missions import public as mission_public
 from ..lab.automation import run_scratch
 from ..lab.docs import INFO
 from ..lab.practice_api import BASE_URL, REASONS, split_query
@@ -23,6 +26,7 @@ from ..lab.tasks import BY_SLUG, TASKS
 from ..models import Completion, User
 from .. import achievements
 from .challenges import _record_best, _throttle
+from .weblab import SubmitIn, mine_for, submit_mission
 
 router = APIRouter(prefix="/lab/api", tags=["lab"])
 
@@ -79,7 +83,8 @@ async def info():
 
 @router.post("/send", response_model=SendOut)
 async def send(body: SendIn, user: User | None = Depends(optional_user), x_lab_workspace: str | None = Header(None)):
-    ws = workspaces.get(_key(user, x_lab_workspace))
+    key = _key(user, x_lab_workspace)
+    ws = workspaces.get(key)
     now = time.monotonic()
     while ws.recent and now - ws.recent[0] > 60:
         ws.recent.popleft()
@@ -92,7 +97,10 @@ async def send(body: SendIn, user: User | None = Depends(optional_user), x_lab_w
         url = BASE_URL + url
     parts = urlsplit(url)
     headers = {h.key.strip(): h.value for h in body.headers if h.key.strip()}
-    if f"{parts.scheme}://{parts.netloc}" != BASE_URL:
+    origin = f"{parts.scheme}://{parts.netloc}"
+    if origin == buggy_api.BASE_URL:
+        return _send_v2(ws, key, body.method, parts, headers, (body.body or "").encode())
+    if origin != BASE_URL:
         return await _send_public(body.method, url, headers, (body.body or "").encode())
     lower = {k.lower(): v for k, v in headers.items()}
     raw = (body.body or "").encode()
@@ -118,6 +126,22 @@ async def send(body: SendIn, user: User | None = Depends(optional_user), x_lab_w
                    json_body=response_json if body.method != "HEAD" else None, size=len(data), time_ms=round(elapsed, 2), sent_at=datetime.now(UTC))
 
 
+def _send_v2(ws, key: str, method: str, parts, headers: dict, raw: bytes) -> SendOut:
+    """ShopLite v2, the bug-hunt API. Its requests aren't logged for the guided tasks (those are about v1)."""
+    with ws.lock:
+        if ws.v2 is None:
+            ws.v2 = buggy_api.BuggyAPI(trip=lambda bug: core.for_key(key).trip(buggy_api.APP, bug))
+        started = time.perf_counter()
+        code, out_headers, data = ws.v2.handle(method, parts.path or "/", split_query(parts.query), headers, raw)
+        elapsed = (time.perf_counter() - started) * 1000
+    if method == "HEAD":
+        data = b""
+    out_headers["Content-Length"] = str(len(data))
+    return SendOut(status=code, reason=REASONS.get(code, "Internal Server Error" if code == 500 else ""), headers=out_headers,
+                   body=data.decode("utf-8", "replace"), json_body=json.loads(data) if data else None, size=len(data),
+                   time_ms=round(elapsed, 2), sent_at=datetime.now(UTC))
+
+
 async def _send_public(method: str, url: str, headers: dict, raw: bytes) -> SendOut:
     allowed = ", ".join(public_apis.PUBLIC_APIS)
     try:
@@ -139,7 +163,9 @@ async def _send_public(method: str, url: str, headers: dict, raw: bytes) -> Send
 
 @router.post("/reset", status_code=204)
 async def reset(user: User | None = Depends(optional_user), x_lab_workspace: str | None = Header(None)):
-    workspaces.reset(_key(user, x_lab_workspace))
+    key = _key(user, x_lab_workspace)
+    workspaces.reset(key)
+    core.for_key(key).reset(buggy_api.APP)  # a fresh v2 also forgets the bugs found so far
 
 
 class TaskOut(BaseModel):
@@ -200,3 +226,27 @@ async def automation_run(body: ScratchIn, user: User = Depends(current_user)):
         return await run_scratch(body.code)
     except ExecutionUnavailable as e:
         raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, str(e)) from e
+
+
+# ── API bug hunt (ShopLite v2) ───────────────────────────────────────────────
+
+@router.get("/missions/{slug}")
+async def hunt(slug: str, user: User | None = Depends(optional_user), session: AsyncSession = Depends(get_session)):
+    if slug != API_HUNT.slug:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "No such mission")
+    best = await session.get(Completion, (user.id, "mission", slug)) if user is not None else None
+    return {**mission_public(API_HUNT, buggy_api.AREAS), "base_url": buggy_api.BASE_URL, "best_score": best.best_score if best else None}
+
+
+@router.post("/missions/{slug}/submit")
+async def submit_hunt(slug: str, body: SubmitIn, user: User = Depends(current_user), session: AsyncSession = Depends(get_session)):
+    if slug != API_HUNT.slug:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "No such mission")
+    return await submit_mission(API_HUNT, set(buggy_api.AREAS), body, user, session)
+
+
+@router.get("/missions/{slug}/mine")
+async def hunt_mine(slug: str, user: User = Depends(current_user), session: AsyncSession = Depends(get_session)):
+    if slug != API_HUNT.slug:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "No such mission")
+    return await mine_for(slug, user, session)

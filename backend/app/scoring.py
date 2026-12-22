@@ -34,6 +34,8 @@ async def category_for(session: AsyncSession, source: str, slug: str) -> str:
         return challenge_category(c.category if c else "coding")
     if source == "mission":
         m = await session.get(Mission, slug)
+        if m is not None and m.app == "shoplite-v2":
+            return "api"
         return "mobile" if m is not None and m.app == "quickbite" else "manual"
     if slug.startswith("sql:"):
         return "database"

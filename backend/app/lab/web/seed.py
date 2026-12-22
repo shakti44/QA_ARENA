@@ -3,6 +3,7 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ...models import Mission
+from ..api_hunt import API_HUNT
 from ..mobile.missions import LOCATOR_MISSIONS, QUICKBITE_HUNT
 from .missions import ALL, rubric
 
@@ -13,8 +14,8 @@ def _mobile_rubric(m) -> dict:
 
 
 async def seed_missions(session: AsyncSession) -> int:
-    """Web and Mobile lab missions (bug hunts, test design, locator missions)."""
-    everything = [*ALL, QUICKBITE_HUNT, *LOCATOR_MISSIONS.values()]
+    """Web, Mobile and API lab missions (bug hunts, test design, locator missions)."""
+    everything = [*ALL, QUICKBITE_HUNT, *LOCATOR_MISSIONS.values(), API_HUNT]
     for n, m in enumerate(everything):
         detail = _mobile_rubric(m) if m.slug in LOCATOR_MISSIONS else rubric(m)
         row = {"slug": m.slug, "title": m.title, "technique": m.technique, "difficulty": m.difficulty, "summary": m.summary,
