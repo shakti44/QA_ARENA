@@ -65,7 +65,7 @@ def read_capped(path: Path, kb: int) -> tuple[str, bool]:
     return (text + "\n… output cut off", True) if over else (text, False)
 
 
-def supervise(proc: psutil.Popen | "subprocess.Popen", stdin: str, limits: Limits, rss_of=None) -> tuple[int | None, str | None, float]:
+def supervise(proc: "psutil.Popen | subprocess.Popen", stdin: str, limits: Limits, rss_of=None) -> tuple[int | None, str | None, float]:
     """Waits for the step. Returns (exit code, reason it was stopped or None, seconds)."""
     start = time.monotonic()
     reason: list[str] = []
