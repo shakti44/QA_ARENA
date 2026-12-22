@@ -208,8 +208,8 @@ qa-arena/
   Scoring is the same as for pytest challenges: the tests must pass on the correct site, and each version with
   a planted bug is a hidden case, caught if any test fails. Pages answer after a short delay, so tests without
   proper waits fail on the correct site. Still no internet:
-  - **Docker:** `docker/browser.Dockerfile` (Debian `chromium` + `chromium-driver` for Selenium, Playwright's
-    headless shell); `--network none`; 1 GB memory; 256 processes.
+  - **Docker:** `docker/browser.Dockerfile` (Playwright's Chrome Headless Shell for both libraries; Selenium
+    uses the chromedriver published for exactly that version); `--network none`; 1 GB memory; 256 processes.
   - **macOS dev runner:** `sandbox/macos-browser.sb`. It allows processes, but only loopback on three ports
     reserved per run, no DNS, and no reads under `/Users` except the runtime, browser and run folders.
 

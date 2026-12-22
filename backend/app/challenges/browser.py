@@ -85,10 +85,14 @@ def driver(_site):
     from selenium import webdriver
     from selenium.webdriver.chrome.service import Service
     options = webdriver.ChromeOptions()
-    options.add_argument("--headless=new")
+    shell = "headless-shell" in os.environ.get("QA_CHROME_BIN", "")
     for arg in _chromium_args(_site):
         options.add_argument(arg)
-    options.add_argument("--user-data-dir=" + tempfile.mkdtemp(prefix="chrome-", dir=os.getcwd()))
+    if shell:  # Chrome Headless Shell (Docker): headless already, and it rejects a custom profile folder
+        options.add_argument("--headless")
+    else:  # full Chrome for Testing (macOS dev runner): new headless mode, profile kept in the run folder
+        options.add_argument("--headless=new")
+        options.add_argument("--user-data-dir=" + tempfile.mkdtemp(prefix="chrome-", dir=os.getcwd()))
     if _PORTS[2]:
         options.add_argument(f"--remote-debugging-port={_PORTS[2]}")
     options.add_experimental_option("useAutomationExtension", False)
