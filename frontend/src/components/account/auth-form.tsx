@@ -42,7 +42,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
     setError(null);
     const sb = supabase()!;
     const res = register
-      ? await sb.auth.signUp({ email, password, options: { data: { full_name: String(form.get("name") ?? "").trim() } } })
+      ? await sb.auth.signUp({ email, password, options: { data: { full_name: String(form.get("name") ?? "").trim() }, emailRedirectTo: `${window.location.origin}/learn` } })
       : await sb.auth.signInWithPassword({ email, password });
     setBusy(false);
     if (res.error) return setError(res.error.message);
