@@ -6,3 +6,4 @@ alembic>=1.15
 pydantic-settings>=2.6
 pyjwt[crypto]>=2.10
 httpx>=0.28
+certifi>=2024.0

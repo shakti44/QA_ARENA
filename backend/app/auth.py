@@ -6,9 +6,11 @@ signature (project JWKS, or the legacy shared secret), audience, issuer and expi
 """
 import re
 import secrets
+import ssl
 from functools import lru_cache
 from uuid import UUID
 
+import certifi
 import jwt
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -24,7 +26,8 @@ bearer = HTTPBearer(auto_error=False)
 
 @lru_cache
 def _jwks_client(url: str) -> jwt.PyJWKClient:
-    return jwt.PyJWKClient(url, cache_keys=True)
+    # certifi's CA bundle: some Python builds (e.g. Homebrew's) have no system certificates configured.
+    return jwt.PyJWKClient(url, cache_keys=True, ssl_context=ssl.create_default_context(cafile=certifi.where()))
 
 
 def decode_token(token: str, settings: Settings) -> dict:
