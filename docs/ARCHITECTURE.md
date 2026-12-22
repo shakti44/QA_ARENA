@@ -1,0 +1,143 @@
+# QA Arena: Architecture
+
+## System overview
+
+```
+                ┌───────────────────────────── Supabase ─────────────────────────────┐
+                │  Auth (JWT)      Postgres (primary DB)      Storage (PDFs, avatars) │
+                └──────▲───────────────────▲──────────────────────────▲──────────────┘
+                       │ session/JWT       │ SQLAlchemy (asyncpg)     │ signed uploads
+┌──────────────┐  HTTPS│  ┌────────────────┴───────────┐              │
+│  frontend    │───────┴─▶│  backend (FastAPI)         │──────────────┘
+│  Next.js 15  │  REST    │  auth · content · practice │
+│  App Router  │◀─────────│  scoring · admin · ingest  │
+└──────────────┘          └───────┬──────────▲─────────┘
+                                  │ enqueue  │ results
+                            ┌─────▼──────────┴─────┐
+                            │  Redis (job queue)   │
+                            └─────▲──────────┬─────┘
+                                  │ pull     │
+                       ┌──────────┴──────────▼──────────┐
+                       │ execution-service (worker)      │
+                       │ one throwaway container per run │
+                       │ --network none, cpu/mem caps,   │
+                       │ read-only rootfs, timeout, uid  │
+                       └─────────────────────────────────┘
+```
+
+## Key decisions
+
+1. **One Postgres, owned by Supabase. The FastAPI backend is the only writer of app data.** The frontend
+   uses Supabase only to sign in and get a JWT. Every app call goes to FastAPI, which verifies the JWT
+   (Supabase JWKS) and enforces authorization. This keeps business rules, scoring and anti-cheat logic on the
+   server instead of in Row Level Security policies.
+2. **The execution service is a separate process on a separate host in production.** The API never runs
+   user code. Jobs travel through Redis. The worker starts a fresh container per submission:
+   `--network none`, `--cpus 1`, `--memory 512m`, `--pids-limit 128`, read-only rootfs plus a tmpfs workdir,
+   a non-root user, dropped capabilities, and a 10s wall timeout (30s for browser challenges). Hidden test
+   cases are mounted into the container. They are never sent to the client. The API returns only a
+   pass/fail summary per hidden case.
+3. **Browser challenges (Selenium, Playwright) run fully offline.** Each challenge ships its own static
+   "app under test" (HTML/JS fixtures) served inside the container. Headless Chromium is baked into the
+   runner image, so no network is needed and results are reproducible.
+4. **Appium is not executable in milestone 1.** It needs emulators or device farms. Appium challenges are
+   marked `executable = false`, and the UI says so. Execution is never faked.
+5. **Content provenance is a first-class field.** `questions.source_type` is `pdf` or `original`. PDF items
+   carry `question_sources (file, page, sha256)`. Status flow: `extracted → in_review → approved/rejected →
+   published`. Only `published` items are visible to users.
+6. **Ingestion is reusable.** The pipeline runs extract → segment (one parser per document layout, plus a
+   generic fallback) → classify → dedupe (exact hash, then fuzzy) → verify (runs code samples in the
+   sandbox) → stage for review. New PDFs uploaded through admin go to Supabase Storage and are ingested as a
+   background job.
+7. **Monetization-ready, no payments yet.** `plans`, `subscriptions` and `entitlements` tables plus a
+   `require_entitlement("advanced_challenges")` dependency in FastAPI. In milestone 1 everyone is on `free`,
+   and premium gates are visible but unlockable only by seed data.
+8. **Scores are derived, never typed in.** XP, leaderboards and badges are computed from
+   `submissions`/`execution_results` rows. Leaderboard snapshots are materialized per period (weekly,
+   monthly, all-time, per category).
+
+## Local environment (checked 2026-12-22)
+
+| Tool | Status |
+|---|---|
+| Node 26 / npm 11 | ✅ installed |
+| Python 3.14 | ✅ installed |
+| Java 26 (javac) | ✅ installed |
+| Docker | ❌ **not installed**. Needed for the execution sandbox and local Postgres/Redis |
+| psql / Postgres | ❌ not installed. Use Docker or a Supabase project |
+
+## Learning hub vs interview practice
+
+* **Learning hub** (`/learn`): a career roadmap in 6 levels: 1 Manual testing → 2 Programming (Java or
+  Python, plus SQL) → 3 Automation (web, API, mobile, BDD, performance) → 4 Git → 5 CI/CD →
+  6 SDET & AI quality. Each level has tracks; each track has modules and from-scratch lessons
+  (explanation, examples, key points, practice exercises with solutions, quick-check quiz). Levels are
+  recommended, not locked, so experienced testers can jump ahead.
+  Content lives in `frontend/src/content/` (typed TS) until the `tracks/modules/lessons` tables exist.
+  Every code sample and solution is executed before publishing.
+* **In-browser Python runner (lessons):** Python code blocks and Python practice exercises are editable
+  and runnable. Pyodide 314 (CPython 3.14 compiled to WebAssembly) is self-hosted from `public/pyodide`
+  (copied from `node_modules` by `scripts/copy-pyodide.mjs`, no CDN) and runs in a dedicated Web Worker
+  (`public/py-worker.mjs`) on the learner's own machine, so no server sandbox is involved. Each run gets a fresh
+  namespace, stdin from an Input box, tracebacks trimmed to the learner's code, and an 8 s limit (the
+  worker is terminated and replaced). Practice output is compared with the expected output.
+  Lessons that need real files or pytest use read-only **project files** (`file` + `command` on a code
+  block) that the learner runs locally; the browser runner is not used for them.
+  `scripts/check-lessons.mjs` executes every example, solution and project command before content ships.
+  This does **not** replace the Docker execution service: Java, hidden tests and scored challenges still
+  run server-side (Phase 5).
+* **Interview practice** (`/interview`): a **multiple-choice** question bank (`frontend/src/content/question-bank.ts`)
+  built from (1) every lesson's quiz and (2) extra interview-style questions in `frontend/src/content/mcq/`,
+  all written in our own words. 12 practice categories; each question has a topic, difficulty, explanation and
+  a "Study this" link to the lesson that teaches it, so the learning hub is the knowledge base behind the bank.
+  Modes: practice in order, Quick 10, and a 15-question / 15-minute mock interview whose results appear only at the end.
+  Options are shuffled with a seed from the question id (`content/shuffle.ts`), so the right answer isn't always in
+  the same position yet stays stable between visits. Answers and bookmarks are saved on the device until accounts exist.
+* **Reference-file extraction** (`frontend/src/data/content.json`, `lib/content.ts`): kept for the future admin review
+  workflow only. It is no longer shown on learner pages, because the extracted answers are verbatim text from the
+  reference files.
+
+## Database (core tables)
+
+| Domain | Tables |
+|---|---|
+| Identity | `users` (mirror of Supabase auth uid), `user_profiles`, `admin_users` |
+| Taxonomy | `categories`, `topics` (FK category) |
+| Learning | `stages`, `tracks`, `modules`, `lessons` (blocks JSONB), `lesson_practice`, `lesson_quiz`, `lesson_progress` |
+| Content | `questions`, `answers` (1:N, so edits are versioned), `question_sources`, `question_tags` |
+| Challenges | `challenges`, `challenge_test_cases` (`is_hidden`), `challenge_starter_code` (per language) |
+| Activity | `submissions`, `execution_results`, `bookmarks`, `user_progress`, `mock_interviews`, `mock_interview_items` |
+| Manual testing | `manual_missions`, `manual_test_submissions`, `bug_reports`, `rubric_scores` |
+| Gamification | `achievements`, `user_achievements`, `xp_events`, `leaderboard_scores` |
+| Ingestion | `ingestion_runs`, `ingestion_items` (staging + review state) |
+| Billing-ready | `plans`, `subscriptions`, `entitlements` |
+
+Key constraints and indexes:
+* `questions(content_hash)` unique, for exact-duplicate detection.
+* GIN `tsvector` index on question + answer, for search.
+* `pg_trgm` index on question text, for near-duplicate detection.
+* `submissions(user_id, challenge_id, created_at)`.
+* `leaderboard_scores(period, period_start, category_id, score DESC)`.
+* `bookmarks(user_id, question_id)` unique.
+* Check constraints on `difficulty` (`beginner|intermediate|advanced|expert`) and on the `status` enums.
+
+Migrations are managed with Alembic (`backend/alembic`). The full DDL arrives in Phase 3.
+
+## Repository layout
+
+```
+qa-arena/
+├── frontend/            Next.js + TS + Tailwind + shadcn/ui + Monaco + Framer Motion + Recharts
+│   └── src/{app,components,features,lib,styles}
+├── backend/             FastAPI + Pydantic + SQLAlchemy 2 + Alembic
+│   └── app/{api,core,models,schemas,services,ingestion,scoring}
+├── execution-service/   Redis worker + per-language runner images
+│   └── {worker,runners/python,runners/java,runners/browser,fixtures}
+├── database/            seed data, SQL helpers, migration notes
+├── ingestion/           Phase-1 inventory prototype (moves into backend/app/ingestion in Phase 4)
+├── docs/                ARCHITECTURE.md · CONTENT_INVENTORY.md · UI_DESIGN_PLAN.md
+├── docker-compose.yml   postgres · redis · backend · worker (Phase 3)
+├── .env.example
+├── README.md
+└── CLAUDE.md
+```

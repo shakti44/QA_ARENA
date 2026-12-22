@@ -1,0 +1,74 @@
+# QA Arena
+
+**Practice. Test. Automate. Prove Your Skills.** A practical skills, coding-challenge and
+competition platform for QA engineers.
+
+## Status
+
+| Phase | Scope | State |
+|---|---|---|
+| 1 | PDF inventory, architecture, DB design, UI plan | ✅ done (see `docs/`) |
+| 2 | Frontend pages and components | 🚧 in progress: landing, learning hub (all 223 lessons across 14 tracks), multiple-choice interview practice (537 questions) done |
+| 3 | FastAPI + Postgres + Supabase Auth | — |
+| 4 | Ingestion pipeline + admin review | — |
+| 5 | Manual playground + code execution engine | — (needs Docker) |
+| 6 | Scoring, XP, leaderboards, achievements | — |
+| 7 | Security/E2E testing, deployment prep | — |
+
+## Layout
+
+- `frontend/`: Next.js app (Phase 2)
+- `backend/`: FastAPI service (Phase 3)
+- `execution-service/`: sandboxed code runners (Phase 5)
+- `database/`: seeds and migration notes
+- `ingestion/`: PDF inventory prototype
+- `docs/`: [Architecture](docs/ARCHITECTURE.md) · [Content inventory](docs/CONTENT_INVENTORY.md) · [UI plan](docs/UI_DESIGN_PLAN.md)
+
+## Run the frontend
+
+```bash
+cd frontend && npm install && npm run dev
+```
+
+## Check lesson content
+
+```bash
+cd frontend && npm run check-lessons
+```
+Runs every Python example and practice solution with your local `python3` and fails if any raises an error
+or prints something different from the output the lesson states. Java examples are compiled and run with the
+local JDK, and SQL examples run against the sample shop database (`src/content/sql-shop.ts`). It also checks quiz
+answer indexes and that every written lesson is attached to the curriculum.
+
+It also checks the interview question bank: unique ids, valid answers, known categories, working "Study this"
+lesson links, no duplicate questions, and for every "What does this print?" question (`checkOutput: true`) it runs
+the code and requires the output to equal the marked answer.
+
+Code marked `needs` (Selenium, Playwright, Rest Assured, Appium, JMeter, Jenkins, Cucumber…) needs tools learners
+install themselves; it is shown read-only and counted as "not run" in the summary. Run the checker after editing
+anything in `src/content/`.
+
+Lessons that need real files or pytest (modules, packages, the Pytest module) use **project files**: code
+blocks with a `file` name and optional `command`. The checker writes them to a temporary folder and runs the
+command with a project-local virtual environment, comparing pytest output with the lesson (timings and
+memory addresses ignored). Create that environment once:
+
+```bash
+cd qa-arena
+python3 -m venv .venv-content
+.venv-content/bin/pip install pytest pytest-xdist pytest-rerunfailures pytest-html
+```
+
+## Re-run the PDF inventory
+
+```bash
+pip install pypdf
+python -I ingestion/inventory.py ../ ingestion/data/inventory.json
+```
+
+The reference PDFs live in the parent folder and are opened read-only.
+
+## Prerequisites
+
+Node 20+, Python 3.11+, Java 17+, Docker (for Postgres, Redis and the execution sandbox), and a Supabase project.
+Copy `.env.example` to `.env` and fill it in. Secrets are never committed.

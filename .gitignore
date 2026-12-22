@@ -1,0 +1,18 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+__pycache__/
+.venv/
+*.pyc
+
+# Extracted text of third-party reference material: internal use only, never commit
+ingestion/data/ocr/
+ingestion/data/*.json
+.claude/launch.json
+.venv-content/
+.pytest_cache/
+.DS_Store
+# Reference-PDF extraction (verbatim third-party text): admin/internal only
+ingestion/data/

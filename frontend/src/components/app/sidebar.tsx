@@ -1,0 +1,69 @@
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  BarChart3, Bookmark, BookOpen, Code2, FlaskConical, LayoutDashboard, Mic, Trophy, type LucideIcon,
+} from "lucide-react";
+import { Logo } from "@/components/brand/logo";
+import { cn } from "@/lib/utils";
+
+type NavItem = { href: string; label: string; icon: LucideIcon; ready: boolean };
+
+// `ready: false` items are shown so the product map is visible, but they are not links
+// until the page exists. No dead buttons.
+const NAV: NavItem[] = [
+  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard, ready: false },
+  { href: "/learn", label: "Learning hub", icon: BookOpen, ready: true },
+  { href: "/interview", label: "Interview practice", icon: Mic, ready: true },
+  { href: "/challenges", label: "Coding challenges", icon: Code2, ready: false },
+  { href: "/playground", label: "Manual playground", icon: FlaskConical, ready: false },
+  { href: "/leaderboard", label: "Leaderboard", icon: Trophy, ready: false },
+  { href: "/bookmarks", label: "Bookmarks", icon: Bookmark, ready: false },
+  { href: "/progress", label: "Progress", icon: BarChart3, ready: false },
+];
+
+export function Sidebar() {
+  const pathname = usePathname();
+  return (
+    <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r border-line bg-bg-1/60 lg:flex">
+      <div className="flex h-14 items-center border-b border-line px-5"><Logo /></div>
+      <nav className="flex flex-1 flex-col gap-0.5 p-3 text-sm">
+        {NAV.map((n) => {
+          const active = n.ready && pathname.startsWith(n.href);
+          const inner = (
+            <>
+              <n.icon className={cn("size-4", active ? "text-accent-hi" : "text-fg-lo")} strokeWidth={1.75} />
+              <span>{n.label}</span>
+              {!n.ready && <span className="ml-auto font-mono text-[10px] uppercase tracking-wider text-fg-lo/70">soon</span>}
+            </>
+          );
+          const cls = cn(
+            "flex h-9 items-center gap-3 rounded-md px-3 transition-colors",
+            active ? "bg-bg-2 text-fg-hi shadow-[inset_2px_0_0_var(--accent)]" : "text-fg-mid",
+            n.ready ? "hover:bg-bg-2 hover:text-fg-hi" : "cursor-default opacity-60",
+          );
+          return n.ready
+            ? <Link key={n.href} href={n.href} className={cls}>{inner}</Link>
+            : <div key={n.href} className={cls} aria-disabled="true" title="Coming in a later build">{inner}</div>;
+        })}
+      </nav>
+      <div className="m-3 rounded-lg border border-line bg-bg-2/60 p-3 text-xs text-fg-lo">
+        Preview build. More disciplines and features are on the way.
+      </div>
+    </aside>
+  );
+}
+
+export function MobileNav() {
+  const pathname = usePathname();
+  return (
+    <nav className="fixed inset-x-0 bottom-0 z-40 flex h-14 items-center justify-around border-t border-line bg-bg-1/95 backdrop-blur lg:hidden">
+      {NAV.filter((n) => n.ready).map((n) => (
+        <Link key={n.href} href={n.href}
+          className={cn("flex flex-col items-center gap-0.5 text-[11px]", pathname.startsWith(n.href) ? "text-accent-hi" : "text-fg-lo")}>
+          <n.icon className="size-5" strokeWidth={1.75} />{n.label.split(" ")[0]}
+        </Link>
+      ))}
+    </nav>
+  );
+}

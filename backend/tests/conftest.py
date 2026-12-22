@@ -1,0 +1,53 @@
+"""Tests run against a real PostgreSQL database (TEST_DATABASE_URL, default qa_arena_test), rebuilt per session
+with the Alembic migrations and seeded with the exported content. Tokens are signed like Supabase's legacy HS256 ones."""
+import os
+import subprocess
+import sys
+import time
+import uuid
+from pathlib import Path
+
+TEST_DB = os.environ.get("TEST_DATABASE_URL", "postgresql+asyncpg://localhost:5432/qa_arena_test")
+SECRET = "test-secret-" + "x" * 32
+os.environ.update(DATABASE_URL=TEST_DB, SUPABASE_JWT_SECRET=SECRET, SUPABASE_URL="")
+
+import httpx  # noqa: E402
+import jwt  # noqa: E402
+import pytest  # noqa: E402
+from sqlalchemy import text  # noqa: E402
+
+from app.db import SessionLocal, engine  # noqa: E402
+from app.main import app  # noqa: E402
+from app.seed import seed  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+@pytest.fixture(scope="session", autouse=True)
+async def database():
+    async with engine.begin() as conn:
+        await conn.execute(text("drop schema public cascade; create schema public"))
+    subprocess.run([sys.executable, "-m", "alembic", "upgrade", "head"], cwd=ROOT, check=True, env=os.environ.copy())
+    async with SessionLocal() as s:
+        await seed(s)
+    yield
+    await engine.dispose()
+
+
+@pytest.fixture
+async def client():
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as c:
+        yield c
+
+
+def make_token(sub: str | None = None, email: str = "priya@example.com", **extra) -> str:
+    claims = {"sub": sub or str(uuid.uuid4()), "email": email, "aud": "authenticated", "role": "authenticated",
+              "exp": int(time.time()) + 600, **extra}
+    return jwt.encode(claims, SECRET, algorithm="HS256")
+
+
+@pytest.fixture
+def auth():
+    def _auth(**kw) -> dict:
+        return {"Authorization": f"Bearer {make_token(**kw)}"}
+    return _auth

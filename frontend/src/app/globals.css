@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+/* QA Arena design tokens: see docs/UI_DESIGN_PLAN.md */
+:root {
+  --bg-0: #09090b;
+  --bg-1: #111113;
+  --bg-2: #18181b;
+  --bg-3: #1f1f23;
+  --line: #27272a;
+  --line-strong: #3f3f46;
+  --fg-hi: #fafafa;
+  --fg-mid: #a1a1aa;
+  --fg-lo: #71717a;
+  --accent: #10b981;
+  --accent-hi: #34d399;
+  --accent-ink: #022c22;
+  --danger: #f43f5e;
+  --warn: #f59e0b;
+  --info: #38bdf8;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg-0: var(--bg-0);
+  --color-bg-1: var(--bg-1);
+  --color-bg-2: var(--bg-2);
+  --color-bg-3: var(--bg-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg-hi: var(--fg-hi);
+  --color-fg-mid: var(--fg-mid);
+  --color-fg-lo: var(--fg-lo);
+  --color-accent: var(--accent);
+  --color-accent-hi: var(--accent-hi);
+  --color-accent-ink: var(--accent-ink);
+  --color-danger: var(--danger);
+  --color-warn: var(--warn);
+  --color-info: var(--info);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --radius-control: 6px;
+  --radius-card: 10px;
+  --radius-panel: 14px;
+}
+
+html,
+body {
+  background: var(--bg-0);
+  color: var(--fg-hi);
+}
+
+body {
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 35%, transparent);
+}
+
+/* Subtle grid backdrop used by the hero */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--line) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--line) 55%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 40%, transparent 100%);
+}
+
+.glow-accent {
+  background: radial-gradient(600px circle at 50% 0%, color-mix(in oklab, var(--accent) 18%, transparent), transparent 70%);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
