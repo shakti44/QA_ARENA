@@ -65,8 +65,12 @@ def read_capped(path: Path, kb: int) -> tuple[str, bool]:
     return (text + "\n… output cut off", True) if over else (text, False)
 
 
-def supervise(proc: "psutil.Popen | subprocess.Popen", stdin: str, limits: Limits, rss_of=None) -> tuple[int | None, str | None, float]:
-    """Waits for the step. Returns (exit code, reason it was stopped or None, seconds)."""
+def supervise(proc: "psutil.Popen | subprocess.Popen", stdin: str, limits: Limits, rss_of=None,
+              outputs: tuple[Path, ...] = ()) -> tuple[int | None, str | None, float]:
+    """Waits for the step. Returns (exit code, reason it was stopped or None, seconds).
+    Stops it early if it uses too much memory or writes more output than allowed (checked while it runs,
+    so a program printing forever can't fill the disk before the time limit)."""
+    cap = limits.output_kb * 1024 + 64 * 1024
     start = time.monotonic()
     reason: list[str] = []
     done = threading.Event()
@@ -82,6 +86,13 @@ def supervise(proc: "psutil.Popen | subprocess.Popen", stdin: str, limits: Limit
                 reason.append("memory")
                 kill_group(proc.pid)
                 return
+            try:
+                if any(o.stat().st_size > cap for o in outputs):
+                    reason.append("output_limit")
+                    kill_group(proc.pid)
+                    return
+            except OSError:
+                pass
 
     t = threading.Thread(target=watch, daemon=True)
     t.start()
@@ -124,7 +135,7 @@ def run_steps(job: Job, steps: list[Step], start_step, runner: str, work: Path) 
             so, se = out_dir / f"{i}.out", out_dir / f"{i}.err"
             with open(so, "wb") as fo, open(se, "wb") as fe:
                 proc, rss_of = start_step(step, fo, fe)
-                code, stopped, secs = supervise(proc, step.stdin, step.limits, rss_of)
+                code, stopped, secs = supervise(proc, step.stdin, step.limits, rss_of, (so, se))
             total += secs
             stdout, over1 = read_capped(so, step.limits.output_kb)
             stderr, over2 = read_capped(se, step.limits.output_kb)

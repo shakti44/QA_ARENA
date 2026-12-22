@@ -1,7 +1,12 @@
 """The sandbox must run ordinary code and stop everything else. Each case is a real run."""
 import os
 
+import pytest
+
 HOME = os.path.expanduser("~")
+DOCKER = os.environ.get("EXEC_RUNNER") == "docker"
+# Outside the run's folder. On macOS /tmp is the host's; in a container it's a private tmpfs, so check / instead.
+OUTSIDE = "/qa-escape" if DOCKER else "/tmp/qa-escape"
 
 
 def test_needs_token(client):
@@ -28,7 +33,7 @@ def test_no_network(run):
 def test_cannot_read_home_or_write_outside(run):
     code = f"""
 import os
-for f in [lambda: open({HOME + '/.zshrc'!r}).read(), lambda: os.listdir({HOME!r}), lambda: open('/tmp/qa-escape', 'w')]:
+for f in [lambda: open({HOME + '/.zshrc'!r}).read(), lambda: os.listdir({HOME!r}), lambda: open({OUTSIDE!r}, 'w')]:
     try:
         f(); print('ALLOWED')
     except OSError:
@@ -40,6 +45,7 @@ open('ok.txt', 'w').write('fine'); print(open('ok.txt').read())
     assert not os.path.exists("/tmp/qa-escape")
 
 
+@pytest.mark.skipif(DOCKER, reason="in Docker, child processes stay inside the container; see the process-cap test")
 def test_cannot_start_processes(run):
     code = "import subprocess\ntry:\n    subprocess.run(['/bin/echo', 'hi'])\n    print('ALLOWED')\nexcept OSError:\n    print('blocked')"
     assert run("python", {"main.py": code})["stdout"].strip() == "blocked"
@@ -90,7 +96,25 @@ def test_java_cannot_start_processes_or_use_network(run):
       try { new ProcessBuilder("ls").start(); System.out.println("ALLOWED"); } catch (Exception e) { System.out.println("blocked"); }
       try { new java.net.Socket("1.1.1.1", 80); System.out.println("ALLOWED"); } catch (Exception e) { System.out.println("blocked"); }
     } }"""
-    assert run("java", {"Main.java": main}, main="Main.java")["stdout"].split() == ["blocked", "blocked"]
+    out = run("java", {"Main.java": main}, main="Main.java")["stdout"].split()
+    assert out[1] == "blocked"                       # never any network
+    assert out[0] == ("ALLOWED" if DOCKER else "blocked")
+
+
+@pytest.mark.skipif(not DOCKER, reason="the macOS sandbox blocks child processes outright")
+def test_process_count_is_capped(run):
+    """A fork bomb hits the container's process limit instead of the host's."""
+    code = """import subprocess
+procs, refused = [], 0
+for _ in range(200):
+    try:
+        procs.append(subprocess.Popen(['sleep', '5']))
+    except OSError:
+        refused += 1
+for p in procs:
+    p.kill()
+print('capped' if refused else 'uncapped', len(procs) < 100)"""
+    assert run("python", {"main.py": code}, wall_s=20)["stdout"].split() == ["capped", "True"]
 
 
 def test_bad_file_names_rejected(client):
