@@ -120,3 +120,113 @@ print('capped' if refused else 'uncapped', len(procs) < 100)"""
 def test_bad_file_names_rejected(client):
     r = client.post("/run", json={"kind": "python", "files": {"../x.py": "print(1)"}}, headers={"Authorization": "Bearer test-token"})
     assert r.status_code == 422
+
+
+# ---- browser runs (Selenium + Playwright + headless Chromium) -------------------------------------------------
+def _browser_files():
+    """The backend's real conftest and page server, so these tests cover what challenges actually run."""
+    import importlib.util
+    from pathlib import Path
+    path = Path(__file__).resolve().parents[2] / "backend" / "app" / "challenges" / "browser.py"
+    spec = importlib.util.spec_from_file_location("qa_browser_files", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _browser_ready():
+    if DOCKER:
+        return True
+    from app.config import settings
+    s = settings()
+    return all(s.exec_playwright_browsers and os.path.exists(p) for p in (s.exec_playwright_browsers, s.exec_chrome_bin, s.exec_chromedriver))
+
+
+browser = pytest.mark.skipif(not _browser_ready(), reason="browser runs aren't configured on this machine")
+LIMITS = {"wall_s": 30, "cpu_s": 25, "mem_mb": 1024}
+SITE = {"/login": "<!doctype html><title>Login</title><label>Email <input id=email></label>"
+                  "<button data-test=go onclick=\"setTimeout(()=>document.getElementById('hi').hidden=false,300)\">Sign in</button>"
+                  "<h2 id=hi hidden>Welcome back, Ada</h2>"}
+
+
+@browser
+def test_selenium_and_playwright_reach_the_practice_site(run):
+    b = _browser_files()
+    tests = """
+from playwright.sync_api import expect
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.ui import WebDriverWait
+
+
+def test_selenium(driver, base_url):
+    driver.get(base_url + "/login")
+    driver.find_element(By.CSS_SELECTOR, "[data-test=go]").click()
+    assert WebDriverWait(driver, 5).until(EC.visibility_of_element_located((By.ID, "hi"))).text == "Welcome back, Ada"
+
+
+def test_playwright(page, base_url):
+    page.goto(base_url + "/login")
+    page.get_by_role("button", name="Sign in").click()
+    expect(page.get_by_role("heading")).to_have_text("Welcome back, Ada")
+
+
+def test_pages_file_is_gone_once_the_server_starts(page, base_url):
+    page.goto(base_url + "/login")
+    import pathlib
+    assert not pathlib.Path("pages.py").exists() and not pathlib.Path("serve.py").exists()
+"""
+    r = run("browser", b.run_files(b.pages_module(SITE), "test_site.py", tests), main="test_site.py", **LIMITS)
+    assert r["status"] == "ok", r["stdout"][-3000:] + r["stderr"][-2000:]
+    assert "3 passed" in r["stdout"]
+
+
+@browser
+def test_browser_runs_stay_offline_and_contained(run):
+    """The browser sandbox is looser than the plain one (Chromium needs processes), so check it still holds."""
+    import socket
+    listener = socket.socket()  # stands in for the API or database on this machine (the backlog accepts connects)
+    listener.bind(("127.0.0.1", 0))
+    listener.listen()
+    port = listener.getsockname()[1]
+    b = _browser_files()
+    tests = f"""
+import os, socket, urllib.request
+
+
+def attempt(f):
+    try:
+        f()
+        return "ALLOWED"
+    except Exception:
+        return "blocked"
+
+
+def test_escapes(page, base_url):
+    page.goto(base_url + "/login")
+    results = {{
+        "internet": attempt(lambda: urllib.request.urlopen("http://example.com", timeout=4)),
+        "dns": attempt(lambda: socket.gethostbyname("example.com")),
+        "browser_internet": attempt(lambda: page.goto("http://example.com", timeout=6000)),
+        "host_service": attempt(lambda: socket.create_connection(("127.0.0.1", {port}), timeout=3)) if {not DOCKER} else "blocked",
+        "home": attempt(lambda: os.listdir({HOME!r})),
+        "write_outside": attempt(lambda: open({OUTSIDE!r}, "w").write("x")),
+    }}
+    print("RESULTS", results)
+    assert set(results.values()) == {{"blocked"}}, results
+"""
+    try:
+        r = run("browser", b.run_files(b.pages_module(SITE), "test_escape.py", tests), main="test_escape.py", **LIMITS)
+    finally:
+        listener.close()
+    assert r["status"] == "ok", r["stdout"][-3000:] + r["stderr"][-1500:]
+    assert not os.path.exists(OUTSIDE)
+
+
+@browser
+def test_browser_run_that_hangs_is_stopped(run):
+    b = _browser_files()
+    tests = "import time\n\ndef test_hang(page, base_url):\n    page.goto(base_url + '/login')\n    while True:\n        time.sleep(1)\n"
+    r = run("browser", b.run_files(b.pages_module(SITE), "test_hang.py", tests), main="test_hang.py",
+            wall_s=12, cpu_s=10, mem_mb=1024)
+    assert r["status"] == "timeout"

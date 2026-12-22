@@ -1,0 +1,39 @@
+;; Sandbox for one browser test run on macOS (local development runner).
+;; Chromium needs to start helper processes and talk to system services, so this is looser than macos.sb:
+;; * processes: allowed (capped by RLIMIT_NPROC in the runner)
+;; * files: reads the system, the Python runtime, the browser and driver folders and the run's own folder,
+;;   but nothing else under /Users; writes only the run's folder
+;; * network: no internet and no DNS. Loopback only on the three ports reserved for this run
+;;   (practice site, chromedriver, Chrome's debugging port), so other local services stay unreachable.
+(version 1)
+(deny default)
+(allow process-fork)
+(allow process-exec)
+(allow signal (target same-sandbox))
+(allow sysctl-read)
+(allow mach-lookup)
+(allow mach-register)
+(allow ipc-posix-shm)
+(allow ipc-posix-sem)
+(allow iokit-open)
+(allow file-ioctl)
+(allow file-read-metadata)
+(allow file-read*)
+(deny file-read* (subpath "/Users"))
+(allow file-read* (literal "/Users")
+  (subpath (param "RUNTIME")) (subpath (param "RUNTIME2")) (subpath (param "BROWSERS")) (subpath (param "CHROME"))
+  (subpath (param "DRIVERS")) (subpath (param "WORK")))
+(allow file-write* (subpath (param "WORK")))
+(allow file-write-data (literal "/dev/null"))
+(deny network*)
+(allow network-bind network-inbound
+  (local ip (string-append "localhost:" (param "P1")))
+  (local ip (string-append "localhost:" (param "P2")))
+  (local ip (string-append "localhost:" (param "P3"))))
+(allow network-outbound
+  (remote ip (string-append "localhost:" (param "P1")))
+  (remote ip (string-append "localhost:" (param "P2")))
+  (remote ip (string-append "localhost:" (param "P3"))))
+;; Chrome's single-instance socket and Playwright's pipes live in the run folder
+(allow network-bind network-inbound (local unix-socket (subpath (param "WORK"))))
+(allow network-outbound (remote unix-socket (subpath (param "WORK"))))

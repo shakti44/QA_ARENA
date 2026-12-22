@@ -5,7 +5,7 @@ import uuid
 
 import pytest
 
-from app.challenges import BY_SLUG, api_challenges, classic, coding, pytest_challenges
+from app.challenges import BY_SLUG, api_challenges, browser_challenges, classic, coding, pytest_challenges
 
 pytestmark = pytest.mark.usefixtures("execution_service")
 
@@ -41,7 +41,7 @@ async def test_reference_solutions_pass_in_both_languages(client, learner, chall
     assert java["status"] == "passed" and java["score"] == 100, java
 
 
-@pytest.mark.parametrize("challenge", [*pytest_challenges.ALL, *api_challenges.ALL], ids=lambda c: c.slug)
+@pytest.mark.parametrize("challenge", [*pytest_challenges.ALL, *api_challenges.ALL, *browser_challenges.ALL], ids=lambda c: c.slug)
 async def test_model_tests_catch_every_planted_bug(client, learner, challenge):
     r = await submit(client, learner, challenge.slug, challenge.model_tests)
     assert r["status"] == "passed" and r["passed"] == len(challenge.mutants), r
@@ -102,10 +102,14 @@ async def test_pytest_rules(client, learner):
 
 
 async def test_reference_challenges_are_not_executable(client, learner):
-    d = (await client.get("/challenges/selenium-login-page-object")).json()
-    assert d["executable"] is False and "browser" in d["not_executable_reason"] and "LoginPage" in d["reference_solution"]["python"]
-    r = await client.post("/challenges/selenium-login-page-object/run", headers=learner, json={"language": "python", "code": "x"})
+    d = (await client.get("/challenges/appium-android-login")).json()
+    assert d["executable"] is False and "emulator" in d["not_executable_reason"] and d["reference_solution"]["python"]
+    r = await client.post("/challenges/appium-android-login/run", headers=learner, json={"language": "python", "code": "x"})
     assert r.status_code == 409
+    # Selenium and Playwright now run in a real browser: no model answer is handed out, and the planted bugs stay hidden
+    s = (await client.get("/challenges/selenium-login-page-object")).json()
+    assert s["executable"] is True and s["reference_solution"] is None and s["hidden_cases"] == 5 and s["module"] is None
+    assert "Correct-Horse-1" not in str(s["starter"]) and "toLowerCase()" not in json.dumps(s)
 
 
 async def test_needs_sign_in(client):
@@ -147,3 +151,30 @@ def test_every_classic_problem_has_a_mistake_check():
 async def test_classic_cases_catch_common_mistakes(client, learner, slug):
     r = await submit(client, learner, slug, CLASSIC_MISTAKES[slug])
     assert r["status"] != "passed" and r["score"] < 100, (slug, r["status"], r["score"])
+
+
+# ---- browser challenges (Selenium / Playwright in headless Chromium) ----
+async def test_browser_tests_cannot_import_the_practice_site(client, learner):
+    code = "import pages\n\ndef test_x(driver):\n    assert pages.PAGES\n"
+    r = await submit(client, learner, "selenium-login-page-object", code)
+    assert r["status"] == "invalid" and "pages" in r["message"]
+
+
+async def test_browser_tests_must_pass_on_the_real_site(client, learner):
+    code = ("from selenium.webdriver.common.by import By\n\n"
+            "def test_no_wait(driver, base_url):\n"
+            "    driver.get(base_url + '/login')\n"
+            "    driver.find_element(By.ID, 'email').send_keys('ada@example.test')\n"
+            "    driver.find_element(By.ID, 'password').send_keys('Correct-Horse-1')\n"
+            "    driver.find_element(By.CSS_SELECTOR, '[data-test=login-submit]').click()\n"
+            "    assert driver.find_element(By.CSS_SELECTOR, '[data-test=welcome]').text == 'Welcome back, Ada'\n\n"
+            "def test_two(driver, base_url):\n    driver.get(base_url + '/login')\n")
+    r = await submit(client, learner, "selenium-login-page-object", code, mode="run")
+    assert r["status"] == "failed" and "correct site" in r["message"]  # no wait: the welcome isn't there yet
+
+
+async def test_weaker_browser_tests_catch_only_some_bugs(client, learner):
+    only_valid_login = browser_challenges.SELENIUM_LOGIN.model_tests.split("def test_wrong_password")[0] + (
+        "def test_page_opens(driver, base_url):\n    LoginPage(driver, base_url).open()\n")
+    r = await submit(client, learner, "selenium-login-page-object", only_valid_login)
+    assert r["status"] == "failed" and 0 < r["passed"] < len(browser_challenges.SELENIUM_LOGIN.mutants), r

@@ -37,7 +37,7 @@
    a non-root user, dropped capabilities, and a 10s wall timeout (30s for browser challenges). Hidden test
    cases are mounted into the container. They are never sent to the client. The API returns only a
    pass/fail summary per hidden case.
-3. **Browser challenges (Selenium, Playwright) run fully offline.** Each challenge ships its own static
+3. **Browser challenges (Selenium, Playwright) run fully offline** (built; see "Code execution and challenges"). Each challenge ships its own static
    "app under test" (HTML/JS fixtures) served inside the container. Headless Chromium is baked into the
    runner image, so no network is needed and results are reproducible.
 4. **Appium is not executable in milestone 1.** It needs emulators or device farms. Appium challenges are
@@ -196,8 +196,26 @@ qa-arena/
     improvement). Phase 6 leaderboards read `completions`.
 * **Run vs submit:** Run uses visible examples and shows inputs, expected and actual values, and printed output.
   Submit uses every case; hidden cases report only pass/fail and their category.
-* **Not executable yet:** Selenium, Playwright and Appium challenges (no browser or device in the sandbox), marked
-  `executable = false` with a model answer.
+* **Browser challenges (Selenium, Playwright) run for real** (`app/challenges/browser_challenges.py`, job kind
+  `browser`). The learner writes pytest tests that drive headless Chromium through the `driver` (Selenium) or
+  `page` (Playwright) fixture. Next to their file the run gets:
+  - `pages.py`: one version of the practice site;
+  - `serve.py`: a separate process that loads `pages.py`, deletes it, and serves the site on 127.0.0.1 (so the
+    test process never holds the HTML);
+  - `conftest.py`: maps `shop.example.test` to that server inside Chromium (`--host-resolver-rules`) and
+    provides the fixtures.
+
+  Scoring is the same as for pytest challenges: the tests must pass on the correct site, and each version with
+  a planted bug is a hidden case, caught if any test fails. Pages answer after a short delay, so tests without
+  proper waits fail on the correct site. Still no internet:
+  - **Docker:** `docker/browser.Dockerfile` (Debian `chromium` + `chromium-driver` for Selenium, Playwright's
+    headless shell); `--network none`; 1 GB memory; 256 processes.
+  - **macOS dev runner:** `sandbox/macos-browser.sb`. It allows processes, but only loopback on three ports
+    reserved per run, no DNS, and no reads under `/Users` except the runtime, browser and run folders.
+
+  `tests/test_sandbox.py` checks escapes (internet, DNS, other local services, home folder, writing outside).
+* **Not executable yet:** Appium challenges (no device in the sandbox), marked `executable = false` with a
+  model answer.
 * **Frontend:** `/challenges` (catalogue with filters and best scores) and `/challenges/[slug]` (problem, Monaco
   editor self-hosted from `monaco-editor`, console with results and output, submission history, drafts in
   `localStorage`).

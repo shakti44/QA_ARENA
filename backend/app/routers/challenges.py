@@ -136,7 +136,7 @@ async def get_challenge(slug: str, session: AsyncSession = Depends(get_session))
         **_summary(c), statement=c.statement, starter=c.starter, signatures=signatures, examples=examples,
         hidden_cases=sum(k.hidden and k.kind != "reference" for k in cases), not_executable_reason=c.not_executable_reason,
         reference_solution=None if c.executable else c.reference_solution,
-        module=c.spec.get("module"), test_file=c.spec.get("test_file"))
+        module=None if c.spec.get("lab") == "browser" else c.spec.get("module"), test_file=c.spec.get("test_file"))
 
 
 async def _grade(session: AsyncSession, c: Challenge, body: CodeIn, submit: bool) -> Outcome:

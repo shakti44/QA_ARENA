@@ -31,7 +31,7 @@ def plan(job: Job, python: str, java_bin: str) -> list[Step]:
         if not job.main.endswith(".py") or job.main not in job.files:
             raise ValueError("main must be one of the .py files")
         return [Step([python, "-I", "-X", "utf8", job.main], job.limits, stdin=job.stdin)]
-    if job.kind == "pytest":
+    if job.kind in ("pytest", "browser"):
         return [Step([python, "-I", "-X", "utf8", "-m", "pytest", "-q", "-p", "no:cacheprovider", "--no-header",
                       "--tb=short", "-o", "console_output_style=classic", "."], job.limits, stdin=job.stdin)]
     sources = sorted(n for n in job.files if n.endswith(".java"))

@@ -19,7 +19,8 @@ class DockerRunner:
         work = new_workdir()
         work.chmod(0o777)  # the container runs as an unprivileged user
         write_files(work, job.files)
-        image = settings().exec_java_image if job.kind == "java" else settings().exec_python_image
+        browser = job.kind == "browser"
+        image = {"java": settings().exec_java_image, "browser": settings().exec_browser_image}.get(job.kind, settings().exec_python_image)
         steps = plan(job, python="python", java_bin="/opt/java/openjdk/bin")
         names: list[str] = []
 
@@ -30,10 +31,10 @@ class DockerRunner:
             argv = ["docker", "run", "--rm", "-i", "--name", name,
                     "--network", "none", "--read-only", "--tmpfs", "/tmp:rw,size=16m,noexec",
                     "--memory", f"{lim.mem_mb}m", "--memory-swap", f"{lim.mem_mb}m", "--cpus", "1",
-                    "--pids-limit", "64", "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
+                    "--pids-limit", "256" if browser else "64", "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
                     "--user", "65534:65534", "--ulimit", f"cpu={lim.cpu_s}:{lim.cpu_s + 1}",
-                    "--ulimit", f"fsize={(8 << 20) if step.compile else lim.output_kb * 1024 + 1}",
-                    "-e", "HOME=/work", "-e", "PYTHONDONTWRITEBYTECODE=1",
+                    "--ulimit", f"fsize={(8 << 20) if step.compile or browser else lim.output_kb * 1024 + 1}",
+                    "-e", "HOME=/work", "-e", "TMPDIR=/work", "-e", "PYTHONDONTWRITEBYTECODE=1",
                     "-v", f"{work}:/work:rw", "-w", "/work", image, *step.argv]
             proc = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=fo, stderr=fe, start_new_session=True)
             return proc, lambda: 0  # memory is enforced by the container's cgroup

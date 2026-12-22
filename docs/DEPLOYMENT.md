@@ -21,6 +21,7 @@ sudo mkdir -p /srv/qa-arena-exec
 # The sandbox images learner code runs in
 docker build -t qa-arena-exec-python:1 -f ../execution-service/docker/python.Dockerfile ../execution-service/docker
 docker build -t qa-arena-exec-java:1   -f ../execution-service/docker/java.Dockerfile   ../execution-service/docker
+docker build -t qa-arena-exec-browser:1 -f ../execution-service/docker/browser.Dockerfile ../execution-service/docker
 
 docker compose build
 docker compose up -d db

@@ -126,7 +126,9 @@ export function ChallengeIde({ slug }: { slug: string }) {
               {c.kind === "pytest" && (
                 <p className="mt-6 rounded-lg border border-line bg-bg-0 p-3 text-xs leading-5 text-fg-mid">
                   <Bug className="mr-1.5 inline size-3.5 text-accent" />
-                  <b className="text-fg-hi">Run</b> checks your tests against the correct <code className="font-mono">{c.module}</code> module.{" "}
+                  {c.module
+                    ? <><b className="text-fg-hi">Run</b> checks your tests against the correct <code className="font-mono">{c.module}</code> module.{" "}</>
+                    : <><b className="text-fg-hi">Run</b> checks your tests in a real headless browser against the correct practice site.{" "}</>}
                   <b className="text-fg-hi">Submit</b> also runs them against {c.hidden_cases} versions with a planted bug.
                 </p>
               )}

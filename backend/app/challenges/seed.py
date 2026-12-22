@@ -44,7 +44,8 @@ def rows(c) -> tuple[dict, list[dict]]:
     if isinstance(c, PytestChallenge):
         cases = [dict(kind="reference", hidden=True, code=c.reference, note="The correct module")]
         cases += [dict(kind="mutant", hidden=True, code=code, note=note) for note, code in c.mutants]
-        test_file = "test_shoplite.py" if c.lab else f"test_{c.module}.py"
+        test_file = {"shoplite": "test_shoplite.py", "browser": f"test_{c.slug.split('-', 1)[1].replace('-', '_')}.py"}.get(
+            c.lab or "", f"test_{c.module}.py")
         spec = {"module": c.module, "test_file": test_file, "min_tests": c.min_tests, "mutants": len(c.mutants),
                 "lab": c.lab, "allow": c.allow}
         return {**base, "kind": "pytest", "languages": ["python"], "starter": {"python": c.starter}, "spec": spec,

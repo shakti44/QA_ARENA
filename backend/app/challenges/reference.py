@@ -324,4 +324,5 @@ def test_login(driver):
     reason=NO_DEVICE,
 )
 
-ALL = [SELENIUM_LOGIN, SELENIUM_TABLE, PLAYWRIGHT_CHECKOUT, APPIUM_LOGIN]
+# Selenium and Playwright challenges now run for real (browser_challenges.py); these model answers are kept for reference.
+ALL = [APPIUM_LOGIN]

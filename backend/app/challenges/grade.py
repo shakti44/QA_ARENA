@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 
 from ..execution import run_job
 from ..lab.automation import CONFTEST
+from .browser import run_files as browser_files
 from ..models import Challenge, ChallengeTestCase
 from .harness import java_job, java_signature, parse_report, python_job
 from .types import same
@@ -137,30 +138,46 @@ def _pytest_job(module: str, module_code: str, test_file: str, tests: str, extra
             "limits": {"wall_s": 15, "cpu_s": 12}}
 
 
+def _browser_job(pages_source: str, test_file: str, tests: str) -> dict:
+    """Selenium/Playwright tests against one version of a practice site, in headless Chromium, offline."""
+    return {"kind": "browser", "files": browser_files(pages_source, test_file, tests), "main": test_file,
+            "limits": {"wall_s": 30, "cpu_s": 25, "mem_mb": 1024}}
+
+
 async def grade_pytest(ch: Challenge, cases: list[ChallengeTestCase], code: str, submit: bool) -> Outcome:
     spec = ch.spec
-    # lab challenges test over HTTP: they import requests, never the API module itself
-    problem = check_test_file(code, "requests" if spec.get("lab") else spec["module"], spec.get("allow"))
-    extra = {"conftest.py": CONFTEST} if spec.get("lab") == "shoplite" else None
+    # lab challenges test over HTTP or through a browser: they never import the module under test itself
+    lab = spec.get("lab")
+    allow = spec.get("allow") or []
+    problem = check_test_file(code, {"shoplite": "requests", "browser": allow[0] if allow else ""}.get(lab or "", spec["module"]), allow)
+    extra = {"conftest.py": CONFTEST} if lab == "shoplite" else None
     if problem:
         return Outcome(status="invalid", message=problem)
+
+    def job(target: str) -> dict:
+        if lab == "browser":
+            return _browser_job(target, spec["test_file"], code)
+        return _pytest_job(spec["module"], target, spec["test_file"], code, extra)
+
     reference = next(c for c in cases if c.kind == "reference")
-    ref = await run_job(_pytest_job(spec["module"], reference.code, spec["test_file"], code, extra))
+    ref = await run_job(job(reference.code))
     passed, failed = _count(ref["stdout"])
     outcome = Outcome(status="failed", duration_ms=ref["duration_ms"], log=(ref["stdout"] + ref["stderr"]).strip()[-8000:])
     if ref["status"] != "ok" or failed:
         outcome.status = "failed" if ref["status"] in ("ok", "error") else ref["status"]
-        outcome.message = "Your tests must all pass against the correct module first. See the output."
+        outcome.message = ("Your tests must all pass against the correct site first. See the output." if lab == "browser"
+                           else "Your tests must all pass against the correct module first. See the output.")
     elif passed < spec["min_tests"]:
         outcome.status = "invalid"
         outcome.message = f"Your tests pass, but write at least {spec['min_tests']} before submitting (you have {passed})."
     if not submit or outcome.message:
         if not submit and not outcome.message:
-            outcome.status, outcome.message = "passed", f"All {passed} tests pass against the correct module. Submit to see how many bugs they catch."
+            target = "site" if lab == "browser" else "module"
+            outcome.status, outcome.message = "passed", f"All {passed} tests pass against the correct {target}. Submit to see how many bugs they catch."
         return outcome
 
     mutants = [c for c in cases if c.kind == "mutant"]
-    runs = await asyncio.gather(*[run_job(_pytest_job(spec["module"], m.code, spec["test_file"], code, extra)) for m in mutants])
+    runs = await asyncio.gather(*[run_job(job(m.code)) for m in mutants])
     for m, r in zip(mutants, runs):
         caught = r["status"] != "ok"  # any failing test, crash or hang means the bug was noticed
         outcome.results.append(CaseResult(m.ordinal, True, caught, "passed" if caught else "wrong_answer",

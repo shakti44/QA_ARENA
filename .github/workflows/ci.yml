@@ -38,6 +38,7 @@ jobs:
         run: |
           docker build -t qa-arena-exec-python:1 -f docker/python.Dockerfile docker
           docker build -t qa-arena-exec-java:1 -f docker/java.Dockerfile docker
+          docker build -t qa-arena-exec-browser:1 -f docker/browser.Dockerfile docker
       - run: python -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
       - run: .venv/bin/pytest -q -rf --junitxml=report.xml
         env: {EXEC_RUNNER: docker}
@@ -64,6 +65,7 @@ jobs:
         run: |
           docker build -t qa-arena-exec-python:1 -f docker/python.Dockerfile docker
           docker build -t qa-arena-exec-java:1 -f docker/java.Dockerfile docker
+          docker build -t qa-arena-exec-browser:1 -f docker/browser.Dockerfile docker
       - name: Execution service for tests that run code
         working-directory: execution-service
         run: python -m venv .venv && .venv/bin/pip install -r requirements.txt
