@@ -62,11 +62,13 @@ EXEC_DIR = ROOT.parent / "execution-service"
 
 @pytest.fixture(scope="session")
 def execution_service():
-    """A real execution service (macOS sandbox runner) for tests that run code."""
+    """A real execution service for tests that run code: the macOS sandbox on a Mac, or Docker when
+    EXEC_RUNNER=docker (CI on Linux, with the sandbox images built)."""
     uvicorn = EXEC_DIR / ".venv" / "bin" / "uvicorn"
-    if sys.platform != "darwin" or not uvicorn.exists():
+    runner = os.environ.get("EXEC_RUNNER") or ("macos-sandbox" if sys.platform == "darwin" else "")
+    if not runner or not uvicorn.exists():
         pytest.skip("execution service not set up (see execution-service/README.md)")
-    env = {**os.environ, "EXEC_TOKEN": EXEC_TOKEN, "EXEC_RUNNER": "macos-sandbox", "EXEC_PYTHON_RUNTIME": ".runtime", "MAX_CONCURRENT": "4"}
+    env = {**os.environ, "EXEC_TOKEN": EXEC_TOKEN, "EXEC_RUNNER": runner, "EXEC_PYTHON_RUNTIME": ".runtime", "MAX_CONCURRENT": "4"}
     proc = subprocess.Popen([str(uvicorn), "app.main:app", "--port", str(EXEC_PORT), "--log-level", "warning"], cwd=EXEC_DIR, env=env)
     for _ in range(100):
         try:

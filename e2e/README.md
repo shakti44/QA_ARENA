@@ -38,3 +38,14 @@ Selenium uses the installed Google Chrome; Selenium Manager fetches the matching
 1. Write the widget in `frontend/src/components/lab/playground/widgets/` and register it in `widget.tsx`.
 2. Add its tasks, tips and four snippets in `frontend/src/content/playground/`.
 3. Run `./check_playground.sh`. Then break the widget on purpose and check that each flavour fails.
+
+## End-to-end journeys
+
+`tests/` drives the running app in Chromium as a signed-out visitor: every main page loads without errors or
+CSP violations, no sideways scrolling on phones, security headers, Python running in the browser, an interview
+round, a challenge page, a real API lab request, a web lab app in its frame, and a swipe on the simulated phone.
+
+```bash
+.venv/bin/pytest                                   # against http://localhost:3000
+BASE_URL=https://qa-arena.example.com .venv/bin/pytest
+```

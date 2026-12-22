@@ -11,7 +11,9 @@ import psutil
 
 from ..models import Job, Limits, Result
 
-WORK_ROOT = Path(tempfile.gettempdir()).resolve() / "qa-arena-exec"
+# EXEC_WORK_ROOT: when this service runs in a container and starts sibling containers through the host's Docker,
+# set it to a folder mounted at the same path on the host and here, so `docker run -v` finds the files.
+WORK_ROOT = Path(os.environ.get("EXEC_WORK_ROOT") or Path(tempfile.gettempdir()) / "qa-arena-exec").resolve()
 COMPILE_LIMITS = Limits(wall_s=20, cpu_s=20, mem_mb=512, output_kb=64)
 
 

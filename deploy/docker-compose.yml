@@ -1,0 +1,79 @@
+# One-server deployment: website, API, PostgreSQL, the execution service and Caddy for HTTPS.
+# Read docs/DEPLOYMENT.md first. For real traffic, run the execution service on a separate machine.
+name: qa-arena
+
+services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN}
+      API_DOMAIN: ${API_DOMAIN}
+    depends_on: [web, api]
+
+  web:
+    build:
+      context: ../frontend
+      args:
+        NEXT_PUBLIC_API_BASE_URL: https://${API_DOMAIN}
+        NEXT_PUBLIC_SUPABASE_URL: ${SUPABASE_URL}
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${SUPABASE_PUBLISHABLE_KEY}
+    restart: unless-stopped
+
+  api:
+    build: ../backend
+    restart: unless-stopped
+    env_file: .env.production
+    environment:
+      DATABASE_URL: postgresql+asyncpg://qa_arena:${POSTGRES_PASSWORD}@db:5432/qa_arena
+      CORS_ORIGINS: https://${SITE_DOMAIN}
+      EXEC_URL: http://exec:8100
+    volumes: ["api-storage:/app/storage"]
+    depends_on:
+      db: {condition: service_healthy}
+
+  # One-off: docker compose run --rm migrate
+  migrate:
+    build: ../backend
+    profiles: ["tools"]
+    env_file: .env.production
+    environment:
+      DATABASE_URL: postgresql+asyncpg://qa_arena:${POSTGRES_PASSWORD}@db:5432/qa_arena
+      CORS_ORIGINS: https://${SITE_DOMAIN}
+    command: ["sh", "-c", "alembic upgrade head && python -m app.seed"]
+    depends_on:
+      db: {condition: service_healthy}
+
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: qa_arena
+      POSTGRES_USER: qa_arena
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes: ["pg-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U qa_arena"]
+      interval: 5s
+      retries: 20
+
+  exec:
+    build: ../execution-service
+    restart: unless-stopped
+    env_file: .env.production
+    environment:
+      EXEC_RUNNER: docker
+      EXEC_WORK_ROOT: /srv/qa-arena-exec
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Same path inside and on the host, so sandbox containers can mount each run's folder.
+      - /srv/qa-arena-exec:/srv/qa-arena-exec
+
+volumes:
+  caddy-data:
+  pg-data:
+  api-storage:

@@ -1,0 +1,13 @@
+# Caddy gets and renews HTTPS certificates for both names automatically.
+{$SITE_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy web:3000
+}
+
+{$API_DOMAIN} {
+	encode zstd gzip
+	request_body {
+		max_size 60MB
+	}
+	reverse_proxy api:8000
+}

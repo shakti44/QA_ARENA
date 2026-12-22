@@ -10,6 +10,8 @@ from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
+    # "production" hides the interactive API docs and refuses to start without the settings it needs.
+    environment: str = "development"
     database_url: str = "postgresql+asyncpg://localhost:5432/qa_arena"
     cors_origins: Annotated[list[str], NoDecode] = ["http://localhost:3000", "http://localhost:3001"]
 
@@ -35,6 +37,23 @@ class Settings(BaseSettings):
     @property
     def auth_configured(self) -> bool:
         return bool(self.supabase_url or self.supabase_jwt_secret)
+
+    @property
+    def production(self) -> bool:
+        return self.environment.lower() == "production"
+
+    def problems(self) -> list[str]:
+        """Settings that must be right before the API serves real users."""
+        out = []
+        if not self.auth_configured:
+            out.append("Set SUPABASE_URL (or SUPABASE_JWT_SECRET): sign-in can't be verified.")
+        if len(self.exec_token) < 32:
+            out.append("Set EXEC_TOKEN to a random value of 32+ characters, the same in the execution service.")
+        if any(o == "*" or o.startswith("http://") and "localhost" not in o for o in self.cors_origins):
+            out.append("CORS_ORIGINS must list your site's https origins, not '*' or plain http.")
+        if "localhost" in self.database_url or "127.0.0.1" in self.database_url:
+            out.append("DATABASE_URL points at localhost.")
+        return out
 
 
 @lru_cache

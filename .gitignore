@@ -11,6 +11,8 @@ __pycache__/
 ingestion/data/ocr/
 ingestion/data/*.json
 .claude/launch.json
+deploy/.env
+deploy/.env.production
 .venv-content/
 .pytest_cache/
 .DS_Store

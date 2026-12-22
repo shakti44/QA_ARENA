@@ -31,6 +31,9 @@ def _throttle(user: User) -> None:
     if len(q) >= RUNS_PER_MINUTE:
         raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "You're running code very quickly. Wait a few seconds and try again.")
     q.append(now)
+    if len(_recent) > 10_000:  # forget idle users so the table can't grow without bound
+        for k in [k for k, v in _recent.items() if not v or now - v[-1] > 60]:
+            del _recent[k]
 
 
 class ChallengeSummary(BaseModel):

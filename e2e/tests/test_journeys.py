@@ -1,0 +1,90 @@
+"""End-to-end journeys through the running app (frontend + API + execution service), as a signed-out visitor.
+Signed-in flows (scoring, XP, admin) are covered by the backend tests with real tokens."""
+import re
+
+import pytest
+from playwright.sync_api import expect
+
+PUBLIC_PAGES = [
+    "/", "/login", "/register", "/learn", "/learn/python-for-testers", "/interview", "/interview/api-testing",
+    "/challenges", "/challenges/count-log-levels", "/lab", "/lab/api", "/lab/web", "/lab/web/playground",
+    "/lab/web/playground/iframes", "/lab/web/hunt-signup-form", "/lab/mobile", "/lab/mobile/elements",
+    "/lab/mobile/elements/swipe", "/leaderboard",
+]
+
+
+@pytest.mark.parametrize("path", PUBLIC_PAGES)
+def test_page_loads_cleanly(watched, base_url, path):
+    r = watched.goto(base_url + path)
+    assert r and r.status < 400
+    expect(watched.locator("h1").first).to_be_visible()
+    watched.wait_for_timeout(1500)  # let client components fetch and render
+    assert watched.problems == []
+
+
+@pytest.mark.parametrize("path", ["/", "/learn/python-for-testers", "/challenges", "/lab/api", "/lab/mobile/elements/scrolling", "/leaderboard"])
+def test_no_sideways_scroll_on_phones(page, base_url, path):
+    page.set_viewport_size({"width": 375, "height": 812})
+    page.goto(base_url + path)
+    page.wait_for_timeout(1500)
+    assert page.evaluate("document.documentElement.scrollWidth") <= 375
+
+
+def test_site_sends_security_headers(page, base_url):
+    h = page.goto(base_url + "/").headers
+    assert "frame-ancestors 'none'" in h["content-security-policy"]
+    assert h["x-content-type-options"] == "nosniff"
+    assert "x-powered-by" not in h
+
+
+def test_python_runs_in_the_browser(watched, base_url):
+    watched.goto(base_url + "/learn/python-for-testers/your-first-python-program")
+    out = watched.get_by_text("Pass rate: 90.0 %")
+    expect(out).to_have_count(1)  # the code itself
+    watched.get_by_role("button", name="Run").first.click()
+    expect(out).to_have_count(2, timeout=30_000)  # ...and now its output
+    assert watched.problems == []
+
+
+def test_quick_interview_round(watched, base_url):
+    watched.goto(base_url + "/interview/api-testing")
+    watched.get_by_role("button", name=re.compile("^Quick 10")).click()
+    options = watched.get_by_role("radiogroup", name="Answer options").get_by_role("radio")
+    expect(options.first).to_be_visible()
+    options.first.click()
+    expect(watched.get_by_text(re.compile(r"^(Correct|Not quite\. The answer is [A-F]\.)$")).first).to_be_visible()
+    expect(options.first).to_be_disabled()
+    assert watched.problems == []
+
+
+def test_challenge_hides_hidden_tests_and_asks_to_sign_in(watched, base_url):
+    watched.goto(base_url + "/challenges/count-log-levels")
+    expect(watched.locator(".monaco-editor").first).to_be_visible(timeout=20_000)
+    expect(watched.get_by_text(re.compile(r"\d+ hidden test")).first).to_be_visible()
+    expect(watched.get_by_role("link", name=re.compile("Sign in to (run|submit)")).first).to_be_visible()
+
+
+def test_api_lab_sends_a_real_request(watched, base_url):
+    watched.goto(base_url + "/lab/api")
+    watched.get_by_role("button", name="Send", exact=True).click()
+    expect(watched.get_by_text(re.compile(r"\b200\b")).first).to_be_visible(timeout=15_000)
+    assert watched.problems == []
+
+
+def test_web_lab_sample_app_loads_in_its_frame(watched, base_url):
+    watched.goto(base_url + "/lab/web/hunt-signup-form")
+    frame = watched.frame_locator("iframe[title='Sample app under test']")
+    expect(frame.locator("form, input").first).to_be_visible(timeout=15_000)
+    assert watched.problems == []
+
+
+def test_phone_swipe_moves_the_carousel(watched, base_url):
+    watched.goto(base_url + "/lab/mobile/elements/swipe")
+    frame = watched.frame_locator("iframe[title='TouchKit on the simulated phone']")
+    card = frame.locator("[data-id=onboarding_card]")
+    expect(card).to_be_visible(timeout=15_000)
+    box = card.bounding_box()
+    x, y = box["x"] + box["width"] / 2, box["y"] + 30
+    watched.mouse.move(x, y); watched.mouse.down(); watched.mouse.move(x - 150, y, steps=8); watched.mouse.up()
+    expect(frame.get_by_text("2 / 4")).to_be_visible()
+    assert watched.problems == []

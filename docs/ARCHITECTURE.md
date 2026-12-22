@@ -371,3 +371,22 @@ Tasks still count only requests to ShopLite, and Python automation stays offline
     lessons, mocks) and when stats are read.
   - **In responses:** submit responses carry `new_achievements` so the UI can announce them; the browser
     never decides.
+
+## Security and release checks (Phase 7)
+
+* **Headers.** The website sends a Content Security Policy (scripts only from itself, `wasm-unsafe-eval` for the
+  in-browser Python runner, frames only from the API, `frame-ancestors 'none'`), HSTS in production,
+  `nosniff`, a strict referrer policy and a restrictive permissions policy, and no `X-Powered-By`. The API adds
+  `nosniff`, `no-referrer` and `default-src 'none'; frame-ancestors 'none'` to every response that doesn't set its
+  own policy; lab pages shown in iframes keep their own CSP, which allows only the site as a parent.
+* **Production mode** (`ENVIRONMENT=production`): no `/docs` or OpenAPI schema, and the API won't start with
+  missing sign-in settings, a short `EXEC_TOKEN`, open or plain-http CORS origins, or a localhost database.
+* **Input.** Text PostgreSQL can't store (NUL bytes) gets a 400, not a 500. Request bodies have size limits;
+  code runs are capped at 60 KB and 15 a minute per user.
+* **Tests.** `backend/tests/test_security.py` reads every route from the API schema: private routes must answer
+  401 without a token, admin routes 403 for learners, so a new route can't ship unprotected. It also covers
+  headers, the API lab's outbound allow-list (internal, metadata and look-alike hosts, a listed host that resolves
+  privately) and the production settings check. `e2e/tests/` holds the browser journeys and fails on any
+  CSP violation or uncaught page error.
+* **Deployment.** See [DEPLOYMENT.md](DEPLOYMENT.md): Dockerfiles for the three services, `deploy/` with Compose and
+  Caddy, and CI that runs the sandbox tests and the backend suite on the real Docker runner.

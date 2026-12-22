@@ -28,7 +28,7 @@ def default_java(t: str) -> str:
 
 def expected_values(c: FunctionChallenge) -> list:
     ns: dict = {}
-    exec(compile(c.solution_py, f"<{c.slug} reference>", "exec"), ns)  # noqa: S102 - our own reference solution
+    exec(compile(c.solution_py, f"<{c.slug} reference>", "exec"), ns)  # noqa: S102  # nosec B102 - built-in reference solutions only; admin-written ones run in the sandbox
     fn = ns[c.function]
     return [fn(*case.args) for case in c.cases]
 
