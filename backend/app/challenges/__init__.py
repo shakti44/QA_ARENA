@@ -1,7 +1,7 @@
-from . import coding, pytest_challenges, reference
+from . import api_challenges, coding, pytest_challenges, reference
 from .catalog import CATEGORIES, FunctionChallenge, PytestChallenge, ReferenceChallenge
 
-ALL = [*coding.ALL, *pytest_challenges.ALL, *reference.ALL]
+ALL = [*coding.ALL, *pytest_challenges.ALL, *api_challenges.ALL, *reference.ALL]
 BY_SLUG = {c.slug: c for c in ALL}
 
 __all__ = ["ALL", "BY_SLUG", "CATEGORIES", "FunctionChallenge", "PytestChallenge", "ReferenceChallenge"]

@@ -425,7 +425,7 @@ class Completion(Base):
     __tablename__ = "completions"
 
     user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
-    kind: Mapped[str] = mapped_column(String(20), primary_key=True)  # challenge | mission
+    kind: Mapped[str] = mapped_column(String(20), primary_key=True)  # challenge | mission | lab_task
     slug: Mapped[str] = mapped_column(String(80), primary_key=True)
     best_score: Mapped[int] = mapped_column(SmallInteger, nullable=False)
     xp_earned: Mapped[int] = mapped_column(Integer, nullable=False)
@@ -433,6 +433,6 @@ class Completion(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
 
     __table_args__ = (
-        CheckConstraint("kind in ('challenge', 'mission')", name="ck_completions_kind"),
+        CheckConstraint("kind in ('challenge', 'mission', 'lab_task')", name="ck_completions_kind"),
         Index("ix_completions_updated", "updated_at"),
     )

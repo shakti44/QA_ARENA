@@ -11,7 +11,8 @@ competition platform for QA engineers.
 | 2 | Frontend pages and components | 🚧 in progress: landing, learning hub (all 223 lessons across 14 tracks), multiple-choice interview practice (537 questions) done |
 | 3 | FastAPI backend, PostgreSQL, auth, profiles | ✅ done: Supabase sign-in, synced progress, profile settings, public skill profiles; 23 API tests; checked end to end in the browser |
 | 4 | Ingestion pipeline + admin review | ✅ done: reusable PDF ingestion (37 documents, 3,501 items extracted with duplicate and quality flags), admin upload and review queue, publishing reviewed items as original questions; 30 API tests; checked in the browser |
-| 5 | Code execution engine + coding challenges | ✅ engine and challenges done: sandboxed execution service (Python, pytest, Java), 17 challenges, coding workspace with Monaco, scoring and XP; 52 API + 15 sandbox tests. Docker runner written but untested (no Docker here). Manual testing moves into the Virtual QA Lab (next) |
+| 5 | Code execution engine + coding challenges | ✅ engine and challenges done: sandboxed execution service (Python, pytest, Java), 17 challenges, coding workspace with Monaco, scoring and XP; 52 API + 15 sandbox tests. Docker runner written but untested (no Docker here). Manual testing moves into the Virtual QA Lab |
+| Lab 1 | Virtual QA Lab: API Testing Lab | ✅ Postman-style request builder against ShopLite (a private practice API per learner), auth types, assertions, 12 checked tasks with XP, Python requests automation in the sandbox, 3 scored API automation challenges. Web and Mobile labs next |
 | 6 | Scoring, XP, leaderboards, achievements | — |
 | 7 | Security/E2E testing, deployment prep | — |
 
@@ -111,3 +112,11 @@ cd frontend && npm run dev                                                      
 
 `backend/.env` and `execution-service/.env` need the same `EXEC_TOKEN`. See `execution-service/README.md`.
 Without the execution service, challenges still load, and Run/Submit say the runner is offline.
+
+## Virtual QA Lab: API Testing Lab
+
+`/lab/api`. Learners send real HTTP requests to **ShopLite** (`https://api.qa-arena.test`), a practice shop API
+defined in `backend/app/lab/practice_api.py`. Every signed-in learner, and every anonymous browser, gets a
+private copy in memory that resets on request, after 6 idle hours or when the API restarts. The lab refuses any
+URL that isn't ShopLite, so it can't be used to reach other servers. Python automation runs in the execution
+sandbox, where a `requests` adapter answers ShopLite in-process and every other URL fails.

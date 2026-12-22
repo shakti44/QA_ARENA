@@ -1,4 +1,7 @@
 "use client";
+import { useSyncExternalStore } from "react";
+
+const noop = () => () => {};
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -17,7 +20,7 @@ const NAV: NavItem[] = [
   { href: "/learn", label: "Learning hub", icon: BookOpen, ready: true },
   { href: "/interview", label: "Interview practice", icon: Mic, ready: true },
   { href: "/challenges", label: "Coding challenges", icon: Code2, ready: true },
-  { href: "/playground", label: "Manual playground", icon: FlaskConical, ready: false },
+  { href: "/lab", label: "Virtual QA Lab", icon: FlaskConical, ready: true },
   { href: "/leaderboard", label: "Leaderboard", icon: Trophy, ready: false },
   { href: "/bookmarks", label: "Bookmarks", icon: Bookmark, ready: false },
   { href: "/progress", label: "Progress", icon: BarChart3, ready: false },
@@ -28,7 +31,9 @@ const ADMIN: NavItem = { href: "/admin", label: "Admin", icon: ShieldCheck, read
 export function Sidebar() {
   const pathname = usePathname();
   const { me } = useAccount();
-  const nav = me?.is_admin ? [...NAV, ADMIN] : NAV;
+  // the account can load before this hydrates; adding the link only after mount keeps server and client HTML equal
+  const mounted = useSyncExternalStore(noop, () => true, () => false);
+  const nav = mounted && me?.is_admin ? [...NAV, ADMIN] : NAV;
   return (
     <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r border-line bg-bg-1/60 lg:flex">
       <div className="flex h-14 items-center border-b border-line px-5"><Logo /></div>

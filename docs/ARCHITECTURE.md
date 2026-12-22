@@ -199,3 +199,27 @@ qa-arena/
 * **Frontend:** `/challenges` (catalogue with filters and best scores) and `/challenges/[slug]` (problem, Monaco
   editor self-hosted from `monaco-editor`, console with results and output, submission history, drafts in
   `localStorage`).
+
+## Virtual QA Lab: API Testing Lab
+
+* **Practice API, not the internet.**
+  - **Request builder:** `/lab/api/send` only accepts URLs on `https://api.qa-arena.test` (anything else is a
+    422), so the backend never fetches arbitrary URLs and can't be used to reach other servers. Requests are
+    handled in-process by ShopLite (`backend/app/lab/practice_api.py`), with real methods, status codes,
+    headers, auth schemes and JSON validation.
+  - **Automation:** runs in the execution sandbox. `conftest.py` mounts a `requests` adapter that calls ShopLite
+    in-process, and every other URL fails. The sandbox itself has no network.
+* **Workspaces:** each signed-in user, or each anonymous browser (`X-Lab-Workspace` uuid), gets a private copy in
+  memory. It is lost on restart, which is acceptable for a playground. If the API ever runs on several servers,
+  this needs sticky sessions or Redis.
+* **Tasks** are checked against the workspace's request log, never against what the browser says it did.
+  Assertions in the builder are evaluated in the browser on the real response the API returned.
+* **Scored automation** uses the existing pytest-challenge engine. `lab = "shoplite"` adds the conftest, and
+  planted bugs are edits of ShopLite's source.
+* **Frontend:** `/lab` (hub) and `/lab/api` (task list, API reference, history, request builder with params,
+  headers, auth, body and assertions, response viewer with a "save token" helper, request-to-Python export,
+  and a Monaco automation editor).
+* **Next:** the Web Testing Lab (sample apps with planted bugs, manual missions using the existing `missions`,
+  `manual_test_submissions` and `bug_reports` tables; Playwright needs browsers in the sandbox, so Docker) and
+  the Mobile Testing Lab (in-browser device frames, with a device-provider interface for real
+  emulators and devices later).

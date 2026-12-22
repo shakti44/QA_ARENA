@@ -112,3 +112,14 @@ async def _create_user(session: AsyncSession, user_id: UUID, claims: dict) -> No
                 raise
             base = f"{base[:20]}_{secrets.token_hex(2)}"
     await session.commit()
+
+
+async def optional_user(
+    creds: HTTPAuthorizationCredentials | None = Depends(bearer),
+    session: AsyncSession = Depends(get_session),
+    settings: Settings = Depends(get_settings),
+) -> User | None:
+    """The signed-in user, or None for anonymous visitors (a bad token is still an error)."""
+    if creds is None or not settings.auth_configured:
+        return None
+    return await current_user(creds, session, settings)

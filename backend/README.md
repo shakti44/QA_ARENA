@@ -52,6 +52,11 @@ They sign tokens the way Supabase's legacy HS256 tokens look, so no Supabase pro
 | `POST /challenges/{slug}/run` | Run against the visible examples (signed in, 15 runs a minute) |
 | `POST /challenges/{slug}/submit` | Run every case; score, store the submission, award XP for improvement only |
 | `GET /challenges/{slug}/mine`, `GET /me/completions` | Own attempts and best scores |
+| `GET /lab/api/info` | ShopLite endpoints, practice accounts, base URL |
+| `POST /lab/api/send` | Send one request to your ShopLite copy (signed in, or `X-Lab-Workspace: <uuid>`); 120 a minute |
+| `POST /lab/api/reset` | Restore your ShopLite copy's starting data |
+| `GET /lab/api/tasks`, `POST /lab/api/tasks/{slug}/check` | Guided tasks, checked against your logged requests; XP when signed in |
+| `POST /lab/api/automation/run` | Run pytest + requests code against a fresh ShopLite in the sandbox (signed in; not scored) |
 | `GET /questions/published` | Questions published from reviewed reference items (no source details) |
 | `GET /admin/summary`, `GET /admin/documents` | Review counts; imported documents (admins only, for all `/admin`) |
 | `POST /admin/documents` | Upload a PDF (50 MB max); extracted in the background |
@@ -96,3 +101,18 @@ Definitions live in `app/challenges/` (server-side, so hidden cases never reach 
 - every reference solution passes in both languages;
 - every model test suite catches all of its planted bugs;
 - hidden inputs never appear in a response.
+
+## API Testing Lab
+
+* `app/lab/practice_api.py`: ShopLite, using only the standard library. Endpoints: products CRUD with validation
+  and conflicts, orders with stock and coupons, Bearer, Basic and API-key auth, echo, and a slow endpoint.
+  The same source runs in the sandbox for automation.
+* `app/lab/workspaces.py`: one in-memory copy per user or browser (at most 2000, idle ones dropped after 6 h).
+  The request log keeps the last 200 entries, which task checks read.
+* `app/lab/tasks.py`: 12 tasks. Each check looks at what was really sent (for example, a DELETE refused with 403
+  while sending a customer's token).
+* `app/lab/automation.py`: the sandbox `conftest.py`. It mounts a requests adapter for ShopLite and makes every
+  other URL fail with a clear message. The sandbox itself has no network either.
+* `app/challenges/api_challenges.py`: 3 scored challenges (products, auth, orders). Planted bugs are edits to
+  ShopLite's source, and learners' tests may import requests but not the API module.
+* Lab task XP is stored in `completions` with `kind = 'lab_task'`.

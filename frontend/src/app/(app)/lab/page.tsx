@@ -1,0 +1,55 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight, Globe, Smartphone, Waypoints } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+
+export const metadata: Metadata = { title: "Virtual QA Lab" };
+
+const LABS = [
+  {
+    href: "/lab/api", icon: Waypoints, title: "API Testing Lab", ready: true,
+    summary: "A Postman-style request builder against ShopLite, your own private practice API. GET to DELETE, headers, Bearer, Basic and API-key auth, JSON bodies, assertions and response times. Then automate it all with Python requests and pytest.",
+    points: ["12 guided tasks, checked against what you really sent", "Python automation that runs in a sandbox", "3 scored automation challenges"],
+  },
+  {
+    href: null, icon: Globe, title: "Web Testing Lab", ready: false,
+    summary: "Sample web apps with planted bugs. Explore them, write test cases and bug reports, then automate with Playwright and pytest.",
+    points: ["Manual missions with rubric scoring", "Playwright runs once browsers are available in the sandbox"],
+  },
+  {
+    href: null, icon: Smartphone, title: "Mobile Testing Lab", ready: false,
+    summary: "Interactive Android and iOS device frames: navigation, forms, permissions and gestures, with Appium and Python.",
+    points: ["Device simulator in the browser", "Built to connect real devices and emulators later"],
+  },
+];
+
+export default function Page() {
+  return (
+    <div className="mx-auto max-w-5xl space-y-8">
+      <header className="space-y-2">
+        <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-accent">Virtual QA Lab</p>
+        <h1 className="text-3xl font-semibold tracking-tight text-fg-hi">Practise on real systems, not slides</h1>
+        <p className="max-w-2xl text-fg-mid">Hands-on testing environments. Everything you send and run is real: real HTTP semantics, real assertions, real test runs in an isolated sandbox.</p>
+      </header>
+      <div className="grid gap-4 md:grid-cols-3">
+        {LABS.map((l) => {
+          const body = (
+            <div className="flex h-full flex-col gap-3 rounded-xl border border-line bg-bg-1 p-5 transition-colors group-hover:border-accent/50">
+              <div className="flex items-center gap-2">
+                <span className="grid size-9 place-items-center rounded-lg border border-line bg-bg-2"><l.icon className="size-4.5 text-accent" /></span>
+                {l.ready ? <Badge tone="accent">Available</Badge> : <Badge>In development</Badge>}
+              </div>
+              <h2 className="text-lg font-semibold text-fg-hi">{l.title}</h2>
+              <p className="text-[13.5px] leading-6 text-fg-mid">{l.summary}</p>
+              <ul className="mt-auto space-y-1 text-[12.5px] text-fg-lo">{l.points.map((p) => <li key={p}>· {p}</li>)}</ul>
+              {l.ready && <span className="inline-flex items-center gap-1 text-[13px] font-medium text-accent-hi">Open the lab <ArrowRight className="size-3.5" /></span>}
+            </div>
+          );
+          return l.href
+            ? <Link key={l.title} href={l.href} className="group">{body}</Link>
+            : <div key={l.title} aria-disabled="true" className="opacity-75">{body}</div>;
+        })}
+      </div>
+    </div>
+  );
+}

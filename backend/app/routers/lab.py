@@ -1,0 +1,179 @@
+"""API Testing Lab: a private ShopLite per learner, a request builder backend, tasks and Requests automation."""
+import json
+import time
+import uuid
+from datetime import UTC, datetime
+from typing import Literal
+from urllib.parse import urlsplit
+
+from fastapi import APIRouter, Depends, Header, HTTPException, status
+from pydantic import BaseModel, Field
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from ..auth import current_user, optional_user
+from ..db import get_session
+from ..execution import ExecutionUnavailable
+from ..lab import workspaces
+from ..lab.automation import run_scratch
+from ..lab.docs import INFO
+from ..lab.practice_api import BASE_URL, REASONS, split_query
+from ..lab.tasks import BY_SLUG, TASKS
+from ..models import Completion, User
+from .challenges import _record_best, _throttle
+
+router = APIRouter(prefix="/lab/api", tags=["lab"])
+
+MAX_BODY = 100_000
+SENDS_PER_MINUTE = 120
+
+
+def _key(user: User | None, workspace: str | None) -> str:
+    if user is not None:
+        return f"u:{user.id}"
+    try:
+        return f"a:{uuid.UUID(workspace or '')}"
+    except ValueError as e:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Missing X-Lab-Workspace header") from e
+
+
+class HeaderIn(BaseModel):
+    key: str = Field(max_length=200)
+    value: str = Field(max_length=8000)
+
+
+class SendIn(BaseModel):
+    method: Literal["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"]
+    url: str = Field(max_length=4000)
+    headers: list[HeaderIn] = Field(default_factory=list, max_length=50)
+    body: str | None = Field(None, max_length=MAX_BODY)
+
+
+class SendOut(BaseModel):
+    status: int
+    reason: str
+    headers: dict[str, str]
+    body: str
+    json_body: object = None
+    size: int
+    time_ms: float
+    sent_at: datetime
+
+
+def _identity(ws, h: dict) -> str | None:
+    auth = h.get("authorization", "")
+    if auth.startswith("Bearer "):
+        user = ws.api.tokens.get(auth[7:].strip())
+        return f"bearer:{user}" if user else "bearer:invalid"
+    if auth.startswith("Basic "):
+        return "basic"
+    return "apikey" if "x-api-key" in h else None
+
+
+@router.get("/info")
+async def info():
+    return INFO
+
+
+@router.post("/send", response_model=SendOut)
+async def send(body: SendIn, user: User | None = Depends(optional_user), x_lab_workspace: str | None = Header(None)):
+    ws = workspaces.get(_key(user, x_lab_workspace))
+    now = time.monotonic()
+    while ws.recent and now - ws.recent[0] > 60:
+        ws.recent.popleft()
+    if len(ws.recent) >= SENDS_PER_MINUTE:
+        raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "Slow down a little: at most 120 requests a minute.")
+    ws.recent.append(now)
+
+    url = body.url.strip()
+    if url.startswith("/"):
+        url = BASE_URL + url
+    parts = urlsplit(url)
+    if f"{parts.scheme}://{parts.netloc}" != BASE_URL:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, f"The lab only talks to the practice API at {BASE_URL}.")
+    headers = {h.key.strip(): h.value for h in body.headers if h.key.strip()}
+    lower = {k.lower(): v for k, v in headers.items()}
+    raw = (body.body or "").encode()
+    query = split_query(parts.query)
+
+    with ws.lock:
+        identity = _identity(ws, lower)
+        started = time.perf_counter()
+        code, out_headers, data = ws.api.handle(body.method, parts.path or "/", query, headers, raw)
+        elapsed = (time.perf_counter() - started) * 1000
+        try:
+            request_json = json.loads(raw) if raw else None
+        except ValueError:
+            request_json = None
+        response_json = json.loads(data) if data else None
+        ws.log.append({"method": body.method, "path": (parts.path.rstrip("/") or "/"), "query": {k: v[-1] for k, v in query.items()},
+                       "status": code, "auth": identity, "request": request_json, "response": response_json,
+                       "time_ms": round(elapsed, 2), "at": datetime.now(UTC).isoformat()})
+    if body.method == "HEAD":
+        data = b""
+    out_headers["Content-Length"] = str(len(data))
+    return SendOut(status=code, reason=REASONS.get(code, ""), headers=out_headers, body=data.decode("utf-8", "replace"),
+                   json_body=response_json if body.method != "HEAD" else None, size=len(data), time_ms=round(elapsed, 2), sent_at=datetime.now(UTC))
+
+
+@router.post("/reset", status_code=204)
+async def reset(user: User | None = Depends(optional_user), x_lab_workspace: str | None = Header(None)):
+    workspaces.reset(_key(user, x_lab_workspace))
+
+
+class TaskOut(BaseModel):
+    slug: str
+    title: str
+    level: str
+    xp: int
+    goal: str
+    hint: str
+    done: bool
+
+
+@router.get("/tasks", response_model=list[TaskOut])
+async def tasks(user: User | None = Depends(optional_user), x_lab_workspace: str | None = Header(None),
+                session: AsyncSession = Depends(get_session)):
+    done: set[str] = set()
+    if user is not None:
+        rows = await session.scalars(select(Completion.slug).where(Completion.user_id == user.id, Completion.kind == "lab_task"))
+        done = set(rows)
+    return [TaskOut(slug=t.slug, title=t.title, level=t.level, xp=t.xp, goal=t.goal, hint=t.hint, done=t.slug in done) for t in TASKS]
+
+
+class CheckOut(BaseModel):
+    passed: bool
+    xp_awarded: int
+    message: str
+
+
+@router.post("/tasks/{slug}/check", response_model=CheckOut)
+async def check_task(slug: str, user: User | None = Depends(optional_user), x_lab_workspace: str | None = Header(None),
+                     session: AsyncSession = Depends(get_session)):
+    task = BY_SLUG.get(slug)
+    if task is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "No such task")
+    ws = workspaces.get(_key(user, x_lab_workspace))
+    with ws.lock:
+        ok = task.check(ws)
+    if not ok:
+        return CheckOut(passed=False, xp_awarded=0, message="Not yet. Your recent requests don't show this. Check the hint and try again.")
+    if user is None:
+        return CheckOut(passed=True, xp_awarded=0, message="Done! Sign in to keep your progress and earn XP.")
+    xp, _ = await _record_best(session, user, "lab_task", slug, 100, task.xp)
+    await session.commit()
+    return CheckOut(passed=True, xp_awarded=xp, message="Done!" if xp else "Done (already completed before).")
+
+
+class ScratchIn(BaseModel):
+    code: str = Field(min_length=1, max_length=60_000)
+
+
+@router.post("/automation/run")
+async def automation_run(body: ScratchIn, user: User = Depends(current_user)):
+    """Free-form pytest + requests against a fresh ShopLite, in the sandbox. Nothing is scored."""
+    _throttle(user)
+    try:
+        return await run_scratch(body.code)
+    except ExecutionUnavailable as e:
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, str(e)) from e

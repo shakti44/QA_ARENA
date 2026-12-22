@@ -5,7 +5,7 @@ import uuid
 
 import pytest
 
-from app.challenges import BY_SLUG, coding, pytest_challenges
+from app.challenges import BY_SLUG, api_challenges, coding, pytest_challenges
 
 pytestmark = pytest.mark.usefixtures("execution_service")
 
@@ -41,7 +41,7 @@ async def test_reference_solutions_pass_in_both_languages(client, learner, chall
     assert java["status"] == "passed" and java["score"] == 100, java
 
 
-@pytest.mark.parametrize("challenge", pytest_challenges.ALL, ids=lambda c: c.slug)
+@pytest.mark.parametrize("challenge", [*pytest_challenges.ALL, *api_challenges.ALL], ids=lambda c: c.slug)
 async def test_model_tests_catch_every_planted_bug(client, learner, challenge):
     r = await submit(client, learner, challenge.slug, challenge.model_tests)
     assert r["status"] == "passed" and r["passed"] == len(challenge.mutants), r

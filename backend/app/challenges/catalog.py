@@ -44,6 +44,8 @@ class PytestChallenge:
     xp: int
     min_tests: int = 3
     category: str = "pytest"
+    lab: str | None = None  # "shoplite": runs with the practice API and its requests adapter
+    allow: list[str] = field(default_factory=list)  # extra modules test files may import
 
 
 @dataclass

@@ -9,6 +9,7 @@ import re
 from dataclasses import dataclass, field
 
 from ..execution import run_job
+from ..lab.automation import CONFTEST
 from ..models import Challenge, ChallengeTestCase
 from .harness import java_job, java_signature, parse_report, python_job
 from .types import same
@@ -100,7 +101,7 @@ async def grade_function(ch: Challenge, cases: list[ChallengeTestCase], language
     return outcome
 
 
-def check_test_file(code: str, module: str) -> str | None:
+def check_test_file(code: str, module: str, extra_allowed: list[str] | None = None) -> str | None:
     """Tests may only exercise the module's behaviour: no reading files, introspection or dynamic code."""
     try:
         tree = ast.parse(code)
@@ -114,7 +115,7 @@ def check_test_file(code: str, module: str) -> str | None:
         else:
             names = []
         for n in names:
-            if n != module and n not in ALLOWED_TEST_IMPORTS:
+            if n != module and n not in ALLOWED_TEST_IMPORTS and n not in (extra_allowed or []):
                 return f"Line {node.lineno}: importing {n!r} isn't allowed here. Use pytest, {module} and standard maths/text modules."
         if isinstance(node, ast.Name) and node.id in FORBIDDEN_NAMES:
             return f"Line {node.lineno}: {node.id}() isn't allowed in these tests."
@@ -131,18 +132,20 @@ def _count(pytest_out: str) -> tuple[int, int]:
     return passed, failed
 
 
-def _pytest_job(module: str, module_code: str, test_file: str, tests: str) -> dict:
-    return {"kind": "pytest", "files": {f"{module}.py": module_code, test_file: tests}, "main": test_file,
+def _pytest_job(module: str, module_code: str, test_file: str, tests: str, extra: dict | None = None) -> dict:
+    return {"kind": "pytest", "files": {f"{module}.py": module_code, **(extra or {}), test_file: tests}, "main": test_file,
             "limits": {"wall_s": 15, "cpu_s": 12}}
 
 
 async def grade_pytest(ch: Challenge, cases: list[ChallengeTestCase], code: str, submit: bool) -> Outcome:
     spec = ch.spec
-    problem = check_test_file(code, spec["module"])
+    # lab challenges test over HTTP: they import requests, never the API module itself
+    problem = check_test_file(code, "requests" if spec.get("lab") else spec["module"], spec.get("allow"))
+    extra = {"conftest.py": CONFTEST} if spec.get("lab") == "shoplite" else None
     if problem:
         return Outcome(status="invalid", message=problem)
     reference = next(c for c in cases if c.kind == "reference")
-    ref = await run_job(_pytest_job(spec["module"], reference.code, spec["test_file"], code))
+    ref = await run_job(_pytest_job(spec["module"], reference.code, spec["test_file"], code, extra))
     passed, failed = _count(ref["stdout"])
     outcome = Outcome(status="failed", duration_ms=ref["duration_ms"], log=(ref["stdout"] + ref["stderr"]).strip()[-8000:])
     if ref["status"] != "ok" or failed:
@@ -157,7 +160,7 @@ async def grade_pytest(ch: Challenge, cases: list[ChallengeTestCase], code: str,
         return outcome
 
     mutants = [c for c in cases if c.kind == "mutant"]
-    runs = await asyncio.gather(*[run_job(_pytest_job(spec["module"], m.code, spec["test_file"], code)) for m in mutants])
+    runs = await asyncio.gather(*[run_job(_pytest_job(spec["module"], m.code, spec["test_file"], code, extra)) for m in mutants])
     for m, r in zip(mutants, runs):
         caught = r["status"] != "ok"  # any failing test, crash or hang means the bug was noticed
         outcome.results.append(CaseResult(m.ordinal, True, caught, "passed" if caught else "wrong_answer",

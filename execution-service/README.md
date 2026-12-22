@@ -39,7 +39,7 @@ loops, memory, output floods, Java).
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
-python3 -m venv .runtime && .runtime/bin/pip install pytest     # the Python learners' code runs with
+python3 -m venv .runtime && .runtime/bin/pip install pytest requests   # the Python learners' code runs with
 cp .env.example .env    # set EXEC_TOKEN (same as backend/.env) and EXEC_RUNNER=macos-sandbox
 .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8100
 .venv/bin/pytest -q
