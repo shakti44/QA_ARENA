@@ -5,7 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..db import get_session
 from ..models import Category, LessonProgress, MockInterview, Question, QuestionState, User, UserProfile
-from ..schemas import CategoryStat, PublicProfileOut
+from ..schemas import CategoryStat, PublicProfileOut, PublishedQuestion
 
 router = APIRouter(tags=["public"])
 
@@ -40,3 +40,13 @@ async def public_profile(username: str, session: AsyncSession = Depends(get_sess
         lessons_completed=lessons or 0, questions_answered=sum(c.answered for c in categories),
         questions_correct=sum(c.correct for c in categories), categories=categories, mock_interviews=mocks or 0,
     )
+
+
+@router.get("/questions/published", response_model=list[PublishedQuestion])
+async def published_questions(session: AsyncSession = Depends(get_session)):
+    """Questions written by admins from reviewed reference items. The bundled bank ships with the site itself."""
+    rows = (await session.scalars(select(Question).where(Question.source_type == "pdf", Question.active)
+                                  .order_by(Question.category_slug, Question.id))).all()
+    return [PublishedQuestion(id=q.id, category=q.category_slug, topic=q.topic, difficulty=q.difficulty, q=q.prompt,
+                              code=q.code, options=q.options, answer=q.correct_option, why=q.explanation,
+                              learn=f"{q.learn_track}/{q.learn_lesson}" if q.learn_track else None) for q in rows]

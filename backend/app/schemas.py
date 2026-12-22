@@ -21,6 +21,7 @@ class ProfileOut(BaseModel):
 class MeOut(ProfileOut):
     email: str | None = None
     plan: str
+    is_admin: bool = False
 
 
 class ProfileUpdate(BaseModel):
@@ -87,3 +88,17 @@ class PublicProfileOut(ProfileOut):
     questions_correct: int
     categories: list[CategoryStat]
     mock_interviews: int
+
+
+class PublishedQuestion(BaseModel):
+    """Same shape as the frontend's Mcq type."""
+    id: str
+    category: str
+    topic: str
+    difficulty: str
+    q: str
+    code: str | None = None
+    options: list[str]
+    answer: int
+    why: str
+    learn: str | None = None

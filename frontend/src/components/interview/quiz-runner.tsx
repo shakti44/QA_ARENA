@@ -7,6 +7,7 @@ import { DifficultyBadge } from "@/components/ui/badge";
 import { useLocalStore } from "@/lib/local-store";
 import { cn } from "@/lib/utils";
 import { SavedWhere } from "@/components/account/saved-where";
+import { usePublished, type LessonLinks } from "@/lib/published";
 import { McqCard, renderInline, type McqView } from "./mcq-card";
 
 type Mode = "practice" | "quick" | "mock";
@@ -27,7 +28,9 @@ function shuffle<T>(xs: T[]) {
   return a;
 }
 
-export function QuizRunner({ questions }: { questions: McqView[] }) {
+export function QuizRunner({ questions: bundled, category, lessons }: { questions: McqView[]; category: string; lessons: LessonLinks }) {
+  const published = usePublished(lessons, category);
+  const questions = useMemo(() => [...bundled, ...published], [bundled, published]);
   const { answers, bookmarks, answerMcq, recordMock } = useLocalStore();
   const [topic, setTopic] = useState<string | null>(null);
   const [diff, setDiff] = useState<string | null>(null);

@@ -16,14 +16,15 @@ async function token(): Promise<string | null> {
 
 export async function api<T = unknown>(path: string, init: { method?: string; body?: unknown; auth?: boolean } = {}): Promise<T> {
   const headers: Record<string, string> = {};
-  if (init.body !== undefined) headers["Content-Type"] = "application/json";
+  const form = init.body instanceof FormData;
+  if (init.body !== undefined && !form) headers["Content-Type"] = "application/json";
   if (init.auth !== false) {
     const t = await token();
     if (!t) throw new ApiError(401, "Not signed in");
     headers.Authorization = `Bearer ${t}`;
   }
   const res = await fetch(`${API_BASE}${path}`, {
-    method: init.method ?? "GET", headers, body: init.body === undefined ? undefined : JSON.stringify(init.body),
+    method: init.method ?? "GET", headers, body: init.body === undefined ? undefined : form ? (init.body as FormData) : JSON.stringify(init.body),
   });
   if (!res.ok) {
     let detail = res.statusText;
@@ -36,7 +37,7 @@ export async function api<T = unknown>(path: string, init: { method?: string; bo
 export type Experience = "0-2" | "3-5" | "6-9" | "10+";
 export type Me = {
   email: string | null; plan: string; username: string; display_name: string; headline: string | null; bio: string | null;
-  location: string | null; experience: Experience | null; skills: string[]; is_public: boolean;
+  location: string | null; experience: Experience | null; skills: string[]; is_public: boolean; is_admin?: boolean;
 };
 export type SyncedState = { completed: string[]; answers: Record<string, number>; bookmarks: string[] };
 export type PublicProfile = Omit<Me, "email" | "plan"> & {

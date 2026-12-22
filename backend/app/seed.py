@@ -42,7 +42,8 @@ async def seed(session: AsyncSession, path: Path = CONTENT) -> dict[str, int]:
         )
         await session.execute(insert(Question).values(**values).on_conflict_do_update(index_elements=["id"], set_=values))
         ids.append(q["id"])
-    await session.execute(update(Question).where(Question.id.not_in(ids)).values(active=False))
+    # Only our own bundled questions are managed here; questions published from the admin area are left alone.
+    await session.execute(update(Question).where(Question.id.not_in(ids), Question.source_type == "original").values(active=False))
     await session.commit()
     return {"tracks": len(data["tracks"]), "lessons": sum(len(t["lessons"]) for t in data["tracks"]),
             "categories": len(data["categories"]), "questions": len(ids)}

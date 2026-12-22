@@ -48,3 +48,26 @@ They sign tokens the way Supabase's legacy HS256 tokens look, so no Supabase pro
 | `POST/DELETE /me/answers/{question_id}` | Answer (scored on the server) / clear for "Try again" |
 | `PUT/DELETE /me/bookmarks/{question_id}` | Bookmark a question |
 | `POST /me/mock-interviews` | Submit a finished mock interview; scored on the server |
+| `GET /questions/published` | Questions published from reviewed reference items (no source details) |
+| `GET /admin/summary`, `GET /admin/documents` | Review counts; imported documents (admins only, for all `/admin`) |
+| `POST /admin/documents` | Upload a PDF (50 MB max); extracted in the background |
+| `POST /admin/documents/{id}/reprocess` | Extract again, keeping reviewed items |
+| `GET /admin/items`, `GET/PATCH /admin/items/{id}` | Review queue with filters; item detail and edits |
+| `POST /admin/items/{id}/decision`, `POST /admin/items/bulk` | Approve, reject or reset (bulk: reject or reset only) |
+| `POST /admin/items/{id}/publish` / `unpublish` | Turn an approved item into an original MCQ / withdraw it |
+
+## Reference ingestion
+
+`app/ingest/` turns PDFs into `extracted_items`:
+
+1. **Text** (`text.py`): the PDF text layer via pypdf; if most pages have none, macOS Vision OCR (`ocr.swift`),
+   cached in `storage/ocr/`.
+2. **Parse** (`parse.py`): picks the numbering style that best matches questions (`Q1.`, `1.`, `1)`, or lines
+   ending in `?`), keeps nested lists inside answers, and records the page of each question.
+3. **Classify** (`classify.py`): category by keywords (the file name only counts when it names one or two
+   topics), content type, and flags: short/missing answer, possibly cut off, very long, garbled, category
+   uncertain, exact or near duplicate (normalised fingerprint, token overlap), similar to a bank question.
+4. **Store** (`pipeline.py`): one `source_documents` row per unique file (SHA-256), items as `pending`.
+
+Run `python -m app.ingest <files or folders> [--reprocess] [--no-ocr]`, or upload in `/admin`.
+Grant review access with `python -m app.admin_cli grant <username> [--role reviewer]`.

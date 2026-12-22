@@ -2,10 +2,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  BarChart3, Bookmark, BookOpen, Code2, FlaskConical, LayoutDashboard, Mic, Trophy, type LucideIcon,
+  BarChart3, Bookmark, BookOpen, Code2, FlaskConical, LayoutDashboard, Mic, ShieldCheck, Trophy, type LucideIcon,
 } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { cn } from "@/lib/utils";
+import { useAccount } from "@/lib/account";
 
 type NavItem = { href: string; label: string; icon: LucideIcon; ready: boolean };
 
@@ -22,13 +23,17 @@ const NAV: NavItem[] = [
   { href: "/progress", label: "Progress", icon: BarChart3, ready: false },
 ];
 
+const ADMIN: NavItem = { href: "/admin", label: "Admin", icon: ShieldCheck, ready: true };
+
 export function Sidebar() {
   const pathname = usePathname();
+  const { me } = useAccount();
+  const nav = me?.is_admin ? [...NAV, ADMIN] : NAV;
   return (
     <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r border-line bg-bg-1/60 lg:flex">
       <div className="flex h-14 items-center border-b border-line px-5"><Logo /></div>
       <nav className="flex flex-1 flex-col gap-0.5 p-3 text-sm">
-        {NAV.map((n) => {
+        {nav.map((n) => {
           const active = n.ready && pathname.startsWith(n.href);
           const inner = (
             <>

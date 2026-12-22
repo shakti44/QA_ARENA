@@ -64,3 +64,11 @@ export function learnTitle(learn?: string) {
 
 /** Question plus its "Study this" lesson link, ready to hand to client components. */
 export const toView = (q: Mcq) => ({ ...q, lesson: learnTitle(q.learn) });
+
+/** Every written lesson's "Study this" link, keyed "track/lesson" (for questions loaded at runtime). */
+export function lessonLinks() {
+  const out: Record<string, { href: string; title: string; track: string }> = {};
+  for (const t of tracks) for (const m of t.modules) for (const l of m.lessons)
+    if (l.lesson) out[`${t.slug}/${l.slug}`] = { href: `/learn/${t.slug}/${l.slug}`, title: l.title, track: t.title };
+  return out;
+}

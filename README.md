@@ -10,7 +10,7 @@ competition platform for QA engineers.
 | 1 | PDF inventory, architecture, DB design, UI plan | ✅ done (see `docs/`) |
 | 2 | Frontend pages and components | 🚧 in progress: landing, learning hub (all 223 lessons across 14 tracks), multiple-choice interview practice (537 questions) done |
 | 3 | FastAPI backend, PostgreSQL, auth, profiles | ✅ done: Supabase sign-in, synced progress, profile settings, public skill profiles; 23 API tests; checked end to end in the browser |
-| 4 | Ingestion pipeline + admin review | — |
+| 4 | Ingestion pipeline + admin review | ✅ done: reusable PDF ingestion (37 documents, 3,501 items extracted with duplicate and quality flags), admin upload and review queue, publishing reviewed items as original questions; 30 API tests; checked in the browser |
 | 5 | Manual playground + code execution engine | — (needs Docker) |
 | 6 | Scoring, XP, leaderboards, achievements | — |
 | 7 | Security/E2E testing, deployment prep | — |
@@ -59,12 +59,20 @@ python3 -m venv .venv-content
 .venv-content/bin/pip install pytest pytest-xdist pytest-rerunfailures pytest-html
 ```
 
-## Re-run the PDF inventory
+## Reference documents and admin review
 
 ```bash
-pip install pypdf
-python -I ingestion/inventory.py ../ ingestion/data/inventory.json
+cd backend
+.venv/bin/python -m app.ingest ../..              # import every PDF in the folder (re-runs skip known files)
+.venv/bin/python -m app.ingest some.pdf --reprocess
+.venv/bin/python -m app.admin_cli grant <username>  # give an account access to /admin
 ```
+
+Admins can also upload PDFs at `/admin`. Every extracted item waits in the review queue
+(`/admin/review`) until someone approves it. Approved items reach learners only as a **new multiple-choice
+question written by the reviewer**; publishing is refused if the wording copies the reference text.
+Extracted text, file names and pages are shown only in the admin area. Uploads are stored in
+`backend/storage/` (git-ignored).
 
 The reference PDFs live in the parent folder and are opened read-only.
 

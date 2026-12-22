@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import { ArrowLeft } from "lucide-react";
 import { CategoryIcon } from "@/components/category-icon";
 import { QuizRunner } from "@/components/interview/quiz-runner";
-import { getMcqCategory, mcqCategories, mcqsIn, toView } from "@/content/question-bank";
+import { getMcqCategory, lessonLinks, mcqCategories, mcqsIn, toView } from "@/content/question-bank";
 
 export function generateStaticParams() {
   return mcqCategories.map((c) => ({ category: c.slug }));
@@ -46,7 +46,7 @@ async function CategoryPageContent({ params }: Pick<PageProps<"/interview/[categ
           <p className="mt-1 text-fg-mid">{cat.blurb} {questions.length} multiple-choice questions.</p>
         </div>
       </header>
-      <QuizRunner questions={questions} />
+      <QuizRunner questions={questions} category={cat.slug} lessons={lessonLinks()} />
     </div>
   );
 }

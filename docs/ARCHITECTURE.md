@@ -154,3 +154,25 @@ qa-arena/
 * **Scoring** happens on the server: the client sends only the chosen option. Every answer is also kept in
   `question_attempts` (history for analytics and Phase 6 XP); `question_states` is what the UI shows.
 * **Public profiles** (`/u/<username>`) show real counts from the database and can be made private.
+
+## Reference ingestion and review (Phase 4)
+
+* **Pipeline** (`backend/app/ingest/`): text layer (pypdf), OCR fallback for scanned files, numbering-style
+  detection, keyword classification, quality and duplicate flags. Reusable from the CLI
+  (`python -m app.ingest`) and from admin uploads, which run as a background task after the upload returns.
+* **Tables:** `source_documents` (file, SHA-256, pages, parser, status, error) and `extracted_items`
+  (page, extracted question and answer, guessed category/topic/difficulty, flags, duplicate links,
+  review status, reviewer edits, published question). Extracted text is never edited in place; reviewer
+  corrections go in `edited_question` / `edited_answer`.
+* **Review workflow:** `pending` → `approved` or `rejected` (and back with *reset*). Approving needs a category,
+  difficulty and answer text. Bulk actions can only reject or reset, so nothing is approved unread.
+* **Publishing:** an approved item becomes a learner question only through a reviewer-written MCQ. The server
+  rejects a run of 8+ words copied from the extracted answer, or an explanation too close to it, checks the
+  lesson link, and shuffles options (stable per item) so the right answer isn't always first. The question is
+  stored as `questions` id `ref-<item id>`, `source_type = 'pdf'` for internal provenance only.
+  `GET /questions/published` serves it without any source fields; the interview pages merge it with the
+  built-in bank at runtime. Unpublishing deactivates it (answers keep their reference).
+* **Access:** `admin_users` (role `admin` or `reviewer`) gates every `/admin` endpoint; the frontend shows the
+  Admin link and pages only when `/me` reports `is_admin`. Grant with `python -m app.admin_cli`.
+* **Current import (2026-12-22):** 37 unique PDFs (5 identical copies skipped), 3,501 items pending review.
+  Four files yielded no questions (cheat-sheet style, no Q&A numbering).

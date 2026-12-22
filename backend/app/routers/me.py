@@ -9,21 +9,21 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..auth import current_user
 from ..db import get_session
-from ..models import Bookmark, Lesson, LessonProgress, MockInterview, Question, QuestionAttempt, QuestionState, User, UserProfile
+from ..models import AdminUser, Bookmark, Lesson, LessonProgress, MockInterview, Question, QuestionAttempt, QuestionState, User, UserProfile
 from ..schemas import AnswerIn, AnswerOut, MeOut, MockIn, MockOut, ProfileUpdate, StateOut, SyncIn
 
 router = APIRouter(prefix="/me", tags=["me"])
 
 
-def _me(user: User) -> MeOut:
+def _me(user: User, is_admin: bool = False) -> MeOut:
     p = user.profile
-    return MeOut(email=user.email, plan=user.plan, username=p.username, display_name=p.display_name, headline=p.headline,
+    return MeOut(email=user.email, plan=user.plan, is_admin=is_admin, username=p.username, display_name=p.display_name, headline=p.headline,
                  bio=p.bio, location=p.location, experience=p.experience, skills=p.skills, is_public=p.is_public)
 
 
 @router.get("", response_model=MeOut)
-async def get_me(user: User = Depends(current_user)):
-    return _me(user)
+async def get_me(user: User = Depends(current_user), session: AsyncSession = Depends(get_session)):
+    return _me(user, await session.get(AdminUser, user.id) is not None)
 
 
 @router.patch("", response_model=MeOut)
@@ -42,7 +42,7 @@ async def update_me(body: ProfileUpdate, user: User = Depends(current_user), ses
         setattr(user.profile, k, v)
     await session.commit()
     await session.refresh(user)
-    return _me(user)
+    return _me(user, await session.get(AdminUser, user.id) is not None)
 
 
 async def _lesson_id(session: AsyncSession, key: str) -> int | None:

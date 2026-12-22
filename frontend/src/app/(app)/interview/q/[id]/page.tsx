@@ -5,7 +5,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
 import { SingleQuestion } from "@/components/interview/single-question";
-import { getMcq, getMcqCategory, mcqs, mcqsIn, toView } from "@/content/question-bank";
+import { getMcq, getMcqCategory, lessonLinks, mcqCategories, mcqs, mcqsIn, toView } from "@/content/question-bank";
+import { RemoteQuestion } from "@/components/interview/remote-question";
 
 export function generateStaticParams() {
   return mcqs.map((q) => ({ id: q.id }));
@@ -27,8 +28,12 @@ export default function QuestionPage({ params }: PageProps<"/interview/q/[id]">)
 
 async function QuestionPageContent({ params }: Pick<PageProps<"/interview/q/[id]">, "params">) {
   const { id } = await params;
-  const q = getMcq(decodeURIComponent(id));
-  if (!q) notFound();
+  const qid = decodeURIComponent(id);
+  const q = getMcq(qid);
+  if (!q) {
+    if (!qid.startsWith("ref-")) notFound();
+    return <RemoteQuestion id={qid} lessons={lessonLinks()} categoryNames={Object.fromEntries(mcqCategories.map((c) => [c.slug, c.name]))} />;
+  }
   const cat = getMcqCategory(q.category)!;
   const siblings = mcqsIn(q.category);
   const idx = siblings.findIndex((s) => s.id === q.id);

@@ -85,5 +85,8 @@ The reference folder grew to **42 PDFs, 4 DOCX and 2 PNG**. Survey: `ingestion/d
 * They are a **background knowledge base**. Learner pages never cite them.
 * **Learning hub lessons are written in our own words** with our own examples. The files guide *what* to
   cover and in what order (e.g. the Python book's from-scratch progression), never the wording.
-* **Interview-practice answers currently show extracted text verbatim. They must be rewritten in our own
-  words before public launch** (copyright). Questions themselves are short and generic; answers are not.
+* **Interview practice is original multiple choice.** Extracted questions and answers are stored in
+  `extracted_items` for review only. A reviewer can turn an approved item into a new question in their own
+  words (`/admin/review/<id>`); the server refuses one that repeats 8+ words in a row of the reference text.
+* **Re-run extraction** with `python -m app.ingest` (see the backend README). Identical files are skipped by
+  SHA-256; reprocessing a file keeps items someone has already reviewed.

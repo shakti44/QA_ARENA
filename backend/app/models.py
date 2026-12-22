@@ -201,3 +201,68 @@ class Bookmark(Base):
     question_id: Mapped[str] = mapped_column(ForeignKey("questions.id"), primary_key=True)
     created_at: Mapped[datetime] = created_at()
 
+
+
+# ───────────── Reference ingestion and admin review (Phase 4) ─────────────
+# Extracted text is third-party material: it is shown only in the admin area and never published as-is.
+# Publishing means an admin writes an original multiple-choice question from a reviewed item.
+
+class SourceDocument(Base):
+    __tablename__ = "source_documents"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    filename: Mapped[str] = mapped_column(String(300), nullable=False)
+    sha256: Mapped[str] = mapped_column(String(64), nullable=False, unique=True)
+    storage_path: Mapped[str] = mapped_column(Text, nullable=False)
+    pages: Mapped[int | None] = mapped_column(Integer)
+    pages_without_text: Mapped[int] = mapped_column(Integer, server_default="0", nullable=False)
+    parser: Mapped[str | None] = mapped_column(String(40))
+    status: Mapped[str] = mapped_column(String(20), server_default="queued", nullable=False)
+    error: Mapped[str | None] = mapped_column(Text)
+    items_found: Mapped[int] = mapped_column(Integer, server_default="0", nullable=False)
+    uploaded_by: Mapped[UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    created_at: Mapped[datetime] = created_at()
+    processed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+    __table_args__ = (
+        CheckConstraint("status in ('queued', 'processing', 'done', 'failed')", name="ck_source_documents_status"),
+    )
+
+
+class ExtractedItem(Base):
+    """One question (or reference topic) found in a document, waiting for review."""
+    __tablename__ = "extracted_items"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    document_id: Mapped[int] = mapped_column(ForeignKey("source_documents.id", ondelete="CASCADE"), nullable=False)
+    page: Mapped[int] = mapped_column(Integer, nullable=False)
+    number: Mapped[int | None] = mapped_column(Integer)
+    content_type: Mapped[str] = mapped_column(String(20), nullable=False)
+    question: Mapped[str] = mapped_column(Text, nullable=False)
+    answer: Mapped[str] = mapped_column(Text, nullable=False)
+    fingerprint: Mapped[str] = mapped_column(String(64), nullable=False)
+    category_slug: Mapped[str | None] = mapped_column(ForeignKey("categories.slug"))
+    category_confidence: Mapped[float | None] = mapped_column()
+    topic: Mapped[str | None] = mapped_column(String(120))
+    difficulty: Mapped[str | None] = mapped_column(String(20))
+    flags: Mapped[list[str]] = mapped_column(ARRAY(String(60)), server_default="{}", nullable=False)
+    duplicate_of_id: Mapped[int | None] = mapped_column(ForeignKey("extracted_items.id", ondelete="SET NULL"))
+    similar_question_id: Mapped[str | None] = mapped_column(ForeignKey("questions.id", ondelete="SET NULL"))
+    # Review
+    status: Mapped[str] = mapped_column(String(20), server_default="pending", nullable=False)
+    edited_question: Mapped[str | None] = mapped_column(Text)
+    edited_answer: Mapped[str | None] = mapped_column(Text)
+    review_note: Mapped[str | None] = mapped_column(Text)
+    reviewed_by: Mapped[UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    published_question_id: Mapped[str | None] = mapped_column(ForeignKey("questions.id", ondelete="SET NULL"))
+    created_at: Mapped[datetime] = created_at()
+
+    __table_args__ = (
+        CheckConstraint("status in ('pending', 'approved', 'rejected')", name="ck_extracted_items_status"),
+        CheckConstraint("content_type in ('qa', 'qa_with_code', 'coding_problem', 'reference_topic')", name="ck_extracted_items_content_type"),
+        CheckConstraint("difficulty is null or difficulty in ('Beginner', 'Intermediate', 'Advanced', 'Expert')", name="ck_extracted_items_difficulty"),
+        Index("ix_extracted_items_review", "status", "category_slug"),
+        Index("ix_extracted_items_fingerprint", "fingerprint"),
+        Index("ix_extracted_items_document", "document_id", "page"),
+    )
