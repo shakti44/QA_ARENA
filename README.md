@@ -16,7 +16,7 @@ competition platform for QA engineers.
 | Lab 2 | Virtual QA Lab: Web Testing Lab | ✅ 3 server-rendered sample apps (sign-up form, store, bank) with 20 planted bugs, bug-hunt missions scored on reproduced bugs and report quality, 2 test-design missions (BVA, partitions), XP. Playwright on these apps waits for browsers in the sandbox |
 | Lab 3 | Virtual QA Lab: Mobile Testing Lab | ✅ QuickBite on a simulated Android/iOS phone (rotation, offline, permissions, background/resume), 8 planted mobile bugs, an inspector with UiAutomator2/XCUITest page source, 2 locator missions, 5 Appium tasks and a playground whose Appium Python tests really run in the sandbox. Real emulators/devices plug in through a provider interface later |
 | Lab admin | Admin panel for labs and challenges | ✅ `/admin/labs`: switch missions on/off, real submission stats, which planted bugs learners find, every report. `/admin/challenges`: switch any challenge on/off, create and edit custom function challenges whose expected outputs come from the admin's reference solution run in the sandbox (Java reference optional, must agree) |
-| 6 | Scoring, XP, leaderboards, achievements | — |
+| 6 | Scoring, XP, leaderboards, achievements | ✅ XP ledger (`xp_events`) written whenever scored work earns XP; weekly, monthly, all-time and per-skill leaderboards; a daily challenge with a +10 bonus; streaks; 23 badges awarded from real records; dashboard, progress analytics (weekly XP, skill areas, activity heatmap) and richer public profiles; 104 API tests; checked in the browser |
 | 7 | Security/E2E testing, deployment prep | — |
 
 ## Layout

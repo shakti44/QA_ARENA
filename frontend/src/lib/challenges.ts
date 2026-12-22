@@ -21,6 +21,7 @@ export type RunResult = {
   mode: "run" | "submit"; status: "passed" | "failed" | "error" | "compile_error" | "timeout" | "invalid";
   message: string | null; passed: number; total: number; score: number; duration_ms: number; log: string;
   cases: CaseResult[]; xp_awarded: number; best_score: number | null; submission_id: number | null;
+  daily_bonus?: number; new_achievements?: import("./progress").NewBadge[];
 };
 
 export type Completion = { kind: "challenge" | "mission"; slug: string; best_score: number; xp_earned: number; completed: boolean };

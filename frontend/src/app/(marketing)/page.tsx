@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, Code2, Crown, FlaskConical, Layers, Mic, Trophy, UserRound } from "lucide-react";
+import { ArrowRight, BookOpen, Code2, FlaskConical, Mic, Trophy, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { CategoryIcon } from "@/components/category-icon";
+import { LeaderboardPodium } from "@/components/marketing/leaderboard-podium";
 import { Reveal } from "@/components/marketing/reveal";
 import { tracks } from "@/content/curriculum";
 import { mcqCategories, mcqs, mcqsIn } from "@/content/question-bank";
@@ -220,10 +221,10 @@ function FeaturedChallenges() {
 const FEATURES = [
   { icon: BookOpen, title: "Learning hub", body: "Step-by-step tracks from fundamentals to framework design, with examples and quick checks.", status: "Live" },
   { icon: Mic, title: "Interview practice", body: "Multiple-choice drills by topic with instant explanations, plus timed 15-question mock interviews.", status: "Live" },
-  { icon: Code2, title: "Coding arena", body: "Monaco IDE, Python and Java, sandboxed runs with hidden test cases and logs.", status: "In build" },
-  { icon: FlaskConical, title: "Manual testing playground", body: "Deliberately buggy apps. Write test cases and bug reports, then get rubric scoring.", status: "In build" },
-  { icon: Trophy, title: "Leaderboards & XP", body: "Global, weekly, monthly and per-category rankings from real scored work only.", status: "In build" },
-  { icon: UserRound, title: "Public skill profile", body: "Category scores, badges and activity in one shareable profile.", status: "In build" },
+  { icon: Code2, title: "Coding arena", body: "Monaco IDE, Python and Java, sandboxed runs with hidden test cases and logs.", status: "Live" },
+  { icon: FlaskConical, title: "Virtual QA Lab", body: "Buggy web and mobile apps plus a practice API. Hunt planted bugs, design tests and automate, all scored.", status: "Live" },
+  { icon: Trophy, title: "Leaderboards & XP", body: "Global, weekly, monthly and per-category rankings from real scored work only.", status: "Live" },
+  { icon: UserRound, title: "Public skill profile", body: "Category scores, badges and activity in one shareable profile.", status: "Live" },
 ];
 
 function Features() {
@@ -246,29 +247,14 @@ function Features() {
   );
 }
 
-/* ---------- Leaderboard preview: real data only, so this is an empty state today ---------- */
+/* ---------- Leaderboard preview: real top three from the API, or an empty podium ---------- */
 
 function LeaderboardPreview() {
   return (
     <Section id="leaderboard" eyebrow="Leaderboard" title="Rankings you earn, not rankings we invent"
-      sub="Scores come only from completed, evaluated challenges. The first season opens when scoring goes live.">
+      sub="XP comes only from server-scored work: coding challenges, lab missions, lab tasks and daily challenges.">
       <Card className="relative overflow-hidden p-8 md:p-12">
-        <div className="mx-auto flex max-w-md items-end justify-center gap-4">
-          {[{ h: "h-24", r: 2 }, { h: "h-32", r: 1 }, { h: "h-20", r: 3 }].map((p) => (
-            <div key={p.r} className="flex flex-1 flex-col items-center gap-3">
-              <div className="grid size-11 place-items-center rounded-full border border-dashed border-line-strong text-fg-lo">
-                {p.r === 1 ? <Crown className="size-4" /> : <Layers className="size-4" />}
-              </div>
-              <div className={cn("w-full rounded-t-lg border border-b-0 border-dashed border-line-strong bg-bg-2/40", p.h)}>
-                <div className="pt-3 text-center font-mono text-sm text-fg-lo">#{p.r}</div>
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="mt-8 text-center">
-          <p className="font-medium">No one is ranked yet</p>
-          <p className="mt-1 text-sm text-fg-lo">Be among the first to solve a challenge when the arena opens.</p>
-        </div>
+        <LeaderboardPodium />
       </Card>
     </Section>
   );

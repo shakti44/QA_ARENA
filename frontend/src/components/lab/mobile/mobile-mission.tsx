@@ -1,4 +1,5 @@
 "use client";
+import { NewBadges } from "@/components/progress/badges";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { ArrowLeft, CheckCircle2, Loader2, Lock, Search, Send, Smartphone, Sparkles, XCircle } from "lucide-react";
@@ -199,6 +200,7 @@ function Locators({ m }: { m: LocatorMission }) {
               <span className="ml-2 text-[12px] font-normal text-fg-mid">Best {result.best_score}%</span>
             </div>
           )}
+          {result && <NewBadges badges={result.new_achievements} />}
           <ol className="space-y-1">
             {m.targets.map((x, i) => {
               const r = rows[x.key];

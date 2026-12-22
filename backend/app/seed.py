@@ -11,6 +11,7 @@ from sqlalchemy import update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from .achievements import seed_achievements
 from .challenges.seed import seed_challenges
 from .lab.web.seed import seed_missions
 from .db import SessionLocal
@@ -48,8 +49,9 @@ async def seed(session: AsyncSession, path: Path = CONTENT) -> dict[str, int]:
     await session.execute(update(Question).where(Question.id.not_in(ids), Question.source_type == "original").values(active=False))
     challenges = await seed_challenges(session)
     missions = await seed_missions(session)
+    achievements = await seed_achievements(session)
     await session.commit()
-    return {"challenges": challenges, "missions": missions, "tracks": len(data["tracks"]), "lessons": sum(len(t["lessons"]) for t in data["tracks"]),
+    return {"challenges": challenges, "missions": missions, "achievements": achievements, "tracks": len(data["tracks"]), "lessons": sum(len(t["lessons"]) for t in data["tracks"]),
             "categories": len(data["categories"]), "questions": len(ids)}
 
 

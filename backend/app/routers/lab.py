@@ -21,6 +21,7 @@ from ..lab.docs import INFO
 from ..lab.practice_api import BASE_URL, REASONS, split_query
 from ..lab.tasks import BY_SLUG, TASKS
 from ..models import Completion, User
+from .. import achievements
 from .challenges import _record_best, _throttle
 
 router = APIRouter(prefix="/lab/api", tags=["lab"])
@@ -181,6 +182,8 @@ async def check_task(slug: str, user: User | None = Depends(optional_user), x_la
     if user is None:
         return CheckOut(passed=True, xp_awarded=0, message="Done! Sign in to keep your progress and earn XP.")
     xp, _ = await _record_best(session, user, "lab_task", slug, 100, task.xp)
+    await session.flush()
+    await achievements.check(session, user.id)
     await session.commit()
     return CheckOut(passed=True, xp_awarded=xp, message="Done!" if xp else "Done (already completed before).")
 

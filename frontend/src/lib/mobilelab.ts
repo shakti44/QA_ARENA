@@ -29,7 +29,7 @@ export type Match = { xpath: string; tag: string; attrs: Record<string, string>;
 export type LocateResult = { count: number; matches: Match[]; error: string | null };
 
 export type LocatorRow = { key: string; label: string; points: number; max: number; matches: number; correct: boolean; note: string | null };
-export type LocatorResult = { score: number; rows: LocatorRow[]; xp_awarded: number; best_score: number };
+export type LocatorResult = { score: number; rows: LocatorRow[]; xp_awarded: number; best_score: number; new_achievements?: import("./progress").NewBadge[] };
 
 export type RunResult = {
   status: "passed" | "failed" | "error" | "timeout" | "invalid" | "memory" | "output_limit"; message: string | null; output: string;

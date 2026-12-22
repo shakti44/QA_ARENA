@@ -300,3 +300,34 @@ Tasks still count only requests to ShopLite, and Python automation stays offline
   - **Lifecycle:** new challenges start hidden. Saving recomputes the expected outputs. Once learners have
     submitted, deleting is refused (switch it off instead).
   - **Privacy:** reference solutions are stored in `author_solution` and returned only by admin endpoints.
+
+## Scoring, leaderboards and achievements (Phase 6)
+
+* **XP ledger:** `xp_events` gets one row per XP grant, holding the amount, source (challenge, mission,
+  lab_task or daily), slug, skill category and time.
+  - **Single writer:** rows are written in `_record_best` (`routers/challenges.py`), which every scored
+    endpoint already uses, so XP is still paid only for improving a best score.
+  - **Backfill:** the migration backfilled XP from existing `completions`.
+* **Skill categories** (`app/scoring.py`):
+  - **coding:** coding challenges.
+  - **automation:** pytest, Selenium and Playwright challenges.
+  - **api:** API lab tasks and API automation challenges.
+  - **manual:** web lab missions.
+  - **mobile:** QuickBite missions, Appium tasks and Appium challenges.
+* **Leaderboards:** each is a sum over the ledger, for all time, since the 1st of the month, or since
+  Monday 00:00 UTC, optionally for one category.
+  - **Ranking:** `rank()` over XP, so ties share a place.
+  - **Privacy:** private profiles are ranked but shown as "Private learner", with no link.
+* **Daily challenge:** an active, executable challenge picked by hashing the UTC date, so everyone gets the
+  same one.
+  - **Bonus:** fully solving it on its day adds a +10 `daily` event.
+  - **Once per day:** a partial unique index on `(user_id, slug) where source = 'daily'` makes that one
+    bonus per learner per day.
+* **Streaks:** a day counts as active if it has a graded submission, mission submission, answer, completed
+  lesson or lab task. A streak survives until the end of the next day.
+* **Achievements** (`app/achievements.py`): 23 rules, each with a metric and a target, computed from stored
+  records.
+  - **When they're awarded:** `check()` runs after every scored action (submits, lab tasks, answers,
+    lessons, mocks) and when stats are read.
+  - **In responses:** submit responses carry `new_achievements` so the UI can announce them; the browser
+    never decides.

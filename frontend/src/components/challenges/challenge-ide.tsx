@@ -5,6 +5,7 @@ import { AlertTriangle, ArrowLeft, Bug, CheckCircle2, ChevronDown, Clock, Eye, L
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Markdown } from "@/components/markdown";
+import { NewBadges } from "@/components/progress/badges";
 import { CodeEditor } from "./code-editor";
 import { api, ApiError } from "@/lib/api";
 import { useAccount } from "@/lib/account";
@@ -219,7 +220,9 @@ function Results({ r, pytest }: { r: RunResult; pytest: boolean }) {
         {r.mode === "submit" && (r.xp_awarded > 0
           ? <span className="flex items-center gap-1 text-xs text-accent-hi"><Sparkles className="size-3.5" /> +{r.xp_awarded} XP</span>
           : r.best_score != null && <span className="text-xs text-fg-lo">No new XP (your best is {r.best_score}%)</span>)}
+        {r.daily_bonus ? <span className="text-xs text-amber-300">+{r.daily_bonus} daily challenge bonus</span> : null}
       </div>
+      <NewBadges badges={r.new_achievements} />
       {r.message && <p className="text-fg-mid">{r.message}</p>}
       {(r.status === "compile_error" || (r.status === "error" && r.cases.every((c) => c.status === "not_run"))) && r.log && (
         <pre className="max-h-48 overflow-auto whitespace-pre-wrap rounded-md bg-bg-0 p-3 font-mono text-xs text-rose-200">{r.log}</pre>

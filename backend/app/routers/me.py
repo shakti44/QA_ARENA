@@ -7,6 +7,7 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from .. import achievements
 from ..auth import current_user
 from ..db import get_session
 from ..models import AdminUser, Bookmark, Lesson, LessonProgress, MockInterview, Question, QuestionAttempt, QuestionState, User, UserProfile
@@ -97,6 +98,7 @@ async def complete_lesson(track: str, lesson: str, user: User = Depends(current_
     if lid is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Unknown lesson")
     await session.execute(insert(LessonProgress).values(user_id=user.id, lesson_id=lid).on_conflict_do_nothing())
+    await achievements.check(session, user.id)
     await session.commit()
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
@@ -127,6 +129,7 @@ async def answer(qid: str, body: AnswerIn, user: User = Depends(current_user), s
     await session.execute(insert(QuestionState).values(user_id=user.id, question_id=qid, chosen_option=body.choice, is_correct=ok)
                           .on_conflict_do_update(index_elements=["user_id", "question_id"],
                                                  set_={"chosen_option": body.choice, "is_correct": ok, "updated_at": func.now()}))
+    await achievements.check(session, user.id)
     await session.commit()
     return AnswerOut(question_id=qid, choice=body.choice, correct=ok, correct_option=q.correct_option)
 
@@ -177,6 +180,8 @@ async def finish_mock(body: MockIn, user: User = Depends(current_user), session:
         await session.execute(insert(QuestionState).values(user_id=user.id, question_id=q.id, chosen_option=choice, is_correct=ok)
                               .on_conflict_do_update(index_elements=["user_id", "question_id"],
                                                      set_={"chosen_option": choice, "is_correct": ok, "updated_at": func.now()}))
+    await session.flush()
+    await achievements.check(session, user.id)
     await session.commit()
     await session.refresh(mock)
     return MockOut(id=mock.id, total=mock.total, correct=mock.correct, finished_at=mock.finished_at)

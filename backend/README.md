@@ -69,6 +69,10 @@ They sign tokens the way Supabase's legacy HS256 tokens look, so no Supabase pro
 | `GET /admin/items`, `GET/PATCH /admin/items/{id}` | Review queue with filters; item detail and edits |
 | `POST /admin/items/{id}/decision`, `POST /admin/items/bulk` | Approve, reject or reset (bulk: reject or reset only) |
 | `POST /admin/items/{id}/publish` / `unpublish` | Turn an approved item into an original MCQ / withdraw it |
+| `GET /leaderboard?period=week\|month\|all&category=` | Ranked XP from the ledger (private profiles listed without a name); your own rank when signed in |
+| `GET /daily` | Today's challenge (same for everyone, by UTC date), solver count, and whether you solved it |
+| `GET /me/stats`, `GET /me/achievements` | XP, rank, streaks, skill areas, weekly XP, activity, recent XP; every badge with progress |
+| `GET /profiles/{username}/progress` | The scored side of a public profile: XP, rank, streaks, skill areas, activity, earned badges, solved challenges |
 | `GET /admin/labs` | Every lab mission (live or not, submissions, learners, average, 100% count) and guided task completions |
 | `GET/PATCH /admin/labs/missions/{slug}` | Mission detail: per-bug find rates, locator targets, last 40 submissions with reports; switch live on/off |
 | `GET /admin/challenges`, `GET /admin/challenges/{slug}` | All challenges with real stats; custom ones include cases, expected values and reference solutions |

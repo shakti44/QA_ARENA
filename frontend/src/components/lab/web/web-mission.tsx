@@ -1,4 +1,5 @@
 "use client";
+import { NewBadges } from "@/components/progress/badges";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowLeft, CheckCircle2, Globe, Loader2, Lock, Send, Sparkles } from "lucide-react";
@@ -160,6 +161,7 @@ export function ResultBanner({ result, isHunt }: { result: HuntResult | DesignRe
           {r.missed.length > 0 && <p>Not covered yet: {r.missed.join("; ")}.</p>}
         </div>
       ); })()}
+      <div className="mt-2"><NewBadges badges={result.new_achievements} /></div>
     </div>
   );
 }

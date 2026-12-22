@@ -10,6 +10,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..auth import current_user
+from .. import achievements, scoring
 from ..challenges import CATEGORIES
 from ..challenges.grade import Outcome, grade_function, grade_pytest
 from ..challenges.harness import java_signature, python_signature
@@ -94,6 +95,8 @@ class RunOut(BaseModel):
     xp_awarded: int = 0
     best_score: int | None = None
     submission_id: int | None = None
+    daily_bonus: int = 0
+    new_achievements: list[dict] = []
 
 
 def _summary(c: Challenge) -> dict:
@@ -177,8 +180,11 @@ async def submit(slug: str, body: CodeIn, user: User = Depends(current_user), se
     session.add(sub)
     xp, best = await _record_best(session, user, "challenge", slug, score, c.xp)
     sub.xp_awarded = xp
+    bonus = await scoring.daily_bonus(session, user.id, slug, score)
+    await session.flush()
+    new = await achievements.check(session, user.id)
     await session.commit()
-    return _out("submit", o, xp_awarded=xp, best_score=best, submission_id=sub.id)
+    return _out("submit", o, xp_awarded=xp, best_score=best, submission_id=sub.id, daily_bonus=bonus, new_achievements=new)
 
 
 async def _record_best(session: AsyncSession, user: User, kind: str, slug: str, score: int, max_xp: int) -> tuple[int, int]:
@@ -188,6 +194,7 @@ async def _record_best(session: AsyncSession, user: User, kind: str, slug: str, 
     if current is None:
         session.add(Completion(user_id=user.id, kind=kind, slug=slug, best_score=score, xp_earned=earned,
                                completed_at=datetime.now(UTC) if score == 100 else None))
+        await scoring.grant(session, user.id, earned, kind, slug)
         await session.flush()
         return earned, score
     gained = max(0, earned - current.xp_earned)
@@ -197,6 +204,7 @@ async def _record_best(session: AsyncSession, user: User, kind: str, slug: str, 
     current.xp_earned += gained
     if score == 100 and current.completed_at is None:
         current.completed_at = datetime.now(UTC)
+    await scoring.grant(session, user.id, gained, kind, slug)
     return gained, current.best_score
 
 

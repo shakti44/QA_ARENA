@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ChallengeList } from "@/components/challenges/challenge-list";
+import { DailyCard } from "@/components/progress/daily-card";
 
 export const metadata: Metadata = { title: "Coding challenges" };
 
@@ -13,7 +14,8 @@ export default function Page() {
         Practical problems for testers in Python and Java, plus pytest challenges where your tests have to catch
         planted bugs. Every run executes in an isolated sandbox, and submissions are checked against hidden cases.
       </p>
-      <div className="mt-8"><Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-bg-1" />}><ChallengeList /></Suspense></div>
+      <div className="mt-8"><DailyCard compact /></div>
+      <div className="mt-6"><Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-bg-1" />}><ChallengeList /></Suspense></div>
     </div>
   );
 }

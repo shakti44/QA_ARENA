@@ -19,11 +19,13 @@ export type Row = { id: string; value: string; expected: "accept" | "reject" };
 export type HuntResult = {
   score: number; found: number; total: number; false_reports: number; penalty: number; xp_awarded: number; best_score: number;
   reports: { index: number; matched: boolean; bug: string | null; quality: number | null; notes: string[] }[];
+  new_achievements?: import("./progress").NewBadge[];
 };
 
 export type DesignResult = {
   score: number; correct: number; total_rows: number; covered: string[]; missed: string[]; xp_awarded: number; best_score: number;
   rows: { index: number; correct: boolean; should: "accept" | "reject" }[];
+  new_achievements?: import("./progress").NewBadge[];
 };
 
 export const APP_HOSTS: Record<string, string> = { signup: "codecamp.qa-arena.test", shop: "shop.qa-arena.test", bank: "payeasy.qa-arena.test" };

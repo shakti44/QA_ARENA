@@ -445,3 +445,50 @@ class Completion(Base):
         CheckConstraint("kind in ('challenge', 'mission', 'lab_task')", name="ck_completions_kind"),
         Index("ix_completions_updated", "updated_at"),
     )
+
+
+# ───────────── Phase 6: XP ledger, daily challenges, achievements ─────────────
+
+class XpEvent(Base):
+    """Append-only ledger: one row per XP grant. Totals, weekly/monthly and per-category leaderboards are sums
+    over it. Rows are written only by the server, at the moment the scored work earns XP."""
+    __tablename__ = "xp_events"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    amount: Mapped[int] = mapped_column(Integer, nullable=False)
+    source: Mapped[str] = mapped_column(String(20), nullable=False)  # challenge | mission | lab_task | daily
+    slug: Mapped[str] = mapped_column(String(80), nullable=False)
+    category: Mapped[str] = mapped_column(String(20), nullable=False)  # leaderboard category, see app/scoring.py
+    created_at: Mapped[datetime] = created_at()
+
+    __table_args__ = (
+        CheckConstraint("amount > 0", name="ck_xp_events_amount"),
+        CheckConstraint("source in ('challenge', 'mission', 'lab_task', 'daily')", name="ck_xp_events_source"),
+        Index("ix_xp_events_created", "created_at"),
+        Index("ix_xp_events_user", "user_id", "created_at"),
+        # one daily bonus per learner per day (slug is the date)
+        Index("uq_xp_events_daily", "user_id", "slug", unique=True, postgresql_where="source = 'daily'"),
+    )
+
+
+class Achievement(Base):
+    """Badge definitions, upserted from app/achievements.py by the seed."""
+    __tablename__ = "achievements"
+
+    slug: Mapped[str] = mapped_column(String(60), primary_key=True)
+    title: Mapped[str] = mapped_column(String(80), nullable=False)
+    description: Mapped[str] = mapped_column(Text, nullable=False)
+    icon: Mapped[str] = mapped_column(String(30), nullable=False)
+    tier: Mapped[str] = mapped_column(String(10), nullable=False)  # bronze | silver | gold
+    sort_order: Mapped[int] = mapped_column(Integer, server_default="0", nullable=False)
+
+    __table_args__ = (CheckConstraint("tier in ('bronze', 'silver', 'gold')", name="ck_achievements_tier"),)
+
+
+class UserAchievement(Base):
+    __tablename__ = "user_achievements"
+
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    achievement_slug: Mapped[str] = mapped_column(ForeignKey("achievements.slug", ondelete="CASCADE"), primary_key=True)
+    earned_at: Mapped[datetime] = created_at()

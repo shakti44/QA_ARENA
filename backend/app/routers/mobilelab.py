@@ -22,6 +22,7 @@ from ..lab.mobile.ui import document
 from ..lab.web import core
 from ..lab.web.missions import public
 from ..models import Completion, ManualTestSubmission, User
+from .. import achievements
 from .challenges import _record_best, _throttle
 from .weblab import SubmitIn, _frame_headers, _key, mine_for, submit_mission
 
@@ -249,9 +250,11 @@ async def submit(slug: str, body: MobileSubmitIn, user: User = Depends(current_u
                                score=result["score"], breakdown={"rows": result["rows"]})
     session.add(sub)
     xp, best = await _record_best(session, user, "mission", slug, result["score"], m.xp)
+    await session.flush()
+    new = await achievements.check(session, user.id)
     sub.xp_awarded = xp
     await session.commit()
-    return {**result, "xp_awarded": xp, "best_score": best, "submission_id": sub.id}
+    return {**result, "xp_awarded": xp, "best_score": best, "submission_id": sub.id, "new_achievements": new}
 
 
 @router.get("/missions/{slug}/mine")
@@ -286,6 +289,8 @@ async def appium_run(body: RunIn, user: User = Depends(current_user), session: A
         xp = 0
         if missing is None:
             xp, _ = await _record_best(session, user, "lab_task", f"mobile:{task.slug}", 100, task.xp)
+            await session.flush()
+            out["new_achievements"] = await achievements.check(session, user.id)
             await session.commit()
         out["task"] = {"slug": task.slug, "done": missing is None, "missing": missing, "xp_awarded": xp}
     return out

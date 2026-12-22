@@ -16,6 +16,7 @@ from ..lab.availability import inactive_missions, require_active
 from ..lab.web import core
 from ..lab.web.missions import APPS, BY_SLUG, MAX_REPORTS, MAX_ROWS, BugHunt, public, score_design, score_hunt
 from ..models import BugReport, Completion, ManualTestSubmission, User
+from .. import achievements
 from .challenges import _record_best
 
 router = APIRouter(prefix="/lab/web", tags=["lab"])
@@ -167,9 +168,11 @@ async def submit_mission(m, areas: set[str], body: SubmitIn, user: User, session
                                    breakdown={k: v for k, v in result.items() if k != "rows"})
     session.add(sub)
     xp, best = await _record_best(session, user, "mission", slug, result["score"], m.xp)
+    await session.flush()
+    new = await achievements.check(session, user.id)
     sub.xp_awarded = xp
     await session.commit()
-    return {**result, "xp_awarded": xp, "best_score": best, "submission_id": sub.id}
+    return {**result, "xp_awarded": xp, "best_score": best, "submission_id": sub.id, "new_achievements": new}
 
 
 @router.get("/missions/{slug}/mine")

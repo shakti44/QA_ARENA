@@ -1,15 +1,20 @@
 "use client";
 import { useEffect, useState } from "react";
-import { BookOpenCheck, CalendarDays, CheckCircle2, MapPin, Mic, Target } from "lucide-react";
+import Link from "next/link";
+import { BookOpenCheck, CalendarDays, CheckCircle2, Flame, MapPin, Mic, Target, Trophy, Zap } from "lucide-react";
+import { BadgeGrid } from "@/components/progress/badges";
+import { Heatmap, SkillBars } from "@/components/progress/heatmap";
+import { fmt, type PublicProgress } from "@/lib/progress";
 import { Badge } from "@/components/ui/badge";
 import { api, ApiError, type PublicProfile } from "@/lib/api";
 
 /** Public skill profile: real numbers from the API, never placeholders. */
 export function PublicProfileView({ username }: { username: string }) {
-  const [state, setState] = useState<{ profile?: PublicProfile; error?: string }>({});
+  const [state, setState] = useState<{ profile?: PublicProfile; progress?: PublicProgress; error?: string }>({});
   useEffect(() => {
-    api<PublicProfile>(`/profiles/${encodeURIComponent(username)}`, { auth: false })
-      .then((profile) => setState({ profile }))
+    const u = encodeURIComponent(username);
+    Promise.all([api<PublicProfile>(`/profiles/${u}`, { auth: false }), api<PublicProgress>(`/profiles/${u}/progress`, { auth: false })])
+      .then(([profile, progress]) => setState({ profile, progress }))
       .catch((e) => setState({ error: e instanceof ApiError && e.status === 404 ? "notfound" : "down" }));
   }, [username]);
 
@@ -22,7 +27,8 @@ export function PublicProfileView({ username }: { username: string }) {
     );
   }
   const p = state.profile;
-  if (!p) return <div className="mx-auto h-64 max-w-3xl animate-pulse rounded-xl bg-bg-1" />;
+  const g = state.progress;
+  if (!p || !g) return <div className="mx-auto h-64 max-w-3xl animate-pulse rounded-xl bg-bg-1" />;
   const accuracy = p.questions_answered ? Math.round((100 * p.questions_correct) / p.questions_answered) : null;
   const since = new Date(p.member_since).toLocaleDateString(undefined, { month: "long", year: "numeric" });
 
@@ -47,6 +53,53 @@ export function PublicProfileView({ username }: { username: string }) {
         {p.bio && <p className="mt-5 whitespace-pre-line text-sm text-fg-mid">{p.bio}</p>}
         {p.skills.length > 0 && <div className="mt-4 flex flex-wrap gap-1.5">{p.skills.map((s) => <Badge key={s}>{s}</Badge>)}</div>}
       </section>
+
+      <section className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        <Stat icon={<Zap />} value={fmt(g.xp)} label="XP from scored work" />
+        <Stat icon={<Trophy />} value={g.rank ? `#${g.rank}` : "–"} label="global rank" />
+        <Stat icon={<Flame />} value={g.streak.longest} label={`longest streak (days)${g.streak.current ? `, ${g.streak.current} now` : ""}`} />
+        <Stat icon={<CheckCircle2 />} value={g.counts.challenges_solved} label="challenges solved" />
+      </section>
+
+      <section className="grid gap-3 md:grid-cols-2">
+        <div className="rounded-xl border border-line bg-bg-1 p-6">
+          <h2 className="mb-4 text-sm font-medium text-fg-hi">Skill areas</h2>
+          <SkillBars categories={g.categories} />
+        </div>
+        <div className="rounded-xl border border-line bg-bg-1 p-6">
+          <h2 className="mb-4 text-sm font-medium text-fg-hi">Labs</h2>
+          <dl className="grid grid-cols-2 gap-4 text-sm">
+            <div><dt className="text-fg-lo">Planted bugs found</dt><dd className="font-mono text-xl text-fg-hi">{g.counts.bugs_found}</dd></div>
+            <div><dt className="text-fg-lo">Perfect missions</dt><dd className="font-mono text-xl text-fg-hi">{g.counts.missions_perfect}</dd></div>
+            <div><dt className="text-fg-lo">Lab tasks done</dt><dd className="font-mono text-xl text-fg-hi">{g.counts.lab_tasks}</dd></div>
+            <div><dt className="text-fg-lo">Daily challenges</dt><dd className="font-mono text-xl text-fg-hi">{g.counts.daily_solved}</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section className="rounded-xl border border-line bg-bg-1 p-6">
+        <h2 className="mb-4 text-sm font-medium text-fg-hi">Activity</h2>
+        <Heatmap days={g.activity} />
+      </section>
+
+      <section>
+        <h2 className="mb-3 text-sm font-medium text-fg-hi">Badges <span className="font-normal text-fg-lo">· {g.achievements.length} of {g.achievements_total}</span></h2>
+        {g.achievements.length ? <BadgeGrid items={g.achievements} showLocked={false} /> : <p className="text-sm text-fg-mid">No badges yet.</p>}
+      </section>
+
+      {g.solved.length > 0 && (
+        <section className="rounded-xl border border-line bg-bg-1 p-6">
+          <h2 className="text-sm font-medium text-fg-hi">Solved challenges</h2>
+          <ul className="mt-3 divide-y divide-line">
+            {g.solved.map((s) => (
+              <li key={s.slug} className="flex items-center justify-between gap-3 py-2 text-sm">
+                <Link href={`/challenges/${s.slug}`} className="text-fg-hi hover:text-accent-hi">{s.title}</Link>
+                <span className="text-xs text-fg-lo">{s.difficulty}{s.completed_at ? ` · ${new Date(s.completed_at).toLocaleDateString()}` : ""}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat icon={<BookOpenCheck />} value={p.lessons_completed} label="lessons completed" />
