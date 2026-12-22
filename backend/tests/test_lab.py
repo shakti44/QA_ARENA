@@ -1,5 +1,6 @@
 """API Testing Lab: the practice API behaves as documented, the lab only talks to it, tasks are checked against
 what was really sent, and Requests automation runs in the sandbox."""
+import asyncio
 import base64
 import uuid
 
@@ -185,3 +186,24 @@ async def test_browser_preflight_allows_the_workspace_header(client):
     r = await client.options("/lab/api/send", headers={"Origin": origin, "Access-Control-Request-Method": "POST",
                                                        "Access-Control-Request-Headers": "x-lab-workspace,content-type"})
     assert r.status_code == 200
+
+
+async def test_public_api_hosts_are_allow_listed(client):
+    """Anything that isn't the practice API or an allow-listed public API is refused before any network call."""
+    h = {"X-Lab-Workspace": "8d0b3b8e-3d55-4c43-9a40-0d6b2b4a1d10"}
+    for url in ["https://example.com/", "http://reqres.in/api/users", "https://reqres.in:8443/api/users",
+                "https://169.254.169.254/latest/meta-data/", "https://localhost:8000/health", "https://127.0.0.1/"]:
+        r = await client.post("/lab/api/send", json={"method": "GET", "url": url}, headers=h)
+        assert r.status_code == 422, url
+
+
+async def test_public_api_resolving_to_private_address_is_refused(monkeypatch):
+    import httpx
+    from app.lab import public_apis
+
+    async def fake_lookup(host, port, type):  # noqa: A002
+        return [(None, None, None, "", ("10.0.0.5", 443))]
+    loop = asyncio.get_running_loop()
+    monkeypatch.setattr(loop, "getaddrinfo", fake_lookup)
+    with pytest.raises(public_apis.Refused, match="non-public"):
+        await public_apis.call("GET", httpx.URL("https://reqres.in/api/users"), {}, b"")

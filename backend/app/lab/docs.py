@@ -1,5 +1,6 @@
 """What the lab shows learners about ShopLite (credentials are practice values, public by design)."""
 from .practice_api import API_KEY, BASE_URL, CATEGORIES
+from .public_apis import PUBLIC_APIS
 
 ENDPOINTS = [
     {"method": "GET", "path": "/health", "auth": "none", "summary": "Is the API up?"},
@@ -25,6 +26,7 @@ ENDPOINTS = [
 
 INFO = {
     "base_url": BASE_URL,
+    "public_apis": [{"host": h, "about": a} for h, a in PUBLIC_APIS.items()],
     "endpoints": ENDPOINTS,
     "accounts": [
         {"username": "ada", "password": "Correct-Horse-1", "role": "customer"},

@@ -222,6 +222,20 @@ qa-arena/
 * **Next:** the Mobile Testing Lab (in-browser device frames, with a device-provider interface for real
   emulators and devices later).
 
+## API lab: public practice APIs
+
+The request builder can also call a fixed allow-list of public practice APIs (reqres.in, jsonplaceholder,
+dummyjson, restful-booker, httpbin, Swagger Petstore; `backend/app/lab/public_apis.py`). The server makes these
+calls, so they are guarded against server-side request forgery:
+* **Address:** HTTPS on port 443 only, allow-listed host names only.
+* **Resolution:** every resolved IP must be public, and the connection is pinned to the checked IP (with the real
+  host name kept for TLS), so a changed DNS answer can't redirect it.
+* **Response handling:** redirects are never followed, with a 10 s timeout and a 1 MB response cap. Cookies are
+  neither forwarded nor returned.
+* **Rate limit:** the same 120-a-minute limit as the practice API applies.
+
+Tasks still count only requests to ShopLite, and Python automation stays offline.
+
 ## Virtual QA Lab: Web Testing Lab
 
 * **Sample apps are real, server-rendered web apps** (`backend/app/lab/web/`) with planted bugs. The bugs live

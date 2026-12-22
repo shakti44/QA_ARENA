@@ -98,6 +98,23 @@ export function SidePanel({ tasks, info, history, onCheck, checking, feedback, o
                 </li>
               ))}
             </ul>
+            {info.public_apis?.length > 0 && (
+              <div className="rounded-lg border border-line bg-bg-1 p-2.5 text-[12.5px]">
+                <p className="font-medium text-fg-hi">Public practice APIs</p>
+                <p className="mt-0.5 text-fg-lo">
+                  Real services on the internet you can also call from the request builder. Tasks only count requests to ShopLite,
+                  and Python automation runs offline, so it can only reach ShopLite.
+                </p>
+                <ul className="mt-2 space-y-1.5">
+                  {info.public_apis.map((p) => (
+                    <li key={p.host}>
+                      <p className="font-mono text-[11.5px] text-fg-hi">https://{p.host}</p>
+                      <p className="text-[11.5px] leading-4 text-fg-lo">{p.about}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         )}
         {tab === "history" && (history.length ? (

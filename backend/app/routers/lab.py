@@ -6,6 +6,7 @@ from datetime import UTC, datetime
 from typing import Literal
 from urllib.parse import urlsplit
 
+import httpx
 from fastapi import APIRouter, Depends, Header, HTTPException, status
 from pydantic import BaseModel, Field
 from sqlalchemy import select
@@ -14,7 +15,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from ..auth import current_user, optional_user
 from ..db import get_session
 from ..execution import ExecutionUnavailable
-from ..lab import workspaces
+from ..lab import public_apis, workspaces
 from ..lab.automation import run_scratch
 from ..lab.docs import INFO
 from ..lab.practice_api import BASE_URL, REASONS, split_query
@@ -89,9 +90,9 @@ async def send(body: SendIn, user: User | None = Depends(optional_user), x_lab_w
     if url.startswith("/"):
         url = BASE_URL + url
     parts = urlsplit(url)
-    if f"{parts.scheme}://{parts.netloc}" != BASE_URL:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, f"The lab only talks to the practice API at {BASE_URL}.")
     headers = {h.key.strip(): h.value for h in body.headers if h.key.strip()}
+    if f"{parts.scheme}://{parts.netloc}" != BASE_URL:
+        return await _send_public(body.method, url, headers, (body.body or "").encode())
     lower = {k.lower(): v for k, v in headers.items()}
     raw = (body.body or "").encode()
     query = split_query(parts.query)
@@ -114,6 +115,25 @@ async def send(body: SendIn, user: User | None = Depends(optional_user), x_lab_w
     out_headers["Content-Length"] = str(len(data))
     return SendOut(status=code, reason=REASONS.get(code, ""), headers=out_headers, body=data.decode("utf-8", "replace"),
                    json_body=response_json if body.method != "HEAD" else None, size=len(data), time_ms=round(elapsed, 2), sent_at=datetime.now(UTC))
+
+
+async def _send_public(method: str, url: str, headers: dict, raw: bytes) -> SendOut:
+    allowed = ", ".join(public_apis.PUBLIC_APIS)
+    try:
+        target = httpx.URL(url)
+        code, reason, out_headers, data, elapsed = await public_apis.call(method, target, headers, raw)
+    except (httpx.InvalidURL, ValueError) as e:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "That isn't a valid URL.") from e
+    except public_apis.Refused as e:
+        msg = (f"The lab calls the practice API at {BASE_URL} and these public APIs: {allowed}." if str(e) == "unlisted" else str(e))
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, msg) from e
+    text = data.decode("utf-8", "replace")
+    try:
+        parsed = json.loads(text) if text and method != "HEAD" else None
+    except ValueError:
+        parsed = None
+    return SendOut(status=code, reason=reason, headers=out_headers, body=text, json_body=parsed, size=len(data),
+                   time_ms=round(elapsed, 2), sent_at=datetime.now(UTC))
 
 
 @router.post("/reset", status_code=204)

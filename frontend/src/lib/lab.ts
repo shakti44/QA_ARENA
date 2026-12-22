@@ -27,7 +27,7 @@ export type LabResponse = {
 };
 
 export type Endpoint = { method: string; path: string; auth: string; summary: string; body?: unknown };
-export type LabInfo = { base_url: string; endpoints: Endpoint[]; accounts: { username: string; password: string; role: string }[]; api_key: string; categories: string[] };
+export type LabInfo = { base_url: string; public_apis: { host: string; about: string }[]; endpoints: Endpoint[]; accounts: { username: string; password: string; role: string }[]; api_key: string; categories: string[] };
 export type LabTask = { slug: string; title: string; level: string; xp: number; goal: string; hint: string; done: boolean };
 
 export const uid = () => Math.random().toString(36).slice(2, 10);
@@ -132,10 +132,12 @@ export function runAssertions(list: Assertion[], res: LabResponse): AssertionRes
 /** The current request as a pytest + requests test. */
 export function toPython(req: LabRequest, vars: Record<string, string>): string {
   const url = resolveUrl(req, vars);
+  const practice = url.startsWith(BASE_URL) || url.startsWith("/");
   const path = url.startsWith(BASE_URL) ? url.slice(BASE_URL.length) : url;
   const headers = finalHeaders(req, vars).filter((h) => !(req.bodyMode === "json" && h.key.toLowerCase() === "content-type"));
-  const lines = ["import requests", "", "", "def test_request(base_url):"];
-  const args = [`f"{base_url}${path.replace(/[{}]/g, (c) => c + c)}"`];
+  // Public APIs keep their full URL (the sandbox can't reach them; this code is for running on your own machine).
+  const lines = ["import requests", "", "", practice ? "def test_request(base_url):" : "def test_request():"];
+  const args = [practice ? `f"{base_url}${path.replace(/[{}]/g, (c) => c + c)}"` : JSON.stringify(url)];
   if (headers.length) {
     lines.push(`    headers = {${headers.map((h) => `${JSON.stringify(h.key)}: ${JSON.stringify(h.value)}`).join(", ")}}`);
     args.push("headers=headers");
