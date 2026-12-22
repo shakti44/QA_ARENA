@@ -4,6 +4,7 @@
 import { tracks } from "./curriculum";
 import { foundationMcqs } from "./mcq/foundations";
 import { automationMcqs } from "./mcq/automation";
+import { sdetInterviewMcqs } from "./mcq/sdet-interview";
 import { shuffleChoices } from "./shuffle";
 import type { Level, Mcq, McqCategory } from "./types";
 
@@ -41,7 +42,7 @@ const fromLessons: Mcq[] = tracks.flatMap((t) => {
   );
 });
 
-export const mcqs: Mcq[] = [...foundationMcqs, ...automationMcqs, ...fromLessons].map((q) => shuffleChoices(q, q.id));
+export const mcqs: Mcq[] = [...foundationMcqs, ...automationMcqs, ...sdetInterviewMcqs, ...fromLessons].map((q) => shuffleChoices(q, q.id));
 
 export const getMcq = (id: string) => mcqs.find((q) => q.id === id);
 export const mcqsIn = (category: string) => mcqs.filter((q) => q.category === category);

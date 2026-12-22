@@ -14,6 +14,7 @@ import { pythonCollectionsMore } from "./lessons/python-collections-more";
 import { pythonErrorsFiles } from "./lessons/python-errors-files";
 import { pythonOop } from "./lessons/python-oop";
 import { pythonBeyond } from "./lessons/python-beyond";
+import { pythonFrameworks } from "./lessons/python-frameworks";
 import { pythonPytest } from "./lessons/python-pytest";
 import { javaGettingStarted } from "./lessons/java-getting-started";
 import { sqlLessons } from "./lessons/sql";
@@ -25,6 +26,7 @@ import { playwrightLessons } from "./lessons/playwright";
 import { apiHttp } from "./lessons/api-http";
 import { sdetFramework } from "./lessons/sdet-framework";
 import { sdetStrategy } from "./lessons/sdet-strategy";
+import { sdetModern } from "./lessons/sdet-modern";
 import { aiTestingLessons } from "./lessons/ai-testing";
 import { bddLessons } from "./lessons/bdd-cucumber";
 import { appiumLessons } from "./lessons/appium";
@@ -42,12 +44,12 @@ const writtenByTrack: Record<string, Lesson[]> = {
   "manual-testing": [...manualFundamentals, ...manualLevels, ...manualTestDesign, ...manualArtifacts, ...manualDefectsAgile],
   "python-for-testers": [
     ...pythonGettingStarted, ...pythonBasics, ...pythonDecisions, ...pythonLoops, ...pythonCollections,
-    ...pythonCollectionsMore, ...pythonFunctions, ...pythonErrorsFiles, ...pythonOop, ...pythonBeyond, ...pythonPytest,
+    ...pythonCollectionsMore, ...pythonFunctions, ...pythonErrorsFiles, ...pythonOop, ...pythonBeyond, ...pythonFrameworks, ...pythonPytest,
   ],
   "sql-for-testers": sqlLessons,
   git: gitLessons,
   playwright: playwrightLessons,
-  "sdet-engineering": [...sdetFramework, ...sdetStrategy],
+  "sdet-engineering": [...sdetFramework, ...sdetStrategy, ...sdetModern],
   "ai-testing": aiTestingLessons,
   "bdd-cucumber": bddLessons,
   appium: appiumLessons,
@@ -147,6 +149,7 @@ export const tracks: Track[] = [
       mod("Errors and files", "Handle failures and test data.", ["Exceptions and try/except", "Reading and writing files", "JSON and CSV test data"]),
       mod("Object-oriented Python", "From blueprint to framework-ready classes.", ["Classes and objects", "Constructors and self", "Instance, class and static methods", "Inheritance and method resolution order", "Polymorphism and duck typing", "Encapsulation: protected and private", "Abstraction with abstract base classes", "Mini project: a page object in Python"]),
       mod("Beyond the basics", "Tools every automation engineer uses.", ["Decorators", "Modules and packages", "Virtual environments and pip"]),
+      mod("Python for frameworks", "The language features senior SDET interviews probe.", ["Iterators and generators", "Context managers and the with statement", "Copies, dataclasses and type hints", "Logging for test frameworks", "Threads, processes, asyncio and the GIL"]),
       mod("Pytest", "Write, organise and scale tests.", ["Writing your first pytest test", "Fixtures and scopes", "conftest.py and sharing fixtures", "Parametrize and markers", "Plugins: xdist, rerunfailures, html reports"]),
     ],
   },
@@ -246,6 +249,7 @@ export const tracks: Track[] = [
     modules: [
       mod("Framework architecture", "Design it, don't just use it.", ["Hybrid framework anatomy and folder structure", "Design patterns: Singleton, Factory, Builder", "Configuration and environment management", "Logging and reporting (Extent, Allure)", "API framework folder structure"]),
       mod("Quality strategy", "Decide what to automate and why.", ["The test pyramid and automation ROI", "Choosing what to automate", "Flaky tests: causes and cures", "Test data strategy at scale", "Automation code review"]),
+      mod("Modern SDET topics", "Containers, distributed systems, security and observability.", ["Docker for test automation", "Testing microservices and event-driven systems", "Security testing basics for SDETs", "Observability and failure triage"]),
       mod("Leading quality", "The senior and managerial rounds.", ["A day in the life of an automation tester", "Estimating testing effort", "Handling deadlines and risk-based testing", "Managerial round scenarios"]),
     ],
   },

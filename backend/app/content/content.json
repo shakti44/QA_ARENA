@@ -644,6 +644,36 @@
      "written": true
     },
     {
+     "slug": "iterators-and-generators",
+     "title": "Iterators and generators",
+     "module": "Python for frameworks",
+     "written": true
+    },
+    {
+     "slug": "context-managers-and-the-with-statement",
+     "title": "Context managers and the with statement",
+     "module": "Python for frameworks",
+     "written": true
+    },
+    {
+     "slug": "copies-dataclasses-and-type-hints",
+     "title": "Copies, dataclasses and type hints",
+     "module": "Python for frameworks",
+     "written": true
+    },
+    {
+     "slug": "logging-for-test-frameworks",
+     "title": "Logging for test frameworks",
+     "module": "Python for frameworks",
+     "written": true
+    },
+    {
+     "slug": "threads-processes-asyncio-and-the-gil",
+     "title": "Threads, processes, asyncio and the GIL",
+     "module": "Python for frameworks",
+     "written": true
+    },
+    {
      "slug": "writing-your-first-pytest-test",
      "title": "Writing your first pytest test",
      "module": "Pytest",
@@ -1379,6 +1409,30 @@
      "slug": "automation-code-review",
      "title": "Automation code review",
      "module": "Quality strategy",
+     "written": true
+    },
+    {
+     "slug": "docker-for-test-automation",
+     "title": "Docker for test automation",
+     "module": "Modern SDET topics",
+     "written": true
+    },
+    {
+     "slug": "testing-microservices-and-event-driven-systems",
+     "title": "Testing microservices and event-driven systems",
+     "module": "Modern SDET topics",
+     "written": true
+    },
+    {
+     "slug": "security-testing-basics-for-sdets",
+     "title": "Security testing basics for SDETs",
+     "module": "Modern SDET topics",
+     "written": true
+    },
+    {
+     "slug": "observability-and-failure-triage",
+     "title": "Observability and failure triage",
+     "module": "Modern SDET topics",
      "written": true
     },
     {
@@ -3693,6 +3747,1128 @@
    "answer": 2,
    "explanation": "A factory returns the right implementation for a parameter.",
    "learn": "sdet-engineering/design-patterns-singleton-factory-builder"
+  },
+  {
+   "id": "sdp-01",
+   "category": "python-automation",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "`@staticmethod` vs `@classmethod`:",
+   "code": null,
+   "options": [
+    "A staticmethod receives cls",
+    "Identical",
+    "A classmethod can't be called on the class",
+    "A classmethod receives the class (cls) and can create or change class-level state; a staticmethod receives neither self nor cls"
+   ],
+   "answer": 3,
+   "explanation": "Use classmethods for alternative constructors such as `User.from_dict(...)`; staticmethods are plain helpers grouped in the class.",
+   "learn": "python-for-testers/instance-class-and-static-methods"
+  },
+  {
+   "id": "sdp-02",
+   "category": "python-automation",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "What does this print?",
+   "code": "try:\n    print('try', end=' ')\nexcept ValueError:\n    print('except', end=' ')\nelse:\n    print('else', end=' ')\nfinally:\n    print('finally')",
+   "options": [
+    "try except finally",
+    "try else",
+    "try else finally",
+    "try finally"
+   ],
+   "answer": 2,
+   "explanation": "`else` runs only when the try block raised nothing; `finally` always runs last.",
+   "learn": "python-for-testers/exceptions-and-try-except"
+  },
+  {
+   "id": "sdp-03",
+   "category": "python-automation",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "What is monkey patching in tests?",
+   "code": null,
+   "options": [
+    "Replacing an attribute, function or environment value at runtime, for example with pytest's monkeypatch fixture, so a test controls a dependency",
+    "Patching the Python interpreter",
+    "Renaming tests at runtime",
+    "A way to speed up pytest"
+   ],
+   "answer": 0,
+   "explanation": "`monkeypatch.setattr`, `setenv` and `delenv` changes are undone automatically after the test.",
+   "learn": "python-for-testers/fixtures-and-scopes"
+  },
+  {
+   "id": "sdp-04",
+   "category": "python-automation",
+   "topic": "SDET interview essentials",
+   "difficulty": "Beginner",
+   "prompt": "What is `__init__.py` for?",
+   "code": null,
+   "options": [
+    "It marks a folder as a regular package and runs when the package is imported",
+    "It runs the tests",
+    "It installs dependencies",
+    "It defines the virtual environment"
+   ],
+   "answer": 0,
+   "explanation": "It can also expose a package's public names.",
+   "learn": "python-for-testers/modules-and-packages"
+  },
+  {
+   "id": "sdp-05",
+   "category": "python-automation",
+   "topic": "SDET interview essentials",
+   "difficulty": "Beginner",
+   "prompt": "Why use a virtual environment per project?",
+   "code": null,
+   "options": [
+    "It encrypts the code",
+    "Each project gets its own isolated packages and versions, so projects don't conflict",
+    "It's required to run pytest",
+    "It makes Python faster"
+   ],
+   "answer": 1,
+   "explanation": "Pair it with a pinned requirements file so CI installs the same versions.",
+   "learn": "python-for-testers/virtual-environments-and-pip"
+  },
+  {
+   "id": "sdp-06",
+   "category": "python-automation",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "What does this print?",
+   "code": "a = [1, 2]\nb = a[:]\nprint(a == b, a is b)",
+   "options": [
+    "True True",
+    "False True",
+    "True False",
+    "False False"
+   ],
+   "answer": 2,
+   "explanation": "`==` compares values; `is` checks whether both names refer to the same object. Slicing makes a new list.",
+   "learn": "python-for-testers/lists"
+  },
+  {
+   "id": "sdp-07",
+   "category": "python-automation",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "What does this print?",
+   "code": "def add(x, items=[]):\n    items.append(x)\n    return items\n\nprint(add(1), end=' ')\nprint(add(2))",
+   "options": [
+    "[1, 2] [1, 2]",
+    "[1] [2]",
+    "An error",
+    "[1] [1, 2]"
+   ],
+   "answer": 3,
+   "explanation": "The default list is created once and shared between calls: the mutable-default trap.",
+   "learn": "python-for-testers/copies-dataclasses-and-type-hints"
+  },
+  {
+   "id": "sdp-08",
+   "category": "python-automation",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "What does this print?",
+   "code": "print([n * n for n in range(4) if n % 2 == 0])",
+   "options": [
+    "[0, 4]",
+    "[0, 2]",
+    "[0, 1, 4, 9]",
+    "[1, 9]"
+   ],
+   "answer": 0,
+   "explanation": "The comprehension squares only the even numbers from 0 to 3.",
+   "learn": "python-for-testers/lambda-map-and-filter"
+  },
+  {
+   "id": "sdp-09",
+   "category": "python-automation",
+   "topic": "SDET interview essentials",
+   "difficulty": "Advanced",
+   "prompt": "Which SOLID principle does a page object that only models one page and its actions follow most directly?",
+   "code": null,
+   "options": [
+    "Single responsibility",
+    "Interface segregation",
+    "Liskov substitution",
+    "Dependency inversion"
+   ],
+   "answer": 0,
+   "explanation": "One class, one reason to change. Dependency inversion shows up when tests depend on a driver interface, not a concrete browser.",
+   "learn": "sdet-engineering/hybrid-framework-anatomy-and-folder-structure"
+  },
+  {
+   "id": "sdp-10",
+   "category": "python-automation",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "Python's method resolution order (MRO) decides…",
+   "code": null,
+   "options": [
+    "Which class's method is used when several base classes define it",
+    "Garbage collection order",
+    "The order tests run",
+    "Import order"
+   ],
+   "answer": 0,
+   "explanation": "Inspect it with `ClassName.__mro__`; Python uses the C3 linearization.",
+   "learn": "python-for-testers/inheritance-and-method-resolution-order"
+  },
+  {
+   "id": "sdp-11",
+   "category": "python-automation",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "An abstract base class with an `@abstractmethod` can't be…",
+   "code": null,
+   "options": [
+    "Used in type hints",
+    "Subclassed",
+    "Instantiated until a subclass implements every abstract method",
+    "Imported"
+   ],
+   "answer": 2,
+   "explanation": "A `BasePage` ABC can force every page to define, say, `is_loaded()`.",
+   "learn": "python-for-testers/abstraction-with-abstract-base-classes"
+  },
+  {
+   "id": "sdp-12",
+   "category": "python-automation",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "How does pytest discover tests by default?",
+   "code": null,
+   "options": [
+    "Files named test_*.py or *_test.py, functions starting with test, and test methods in classes named Test* without an __init__",
+    "Only functions with @pytest.mark.test",
+    "Every .py file and function",
+    "Only files listed in pytest.ini"
+   ],
+   "answer": 0,
+   "explanation": "Discovery rules can be changed with python_files, python_classes and python_functions in the config.",
+   "learn": "python-for-testers/writing-your-first-pytest-test"
+  },
+  {
+   "id": "sdp-13",
+   "category": "python-automation",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "What does an `autouse=True` fixture do?",
+   "code": null,
+   "options": [
+    "Runs automatically for every test in its scope, without being listed as an argument",
+    "Retries failed tests",
+    "Runs once per CI pipeline",
+    "Runs only when requested"
+   ],
+   "answer": 0,
+   "explanation": "Handy for cross-cutting setup such as clearing cookies or tagging logs; use sparingly so tests stay explicit.",
+   "learn": "python-for-testers/fixtures-and-scopes"
+  },
+  {
+   "id": "sdp-14",
+   "category": "python-automation",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "`@pytest.mark.xfail` means…",
+   "code": null,
+   "options": [
+    "Skip the test",
+    "Fail the whole run",
+    "Retry the test",
+    "The test is expected to fail (a known bug); it's reported as xfail, or XPASS if it unexpectedly passes"
+   ],
+   "answer": 3,
+   "explanation": "Use `strict=True` to turn an unexpected pass into a failure so fixed bugs get noticed.",
+   "learn": "python-for-testers/parametrize-and-markers"
+  },
+  {
+   "id": "sdp-15",
+   "category": "python-automation",
+   "topic": "SDET interview essentials",
+   "difficulty": "Advanced",
+   "prompt": "What are pytest hooks?",
+   "code": null,
+   "options": [
+    "Fixtures with yield",
+    "Git hooks for tests",
+    "Functions with special names (e.g. pytest_runtest_makereport, pytest_addoption) that pytest calls at points in its lifecycle so you can customize it",
+    "Decorators for retries"
+   ],
+   "answer": 2,
+   "explanation": "A classic use: in conftest.py, attach a screenshot to the report when a test fails.",
+   "learn": "python-for-testers/conftest-py-and-sharing-fixtures"
+  },
+  {
+   "id": "sdp-16",
+   "category": "python-automation",
+   "topic": "SDET interview essentials",
+   "difficulty": "Beginner",
+   "prompt": "Run only tests marked `smoke` whose names contain `login`:",
+   "code": null,
+   "options": [
+    "pytest -m smoke -k login",
+    "pytest --only smoke login",
+    "pytest smoke::login",
+    "pytest -x smoke"
+   ],
+   "answer": 0,
+   "explanation": "-m selects by marker expression, -k by name expression.",
+   "learn": "python-for-testers/parametrize-and-markers"
+  },
+  {
+   "id": "sdp-17",
+   "category": "python-automation",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "What does `pytest -n 4` (pytest-xdist) require of your tests?",
+   "code": null,
+   "options": [
+    "Nothing",
+    "Independence: no shared mutable data or ordering between tests, because they run in 4 separate worker processes",
+    "That they're in one file",
+    "That they use unittest"
+   ],
+   "answer": 1,
+   "explanation": "Parallel runs expose hidden dependencies such as shared accounts or test order.",
+   "learn": "python-for-testers/plugins-xdist-rerunfailures-html-reports"
+  },
+  {
+   "id": "sds-01",
+   "category": "selenium",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "What are relative locators in Selenium 4?",
+   "code": null,
+   "options": [
+    "XPath with //",
+    "Locating an element by its position relative to another, e.g. `locate_with(By.TAG_NAME, 'input').below(label)`",
+    "Locators stored in a file",
+    "CSS :nth-child"
+   ],
+   "answer": 1,
+   "explanation": "Options include above, below, to_left_of, to_right_of and near. Useful when an element has no stable attributes.",
+   "learn": "selenium-webdriver/the-eight-locator-strategies"
+  },
+  {
+   "id": "sds-02",
+   "category": "selenium",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "What does Selenium Manager do?",
+   "code": null,
+   "options": [
+    "Automatically finds or downloads a matching browser driver (and browser) when none is configured",
+    "Generates page objects",
+    "Manages test data",
+    "Runs Grid"
+   ],
+   "answer": 0,
+   "explanation": "Since Selenium 4.6, manual chromedriver downloads are usually unnecessary.",
+   "learn": "selenium-webdriver/how-webdriver-works"
+  },
+  {
+   "id": "sds-03",
+   "category": "selenium",
+   "topic": "SDET interview essentials",
+   "difficulty": "Advanced",
+   "prompt": "Why might you use the Chrome DevTools Protocol (CDP) from Selenium 4?",
+   "code": null,
+   "options": [
+    "To replace Grid",
+    "To write XPath",
+    "To run tests faster than headless",
+    "To reach browser internals WebDriver doesn't cover: network conditions, console logs, geolocation, intercepting requests"
+   ],
+   "answer": 3,
+   "explanation": "CDP is Chromium-specific; WebDriver BiDi is the cross-browser standard taking over these features.",
+   "learn": "selenium-webdriver/how-webdriver-works"
+  },
+  {
+   "id": "sds-04",
+   "category": "selenium",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "In Selenium 4, how do you open and switch to a new tab?",
+   "code": null,
+   "options": [
+    "driver.switch_to.new_window('tab')",
+    "driver.newTab()",
+    "It isn't possible",
+    "driver.execute_script('open()') only"
+   ],
+   "answer": 0,
+   "explanation": "new_window('tab') or ('window') opens it and switches focus; keep the original handle to switch back.",
+   "learn": "selenium-webdriver/alerts-frames-and-multiple-windows"
+  },
+  {
+   "id": "sds-05",
+   "category": "selenium",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "When is clicking via JavaScript (`arguments[0].click()`) justified?",
+   "code": null,
+   "options": [
+    "Rarely: as a last resort when a real click is blocked for a reason unrelated to the test, because it skips what a user experiences (overlays, disabled state)",
+    "Never in Python",
+    "Always: it's faster",
+    "Only for links"
+   ],
+   "answer": 0,
+   "explanation": "A JS click can pass even when a real user couldn't click, hiding bugs.",
+   "learn": "selenium-webdriver/javascriptexecutor-scroll-click-read-values"
+  },
+  {
+   "id": "sds-06",
+   "category": "selenium",
+   "topic": "SDET interview essentials",
+   "difficulty": "Advanced",
+   "prompt": "How do you reach an element inside a shadow DOM in Selenium 4?",
+   "code": null,
+   "options": [
+    "Get the host element, then `host.shadow_root.find_element(By.CSS_SELECTOR, ...)`",
+    "Switch to it like a frame",
+    "It can't be reached",
+    "XPath through the host"
+   ],
+   "answer": 0,
+   "explanation": "XPath doesn't cross shadow boundaries; use CSS selectors on the shadow root.",
+   "learn": "selenium-webdriver/css-selectors"
+  },
+  {
+   "id": "sds-07",
+   "category": "selenium",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "What is a FluentWait (WebDriverWait with options) for?",
+   "code": null,
+   "options": [
+    "Custom polling interval and ignored exceptions while waiting for a condition",
+    "Slowing tests down",
+    "Waiting for page load only",
+    "Implicit waits"
+   ],
+   "answer": 0,
+   "explanation": "In Python: `WebDriverWait(driver, 10, poll_frequency=0.2, ignored_exceptions=[StaleElementReferenceException])`.",
+   "learn": "selenium-webdriver/implicit-explicit-and-fluent-waits"
+  },
+  {
+   "id": "sds-08",
+   "category": "selenium",
+   "topic": "SDET interview essentials",
+   "difficulty": "Beginner",
+   "prompt": "What is the W3C WebDriver protocol?",
+   "code": null,
+   "options": [
+    "A Python library",
+    "A CSS standard",
+    "Selenium IDE's file format",
+    "The standard HTTP/JSON protocol between client libraries and browser drivers, implemented by all major browsers"
+   ],
+   "answer": 3,
+   "explanation": "Selenium 4 speaks W3C WebDriver natively, which made cross-browser behaviour more consistent.",
+   "learn": "selenium-webdriver/how-webdriver-works"
+  },
+  {
+   "id": "sdw-01",
+   "category": "playwright",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "Why do Playwright tests need fewer explicit waits than Selenium?",
+   "code": null,
+   "options": [
+    "It uses implicit waits",
+    "Playwright disables animations",
+    "Actions auto-wait for elements to be attached, visible, stable, enabled and receiving events, and web-first assertions retry",
+    "They run slower"
+   ],
+   "answer": 2,
+   "explanation": "That built-in actionability check removes most sleep and wait code.",
+   "learn": "playwright/locators-and-auto-waiting"
+  },
+  {
+   "id": "sdw-02",
+   "category": "playwright",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "When would you pick Playwright over Selenium?",
+   "code": null,
+   "options": [
+    "Never",
+    "A modern web app needing auto-waiting, network mocking, tracing and fast parallel runs, where Chromium, Firefox and WebKit coverage is enough",
+    "When you need IE11",
+    "Only for mobile apps"
+   ],
+   "answer": 1,
+   "explanation": "Selenium still wins for broader language and vendor support and existing Grid investments.",
+   "learn": "playwright/browsers-contexts-and-pages"
+  },
+  {
+   "id": "sdw-03",
+   "category": "playwright",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "How do you stub an API response in Playwright?",
+   "code": null,
+   "options": [
+    "Use a proxy only",
+    "Edit the server",
+    "`page.route('**/api/orders', lambda r: r.fulfill(json=[...]))`",
+    "It's not supported"
+   ],
+   "answer": 2,
+   "explanation": "route() can also abort requests or modify them, which is great for error states.",
+   "learn": "playwright/network-interception-and-mocking"
+  },
+  {
+   "id": "sda-01",
+   "category": "api-testing",
+   "topic": "SDET interview essentials",
+   "difficulty": "Advanced",
+   "prompt": "A payment API accepts an `Idempotency-Key` header. What should a test check?",
+   "code": null,
+   "options": [
+    "The key is encrypted",
+    "Nothing: it's optional",
+    "Sending the same POST twice with the same key creates one payment and returns the same result; a new key creates a new payment",
+    "The second call returns 500"
+   ],
+   "answer": 2,
+   "explanation": "Idempotency keys make retries of non-idempotent POSTs safe, so duplicates must not double-charge.",
+   "learn": "api-testing/http-methods-and-idempotency"
+  },
+  {
+   "id": "sda-02",
+   "category": "api-testing",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "What is OAuth 2.0?",
+   "code": null,
+   "options": [
+    "An encryption algorithm",
+    "A JSON format",
+    "A password hashing scheme",
+    "An authorization framework where a client gets an access token to call an API on a user's or its own behalf without handling the user's password"
+   ],
+   "answer": 3,
+   "explanation": "Common flows: authorization code (with PKCE) for users, client credentials for service-to-service.",
+   "learn": "api-testing/authentication-api-keys-basic-bearer-oauth-2-0"
+  },
+  {
+   "id": "sda-03",
+   "category": "api-testing",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "What are the three parts of a JWT?",
+   "code": null,
+   "options": [
+    "Request, response, status",
+    "Header, payload and signature, base64url-encoded and joined by dots",
+    "User, password, role",
+    "Key, value, expiry"
+   ],
+   "answer": 1,
+   "explanation": "The signature lets the server detect tampering; the payload is readable by anyone.",
+   "learn": "api-testing/authentication-api-keys-basic-bearer-oauth-2-0"
+  },
+  {
+   "id": "sda-04",
+   "category": "api-testing",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "What does JSON schema validation add to API tests?",
+   "code": null,
+   "options": [
+    "It checks the structure: required fields, types and formats, so contract-breaking changes fail fast",
+    "It checks business rules",
+    "It replaces status code checks",
+    "Faster responses"
+   ],
+   "answer": 0,
+   "explanation": "Pair it with value assertions for the business rules.",
+   "learn": "api-testing/validating-json-jsonpath-and-schema"
+  },
+  {
+   "id": "sda-05",
+   "category": "api-testing",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "With Python `requests`, how do you fail a test on any 4xx/5xx response?",
+   "code": null,
+   "options": [
+    "It fails automatically",
+    "`response.raise_for_status()` (or assert on `response.status_code`)",
+    "`response.ok = True`",
+    "`requests.strict()`"
+   ],
+   "answer": 1,
+   "explanation": "requests doesn't raise on error statuses by itself.",
+   "learn": "api-testing/status-codes-that-matter"
+  },
+  {
+   "id": "sda-06",
+   "category": "api-testing",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "Why mock an API in tests?",
+   "code": null,
+   "options": [
+    "Mocks are faster to write than tests",
+    "The real service isn't ready, is unreliable or costly, or you need specific errors and edge cases on demand",
+    "To hide bugs",
+    "To avoid assertions"
+   ],
+   "answer": 1,
+   "explanation": "Keep a smaller set of tests against the real service too, or use contract tests.",
+   "learn": "api-testing/negative-and-security-checks"
+  },
+  {
+   "id": "sda-07",
+   "category": "api-testing",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "How do you test an API's rate limit?",
+   "code": null,
+   "options": [
+    "Expect 500",
+    "Send requests above the limit and expect 429 Too Many Requests, usually with a Retry-After header; then check normal service resumes",
+    "Call it once",
+    "You can't"
+   ],
+   "answer": 1,
+   "explanation": "Run it in an isolated environment so you don't block other testers.",
+   "learn": "api-testing/negative-and-security-checks"
+  },
+  {
+   "id": "sda-08",
+   "category": "api-testing",
+   "topic": "SDET interview essentials",
+   "difficulty": "Advanced",
+   "prompt": "What is backward compatibility for an API?",
+   "code": null,
+   "options": [
+    "Existing clients keep working after a change: add optional fields, don't remove or rename fields or change types without a new version",
+    "Supporting HTTP/1.0",
+    "Supporting old browsers",
+    "Rolling back deploys"
+   ],
+   "answer": 0,
+   "explanation": "Contract tests and schema diffs in CI catch accidental breaking changes.",
+   "learn": "sdet-engineering/testing-microservices-and-event-driven-systems"
+  },
+  {
+   "id": "sdm-01",
+   "category": "appium",
+   "topic": "SDET interview essentials",
+   "difficulty": "Beginner",
+   "prompt": "Native vs hybrid vs mobile web app:",
+   "code": null,
+   "options": [
+    "Hybrid apps can't be automated",
+    "All the same",
+    "Mobile web apps need UiAutomator2",
+    "Native uses platform UI; hybrid is a native shell showing web content in a WebView; mobile web runs in the phone's browser"
+   ],
+   "answer": 3,
+   "explanation": "Hybrid apps need context switching between NATIVE_APP and WEBVIEW.",
+   "learn": "appium/native-hybrid-and-webview-contexts"
+  },
+  {
+   "id": "sdm-02",
+   "category": "appium",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "Which Appium driver automates Android and which automates iOS?",
+   "code": null,
+   "options": [
+    "Selenium for both",
+    "UiAutomator2 (or Espresso) for Android; XCUITest for iOS",
+    "Chromedriver for both",
+    "XCUITest for Android"
+   ],
+   "answer": 1,
+   "explanation": "The Appium server routes commands to the platform driver named in the capabilities.",
+   "learn": "appium/appium-architecture-and-drivers"
+  },
+  {
+   "id": "sdt-01",
+   "category": "automation-tooling",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "`git merge` vs `git rebase`:",
+   "code": null,
+   "options": [
+    "Identical",
+    "Merge joins histories with a merge commit; rebase replays your commits on top of another branch for a linear history (don't rebase shared branches)",
+    "Merge only works on main",
+    "Rebase deletes commits permanently"
+   ],
+   "answer": 1,
+   "explanation": "Rebasing rewrites commit ids, which confuses anyone else using that branch.",
+   "learn": "git/branching-merging-and-rebasing"
+  },
+  {
+   "id": "sdt-02",
+   "category": "automation-tooling",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "`git reset` vs `git revert`:",
+   "code": null,
+   "options": [
+    "reset creates a commit",
+    "revert deletes files",
+    "Same",
+    "reset moves the branch pointer (rewrites history; fine locally); revert adds a new commit that undoes an earlier one (safe on shared branches)"
+   ],
+   "answer": 3,
+   "explanation": "On main, revert; on your own unpushed branch, reset is fine.",
+   "learn": "git/undoing-mistakes-restore-reset-and-revert"
+  },
+  {
+   "id": "sdt-03",
+   "category": "automation-tooling",
+   "topic": "SDET interview essentials",
+   "difficulty": "Beginner",
+   "prompt": "What does `git stash` do?",
+   "code": null,
+   "options": [
+    "Temporarily shelves uncommitted changes so you can switch tasks; `git stash pop` brings them back",
+    "Deletes changes",
+    "Pushes to remote",
+    "Creates a branch"
+   ],
+   "answer": 0,
+   "explanation": "`git stash list` shows what's stashed.",
+   "learn": "git/core-git-commands"
+  },
+  {
+   "id": "sdt-04",
+   "category": "automation-tooling",
+   "topic": "SDET interview essentials",
+   "difficulty": "Beginner",
+   "prompt": "`git fetch` vs `git pull`:",
+   "code": null,
+   "options": [
+    "Same",
+    "pull only downloads",
+    "fetch pushes",
+    "fetch downloads remote changes without touching your branch; pull fetches and then merges (or rebases) them into it"
+   ],
+   "answer": 3,
+   "explanation": "Fetch first when you want to look before you integrate.",
+   "learn": "git/core-git-commands"
+  },
+  {
+   "id": "sdt-05",
+   "category": "automation-tooling",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "Continuous delivery vs continuous deployment:",
+   "code": null,
+   "options": [
+    "Deployment needs no tests",
+    "Delivery skips CI",
+    "Delivery keeps every change releasable with a manual approval to production; deployment releases every passing change automatically",
+    "Same"
+   ],
+   "answer": 2,
+   "explanation": "Continuous deployment demands strong automated tests and gates.",
+   "learn": "ci-cd/what-ci-cd-is-and-where-tests-run"
+  },
+  {
+   "id": "sdt-06",
+   "category": "automation-tooling",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "What is a quality gate in a pipeline?",
+   "code": null,
+   "options": [
+    "A login page",
+    "A manual test",
+    "A Git branch",
+    "A rule that blocks promotion unless criteria pass, e.g. all tests green, coverage above a threshold, no critical vulnerabilities"
+   ],
+   "answer": 3,
+   "explanation": "Gates make quality decisions automatic and visible.",
+   "learn": "ci-cd/quality-gates-and-flaky-test-policies"
+  },
+  {
+   "id": "sdt-07",
+   "category": "automation-tooling",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "Why store test artifacts (reports, screenshots, traces) in CI?",
+   "code": null,
+   "options": [
+    "CI requires it",
+    "To fill disk space",
+    "So failures can be diagnosed after the runner is gone, and results compared across runs",
+    "To speed up builds"
+   ],
+   "answer": 2,
+   "explanation": "Upload them on failure at least; keep them for a limited time.",
+   "learn": "ci-cd/parallel-runs-reports-and-notifications"
+  },
+  {
+   "id": "sdt-08",
+   "category": "automation-tooling",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "How do you add a step and a screenshot to an Allure report in pytest?",
+   "code": null,
+   "options": [
+    "Allure can't hold screenshots",
+    "Write HTML by hand",
+    "`with allure.step('Log in'):` around actions, and `allure.attach(png, name='screen', attachment_type=allure.attachment_type.PNG)`",
+    "print() them"
+   ],
+   "answer": 2,
+   "explanation": "Severity, links and labels use decorators such as `@allure.severity(...)` and `@allure.link(...)`.",
+   "learn": "sdet-engineering/logging-and-reporting-extent-allure"
+  },
+  {
+   "id": "sdt-09",
+   "category": "automation-tooling",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "Why run UI tests in Docker containers in CI?",
+   "code": null,
+   "options": [
+    "It avoids writing assertions",
+    "Containers have no browsers",
+    "Every run gets identical browser, driver and library versions, and runs are disposable and parallelizable",
+    "It's the only way to run headless"
+   ],
+   "answer": 2,
+   "explanation": "Selenium's official images or Playwright's image include matching browsers.",
+   "learn": "sdet-engineering/docker-for-test-automation"
+  },
+  {
+   "id": "sdf-01",
+   "category": "career",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "Data-driven vs keyword-driven framework:",
+   "code": null,
+   "options": [
+    "Data-driven runs the same test logic with many data sets; keyword-driven builds tests from reusable action words (e.g. 'login', 'add to cart') often in tables",
+    "Keyword-driven needs no code",
+    "Same thing",
+    "Data-driven can't use files"
+   ],
+   "answer": 0,
+   "explanation": "Hybrid frameworks combine both with page objects and utilities.",
+   "learn": "sdet-engineering/hybrid-framework-anatomy-and-folder-structure"
+  },
+  {
+   "id": "sdf-02",
+   "category": "career",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "Where should passwords and API keys for test environments live?",
+   "code": null,
+   "options": [
+    "In the page objects",
+    "In the CI secret store or a vault, injected as environment variables; never committed or logged",
+    "In the test code",
+    "In README"
+   ],
+   "answer": 1,
+   "explanation": "Locally, use an untracked .env file loaded at startup.",
+   "learn": "sdet-engineering/configuration-and-environment-management"
+  },
+  {
+   "id": "sdf-03",
+   "category": "career",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "What does a factory method give a framework?",
+   "code": null,
+   "options": [
+    "Faster tests",
+    "One place that decides which concrete object to create, e.g. Chrome, Firefox or a remote driver from config",
+    "Global state",
+    "Fewer assertions"
+   ],
+   "answer": 1,
+   "explanation": "Tests ask for 'a driver' and stay unaware of how it's built.",
+   "learn": "sdet-engineering/design-patterns-singleton-factory-builder"
+  },
+  {
+   "id": "sdf-04",
+   "category": "career",
+   "topic": "SDET interview essentials",
+   "difficulty": "Advanced",
+   "prompt": "Why is a singleton WebDriver risky with parallel tests?",
+   "code": null,
+   "options": [
+    "It isn't",
+    "Singletons are slower",
+    "One shared instance across parallel tests causes clashes; use one driver per test or per worker",
+    "Python forbids singletons"
+   ],
+   "answer": 2,
+   "explanation": "Thread-local or fixture-scoped drivers keep parallel tests isolated.",
+   "learn": "sdet-engineering/design-patterns-singleton-factory-builder"
+  },
+  {
+   "id": "sdf-05",
+   "category": "career",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "Automation coverage on a project is low. What first?",
+   "code": null,
+   "options": [
+    "Stop manual testing",
+    "Pick high-value, stable, frequently-run flows (smoke, critical paths, regression hot spots) and add API-level tests below the UI",
+    "Buy a tool",
+    "Automate every manual test case"
+   ],
+   "answer": 1,
+   "explanation": "Coverage should follow risk and return on investment, not test-case counts.",
+   "learn": "sdet-engineering/choosing-what-to-automate"
+  },
+  {
+   "id": "sdf-06",
+   "category": "career",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "What is test impact analysis?",
+   "code": null,
+   "options": [
+    "Measuring test duration",
+    "Reviewing test code",
+    "Counting bugs",
+    "Selecting the tests affected by a code change (from coverage or dependency maps) to give faster feedback"
+   ],
+   "answer": 3,
+   "explanation": "The full suite still runs on a schedule; impact analysis speeds up per-change feedback.",
+   "learn": "sdet-engineering/the-test-pyramid-and-automation-roi"
+  },
+  {
+   "id": "sdf-07",
+   "category": "career",
+   "topic": "SDET interview essentials",
+   "difficulty": "Advanced",
+   "prompt": "How do you test a feature behind a feature flag?",
+   "code": null,
+   "options": [
+    "Only in production",
+    "Only with the flag on",
+    "Flags don't need tests",
+    "Test both states (on and off), the switch between them, and targeting rules, and remove the tests when the flag is retired"
+   ],
+   "answer": 3,
+   "explanation": "Control flags from test setup, not by editing the database by hand.",
+   "learn": "sdet-engineering/handling-deadlines-and-risk-based-testing"
+  },
+  {
+   "id": "sdf-08",
+   "category": "career",
+   "topic": "SDET interview essentials",
+   "difficulty": "Advanced",
+   "prompt": "What is chaos testing?",
+   "code": null,
+   "options": [
+    "Random UI clicking",
+    "Load testing",
+    "Deliberately injecting failures (killing instances, adding latency, dropping network) to verify the system degrades gracefully and recovers",
+    "Testing without a plan"
+   ],
+   "answer": 2,
+   "explanation": "Start small, in a controlled environment, with a clear hypothesis and a way to stop.",
+   "learn": "sdet-engineering/testing-microservices-and-event-driven-systems"
+  },
+  {
+   "id": "sdf-09",
+   "category": "career",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "How do you measure whether automation is effective?",
+   "code": null,
+   "options": [
+    "Defects caught before release, escaped defects, feedback time, flakiness rate and maintenance effort",
+    "Number of test cases",
+    "Lines of test code",
+    "Number of tools"
+   ],
+   "answer": 0,
+   "explanation": "Trends over time matter more than single numbers.",
+   "learn": "manual-testing/test-metrics-and-reporting"
+  },
+  {
+   "id": "sdq-01",
+   "category": "sql",
+   "topic": "SDET interview essentials",
+   "difficulty": "Beginner",
+   "prompt": "INNER JOIN vs LEFT JOIN:",
+   "code": null,
+   "options": [
+    "LEFT returns only unmatched rows",
+    "Same",
+    "INNER returns only matching rows; LEFT returns every row from the left table, with NULLs where there's no match",
+    "INNER returns all rows"
+   ],
+   "answer": 2,
+   "explanation": "LEFT JOIN ... WHERE right.id IS NULL finds orphans, a common data-integrity check.",
+   "learn": "sql-for-testers/joins-explained-with-test-data"
+  },
+  {
+   "id": "sdq-02",
+   "category": "sql",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "What does an index do, and what does it cost?",
+   "code": null,
+   "options": [
+    "Nothing",
+    "Removes duplicates",
+    "Encrypts the table",
+    "Speeds up lookups and joins on its columns, at the cost of extra storage and slower inserts and updates"
+   ],
+   "answer": 3,
+   "explanation": "Slow queries in performance tests often point to a missing index.",
+   "learn": "sql-for-testers/constraints-keys-and-data-integrity-checks"
+  },
+  {
+   "id": "sdq-03",
+   "category": "sql",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "Why does normalization matter to testers?",
+   "code": null,
+   "options": [
+    "Data is split into related tables to avoid duplication, so validation queries need joins, and anomalies show up as orphan or inconsistent rows",
+    "It makes queries unnecessary",
+    "It doesn't",
+    "It's only for NoSQL"
+   ],
+   "answer": 0,
+   "explanation": "Understanding keys and relationships lets you write precise DB checks.",
+   "learn": "sql-for-testers/constraints-keys-and-data-integrity-checks"
+  },
+  {
+   "id": "sdx-01",
+   "category": "manual-testing",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "What is pairwise (all-pairs) testing?",
+   "code": null,
+   "options": [
+    "Choosing combinations so every pair of parameter values appears at least once, covering most interaction bugs with far fewer tests",
+    "Testing in pairs of testers",
+    "Testing two browsers",
+    "Running each test twice"
+   ],
+   "answer": 0,
+   "explanation": "3 browsers × 3 OSes × 2 languages = 18 full combinations, but about 9 cover all pairs.",
+   "learn": "manual-testing/decision-table-testing"
+  },
+  {
+   "id": "sdx-02",
+   "category": "manual-testing",
+   "topic": "SDET interview essentials",
+   "difficulty": "Beginner",
+   "prompt": "What are entry and exit criteria?",
+   "code": null,
+   "options": [
+    "Start and end dates",
+    "Conditions that must hold before testing starts (build deployed, data ready) and before it's considered done (critical tests passed, no open blockers)",
+    "Login and logout tests",
+    "First and last test cases"
+   ],
+   "answer": 1,
+   "explanation": "They make 'ready to test' and 'done testing' objective.",
+   "learn": "manual-testing/test-strategy-vs-test-plan"
+  },
+  {
+   "id": "sdp-p1",
+   "category": "performance-testing",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "Latency vs throughput:",
+   "code": null,
+   "options": [
+    "Latency is how long one request takes; throughput is how many requests are completed per unit of time",
+    "Latency is CPU usage",
+    "Same",
+    "Throughput is the error rate"
+   ],
+   "answer": 0,
+   "explanation": "A system can have good throughput and still have poor tail latency (p95/p99).",
+   "learn": "performance-testing/response-time-throughput-and-percentiles"
+  },
+  {
+   "id": "sdp-p2",
+   "category": "performance-testing",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "In Locust (Python), what defines user behaviour?",
+   "code": null,
+   "options": [
+    "A class extending HttpUser with @task methods and a wait_time",
+    "An XML plan",
+    "A JMeter listener",
+    "A CSV file"
+   ],
+   "answer": 0,
+   "explanation": "Run it headless in CI with users, spawn rate and duration options.",
+   "learn": "performance-testing/workload-modelling"
+  },
+  {
+   "id": "sdi-01",
+   "category": "ai-testing",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "What is Retrieval-Augmented Generation (RAG)?",
+   "code": null,
+   "options": [
+    "A prompt template",
+    "Retrieving relevant documents for a question and giving them to the LLM so its answer is grounded in that content",
+    "A model compression method",
+    "Training a model from scratch"
+   ],
+   "answer": 1,
+   "explanation": "Test retrieval quality and whether answers stick to the retrieved sources.",
+   "learn": "ai-testing/hallucination-and-grounding-checks"
+  },
+  {
+   "id": "sdi-02",
+   "category": "ai-testing",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "What is model drift?",
+   "code": null,
+   "options": [
+    "Slow inference",
+    "A version-control conflict",
+    "A UI animation",
+    "A model's quality degrading over time because real-world data or usage changes from what it was trained or evaluated on"
+   ],
+   "answer": 3,
+   "explanation": "Monitor quality metrics on fresh samples and re-run evaluation sets regularly.",
+   "learn": "ai-testing/evaluation-sets-and-golden-data"
+  },
+  {
+   "id": "sdi-03",
+   "category": "ai-testing",
+   "topic": "SDET interview essentials",
+   "difficulty": "Intermediate",
+   "prompt": "How should you treat AI-generated test code?",
+   "code": null,
+   "options": [
+    "Only use it for documentation",
+    "Merge it directly",
+    "Never use AI",
+    "Review it like a junior's pull request: run it, check assertions are meaningful, locators are stable and nothing is invented"
+   ],
+   "answer": 3,
+   "explanation": "AI speeds up drafting; responsibility for correctness stays with you.",
+   "learn": "ai-testing/reviewing-ai-generated-test-code"
   },
   {
    "id": "manual-testing.what-software-testing-is-and-why-it-matters.1",
@@ -7679,6 +8855,346 @@
    "learn": "python-for-testers/virtual-environments-and-pip"
   },
   {
+   "id": "python-for-testers.iterators-and-generators.1",
+   "category": "python-automation",
+   "topic": "Python for frameworks",
+   "difficulty": "Beginner",
+   "prompt": "What happens when you call a function that contains `yield`?",
+   "code": null,
+   "options": [
+    "It runs to the first yield immediately",
+    "It returns a list of all yielded values",
+    "It raises StopIteration",
+    "It returns a generator object; the body runs only when values are requested"
+   ],
+   "answer": 3,
+   "explanation": "Calling it creates the generator; next() (or a for loop) drives the body.",
+   "learn": "python-for-testers/iterators-and-generators"
+  },
+  {
+   "id": "python-for-testers.iterators-and-generators.2",
+   "category": "python-automation",
+   "topic": "Python for frameworks",
+   "difficulty": "Beginner",
+   "prompt": "Why prefer a generator over a list for a 2 GB log file?",
+   "code": null,
+   "options": [
+    "Generators sort data",
+    "Lists can't hold strings",
+    "Generators are always faster to write",
+    "Lines are produced one at a time, so memory stays small"
+   ],
+   "answer": 3,
+   "explanation": "Laziness means only the current item lives in memory.",
+   "learn": "python-for-testers/iterators-and-generators"
+  },
+  {
+   "id": "python-for-testers.iterators-and-generators.3",
+   "category": "python-automation",
+   "topic": "Python for frameworks",
+   "difficulty": "Beginner",
+   "prompt": "`g = (x for x in range(3)); list(g); list(g)` gives…",
+   "code": null,
+   "options": [
+    "[0, 1, 2] then [0, 1, 2]",
+    "[] then [0, 1, 2]",
+    "[0, 1, 2] then []",
+    "An error the second time"
+   ],
+   "answer": 2,
+   "explanation": "A generator is exhausted after one full pass.",
+   "learn": "python-for-testers/iterators-and-generators"
+  },
+  {
+   "id": "python-for-testers.iterators-and-generators.4",
+   "category": "python-automation",
+   "topic": "Python for frameworks",
+   "difficulty": "Beginner",
+   "prompt": "In a pytest fixture, code after `yield` is…",
+   "code": null,
+   "options": [
+    "Run before the test",
+    "Teardown, run after the test finishes",
+    "Run only if the test fails",
+    "Never run"
+   ],
+   "answer": 1,
+   "explanation": "pytest resumes the generator after the test to run cleanup.",
+   "learn": "python-for-testers/iterators-and-generators"
+  },
+  {
+   "id": "python-for-testers.context-managers-and-the-with-statement.1",
+   "category": "python-automation",
+   "topic": "Python for frameworks",
+   "difficulty": "Beginner",
+   "prompt": "What does the `with` statement guarantee?",
+   "code": null,
+   "options": [
+    "The block runs faster",
+    "The cleanup (__exit__) runs even if the block raises",
+    "Exceptions are always hidden",
+    "The block runs in a new thread"
+   ],
+   "answer": 1,
+   "explanation": "That guarantee is the whole point of context managers.",
+   "learn": "python-for-testers/context-managers-and-the-with-statement"
+  },
+  {
+   "id": "python-for-testers.context-managers-and-the-with-statement.2",
+   "category": "python-automation",
+   "topic": "Python for frameworks",
+   "difficulty": "Beginner",
+   "prompt": "The value after `as` in `with X() as y:` comes from…",
+   "code": null,
+   "options": [
+    "The last line of the block",
+    "The return value of __enter__",
+    "X's constructor",
+    "__exit__"
+   ],
+   "answer": 1,
+   "explanation": "__enter__'s return value is bound to the name.",
+   "learn": "python-for-testers/context-managers-and-the-with-statement"
+  },
+  {
+   "id": "python-for-testers.context-managers-and-the-with-statement.3",
+   "category": "python-automation",
+   "topic": "Python for frameworks",
+   "difficulty": "Beginner",
+   "prompt": "In a @contextmanager function, why put cleanup in `finally`?",
+   "code": null,
+   "options": [
+    "Style only",
+    "To return a value",
+    "So it still runs when the with-block raises",
+    "finally is required by Python"
+   ],
+   "answer": 2,
+   "explanation": "Without finally, an exception in the block skips the code after yield.",
+   "learn": "python-for-testers/context-managers-and-the-with-statement"
+  },
+  {
+   "id": "python-for-testers.context-managers-and-the-with-statement.4",
+   "category": "python-automation",
+   "topic": "Python for frameworks",
+   "difficulty": "Beginner",
+   "prompt": "Which of these is used as a context manager in tests?",
+   "code": null,
+   "options": [
+    "assert",
+    "print",
+    "pytest.raises",
+    "@pytest.fixture"
+   ],
+   "answer": 2,
+   "explanation": "`with pytest.raises(ValueError):` checks that the block raises.",
+   "learn": "python-for-testers/context-managers-and-the-with-statement"
+  },
+  {
+   "id": "python-for-testers.copies-dataclasses-and-type-hints.1",
+   "category": "python-automation",
+   "topic": "Python for frameworks",
+   "difficulty": "Beginner",
+   "prompt": "`b = copy.copy(a)` where `a = {\"tags\": [\"x\"]}`, then `b[\"tags\"].append(\"y\")`. What is `a[\"tags\"]`?",
+   "code": null,
+   "options": [
+    "['y']",
+    "An error",
+    "['x']",
+    "['x', 'y']"
+   ],
+   "answer": 3,
+   "explanation": "A shallow copy shares the nested list.",
+   "learn": "python-for-testers/copies-dataclasses-and-type-hints"
+  },
+  {
+   "id": "python-for-testers.copies-dataclasses-and-type-hints.2",
+   "category": "python-automation",
+   "topic": "Python for frameworks",
+   "difficulty": "Beginner",
+   "prompt": "What does `@dataclass` generate?",
+   "code": null,
+   "options": [
+    "A database table",
+    "Getters and setters only",
+    "Type checking at runtime",
+    "__init__, __repr__ and __eq__ from the fields"
+   ],
+   "answer": 3,
+   "explanation": "It writes the boilerplate methods from annotated fields.",
+   "learn": "python-for-testers/copies-dataclasses-and-type-hints"
+  },
+  {
+   "id": "python-for-testers.copies-dataclasses-and-type-hints.3",
+   "category": "python-automation",
+   "topic": "Python for frameworks",
+   "difficulty": "Beginner",
+   "prompt": "Why `field(default_factory=list)` instead of `= []` in a dataclass?",
+   "code": null,
+   "options": [
+    "It's faster",
+    "Lists aren't allowed",
+    "To make the field private",
+    "So each instance gets its own new list"
+   ],
+   "answer": 3,
+   "explanation": "A shared mutable default would leak between instances (dataclasses reject `= []` for this reason).",
+   "learn": "python-for-testers/copies-dataclasses-and-type-hints"
+  },
+  {
+   "id": "python-for-testers.copies-dataclasses-and-type-hints.4",
+   "category": "python-automation",
+   "topic": "Python for frameworks",
+   "difficulty": "Beginner",
+   "prompt": "Does Python enforce type hints at runtime?",
+   "code": null,
+   "options": [
+    "Yes, always",
+    "Only inside classes",
+    "No: they're for readers and tools such as mypy",
+    "Only for int and str"
+   ],
+   "answer": 2,
+   "explanation": "Hints are metadata; a checker or library must act on them.",
+   "learn": "python-for-testers/copies-dataclasses-and-type-hints"
+  },
+  {
+   "id": "python-for-testers.logging-for-test-frameworks.1",
+   "category": "python-automation",
+   "topic": "Python for frameworks",
+   "difficulty": "Beginner",
+   "prompt": "A logger set to WARNING receives `logger.info(...)`. What happens?",
+   "code": null,
+   "options": [
+    "It raises",
+    "It's filtered out",
+    "It's promoted to WARNING",
+    "It's printed"
+   ],
+   "answer": 1,
+   "explanation": "Messages below the logger's level are dropped.",
+   "learn": "python-for-testers/logging-for-test-frameworks"
+  },
+  {
+   "id": "python-for-testers.logging-for-test-frameworks.2",
+   "category": "python-automation",
+   "topic": "Python for frameworks",
+   "difficulty": "Beginner",
+   "prompt": "Why `logger.info(\"user %s\", name)` rather than an f-string?",
+   "code": null,
+   "options": [
+    "It hides the name",
+    "f-strings don't work in logging",
+    "Formatting is skipped when the message is filtered out",
+    "It's required by pytest"
+   ],
+   "answer": 2,
+   "explanation": "Lazy formatting saves work for messages that won't be emitted.",
+   "learn": "python-for-testers/logging-for-test-frameworks"
+  },
+  {
+   "id": "python-for-testers.logging-for-test-frameworks.3",
+   "category": "python-automation",
+   "topic": "Python for frameworks",
+   "difficulty": "Beginner",
+   "prompt": "Which pytest fixture lets a test check log output?",
+   "code": null,
+   "options": [
+    "capsys",
+    "tmp_path",
+    "monkeypatch",
+    "caplog"
+   ],
+   "answer": 3,
+   "explanation": "caplog captures log records; capsys captures stdout/stderr.",
+   "learn": "python-for-testers/logging-for-test-frameworks"
+  },
+  {
+   "id": "python-for-testers.logging-for-test-frameworks.4",
+   "category": "python-automation",
+   "topic": "Python for frameworks",
+   "difficulty": "Beginner",
+   "prompt": "What decides where log records are written (console, file)?",
+   "code": null,
+   "options": [
+    "The logger's name",
+    "The level",
+    "Handlers",
+    "Formatters"
+   ],
+   "answer": 2,
+   "explanation": "Handlers send records to destinations; formatters shape the text.",
+   "learn": "python-for-testers/logging-for-test-frameworks"
+  },
+  {
+   "id": "python-for-testers.threads-processes-asyncio-and-the-gil.1",
+   "category": "python-automation",
+   "topic": "Python for frameworks",
+   "difficulty": "Beginner",
+   "prompt": "Why don't threads speed up CPU-heavy pure-Python code in standard CPython?",
+   "code": null,
+   "options": [
+    "The GIL lets only one thread execute Python bytecode at a time",
+    "Threads use too much memory",
+    "Threads are disabled",
+    "The OS forbids it"
+   ],
+   "answer": 0,
+   "explanation": "Use processes for CPU-bound work.",
+   "learn": "python-for-testers/threads-processes-asyncio-and-the-gil"
+  },
+  {
+   "id": "python-for-testers.threads-processes-asyncio-and-the-gil.2",
+   "category": "python-automation",
+   "topic": "Python for frameworks",
+   "difficulty": "Beginner",
+   "prompt": "Best fit for checking 50 URLs with the blocking `requests` library?",
+   "code": null,
+   "options": [
+    "A ThreadPoolExecutor",
+    "A single loop",
+    "asyncio with requests.get",
+    "multiprocessing"
+   ],
+   "answer": 0,
+   "explanation": "Threads overlap blocking I/O; requests isn't async.",
+   "learn": "python-for-testers/threads-processes-asyncio-and-the-gil"
+  },
+  {
+   "id": "python-for-testers.threads-processes-asyncio-and-the-gil.3",
+   "category": "python-automation",
+   "topic": "Python for frameworks",
+   "difficulty": "Beginner",
+   "prompt": "What's wrong with `time.sleep(2)` inside an `async def`?",
+   "code": null,
+   "options": [
+    "Nothing",
+    "It sleeps for 2 ms",
+    "It blocks the whole event loop, so other coroutines can't run",
+    "It raises SyntaxError"
+   ],
+   "answer": 2,
+   "explanation": "Use `await asyncio.sleep(2)` in async code.",
+   "learn": "python-for-testers/threads-processes-asyncio-and-the-gil"
+  },
+  {
+   "id": "python-for-testers.threads-processes-asyncio-and-the-gil.4",
+   "category": "python-automation",
+   "topic": "Python for frameworks",
+   "difficulty": "Beginner",
+   "prompt": "`asyncio.gather(a(), b(), c())` returns results…",
+   "code": null,
+   "options": [
+    "In completion order",
+    "In the order the coroutines were passed",
+    "Only the first one",
+    "Randomly"
+   ],
+   "answer": 1,
+   "explanation": "gather preserves argument order.",
+   "learn": "python-for-testers/threads-processes-asyncio-and-the-gil"
+  },
+  {
    "id": "python-for-testers.writing-your-first-pytest-test.1",
    "category": "python-automation",
    "topic": "Pytest",
@@ -10463,6 +11979,312 @@
    "answer": 1,
    "explanation": "A test that can't fail gives false confidence.",
    "learn": "sdet-engineering/automation-code-review"
+  },
+  {
+   "id": "sdet-engineering.docker-for-test-automation.1",
+   "category": "career",
+   "topic": "Modern SDET topics",
+   "difficulty": "Expert",
+   "prompt": "Image vs container:",
+   "code": null,
+   "options": [
+    "An image is a read-only template; a container is a running instance of it",
+    "A container builds images",
+    "Same thing",
+    "Images only exist on Docker Hub"
+   ],
+   "answer": 0,
+   "explanation": "Many containers can run from one image.",
+   "learn": "sdet-engineering/docker-for-test-automation"
+  },
+  {
+   "id": "sdet-engineering.docker-for-test-automation.2",
+   "category": "career",
+   "topic": "Modern SDET topics",
+   "difficulty": "Expert",
+   "prompt": "How do test reports written inside a container reach the host?",
+   "code": null,
+   "options": [
+    "docker push",
+    "Mount a host folder as a volume (-v)",
+    "They can't",
+    "Print them"
+   ],
+   "answer": 1,
+   "explanation": "Bind mounts and volumes share files between host and container.",
+   "learn": "sdet-engineering/docker-for-test-automation"
+  },
+  {
+   "id": "sdet-engineering.docker-for-test-automation.3",
+   "category": "career",
+   "topic": "Modern SDET topics",
+   "difficulty": "Expert",
+   "prompt": "In Docker Compose, how does the tests container reach the Selenium hub?",
+   "code": null,
+   "options": [
+    "localhost:4444",
+    "It can't",
+    "Only through the internet",
+    "By the service name, e.g. http://selenium-hub:4444"
+   ],
+   "answer": 3,
+   "explanation": "Compose puts services on one network with DNS names.",
+   "learn": "sdet-engineering/docker-for-test-automation"
+  },
+  {
+   "id": "sdet-engineering.docker-for-test-automation.4",
+   "category": "career",
+   "topic": "Modern SDET topics",
+   "difficulty": "Expert",
+   "prompt": "Why copy requirements.txt and install before copying the test code?",
+   "code": null,
+   "options": [
+    "So code changes don't invalidate the cached dependency layer",
+    "So tests run first",
+    "Docker requires it",
+    "It makes the image smaller"
+   ],
+   "answer": 0,
+   "explanation": "Each step is a cached layer; later changes don't redo earlier steps.",
+   "learn": "sdet-engineering/docker-for-test-automation"
+  },
+  {
+   "id": "sdet-engineering.testing-microservices-and-event-driven-systems.1",
+   "category": "career",
+   "topic": "Modern SDET topics",
+   "difficulty": "Expert",
+   "prompt": "What does a consumer-driven contract test catch?",
+   "code": null,
+   "options": [
+    "UI layout bugs",
+    "Slow database queries",
+    "Browser incompatibilities",
+    "A provider change that breaks what a consumer relies on"
+   ],
+   "answer": 3,
+   "explanation": "The provider verifies consumers' expectations before deploying.",
+   "learn": "sdet-engineering/testing-microservices-and-event-driven-systems"
+  },
+  {
+   "id": "sdet-engineering.testing-microservices-and-event-driven-systems.2",
+   "category": "career",
+   "topic": "Modern SDET topics",
+   "difficulty": "Expert",
+   "prompt": "After publishing an event, how should a test wait for the result?",
+   "code": null,
+   "options": [
+    "Restart the consumer",
+    "Don't check the result",
+    "Poll the expected effect until it appears or a deadline passes",
+    "time.sleep(10)"
+   ],
+   "answer": 2,
+   "explanation": "Polling is fast when the system is fast and bounded when it isn't.",
+   "learn": "sdet-engineering/testing-microservices-and-event-driven-systems"
+  },
+  {
+   "id": "sdet-engineering.testing-microservices-and-event-driven-systems.3",
+   "category": "career",
+   "topic": "Modern SDET topics",
+   "difficulty": "Expert",
+   "prompt": "In Kafka, ordering is guaranteed…",
+   "code": null,
+   "options": [
+    "Never",
+    "Across all topics",
+    "Only for small messages",
+    "Within a single partition"
+   ],
+   "answer": 3,
+   "explanation": "Messages are ordered per partition, not across a whole topic.",
+   "learn": "sdet-engineering/testing-microservices-and-event-driven-systems"
+  },
+  {
+   "id": "sdet-engineering.testing-microservices-and-event-driven-systems.4",
+   "category": "career",
+   "topic": "Modern SDET topics",
+   "difficulty": "Expert",
+   "prompt": "Why must consumers be idempotent?",
+   "code": null,
+   "options": [
+    "Kafka requires it to compile",
+    "Brokers may deliver a message more than once",
+    "For speed",
+    "To reduce disk usage"
+   ],
+   "answer": 1,
+   "explanation": "At-least-once delivery means duplicates happen; processing twice must not double-charge.",
+   "learn": "sdet-engineering/testing-microservices-and-event-driven-systems"
+  },
+  {
+   "id": "sdet-engineering.testing-microservices-and-event-driven-systems.5",
+   "category": "career",
+   "topic": "Modern SDET topics",
+   "difficulty": "Expert",
+   "prompt": "What is service virtualization used for?",
+   "code": null,
+   "options": [
+    "Simulating a dependency that's unavailable or hard to put into specific states",
+    "Load balancing",
+    "Encrypting traffic",
+    "Running VMs"
+   ],
+   "answer": 0,
+   "explanation": "Mock servers return timeouts, errors and edge cases on demand.",
+   "learn": "sdet-engineering/testing-microservices-and-event-driven-systems"
+  },
+  {
+   "id": "sdet-engineering.security-testing-basics-for-sdets.1",
+   "category": "career",
+   "topic": "Modern SDET topics",
+   "difficulty": "Expert",
+   "prompt": "A logged-in normal user calls an admin-only endpoint. The correct status is…",
+   "code": null,
+   "options": [
+    "403",
+    "404 always",
+    "200",
+    "401"
+   ],
+   "answer": 0,
+   "explanation": "They're authenticated but not authorized.",
+   "learn": "sdet-engineering/security-testing-basics-for-sdets"
+  },
+  {
+   "id": "sdet-engineering.security-testing-basics-for-sdets.2",
+   "category": "career",
+   "topic": "Modern SDET topics",
+   "difficulty": "Expert",
+   "prompt": "What reliably prevents SQL injection?",
+   "code": null,
+   "options": [
+    "Using POST instead of GET",
+    "Hiding error messages",
+    "Parameterized queries",
+    "Escaping quotes by hand"
+   ],
+   "answer": 2,
+   "explanation": "Values travel separately from the SQL, so they can't change it.",
+   "learn": "sdet-engineering/security-testing-basics-for-sdets"
+  },
+  {
+   "id": "sdet-engineering.security-testing-basics-for-sdets.3",
+   "category": "career",
+   "topic": "Modern SDET topics",
+   "difficulty": "Expert",
+   "prompt": "Is a JWT's payload secret?",
+   "code": null,
+   "options": [
+    "Yes, it's encrypted",
+    "No: it's base64-encoded and signed, so anyone can read it",
+    "Only if it's short",
+    "Only on HTTPS"
+   ],
+   "answer": 1,
+   "explanation": "The signature prevents tampering, not reading.",
+   "learn": "sdet-engineering/security-testing-basics-for-sdets"
+  },
+  {
+   "id": "sdet-engineering.security-testing-basics-for-sdets.4",
+   "category": "career",
+   "topic": "Modern SDET topics",
+   "difficulty": "Expert",
+   "prompt": "Changing /orders/124 to /orders/125 shows another user's order. This is…",
+   "code": null,
+   "options": [
+    "An IDOR (broken access control)",
+    "A CORS error",
+    "XSS",
+    "SQL injection"
+   ],
+   "answer": 0,
+   "explanation": "The server didn't check that the resource belongs to the caller.",
+   "learn": "sdet-engineering/security-testing-basics-for-sdets"
+  },
+  {
+   "id": "sdet-engineering.security-testing-basics-for-sdets.5",
+   "category": "career",
+   "topic": "Modern SDET topics",
+   "difficulty": "Expert",
+   "prompt": "What is the OWASP Top 10?",
+   "code": null,
+   "options": [
+    "A list of the most critical web application security risks",
+    "A Selenium plugin",
+    "A test framework",
+    "A list of fastest browsers"
+   ],
+   "answer": 0,
+   "explanation": "It's a widely used awareness checklist.",
+   "learn": "sdet-engineering/security-testing-basics-for-sdets"
+  },
+  {
+   "id": "sdet-engineering.observability-and-failure-triage.1",
+   "category": "career",
+   "topic": "Modern SDET topics",
+   "difficulty": "Expert",
+   "prompt": "What does a distributed trace show that a log line doesn't?",
+   "code": null,
+   "options": [
+    "Screenshots",
+    "The test code",
+    "CPU temperature",
+    "How one request moved through several services and where time went"
+   ],
+   "answer": 3,
+   "explanation": "Spans across services share one trace id.",
+   "learn": "sdet-engineering/observability-and-failure-triage"
+  },
+  {
+   "id": "sdet-engineering.observability-and-failure-triage.2",
+   "category": "career",
+   "topic": "Modern SDET topics",
+   "difficulty": "Expert",
+   "prompt": "A test fails, then passes on rerun with no code change. It's most likely…",
+   "code": null,
+   "options": [
+    "A compiler issue",
+    "Flaky: investigate timing, data or environment",
+    "Correct behaviour",
+    "A product bug that fixed itself"
+   ],
+   "answer": 1,
+   "explanation": "Inconsistent results without changes are the definition of flaky.",
+   "learn": "sdet-engineering/observability-and-failure-triage"
+  },
+  {
+   "id": "sdet-engineering.observability-and-failure-triage.3",
+   "category": "career",
+   "topic": "Modern SDET topics",
+   "difficulty": "Expert",
+   "prompt": "Which artifact best helps debug a failed UI step in Playwright?",
+   "code": null,
+   "options": [
+    "A trace: steps, DOM snapshots, network and console",
+    "The test's file size",
+    "The Git log",
+    "The package.json"
+   ],
+   "answer": 0,
+   "explanation": "The trace viewer replays exactly what happened.",
+   "learn": "sdet-engineering/observability-and-failure-triage"
+  },
+  {
+   "id": "sdet-engineering.observability-and-failure-triage.4",
+   "category": "career",
+   "topic": "Modern SDET topics",
+   "difficulty": "Expert",
+   "prompt": "`ConnectionRefusedError` against staging most likely points to…",
+   "code": null,
+   "options": [
+    "A product logic bug",
+    "A locator problem",
+    "An environment problem (service down or wrong URL)",
+    "A slow test"
+   ],
+   "answer": 2,
+   "explanation": "Nothing was listening: check the environment first.",
+   "learn": "sdet-engineering/observability-and-failure-triage"
   },
   {
    "id": "sdet-engineering.a-day-in-the-life-of-an-automation-tester.1",
