@@ -12,6 +12,7 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from .challenges.seed import seed_challenges
+from .lab.web.seed import seed_missions
 from .db import SessionLocal
 from .models import Category, Lesson, Question, Track
 
@@ -46,8 +47,9 @@ async def seed(session: AsyncSession, path: Path = CONTENT) -> dict[str, int]:
     # Only our own bundled questions are managed here; questions published from the admin area are left alone.
     await session.execute(update(Question).where(Question.id.not_in(ids), Question.source_type == "original").values(active=False))
     challenges = await seed_challenges(session)
+    missions = await seed_missions(session)
     await session.commit()
-    return {"challenges": challenges, "tracks": len(data["tracks"]), "lessons": sum(len(t["lessons"]) for t in data["tracks"]),
+    return {"challenges": challenges, "missions": missions, "tracks": len(data["tracks"]), "lessons": sum(len(t["lessons"]) for t in data["tracks"]),
             "categories": len(data["categories"]), "questions": len(ids)}
 
 

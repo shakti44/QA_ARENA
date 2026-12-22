@@ -412,6 +412,9 @@ class BugReport(Base):
     severity: Mapped[str] = mapped_column(String(20), nullable=False)
     priority: Mapped[str] = mapped_column(String(20), nullable=False)
     matched_bug: Mapped[str | None] = mapped_column(String(60))  # key of the planted bug it found
+    area: Mapped[str | None] = mapped_column(String(60))  # page of the sample app the report is about
+    category: Mapped[str | None] = mapped_column(String(30))  # Functional | Validation | Calculation | Content | Security
+    quality: Mapped[int | None] = mapped_column(SmallInteger)  # 0-100 rubric score when matched
 
     __table_args__ = (
         CheckConstraint("severity in ('Critical', 'High', 'Medium', 'Low')", name="ck_bug_reports_severity"),

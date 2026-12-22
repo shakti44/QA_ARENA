@@ -57,6 +57,11 @@ They sign tokens the way Supabase's legacy HS256 tokens look, so no Supabase pro
 | `POST /lab/api/reset` | Restore your ShopLite copy's starting data |
 | `GET /lab/api/tasks`, `POST /lab/api/tasks/{slug}/check` | Guided tasks, checked against your logged requests; XP when signed in |
 | `POST /lab/api/automation/run` | Run pytest + requests code against a fresh ShopLite in the sandbox (signed in; not scored) |
+| `GET /lab/web/missions`, `GET /lab/web/missions/{slug}` | Web lab missions (requirements and pages, never the bug list) |
+| `POST /lab/web/session` | Token for this learner's sample apps (signed in, or `X-Lab-Workspace`) |
+| `GET/POST /lab/web/apps/{token}/{app}/…` | The sample apps themselves (HTML, framed by the site) |
+| `POST /lab/web/apps/{token}/{app}/reset` | Restore an app's starting data (also forgets reproduced bugs) |
+| `POST /lab/web/missions/{slug}/submit`, `GET …/mine` | Score bug reports or test values; XP for improvement |
 | `GET /questions/published` | Questions published from reviewed reference items (no source details) |
 | `GET /admin/summary`, `GET /admin/documents` | Review counts; imported documents (admins only, for all `/admin`) |
 | `POST /admin/documents` | Upload a PDF (50 MB max); extracted in the background |
@@ -116,3 +121,21 @@ Definitions live in `app/challenges/` (server-side, so hidden cases never reach 
 * `app/challenges/api_challenges.py`: 3 scored challenges (products, auth, orders). Planted bugs are edits to
   ShopLite's source, and learners' tests may import requests but not the API module.
 * Lab task XP is stored in `completions` with `kind = 'lab_task'`.
+
+## Web Testing Lab
+
+* `app/lab/web/{signup,shop,bank}.py`: server-rendered apps. Each planted bug is a deliberate
+  `# BUG:` line that calls `ws.trip(app, key)` when the bug actually shows itself to the learner.
+* `app/lab/web/missions.py`: 3 bug hunts (6, 7 and 7 bugs) and 2 test-design missions, plus their scoring.
+  * **Matching:** a report matches a bug only if the bug was reproduced in the learner's workspace and the
+    report names one of its pages and one of its categories. Each bug counts once.
+  * **Score:** 70 × found ÷ total, plus 30 × average report quality, minus 5 for each non-matching report
+    after the first two.
+  * **Report quality rubric:** title (20), at least 2 steps (30), separate expected and actual results (30),
+    severity within one level (20).
+  * **Test design:** each value is checked against the requirement (not against the buggy app). Points come
+    from covering the boundaries and classes, plus 20 × the share of correct expectations.
+* Submissions use `manual_test_submissions` and `bug_reports` (with page, category, matched bug and quality),
+  and best scores and XP go to `completions` with `kind = 'mission'`.
+* `tests/test_weblab.py` reproduces every planted bug through real HTTP requests and checks that perfect
+  reports score 100.

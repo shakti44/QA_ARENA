@@ -12,9 +12,9 @@ const LABS = [
     points: ["12 guided tasks, checked against what you really sent", "Python automation that runs in a sandbox", "3 scored automation challenges"],
   },
   {
-    href: null, icon: Globe, title: "Web Testing Lab", ready: false,
-    summary: "Sample web apps with planted bugs. Explore them, write test cases and bug reports, then automate with Playwright and pytest.",
-    points: ["Manual missions with rubric scoring", "Playwright runs once browsers are available in the sandbox"],
+    href: "/lab/web", icon: Globe, title: "Web Testing Lab", ready: true,
+    summary: "Working web apps with planted bugs: a sign-up form, an online store and a bank. Hunt the bugs and file real bug reports, or design boundary and partition test data.",
+    points: ["3 bug hunts, 20 planted bugs, scored reports", "2 test-design missions (BVA, partitions)", "Playwright runs once browsers are available in the sandbox"],
   },
   {
     href: null, icon: Smartphone, title: "Mobile Testing Lab", ready: false,

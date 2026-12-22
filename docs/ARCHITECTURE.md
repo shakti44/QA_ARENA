@@ -219,7 +219,29 @@ qa-arena/
 * **Frontend:** `/lab` (hub) and `/lab/api` (task list, API reference, history, request builder with params,
   headers, auth, body and assertions, response viewer with a "save token" helper, request-to-Python export,
   and a Monaco automation editor).
-* **Next:** the Web Testing Lab (sample apps with planted bugs, manual missions using the existing `missions`,
-  `manual_test_submissions` and `bug_reports` tables; Playwright needs browsers in the sandbox, so Docker) and
-  the Mobile Testing Lab (in-browser device frames, with a device-provider interface for real
+* **Next:** the Mobile Testing Lab (in-browser device frames, with a device-provider interface for real
   emulators and devices later).
+
+## Virtual QA Lab: Web Testing Lab
+
+* **Sample apps are real, server-rendered web apps** (`backend/app/lab/web/`) with planted bugs. The bugs live
+  only on the server, so they can't be found by reading browser code. A bug counts as reproduced only when its
+  faulty code path actually runs and shows the wrong behaviour (`ws.trip`).
+* **Isolation:**
+  - **Separate origin:** the apps are served from the API's origin and framed by the site. That origin
+    boundary keeps any script in an app away from the site's page, storage and Supabase session.
+  - **No `sandbox` attribute:** the iframe doesn't use one, because some embedded browsers refuse sandboxed
+    frames. In production the API must keep its own origin.
+  - **Headers:** app responses send a strict CSP (`default-src 'none'`, inline styles and one inline script,
+    `form-action 'self'`, `frame-ancestors` limited to the site), `no-store` and `no-referrer`. Every value a
+    learner types is HTML-escaped.
+* **Workspaces:** like the API lab, each learner has a private copy in memory, addressed by a random token in
+  the app URL. Resetting an app also forgets the bugs reproduced in it.
+* **Scoring:** see `backend/README.md`. Mission definitions and planted bugs are code (`missions.py`), copied
+  into the `missions` table's `rubric` for admins, and never returned by the public API.
+* **Frontend:** `/lab/web` (mission list with best scores) and `/lab/web/[slug]`:
+  - a browser frame whose address bar follows the app through `postMessage`;
+  - Brief, Report a bug and My reports tabs for bug hunts, with drafts in `localStorage`;
+  - a value table with accept/reject for test design;
+  - scored results per report or row.
+* **Not yet:** Playwright automation of these apps (needs browsers in the sandbox, so Docker).
