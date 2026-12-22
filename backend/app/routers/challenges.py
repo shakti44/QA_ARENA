@@ -10,7 +10,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..auth import current_user
-from .. import achievements, scoring
+from .. import contests, achievements, scoring
 from ..challenges import CATEGORIES
 from ..challenges.grade import Outcome, grade_function, grade_pytest
 from ..challenges.harness import java_signature, python_signature
@@ -192,6 +192,7 @@ async def submit(slug: str, body: CodeIn, user: User = Depends(current_user), se
 
 async def _record_best(session: AsyncSession, user: User, kind: str, slug: str, score: int, max_xp: int) -> tuple[int, int]:
     """Upsert the learner's best score. XP is paid only for the improvement, so repeats earn nothing."""
+    await contests.record(session, user.id, kind, slug, score)
     current = await session.get(Completion, (user.id, kind, slug), with_for_update=True)
     earned = max_xp * score // 100
     if current is None:

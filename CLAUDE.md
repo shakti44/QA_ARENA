@@ -20,5 +20,6 @@
 - Element playground snippets (`frontend/src/content/playground/`) must pass `e2e/check_playground.sh` in all four flavours. Keep widget ids and texts stable; change a snippet and its widget together.
 - Mobile element playground tests (`backend/app/lab/mobile/playground.py`) must pass `tests/test_mobile_playground.py` on Android and iOS. TouchKit screens and their tests change together.
 - Smart revision intervals live in `backend/app/revision.py` and `frontend/src/lib/revision.ts`; change both together (`tests/test_revision.py` checks). Reviews give no XP.
+- Contests score only through `_record_best` → `contests.record`; never grade in the contest routes. Certificate assessments never send `correct_option` or explanations before or after submitting (`tests/test_certificates.py`).
 - XP is granted only through `_record_best` / `scoring.grant` (which write the `xp_events` ledger). Leaderboards, streaks and badges read stored records; never add XP or badges from the browser.
 - Every new API route under `/me`, `/admin`, or ending in `/run`, `/submit`, `/mine` is checked by `tests/test_security.py`. Keep it passing; don't widen the frontend CSP in `next.config.ts` without a reason.

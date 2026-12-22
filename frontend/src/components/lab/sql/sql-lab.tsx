@@ -48,7 +48,10 @@ export function SqlLab() {
       if (!live) return;
       setInfo(d);
       runner.current = new SqlRunner(d.practice_sql);
-      setSql(loadDraft(null));
+      // ?task=<slug> opens that task (links from the weekly contest)
+      const wanted = d.tasks.find((t) => t.slug === new URLSearchParams(window.location.search).get("task")) ?? null;
+      setTask(wanted);
+      setSql(loadDraft(wanted));
     }).catch(() => live && setLoadError("The lab couldn't load. Check that the API is running, then reload."));
     return () => { live = false; runner.current?.dispose(); };
   }, []);

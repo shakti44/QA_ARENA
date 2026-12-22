@@ -5,7 +5,7 @@ const noop = () => () => {};
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  BarChart3, Bookmark, BookOpen, Code2, FlaskConical, LayoutDashboard, Mic, Repeat, ShieldCheck, Trophy, type LucideIcon,
+  Award, BarChart3, Bookmark, BookOpen, Code2, FlaskConical, LayoutDashboard, Mic, Repeat, ShieldCheck, Swords, Trophy, type LucideIcon,
 } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { cn } from "@/lib/utils";
@@ -22,7 +22,9 @@ const NAV: NavItem[] = [
   { href: "/revision", label: "Smart revision", icon: Repeat, ready: true },
   { href: "/challenges", label: "Coding challenges", icon: Code2, ready: true },
   { href: "/lab", label: "Virtual QA Lab", icon: FlaskConical, ready: true },
+  { href: "/contests", label: "Weekly contest", icon: Swords, ready: true },
   { href: "/leaderboard", label: "Leaderboard", icon: Trophy, ready: true },
+  { href: "/certificates", label: "Certificates", icon: Award, ready: true },
   { href: "/bookmarks", label: "Bookmarks", icon: Bookmark, ready: true },
   { href: "/progress", label: "Progress", icon: BarChart3, ready: true },
 ];

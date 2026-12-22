@@ -3375,6 +3375,176 @@
    "learn": "performance-testing/thread-groups-samplers-and-listeners"
   },
   {
+   "id": "bdd-01",
+   "category": "java-automation",
+   "topic": "BDD with Cucumber",
+   "difficulty": "Beginner",
+   "prompt": "What is the main goal of BDD?",
+   "code": null,
+   "options": [
+    "Running tests in parallel",
+    "Replacing unit tests with UI tests",
+    "Agreeing on behaviour with business, dev and QA through concrete examples before building it",
+    "Generating test data automatically"
+   ],
+   "answer": 2,
+   "explanation": "BDD is about shared understanding; the automated scenarios are a by-product of those conversations.",
+   "learn": "bdd-cucumber/bdd-vs-tdd"
+  },
+  {
+   "id": "bdd-02",
+   "category": "java-automation",
+   "topic": "BDD with Cucumber",
+   "difficulty": "Beginner",
+   "prompt": "In Given–When–Then, what belongs in **When**?",
+   "code": null,
+   "options": [
+    "Test data for every example",
+    "The single action or event being tested",
+    "The expected outcome",
+    "The starting state"
+   ],
+   "answer": 1,
+   "explanation": "Given sets context, When is the action, Then checks the outcome. One When per scenario keeps it focused.",
+   "learn": "bdd-cucumber/gherkin-feature-scenario-given-when-then"
+  },
+  {
+   "id": "bdd-03",
+   "category": "java-automation",
+   "topic": "BDD with Cucumber",
+   "difficulty": "Beginner",
+   "prompt": "What does a `Background` section do in a feature file?",
+   "code": null,
+   "options": [
+    "Holds the Examples table",
+    "Describes the business value",
+    "Adds Given steps that run before every scenario in that feature",
+    "Runs once before the whole test suite"
+   ],
+   "answer": 2,
+   "explanation": "Use it for short shared setup; long backgrounds hide what each scenario depends on.",
+   "learn": "bdd-cucumber/gherkin-feature-scenario-given-when-then"
+  },
+  {
+   "id": "bdd-04",
+   "category": "java-automation",
+   "topic": "BDD with Cucumber",
+   "difficulty": "Intermediate",
+   "prompt": "A Scenario Outline has an Examples table with 4 rows. How many scenarios run?",
+   "code": null,
+   "options": [
+    "5, counting the header",
+    "4",
+    "It depends on the number of steps",
+    "1"
+   ],
+   "answer": 1,
+   "explanation": "Each Examples row becomes its own scenario, with the <placeholders> filled from that row.",
+   "learn": "bdd-cucumber/scenario-outline-and-examples"
+  },
+  {
+   "id": "bdd-05",
+   "category": "java-automation",
+   "topic": "BDD with Cucumber",
+   "difficulty": "Intermediate",
+   "prompt": "Cucumber reports a step as \"undefined\". What's the usual cause?",
+   "code": null,
+   "options": [
+    "The scenario has a tag",
+    "The browser failed to start",
+    "No step definition's expression matches that step's text (or the glue path doesn't include it)",
+    "The Examples table is empty"
+   ],
+   "answer": 2,
+   "explanation": "Cucumber matches step text against expressions in the glue packages; a typo or a missing glue path leaves it undefined.",
+   "learn": "bdd-cucumber/step-definitions-and-glue"
+  },
+  {
+   "id": "bdd-06",
+   "category": "java-automation",
+   "topic": "BDD with Cucumber",
+   "difficulty": "Intermediate",
+   "prompt": "In a Cucumber expression, what does `{int}` do?",
+   "code": null,
+   "options": [
+    "Matches any text",
+    "Repeats the step",
+    "Marks the step as optional",
+    "Matches a whole number and passes it to the step method as an integer"
+   ],
+   "answer": 3,
+   "explanation": "Parameter types like {int}, {string} and {word} capture values and convert them for the method.",
+   "learn": "bdd-cucumber/step-definitions-and-glue"
+  },
+  {
+   "id": "bdd-07",
+   "category": "java-automation",
+   "topic": "BDD with Cucumber",
+   "difficulty": "Intermediate",
+   "prompt": "How do step definition classes usually share a WebDriver or page objects in Cucumber-JVM?",
+   "code": null,
+   "options": [
+    "Static global variables only",
+    "They can't share state",
+    "Copying the driver into every feature file",
+    "Dependency injection (for example PicoContainer) giving each scenario its own shared context"
+   ],
+   "answer": 3,
+   "explanation": "DI creates a fresh context per scenario and injects it into every step class that needs it, so state doesn't leak between scenarios.",
+   "learn": "bdd-cucumber/step-definitions-and-glue"
+  },
+  {
+   "id": "bdd-08",
+   "category": "java-automation",
+   "topic": "BDD with Cucumber",
+   "difficulty": "Intermediate",
+   "prompt": "Which tag expression runs scenarios tagged @smoke that are not tagged @wip?",
+   "code": null,
+   "options": [
+    "@smoke and not @wip",
+    "@smoke or @wip",
+    "@smoke, @wip",
+    "not @smoke and @wip"
+   ],
+   "answer": 0,
+   "explanation": "Tag expressions use and, or and not, so you can slice suites without editing feature files.",
+   "learn": "bdd-cucumber/hooks-and-tags"
+  },
+  {
+   "id": "bdd-09",
+   "category": "java-automation",
+   "topic": "BDD with Cucumber",
+   "difficulty": "Advanced",
+   "prompt": "Where is the best place to take a screenshot when a scenario fails?",
+   "code": null,
+   "options": [
+    "In the runner's main method",
+    "In the feature file",
+    "In every Then step",
+    "In an @After hook that checks the scenario's status and attaches the image to the report"
+   ],
+   "answer": 3,
+   "explanation": "An After hook runs for every scenario, can see whether it failed, and can attach evidence to the report.",
+   "learn": "bdd-cucumber/hooks-and-tags"
+  },
+  {
+   "id": "bdd-10",
+   "category": "java-automation",
+   "topic": "BDD with Cucumber",
+   "difficulty": "Advanced",
+   "prompt": "What must be true before scenarios can safely run in parallel?",
+   "code": null,
+   "options": [
+    "Each scenario is independent: its own driver and test data, no shared mutable state or ordering",
+    "Scenarios are sorted alphabetically",
+    "Every scenario uses the same browser",
+    "There is only one feature file"
+   ],
+   "answer": 0,
+   "explanation": "Parallel runs interleave scenarios, so anything shared (a static driver, a reused account) causes random failures.",
+   "learn": "bdd-cucumber/runner-options-and-parallel-runs"
+  },
+  {
    "id": "tl-01",
    "category": "automation-tooling",
    "topic": "Interview classics",

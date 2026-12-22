@@ -269,6 +269,34 @@ Tasks still count only requests to ShopLite, and Python automation stays offline
 * `tests/test_api_hunt.py` reproduces every bug through the send endpoint, checks nothing matches before it's
   reproduced, and checks v1 still keeps the contract for the same requests.
 
+## Weekly contests
+
+* `backend/app/contests.py`, routes in `routers/contests.py`, tables `contests`, `contest_entries`, `contest_scores`.
+* A contest per ISO week (Monday 00:00 UTC to the next Monday), made the first time anyone asks for it, with its five
+  problems stored as JSON: one Beginner, Intermediate and Advanced coding challenge (executable, free, built-in), one
+  non-Beginner SQL lab task and one non-Beginner API lab task, picked with the week as the random seed.
+  Points: 100/200/300 for the challenges, 200 for SQL, 150 for API, times the best score.
+* `POST /contests/{slug}/enter` starts a personal 90-minute run (capped at the week's end), once per learner per contest.
+  Contests never grade anything: `_record_best` (every scored submission) calls `contests.record`, which counts the score
+  if the learner's run is live and the problem is in the contest. Standings: points, then seconds from start to the last
+  improvement. Private profiles show as "Private learner"; no user ids leave the API.
+* `/contests` page: problems (links appear once the run starts, open in a new tab), live timer, standings refreshed every
+  20 s while running, past contests with podiums. `/lab/sql?task=<slug>` opens a SQL task directly.
+
+## Skill certificates
+
+* `routers/certificates.py`, tables `certificate_attempts` and `certificates`.
+* Eligibility: every published lesson in the track completed (`lesson_progress`). The final assessment is 15 questions
+  drawn at random from the track's active questions (`questions.learn_track`), 25 minutes, 70% to pass. Questions go to
+  the browser without answers; answers are scored on submit; after submitting the learner sees which questions were wrong
+  and their topics, not the right options. Submissions more than 60 s past the deadline score 0. A failed attempt can be
+  retaken after 24 hours; an unfinished one is resumed.
+* Passing issues a certificate: a random 12-character code, the holder's name at the time, the score. `GET
+  /certificates/{code}` is public (no user id or email). The page `/certificate/{code}` is server-rendered (title and
+  Open Graph text for link previews), with an "Add to LinkedIn" link (LinkedIn's add-certification form, pre-filled),
+  copy link and a print layout. It reads the API from the Next.js server via `API_INTERNAL_URL` or
+  `NEXT_PUBLIC_API_BASE_URL` (`lib/certificates-server.ts`). Public profiles list certificates.
+
 ## Smart revision (spaced repetition)
 
 * `/revision`. Every interview question a learner has answered (any mode) or bookmarked joins revision. Leitner boxes

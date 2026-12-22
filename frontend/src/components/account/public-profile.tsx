@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { BookOpenCheck, CalendarDays, CheckCircle2, Flame, MapPin, Mic, Target, Trophy, Zap } from "lucide-react";
+import { Award, BookOpenCheck, CalendarDays, CheckCircle2, Flame, MapPin, Mic, Target, Trophy, Zap } from "lucide-react";
 import { BadgeGrid } from "@/components/progress/badges";
 import { Heatmap, SkillBars } from "@/components/progress/heatmap";
 import { fmt, type PublicProgress } from "@/lib/progress";
@@ -81,6 +81,23 @@ export function PublicProfileView({ username }: { username: string }) {
         <h2 className="mb-4 text-sm font-medium text-fg-hi">Activity</h2>
         <Heatmap days={g.activity} />
       </section>
+
+      {g.certificates.length > 0 && (
+        <section aria-label="Certificates">
+          <h2 className="mb-3 text-sm font-medium text-fg-hi">Certificates</h2>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {g.certificates.map((c) => (
+              <li key={c.code}>
+                <Link href={`/certificate/${c.code}`} className="flex items-center gap-3 rounded-xl border border-accent/30 bg-accent/5 p-4 hover:border-accent/60">
+                  <Award className="size-6 shrink-0 text-accent" />
+                  <span className="min-w-0"><span className="block truncate font-medium text-fg-hi">{c.title}</span>
+                    <span className="text-xs text-fg-lo">{c.score}% · {new Date(c.issued_at).toLocaleDateString()}</span></span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section>
         <h2 className="mb-3 text-sm font-medium text-fg-hi">Badges <span className="font-normal text-fg-lo">· {g.achievements.length} of {g.achievements_total}</span></h2>

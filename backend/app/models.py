@@ -8,7 +8,7 @@ from uuid import UUID
 
 from sqlalchemy import (
     Boolean, CheckConstraint, DateTime, ForeignKey, Index, Integer, SmallInteger, String, Text,
-    UniqueConstraint, func,
+    ForeignKeyConstraint, UniqueConstraint, func,
 )
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
@@ -511,3 +511,84 @@ class UserAchievement(Base):
     user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
     achievement_slug: Mapped[str] = mapped_column(ForeignKey("achievements.slug", ondelete="CASCADE"), primary_key=True)
     earned_at: Mapped[datetime] = created_at()
+
+
+# ───────────── Weekly contests ─────────────
+
+class Contest(Base):
+    """One week's contest: a fixed set of problems (stored, so later changes to the pools don't alter it)."""
+    __tablename__ = "contests"
+
+    slug: Mapped[str] = mapped_column(String(20), primary_key=True)  # e.g. 2026-w52
+    title: Mapped[str] = mapped_column(String(120), nullable=False)
+    starts_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    ends_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    duration_minutes: Mapped[int] = mapped_column(Integer, nullable=False)
+    items: Mapped[list[dict]] = mapped_column(JSONB, nullable=False)  # [{key, title, kind, difficulty, points, href}]
+    created_at: Mapped[datetime] = created_at()
+
+
+class ContestEntry(Base):
+    """A learner's run at a contest: their personal timer and running total."""
+    __tablename__ = "contest_entries"
+
+    contest_slug: Mapped[str] = mapped_column(ForeignKey("contests.slug", ondelete="CASCADE"), primary_key=True)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    ends_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    points: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    last_improved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+    __table_args__ = (Index("ix_contest_entries_board", "contest_slug", "points"),)
+
+
+class ContestScore(Base):
+    """Best score on one contest problem, from submissions made inside the learner's window."""
+    __tablename__ = "contest_scores"
+
+    contest_slug: Mapped[str] = mapped_column(String(20), primary_key=True)
+    user_id: Mapped[UUID] = mapped_column(primary_key=True)
+    item_key: Mapped[str] = mapped_column(String(120), primary_key=True)
+    best_score: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    points: Mapped[int] = mapped_column(Integer, nullable=False)
+    scored_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+    __table_args__ = (
+        ForeignKeyConstraint(["contest_slug", "user_id"], ["contest_entries.contest_slug", "contest_entries.user_id"], ondelete="CASCADE"),
+    )
+
+
+# ───────────── Skill certificates ─────────────
+
+class CertificateAttempt(Base):
+    """One timed final assessment for a track. Questions are fixed when it starts; answers are scored on submit."""
+    __tablename__ = "certificate_attempts"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    track_slug: Mapped[str] = mapped_column(ForeignKey("tracks.slug"), nullable=False)
+    question_ids: Mapped[list[str]] = mapped_column(JSONB, nullable=False)
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    deadline: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    submitted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    answers: Mapped[dict | None] = mapped_column(JSONB)
+    correct: Mapped[int | None] = mapped_column(Integer)
+    score: Mapped[int | None] = mapped_column(SmallInteger)
+    passed: Mapped[bool | None] = mapped_column(Boolean)
+
+    __table_args__ = (Index("ix_certificate_attempts_user_track", "user_id", "track_slug", "started_at"),)
+
+
+class Certificate(Base):
+    """A passed assessment for a completed track. `code` is the public, unguessable id in the certificate's URL."""
+    __tablename__ = "certificates"
+
+    code: Mapped[str] = mapped_column(String(16), primary_key=True)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    track_slug: Mapped[str] = mapped_column(ForeignKey("tracks.slug"), nullable=False)
+    holder_name: Mapped[str] = mapped_column(String(120), nullable=False)  # the name at the time it was issued
+    score: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    attempt_id: Mapped[int] = mapped_column(ForeignKey("certificate_attempts.id"), nullable=False)
+    issued_at: Mapped[datetime] = created_at()
+
+    __table_args__ = (UniqueConstraint("user_id", "track_slug", name="uq_certificates_user_track"),)

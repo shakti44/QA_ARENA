@@ -14,6 +14,7 @@ const perf = make("performance-testing");
 const tool = make("automation-tooling");
 const ai = make("ai-testing");
 const career = make("career");
+const bdd = make("java-automation");
 
 export const automationMcqs: Mcq[] = [
   /* ───────────── Selenium ───────────── */
@@ -172,6 +173,38 @@ export const automationMcqs: Mcq[] = [
   perf("pf-08", "Interview classics", "Intermediate", "Which JMeter element sends the HTTP request?",
     ["Listener", "Sampler", "Timer", "Config element"], 1,
     "Samplers generate requests; listeners show results.", { learn: "performance-testing/thread-groups-samplers-and-listeners" }),
+
+  /* ───────────── BDD with Cucumber ───────────── */
+  bdd("bdd-01", "BDD with Cucumber", "Beginner", "What is the main goal of BDD?",
+    ["Replacing unit tests with UI tests", "Agreeing on behaviour with business, dev and QA through concrete examples before building it", "Generating test data automatically", "Running tests in parallel"], 1,
+    "BDD is about shared understanding; the automated scenarios are a by-product of those conversations.", { learn: "bdd-cucumber/bdd-vs-tdd" }),
+  bdd("bdd-02", "BDD with Cucumber", "Beginner", "In Given–When–Then, what belongs in **When**?",
+    ["The starting state", "The single action or event being tested", "The expected outcome", "Test data for every example"], 1,
+    "Given sets context, When is the action, Then checks the outcome. One When per scenario keeps it focused.", { learn: "bdd-cucumber/gherkin-feature-scenario-given-when-then" }),
+  bdd("bdd-03", "BDD with Cucumber", "Beginner", "What does a `Background` section do in a feature file?",
+    ["Runs once before the whole test suite", "Adds Given steps that run before every scenario in that feature", "Describes the business value", "Holds the Examples table"], 1,
+    "Use it for short shared setup; long backgrounds hide what each scenario depends on.", { learn: "bdd-cucumber/gherkin-feature-scenario-given-when-then" }),
+  bdd("bdd-04", "BDD with Cucumber", "Intermediate", "A Scenario Outline has an Examples table with 4 rows. How many scenarios run?",
+    ["1", "4", "5, counting the header", "It depends on the number of steps"], 1,
+    "Each Examples row becomes its own scenario, with the <placeholders> filled from that row.", { learn: "bdd-cucumber/scenario-outline-and-examples" }),
+  bdd("bdd-05", "BDD with Cucumber", "Intermediate", "Cucumber reports a step as \"undefined\". What's the usual cause?",
+    ["The scenario has a tag", "No step definition's expression matches that step's text (or the glue path doesn't include it)", "The browser failed to start", "The Examples table is empty"], 1,
+    "Cucumber matches step text against expressions in the glue packages; a typo or a missing glue path leaves it undefined.", { learn: "bdd-cucumber/step-definitions-and-glue" }),
+  bdd("bdd-06", "BDD with Cucumber", "Intermediate", "In a Cucumber expression, what does `{int}` do?",
+    ["Matches any text", "Matches a whole number and passes it to the step method as an integer", "Marks the step as optional", "Repeats the step"], 1,
+    "Parameter types like {int}, {string} and {word} capture values and convert them for the method.", { learn: "bdd-cucumber/step-definitions-and-glue" }),
+  bdd("bdd-07", "BDD with Cucumber", "Intermediate", "How do step definition classes usually share a WebDriver or page objects in Cucumber-JVM?",
+    ["Static global variables only", "Dependency injection (for example PicoContainer) giving each scenario its own shared context", "Copying the driver into every feature file", "They can't share state"], 1,
+    "DI creates a fresh context per scenario and injects it into every step class that needs it, so state doesn't leak between scenarios.", { learn: "bdd-cucumber/step-definitions-and-glue" }),
+  bdd("bdd-08", "BDD with Cucumber", "Intermediate", "Which tag expression runs scenarios tagged @smoke that are not tagged @wip?",
+    ["@smoke or @wip", "@smoke and not @wip", "not @smoke and @wip", "@smoke, @wip"], 1,
+    "Tag expressions use and, or and not, so you can slice suites without editing feature files.", { learn: "bdd-cucumber/hooks-and-tags" }),
+  bdd("bdd-09", "BDD with Cucumber", "Advanced", "Where is the best place to take a screenshot when a scenario fails?",
+    ["In every Then step", "In an @After hook that checks the scenario's status and attaches the image to the report", "In the feature file", "In the runner's main method"], 1,
+    "An After hook runs for every scenario, can see whether it failed, and can attach evidence to the report.", { learn: "bdd-cucumber/hooks-and-tags" }),
+  bdd("bdd-10", "BDD with Cucumber", "Advanced", "What must be true before scenarios can safely run in parallel?",
+    ["Every scenario uses the same browser", "Each scenario is independent: its own driver and test data, no shared mutable state or ordering", "Scenarios are sorted alphabetically", "There is only one feature file"], 1,
+    "Parallel runs interleave scenarios, so anything shared (a static driver, a reused account) causes random failures.", { learn: "bdd-cucumber/runner-options-and-parallel-runs" }),
 
   /* ───────────── Git & CI/CD ───────────── */
   tool("tl-01", "Interview classics", "Beginner", "git fetch vs git pull:",

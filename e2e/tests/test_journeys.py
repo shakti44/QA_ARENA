@@ -9,7 +9,7 @@ PUBLIC_PAGES = [
     "/", "/login", "/register", "/learn", "/learn/python-for-testers", "/interview", "/interview/api-testing",
     "/challenges", "/challenges/count-log-levels", "/lab", "/lab/api", "/lab/web", "/lab/web/playground",
     "/lab/web/playground/iframes", "/lab/web/hunt-signup-form", "/lab/mobile", "/lab/mobile/elements",
-    "/lab/mobile/elements/swipe", "/lab/sql", "/lab/capstone", "/revision", "/leaderboard", "/bookmarks",
+    "/lab/mobile/elements/swipe", "/lab/sql", "/lab/capstone", "/revision", "/contests", "/certificates", "/leaderboard", "/bookmarks",
 ]
 
 
@@ -22,7 +22,7 @@ def test_page_loads_cleanly(watched, base_url, path):
     assert watched.problems == []
 
 
-@pytest.mark.parametrize("path", ["/", "/learn/python-for-testers", "/challenges", "/lab/api", "/lab/mobile/elements/scrolling", "/lab/sql", "/lab/capstone", "/revision", "/leaderboard", "/bookmarks"])
+@pytest.mark.parametrize("path", ["/", "/learn/python-for-testers", "/challenges", "/lab/api", "/lab/mobile/elements/scrolling", "/lab/sql", "/lab/capstone", "/revision", "/contests", "/certificates", "/leaderboard", "/bookmarks"])
 def test_no_sideways_scroll_on_phones(page, base_url, path):
     page.set_viewport_size({"width": 375, "height": 812})
     page.goto(base_url + path)
@@ -198,3 +198,25 @@ def test_smart_revision_in_this_browser(watched, base_url):
         expect(watched.get_by_text("All caught up")).to_be_visible()
     expect(watched.get_by_role("main").get_by_role("link", name="Sign in")).to_have_attribute("href", "/login?next=/revision")
     assert watched.problems == []
+
+
+def test_weekly_contest_lists_problems_and_asks_to_sign_in(watched, base_url):
+    watched.goto(base_url + "/contests")
+    problems = watched.get_by_role("region", name="Problems").get_by_role("listitem")
+    expect(problems).to_have_count(5)
+    expect(problems.nth(3)).to_contain_text("SQL Testing Lab")
+    expect(watched.get_by_role("link", name="Sign in to compete")).to_be_visible()
+    expect(watched.get_by_role("region", name="Problems").get_by_role("link")).to_have_count(0)  # no links until the timer starts
+    assert watched.problems == []
+
+
+def test_certificates_need_an_account_and_unknown_codes_are_404(watched, base_url):
+    watched.goto(base_url + "/certificates")
+    expect(watched.get_by_text("your certificates")).to_be_visible()
+    watched.goto(base_url + "/certificate/NOSUCHCODE")
+    expect(watched.get_by_text("This page could not be found.")).to_be_visible()
+
+
+def test_sql_lab_opens_a_task_from_a_link(watched, base_url):
+    watched.goto(base_url + "/lab/sql?task=wrong-totals")
+    expect(watched.get_by_role("heading", name="Totals that don't add up")).to_be_visible(timeout=15_000)

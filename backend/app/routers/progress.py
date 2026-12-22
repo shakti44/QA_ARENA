@@ -13,7 +13,7 @@ from ..db import get_session
 from ..lab.mobile.missions import APPIUM_TASKS
 from ..lab.sql.tasks import TASKS as SQL_TASKS
 from ..lab.tasks import TASKS as API_TASKS
-from ..models import Challenge, Completion, Mission, User, UserProfile, XpEvent
+from ..models import Certificate, Challenge, Completion, Mission, Track, User, UserProfile, XpEvent
 
 router = APIRouter(tags=["progress"])
 Period = Literal["all", "month", "week"]
@@ -121,4 +121,8 @@ async def public_progress(username: str, session: AsyncSession = Depends(get_ses
                                     .where(Completion.user_id == p.user_id, Completion.best_score == 100)
                                     .order_by(Completion.completed_at.desc()).limit(20))).all()
     out["solved"] = [{"slug": s, "title": t, "difficulty": d, "completed_at": at} for s, t, d, at in solved]
+    certs = (await session.execute(select(Certificate.code, Track.title, Certificate.score, Certificate.issued_at)
+                                   .join(Track, Track.slug == Certificate.track_slug).where(Certificate.user_id == p.user_id)
+                                   .order_by(Certificate.issued_at.desc()))).all()
+    out["certificates"] = [{"code": c, "title": t, "score": sc, "issued_at": at} for c, t, sc, at in certs]
     return out

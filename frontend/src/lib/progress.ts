@@ -16,6 +16,7 @@ export type MyStats = Summary & {
 export type PublicProgress = Summary & {
   achievements: BadgeItem[]; achievements_total: number;
   solved: { slug: string; title: string; difficulty: string; completed_at: string | null }[];
+  certificates: { code: string; title: string; score: number; issued_at: string }[];
 };
 export type LeaderEntry = { rank: number; xp: number; username: string | null; display_name: string; is_me: boolean };
 export type Leaderboard = {

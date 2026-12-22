@@ -10,7 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from . import scoring
 from .lab.sql.tasks import TASKS as SQL_TASKS
 from .lab.tasks import TASKS as API_TASKS
-from .models import (Achievement, BugReport, Completion, LessonProgress, ManualTestSubmission, MockInterview, QuestionState,
+from .models import (Achievement, BugReport, Certificate, Completion, Contest, ContestEntry, LessonProgress, ManualTestSubmission, MockInterview, QuestionState,
                      Submission, UserAchievement, XpEvent)
 
 
@@ -42,6 +42,10 @@ BADGES = [
     Badge("sharp-mind", "Sharp mind", "Answer 50 interview questions correctly.", "brain", "bronze", "correct_answers", 50),
     Badge("interview-ready", "Interview ready", "Answer 250 interview questions correctly.", "brain", "silver", "correct_answers", 250),
     Badge("under-pressure", "Under pressure", "Finish a timed mock interview.", "timer", "bronze", "mocks", 1),
+    Badge("contender", "Contender", "Score points in a weekly contest.", "trophy", "bronze", "contests_scored", 1),
+    Badge("clean-sweep", "Clean sweep", "Score full marks in a weekly contest.", "trophy", "gold", "contests_perfect", 1),
+    Badge("certified", "Certified", "Earn a QA Arena skill certificate.", "award", "silver", "certificates", 1),
+    Badge("triple-certified", "Triple certified", "Earn three skill certificates.", "award", "gold", "certificates", 3),
     Badge("daily-habit", "Daily habit", "Solve a daily challenge on its day.", "calendar", "bronze", "daily_solved", 1),
     Badge("daily-week", "Seven dailies", "Solve 7 daily challenges.", "calendar", "silver", "daily_solved", 7),
     Badge("streak-3", "On a roll", "Practise 3 days in a row.", "flame", "bronze", "longest_streak", 3),
@@ -89,6 +93,12 @@ async def metrics(session: AsyncSession, user_id) -> dict[str, int]:
         "mocks": await count(select(func.count()).select_from(MockInterview).where(MockInterview.user_id == user_id)) or 0,
         "daily_solved": await count(select(func.count()).select_from(XpEvent).where(XpEvent.user_id == user_id, XpEvent.source == "daily")) or 0,
         "longest_streak": longest,
+        "certificates": await count(select(func.count()).select_from(Certificate).where(Certificate.user_id == user_id)) or 0,
+        "contests_scored": await count(select(func.count()).select_from(ContestEntry).where(
+            ContestEntry.user_id == user_id, ContestEntry.points > 0)) or 0,
+        "contests_perfect": sum(1 for pts, items in (await session.execute(
+            select(ContestEntry.points, Contest.items).join(Contest, Contest.slug == ContestEntry.contest_slug)
+            .where(ContestEntry.user_id == user_id, ContestEntry.points > 0))).all() if pts == sum(i["points"] for i in items)),
         "xp": sum(cats.values()),
         "categories": sum(1 for v in cats.values() if v > 0),
     }
