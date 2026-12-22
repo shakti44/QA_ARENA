@@ -7,6 +7,8 @@ ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright \
 # Playwright's Chrome Headless Shell serves both libraries: Selenium drives it through the chromedriver that
 # Chrome for Testing publishes for exactly the same version.
 COPY fetch_chromedriver.py /tmp/fetch_chromedriver.py
+# Playwright's bundled Node needs libatomic before `playwright install --with-deps` can run
+RUN apt-get update && apt-get install -y --no-install-recommends libatomic1 && rm -rf /var/lib/apt/lists/*
 RUN pip install --no-cache-dir pytest==8.* requests==2.* selenium==4.55.0 playwright==1.66.1 \
  && playwright install --with-deps --only-shell chromium \
  && python /tmp/fetch_chromedriver.py \
