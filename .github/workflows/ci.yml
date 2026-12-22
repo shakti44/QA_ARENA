@@ -35,10 +35,7 @@ jobs:
       - uses: actions/setup-python@v6
         with: {python-version: "3.13"}
       - name: Build sandbox images
-        run: |
-          docker build -t qa-arena-exec-python:1 -f docker/python.Dockerfile docker
-          docker build -t qa-arena-exec-java:1 -f docker/java.Dockerfile docker
-          docker build -t qa-arena-exec-browser:1 -f docker/browser.Dockerfile docker
+        run: bash ../.github/scripts/build_exec_images.sh
       - run: python -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
       - run: .venv/bin/pytest -q -rf --junitxml=report.xml
         env: {EXEC_RUNNER: docker}
@@ -61,11 +58,7 @@ jobs:
       - uses: actions/setup-python@v6
         with: {python-version: "3.13"}
       - name: Build sandbox images
-        working-directory: execution-service
-        run: |
-          docker build -t qa-arena-exec-python:1 -f docker/python.Dockerfile docker
-          docker build -t qa-arena-exec-java:1 -f docker/java.Dockerfile docker
-          docker build -t qa-arena-exec-browser:1 -f docker/browser.Dockerfile docker
+        run: bash .github/scripts/build_exec_images.sh
       - name: Execution service for tests that run code
         working-directory: execution-service
         run: python -m venv .venv && .venv/bin/pip install -r requirements.txt
