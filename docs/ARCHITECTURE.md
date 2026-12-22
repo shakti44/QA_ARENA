@@ -349,7 +349,7 @@ Tasks still count only requests to ShopLite, and Python automation stays offline
     endpoint already uses, so XP is still paid only for improving a best score.
   - **Backfill:** the migration backfilled XP from existing `completions`.
 * **Skill categories** (`app/scoring.py`):
-  - **coding:** coding challenges.
+  - **coding:** coding challenges, including classic interview problems (`category = 'classic'`).
   - **automation:** pytest, Selenium and Playwright challenges.
   - **api:** API lab tasks and API automation challenges.
   - **manual:** web lab missions.

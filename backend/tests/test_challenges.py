@@ -5,7 +5,7 @@ import uuid
 
 import pytest
 
-from app.challenges import BY_SLUG, api_challenges, coding, pytest_challenges
+from app.challenges import BY_SLUG, api_challenges, classic, coding, pytest_challenges
 
 pytestmark = pytest.mark.usefixtures("execution_service")
 
@@ -33,7 +33,7 @@ async def test_catalogue_hides_hidden_cases(client):
     assert "round(price" not in json.dumps(pt) and pt["test_file"] == "test_pricing.py"  # module source stays hidden
 
 
-@pytest.mark.parametrize("challenge", coding.ALL, ids=lambda c: c.slug)
+@pytest.mark.parametrize("challenge", [*coding.ALL, *classic.ALL], ids=lambda c: c.slug)
 async def test_reference_solutions_pass_in_both_languages(client, learner, challenge):
     py = await submit(client, learner, challenge.slug, challenge.solution_py)
     assert py["status"] == "passed" and py["score"] == 100, py
@@ -116,3 +116,34 @@ async def test_needs_sign_in(client):
 async def test_too_few_tests_is_not_a_failure(client, learner):
     r = await submit(client, learner, "test-password-policy", BY_SLUG["test-password-policy"].starter, mode="run")
     assert r["status"] == "invalid" and "at least 3" in r["message"] and "1 passed" in r["log"]
+
+
+# A typical wrong answer for each classic problem: the hidden cases must catch it.
+CLASSIC_MISTAKES = {
+    "valid-palindrome": "def is_palindrome(text):\n    return text == text[::-1]\n",
+    "fizzbuzz": "def fizzbuzz(n):\n    return ['Fizz' if i % 3 == 0 else 'Buzz' if i % 5 == 0 else str(i) for i in range(1, n + 1)]\n",
+    "reverse-words": "def reverse_words(sentence):\n    return ' '.join(reversed(sentence.split(' ')))\n",
+    "valid-anagram": "def is_anagram(a, b):\n    return set(a) == set(b)\n",
+    "remove-duplicates-keep-order": "def dedupe(nums):\n    return sorted(set(nums))\n",
+    "character-frequency": "def char_counts(text):\n    out = {}\n    for c in text.lower():\n        if c != ' ':\n            out[c] = out.get(c, 0) + 1\n    return out\n",
+    "two-sum": "def two_sum(nums, target):\n    for i in range(len(nums)):\n        for j in range(len(nums)):\n            if nums[i] + nums[j] == target:\n                return [i, j]\n    return []\n",
+    "first-unique-character": "def first_unique(text):\n    for c in text:\n        if text.lower().count(c.lower()) == 1:\n            return c\n    return ''\n",
+    "balanced-brackets": "def balanced(text):\n    return all(text.count(o) == text.count(c) for o, c in ['()', '[]', '{}'])\n",
+    "missing-number": "def missing_number(nums):\n    s = sorted(nums)\n    for i, n in enumerate(s):\n        if n != i:\n            return i\n    return 0\n",
+    "string-compression": "def compress(text):\n    from collections import Counter\n    return ''.join(f'{c}{n}' for c, n in Counter(text).items())\n",
+    "longest-substring-without-repeats": "def longest_unique(text):\n    return len(set(text))\n",
+    "merge-intervals": "def merge_intervals(intervals):\n    out = []\n    for s, e in intervals:\n        if out and s < out[-1][1]:\n            out[-1][1] = max(out[-1][1], e)\n        else:\n            out.append([s, e])\n    return out\n",
+    "longest-palindromic-substring": "def longest_palindrome(text):\n    best = text[:1]\n    for i in range(len(text)):\n        for j in range(i + 1, len(text) + 1):\n            if text[i:j] == text[i:j][::-1] and j - i > len(best) and (j - i) % 2 == 1:\n                best = text[i:j]\n    return best\n",
+    "top-k-frequent-words": "def top_k_words(words, k):\n    from collections import Counter\n    return [w for w, _ in Counter(words).most_common(k)]\n",
+    "product-except-self": "def product_except_self(nums):\n    total = 1\n    for n in nums:\n        total *= n\n    return [total // n if n else 0 for n in nums]\n",
+}
+
+
+def test_every_classic_problem_has_a_mistake_check():
+    assert set(CLASSIC_MISTAKES) == {c.slug for c in classic.ALL}
+
+
+@pytest.mark.parametrize("slug", sorted(CLASSIC_MISTAKES))
+async def test_classic_cases_catch_common_mistakes(client, learner, slug):
+    r = await submit(client, learner, slug, CLASSIC_MISTAKES[slug])
+    assert r["status"] != "passed" and r["score"] < 100, (slug, r["status"], r["score"])

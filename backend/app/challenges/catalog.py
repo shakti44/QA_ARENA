@@ -67,6 +67,7 @@ class ReferenceChallenge:
 
 CATEGORIES = {
     "coding": "Coding for testers",
+    "classic": "Classic interview problems",
     "pytest": "Pytest",
     "selenium": "Selenium",
     "playwright": "Playwright",

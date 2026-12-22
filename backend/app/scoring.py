@@ -24,7 +24,7 @@ PERIODS = ("all", "month", "week")
 
 
 def challenge_category(c: str) -> str:
-    return {"coding": "coding", "api": "api", "appium": "mobile"}.get(c, "automation")  # pytest, selenium, playwright
+    return {"coding": "coding", "classic": "coding", "api": "api", "appium": "mobile"}.get(c, "automation")  # pytest, selenium, playwright
 
 
 async def category_for(session: AsyncSession, source: str, slug: str) -> str:

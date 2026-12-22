@@ -58,8 +58,17 @@ export function ChallengeList() {
       </div>
       {status === "signed-in" && <p className="text-sm text-fg-lo">{solved} of {all.filter((c) => c.executable).length} runnable challenges solved.</p>}
       {shown.length === 0 ? <p className="rounded-lg border border-line bg-bg-1 p-8 text-center text-sm text-fg-mid">No challenges match these filters.</p> : (
+        <div className="space-y-8">
+          {[...LEVELS, ...new Set(shown.map((c) => c.difficulty).filter((d) => !LEVELS.includes(d)))].map((lvl) => {
+            const group = shown.filter((c) => c.difficulty === lvl);
+            if (!group.length) return null;
+            return (
+          <section key={lvl} aria-labelledby={`level-${lvl}`}>
+            <h2 id={`level-${lvl}`} className="mb-3 flex items-baseline gap-2 text-sm font-medium text-fg-hi">
+              {lvl}<span className="font-mono text-xs text-fg-lo">{group.length}</span>
+            </h2>
         <ul className="grid gap-3 md:grid-cols-2">
-          {shown.map((c) => {
+          {group.map((c) => {
             const mine = done[c.slug];
             const Icon = c.kind === "pytest" ? FlaskConical : c.executable ? Code2 : Eye;
             return (
@@ -70,7 +79,7 @@ export function ChallengeList() {
                     <span>{c.category_name}</span>
                     <span className="ml-auto">{c.languages.map((l) => l === "python" ? "Python" : "Java").join(" · ")}</span>
                   </div>
-                  <h2 className="mt-3 font-medium text-fg-hi group-hover:text-accent-hi">{c.title}</h2>
+                  <h3 className="mt-3 font-medium text-fg-hi group-hover:text-accent-hi">{c.title}</h3>
                   <p className="mt-1 flex-1 text-sm text-fg-mid">{c.summary}</p>
                   <div className="mt-4 flex flex-wrap items-center gap-2">
                     <Badge tone={DIFFICULTY_TONE[c.difficulty]}>{c.difficulty}</Badge>
@@ -84,6 +93,10 @@ export function ChallengeList() {
             );
           })}
         </ul>
+          </section>
+            );
+          })}
+        </div>
       )}
     </div>
   );
