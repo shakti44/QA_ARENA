@@ -293,9 +293,15 @@ class Challenge(Base):
     sort_order: Mapped[int] = mapped_column(Integer, server_default="0", nullable=False)
     source_type: Mapped[str] = mapped_column(String(20), server_default="original", nullable=False)
     active: Mapped[bool] = mapped_column(Boolean, server_default="true", nullable=False)
+    # builtin: defined in app/challenges and upserted by the seed; custom: written by an admin in the admin panel
+    origin: Mapped[str] = mapped_column(String(20), server_default="builtin", nullable=False)
+    author_solution: Mapped[dict | None] = mapped_column(JSONB)  # custom challenges: the admin's reference solutions (admin only)
+    created_by: Mapped[UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    updated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
     __table_args__ = (
         CheckConstraint("kind in ('function', 'pytest', 'reference')", name="ck_challenges_kind"),
+        CheckConstraint("origin in ('builtin', 'custom')", name="ck_challenges_origin"),
         CheckConstraint("difficulty in ('Beginner', 'Intermediate', 'Advanced', 'Expert')", name="ck_challenges_difficulty"),
         CheckConstraint("plan in ('free', 'premium', 'business')", name="ck_challenges_plan"),
         Index("ix_challenges_category", "category", "sort_order"),

@@ -279,3 +279,24 @@ Tasks still count only requests to ShopLite, and Python automation stays offline
   server changes the provider, not the tests.
 * **Isolation:** like the web lab, the phone's HTML is served from the API's origin into an iframe, with a
   strict CSP and escaped input.
+
+## Lab and challenge admin
+
+* **What stays in code:** lab apps, planted bugs, mission rubrics and built-in challenges live in
+  `backend/app/lab/` and `backend/app/challenges/`, with tests that reproduce every bug and run every
+  reference solution. Admins don't edit them in the browser: a planted bug is code, and untested code
+  shouldn't reach learners.
+* **What admins control:** the `active` flag on missions and challenges. Seeds set it only on first insert
+  and never overwrite it, so an admin's choice survives a re-seed. Switched-off missions disappear from the
+  lab lists, and their detail and submit endpoints return 404 (`app/lab/availability.py`).
+* **Stats are real:** counts come from `manual_test_submissions`, `bug_reports.matched_bug`, `submissions`
+  and `completions`. Nothing is estimated.
+* **Custom challenges** (`challenges.origin = 'custom'`, `app/challenges/custom.py`): function challenges
+  written in `/admin/challenges/new`.
+  - **Checks first:** names must be valid in both Python and Java; every argument must fit its declared type;
+    there must be at least one visible and one hidden case.
+  - **Expected outputs** come from running the admin's Python reference in the sandbox, never from typed
+    values. An optional Java reference must agree on every case, and adds Java for learners.
+  - **Lifecycle:** new challenges start hidden. Saving recomputes the expected outputs. Once learners have
+    submitted, deleting is refused (switch it off instead).
+  - **Privacy:** reference solutions are stored in `author_solution` and returned only by admin endpoints.

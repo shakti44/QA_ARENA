@@ -58,12 +58,15 @@ async def seed_challenges(session: AsyncSession) -> int:
     for order, c in enumerate(ALL):
         row, cases = rows(c)
         row["sort_order"] = order
-        await session.execute(insert(Challenge).values(**row).on_conflict_do_update(index_elements=["slug"], set_=row))
+        # `active` is the admin's switch: set on first insert, never overwritten by a re-seed
+        await session.execute(insert(Challenge).values(**row).on_conflict_do_update(
+            index_elements=["slug"], set_={k: v for k, v in row.items() if k != "active"}, where=Challenge.origin == "builtin"))
         for i, case in enumerate(cases):
             values = {"input": None, "expected": None, "code": None, **case, "challenge_slug": c.slug, "ordinal": i}
             await session.execute(insert(ChallengeTestCase).values(**values).on_conflict_do_update(
                 constraint="uq_challenge_test_cases_ordinal", set_={k: v for k, v in values.items() if k not in ("challenge_slug", "ordinal")}))
         await session.execute(delete(ChallengeTestCase).where(ChallengeTestCase.challenge_slug == c.slug, ChallengeTestCase.ordinal >= len(cases)))
         slugs.append(c.slug)
-    await session.execute(update(Challenge).where(Challenge.slug.not_in(slugs)).values(active=False))
+    # built-in challenges removed from the code are switched off; admins' custom challenges are left alone
+    await session.execute(update(Challenge).where(Challenge.origin == "builtin", Challenge.slug.not_in(slugs)).values(active=False))
     return len(slugs)

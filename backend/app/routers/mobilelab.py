@@ -11,6 +11,7 @@ from ..auth import current_user, optional_user
 from ..config import Settings, get_settings
 from ..db import get_session
 from ..execution import ExecutionUnavailable
+from ..lab.availability import inactive_missions, require_active
 from ..lab.mobile import providers, quickbite
 from ..lab.mobile.appium_run import run_tests
 from ..lab.mobile.device import Device
@@ -63,16 +64,18 @@ async def missions(user: User | None = Depends(optional_user), session: AsyncSes
         rows = await session.execute(select(Completion.kind, Completion.slug, Completion.best_score)
                                      .where(Completion.user_id == user.id, Completion.kind.in_(["mission", "lab_task"])))
         best = {(k, s): b for k, s, b in rows.all()}
+    off = await inactive_missions(session)
     keep = ("slug", "title", "kind", "difficulty", "summary", "technique", "xp", "bug_count", "platform")
     out = [{**{k: v for k, v in public(QUICKBITE_HUNT, quickbite.AREAS).items() if k in keep}, "best_score": best.get(("mission", QUICKBITE_HUNT.slug))}]
     out += [{**{k: v for k, v in locator_public(m).items() if k in keep}, "best_score": best.get(("mission", m.slug))} for m in LOCATOR_MISSIONS.values()]
     out += [{**{k: v for k, v in appium_public(t).items() if k in keep + ("summary",)}, "technique": "Appium with Python",
              "best_score": best.get(("lab_task", f"mobile:{t.slug}"))} for t in APPIUM_TASKS]
-    return out
+    return [m for m in out if m["slug"] not in off]
 
 
 @router.get("/missions/{slug}")
-async def mission(slug: str):
+async def mission(slug: str, session: AsyncSession = Depends(get_session)):
+    await require_active(session, slug)
     if slug in HUNTS:
         return public(HUNTS[slug], quickbite.AREAS)
     if slug in LOCATOR_MISSIONS:
@@ -237,6 +240,7 @@ async def submit(slug: str, body: MobileSubmitIn, user: User = Depends(current_u
     m = LOCATOR_MISSIONS.get(slug)
     if m is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "No such mission")
+    await require_active(session, slug)
     answers = {k: v.model_dump() for k, v in body.answers.items() if k in {t.key for t in m.targets}}
     if not any(a["value"].strip() for a in answers.values()):
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Write at least one locator before submitting.")

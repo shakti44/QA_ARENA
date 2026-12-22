@@ -69,6 +69,11 @@ They sign tokens the way Supabase's legacy HS256 tokens look, so no Supabase pro
 | `GET /admin/items`, `GET/PATCH /admin/items/{id}` | Review queue with filters; item detail and edits |
 | `POST /admin/items/{id}/decision`, `POST /admin/items/bulk` | Approve, reject or reset (bulk: reject or reset only) |
 | `POST /admin/items/{id}/publish` / `unpublish` | Turn an approved item into an original MCQ / withdraw it |
+| `GET /admin/labs` | Every lab mission (live or not, submissions, learners, average, 100% count) and guided task completions |
+| `GET/PATCH /admin/labs/missions/{slug}` | Mission detail: per-bug find rates, locator targets, last 40 submissions with reports; switch live on/off |
+| `GET /admin/challenges`, `GET /admin/challenges/{slug}` | All challenges with real stats; custom ones include cases, expected values and reference solutions |
+| `POST /admin/challenges/preview` | Check a draft and run its reference solution(s) in the sandbox; returns expected outputs or problems |
+| `POST /admin/challenges`, `PUT/PATCH/DELETE /admin/challenges/{slug}` | Create (starts hidden), edit, switch on/off, delete a custom challenge (delete refused once learners submit) |
 
 ## Reference ingestion
 

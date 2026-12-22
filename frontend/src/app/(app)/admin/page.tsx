@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AdminGate } from "@/components/admin/admin-gate";
+import { AdminNav } from "@/components/admin/admin-nav";
 import { AdminOverview } from "@/components/admin/overview";
 import { mcqCategories } from "@/content/question-bank";
 
@@ -15,7 +16,7 @@ export default function Page() {
         Questions extracted from reference documents wait here for review. Approved items can be turned into
         original multiple-choice questions for Interview practice. Extracted text is never shown to learners.
       </p>
-      <div className="mt-8"><AdminGate><AdminOverview categories={categories} /></AdminGate></div>
+      <div className="mt-6"><AdminNav section="review" /><AdminGate><AdminOverview categories={categories} /></AdminGate></div>
     </div>
   );
 }

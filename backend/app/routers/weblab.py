@@ -12,6 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from ..auth import current_user, optional_user
 from ..config import Settings, get_settings
 from ..db import get_session
+from ..lab.availability import inactive_missions, require_active
 from ..lab.web import core
 from ..lab.web.missions import APPS, BY_SLUG, MAX_REPORTS, MAX_ROWS, BugHunt, public, score_design, score_hunt
 from ..models import BugReport, Completion, ManualTestSubmission, User
@@ -37,15 +38,17 @@ async def missions(user: User | None = Depends(optional_user), session: AsyncSes
     if user is not None:
         rows = await session.execute(select(Completion.slug, Completion.best_score).where(Completion.user_id == user.id, Completion.kind == "mission"))
         best = dict(rows.all())
+    off = await inactive_missions(session)
     return [{**{k: v for k, v in public(m).items() if k in ("slug", "title", "kind", "app", "difficulty", "summary", "technique", "xp", "bug_count")},
-             "best_score": best.get(m.slug)} for m in BY_SLUG.values()]
+             "best_score": best.get(m.slug)} for m in BY_SLUG.values() if m.slug not in off]
 
 
 @router.get("/missions/{slug}")
-async def mission(slug: str):
+async def mission(slug: str, session: AsyncSession = Depends(get_session)):
     m = BY_SLUG.get(slug)
     if m is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "No such mission")
+    await require_active(session, slug)
     return public(m)
 
 
@@ -137,6 +140,7 @@ async def submit(slug: str, body: SubmitIn, user: User = Depends(current_user), 
 async def submit_mission(m, areas: set[str], body: SubmitIn, user: User, session: AsyncSession) -> dict:
     """Scores and stores a bug hunt or test-design submission (shared with the Mobile Testing Lab)."""
     slug = m.slug
+    await require_active(session, slug)
     if isinstance(m, BugHunt):
         if not body.reports:
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Add at least one bug report before submitting.")

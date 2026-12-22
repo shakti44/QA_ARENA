@@ -21,5 +21,5 @@ async def seed_missions(session: AsyncSession) -> int:
                "brief": m.brief, "requirements": m.requirements, "app": m.app, "rubric": {"kind": m.kind, **detail},
                "xp": m.xp, "sort_order": n, "active": True}
         stmt = insert(Mission).values(**row)
-        await session.execute(stmt.on_conflict_do_update(index_elements=["slug"], set_={k: stmt.excluded[k] for k in row if k != "slug"}))
+        await session.execute(stmt.on_conflict_do_update(index_elements=["slug"], set_={k: stmt.excluded[k] for k in row if k not in ("slug", "active")}))
     return len(everything)
