@@ -47,6 +47,7 @@ import { performanceLessons } from "./lessons/performance";
 import { apiPostmanRestAssured } from "./lessons/api-postman-restassured";
 import { ciCdLessons } from "./lessons/ci-cd";
 import { gitMore, ciMore, bddMore, sdetUnit, aiMore } from "./lessons/devops-more";
+import { aiExtra } from "./lessons/ai-more";
 import { javaControlMethods } from "./lessons/java-control-methods";
 import { javaStringsArrays } from "./lessons/java-strings-arrays";
 import { javaOop } from "./lessons/java-oop";
@@ -64,7 +65,7 @@ const writtenByTrack: Record<string, Lesson[]> = {
   git: [...gitLessons, ...gitMore],
   playwright: [...playwrightStart, ...playwrightLessons, ...playwrightMore],
   "sdet-engineering": [...sdetFramework, ...sdetStrategy, ...sdetUnit, ...sdetModern],
-  "ai-testing": [...aiTestingLessons, ...aiMore],
+  "ai-testing": [...aiTestingLessons, ...aiMore, ...aiExtra],
   "bdd-cucumber": [...bddLessons, ...bddMore],
   appium: [...appiumLessons, ...appiumMore],
   "performance-testing": performanceLessons,
@@ -368,12 +369,16 @@ export const tracks: Track[] = [
     intro: {
       forWho: "Testers working on AI features, and anyone who wants to use AI in their own testing safely.",
       before: [{ text: "Manual Testing Foundations", track: "manual-testing" }, { text: "Some automation experience helps", track: "python-for-testers" }],
-      outcomes: ["Explain how testing AI differs from testing ordinary code", "Build evaluation sets and check for hallucinations", "Test for prompt injection and agent mistakes", "Use AI for test design while reviewing its output"],
+      outcomes: ["Explain LLM basics: tokens, context windows and temperature", "Build eval sets, calibrate LLM judges and gate releases in CI", "Test RAG retrieval, hallucinations, injection, bias and agents", "Use AI for test design, visual checks and failure triage, while reviewing its output"],
     },
     practiceCategory: "ai-testing",
     modules: [
-      mod("Testing AI systems", "New failure modes, new techniques.", ["How testing AI differs from testing code", "Evaluation sets and golden data", "Hallucination and grounding checks", "Prompt injection and safety testing", "Testing tool-using agents"]),
-      mod("AI-assisted testing", "Use AI in your own workflow.", ["AI for test design and data generation", "Self-healing locators: promise and limits", "Reviewing AI-generated test code", "AI agents and MCP in test automation"]),
+      mod("AI basics for testers", "The words and ideas you need first.", ["AI and LLM basics for testers", "Prompting for testers", "How testing AI differs from testing code"]),
+      mod("Evaluating AI features", "Evals, judges, RAG and regressions.", ["Evaluation sets and golden data", "LLM-as-judge and human review", "Hallucination and grounding checks", "Testing RAG: retrieval and citations", "Consistency and regression after model changes", "Evals in CI: tools and score gates"]),
+      mod("Safety, fairness and agents", "Try to break it on purpose.", ["Prompt injection and safety testing", "Bias and fairness testing", "Latency, cost and messy input", "Testing tool-using agents"]),
+      mod("Testing ML models", "Classifiers and predictions.", ["Testing ML models: metrics, data and drift"]),
+      mod("AI-assisted testing", "Use AI in your own workflow.", ["AI for test design and data generation", "Self-healing locators: promise and limits", "Visual AI testing", "Using AI to triage test failures", "Reviewing AI-generated test code", "AI agents and MCP in test automation"]),
+      mod("Project", "Put it all together.", ["Your first AI eval project, step by step"]),
     ],
   },
 ];

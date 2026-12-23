@@ -321,7 +321,7 @@ Tasks still count only requests to ShopLite, and Python automation stays offline
   plus bookmarks; `POST /me/revision/{id}` scores on the server and records a `review` attempt (counts as activity for
   streaks; no XP, so it can't be farmed). Signed out: the same schedule in the browser's local store.
 * Full questions for the due ids come from `POST /api/mcq` (a Next route over the built-in bank) plus admin-published
-  questions, so the page doesn't ship all 1,021 questions.
+  questions, so the page doesn't ship all 1,059 questions.
 
 ## Virtual QA Lab: capstone (UI, API and database agree)
 
