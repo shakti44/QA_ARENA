@@ -8,7 +8,7 @@ competition platform for QA engineers.
 | Phase | Scope | State |
 |---|---|---|
 | 1 | PDF inventory, architecture, DB design, UI plan | ✅ done (see `docs/`) |
-| 2 | Frontend pages and components | 🚧 in progress: landing, learning hub (336 one-concept lessons across 14 tracks, tutorial-style navigation), multiple-choice interview practice (1,059 questions; every lesson has at least one) done |
+| 2 | Frontend pages and components | 🚧 in progress: landing, learning hub (357 one-concept lessons across 15 tracks, tutorial-style navigation), multiple-choice interview practice (1,106 questions; every lesson has at least one) done |
 | 3 | FastAPI backend, PostgreSQL, auth, profiles | ✅ done: Supabase sign-in, synced progress, profile settings, public skill profiles; 23 API tests; checked end to end in the browser |
 | 4 | Ingestion pipeline + admin review | ✅ done: reusable PDF ingestion (37 documents, 3,501 items extracted with duplicate and quality flags), admin upload and review queue, publishing reviewed items as original questions; 30 API tests; checked in the browser |
 | 5 | Code execution engine + coding challenges | ✅ engine and challenges done: sandboxed execution service (Python, pytest, Java), 36 challenges (including 16 classic interview problems in three levels, and Selenium/Playwright challenges that run in a real headless browser), coding workspace with Monaco, scoring and XP; 52 API + 15 sandbox tests. Docker runner tested in CI. Manual testing moves into the Virtual QA Lab |

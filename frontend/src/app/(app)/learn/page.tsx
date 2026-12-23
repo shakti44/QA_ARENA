@@ -29,7 +29,8 @@ const PATH: Record<string, { step: number; tag: "Required" | "Choose one" | "Opt
   git: { step: 9, tag: "Required" },
   "ci-cd": { step: 10, tag: "Required" },
   "sdet-engineering": { step: 11, tag: "Required" },
-  "ai-testing": { step: 12, tag: "Optional" },
+  "prompt-engineering": { step: 12, tag: "Optional" },
+  "ai-testing": { step: 13, tag: "Optional" },
 };
 
 const STARTS = [

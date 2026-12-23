@@ -1,10 +1,10 @@
 import {
-  Briefcase, ClipboardCheck, Coffee, Database, FileCode2, Gauge, GitBranch, Layers, Leaf, MousePointerClick,
+  Briefcase, ClipboardCheck, Coffee, Database, FileCode2, Gauge, GitBranch, Layers, Leaf, MessageSquareText, MousePointerClick,
   Smartphone, Sparkles, Theater, Webhook, Workflow, type LucideIcon,
 } from "lucide-react";
 
 const ICONS: Record<string, LucideIcon> = {
-  Briefcase, ClipboardCheck, Coffee, Database, FileCode2, Gauge, GitBranch, Layers, Leaf, MousePointerClick, Smartphone, Sparkles, Theater, Webhook, Workflow,
+  Briefcase, ClipboardCheck, Coffee, Database, FileCode2, Gauge, GitBranch, Layers, Leaf, MessageSquareText, MousePointerClick, Smartphone, Sparkles, Theater, Webhook, Workflow,
 };
 
 export function CategoryIcon({ name, className }: { name: string; className?: string }) {

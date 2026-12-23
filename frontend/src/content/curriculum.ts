@@ -48,6 +48,7 @@ import { apiPostmanRestAssured } from "./lessons/api-postman-restassured";
 import { ciCdLessons } from "./lessons/ci-cd";
 import { gitMore, ciMore, bddMore, sdetUnit, aiMore } from "./lessons/devops-more";
 import { aiExtra } from "./lessons/ai-more";
+import { promptEngineeringLessons } from "./lessons/prompt-engineering";
 import { javaControlMethods } from "./lessons/java-control-methods";
 import { javaStringsArrays } from "./lessons/java-strings-arrays";
 import { javaOop } from "./lessons/java-oop";
@@ -66,6 +67,7 @@ const writtenByTrack: Record<string, Lesson[]> = {
   playwright: [...playwrightStart, ...playwrightLessons, ...playwrightMore],
   "sdet-engineering": [...sdetFramework, ...sdetStrategy, ...sdetUnit, ...sdetModern],
   "ai-testing": [...aiTestingLessons, ...aiMore, ...aiExtra],
+  "prompt-engineering": promptEngineeringLessons,
   "bdd-cucumber": [...bddLessons, ...bddMore],
   appium: [...appiumLessons, ...appiumMore],
   "performance-testing": performanceLessons,
@@ -361,6 +363,24 @@ export const tracks: Track[] = [
       mod("Quality strategy", "Decide what to automate and why.", ["The test pyramid and automation ROI", "Choosing what to automate", "Flaky tests: causes and cures", "Test data strategy at scale", "Unit testing for testers: AAA, test doubles and coverage", "Automation code review"]),
       mod("Modern SDET topics", "Containers, distributed systems, security and observability.", ["Docker for test automation", "Testing microservices and event-driven systems", "Security testing basics for SDETs", "Observability and failure triage"]),
       mod("Leading quality", "The senior and managerial rounds.", ["A day in the life of an automation tester", "Estimating testing effort", "Handling deadlines and risk-based testing", "Managerial round scenarios"]),
+    ],
+  },
+  {
+    slug: "prompt-engineering", stage: 6, title: "Prompt Engineering", icon: "MessageSquareText", level: "Beginner", audience: "Foundations",
+    summary: "Write prompts that give accurate, well-shaped answers: zero-shot, few-shot, CRAFT, chain of thought and more.",
+    intro: {
+      forWho: "Anyone who uses ChatGPT, Claude, Gemini or Copilot at work, from first prompts to reusable, tested prompts for QA tasks.",
+      before: [{ text: "No coding needed; a few lessons show optional Python" }],
+      outcomes: ["Write clear prompts with context, role, action, format and tone (CRAFT)", "Use zero-shot, few-shot, structured, constraint and chain-of-thought prompting", "Reduce hallucinations and keep prompts safe from injection and data leaks", "Build, test and share prompts for test design, code, bug reports and logs"],
+    },
+    practiceCategory: "ai-testing",
+    modules: [
+      mod("Getting started", "What prompts are and how models read them.", ["What prompt engineering is", "How a model reads your prompt", "From keywords to clear instructions"]),
+      mod("Core techniques", "The everyday toolkit.", ["Zero-shot prompting", "Few-shot prompting", "Role prompting and system prompts", "Structured prompts and delimiters", "Asking for structured output", "Constraint-based prompting", "The CRAFT framework"]),
+      mod("Reasoning and complex tasks", "Multi-step problems.", ["Chain-of-thought prompting", "Task decomposition and prompt chaining", "Asking the model to check its own work"]),
+      mod("Reliable and safe prompts", "Fewer mistakes, no leaks.", ["Reducing hallucinations with grounding", "Testing and improving prompts", "Prompt security: injection and sensitive data"]),
+      mod("Prompts for QA work", "Ready-to-use prompts for testers.", ["Prompts for test design and test data", "Prompts for automation code and review", "Prompts for bug reports, logs and summaries", "Building a team prompt library"]),
+      mod("Project", "Put it all together.", ["Project: design, test and ship a prompt"]),
     ],
   },
   {
