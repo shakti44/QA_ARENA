@@ -12,6 +12,7 @@
     "predev": "node scripts/copy-pyodide.mjs && node scripts/copy-sqljs.mjs",
     "prebuild": "node scripts/copy-pyodide.mjs && node scripts/copy-sqljs.mjs",
     "check-lessons": "node scripts/check-lessons.mjs",
+    "check-tools": "node scripts/check-tools.mjs",
     "export-content": "node scripts/export-content.mjs"
   },
   "dependencies": {

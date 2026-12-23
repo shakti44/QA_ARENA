@@ -20,6 +20,7 @@ competition platform for QA engineers.
 | Revision | Smart revision | ✅ Spaced repetition over interview questions: answered and bookmarked questions come back at growing gaps (today, 1, 3, 7, 16, 35, 90 days); wrong answers restart; saved to the account when signed in, in the browser otherwise; dashboard nudge |
 | Lab 5 | Virtual QA Lab: capstone | ✅ One shop shown as store pages, a JSON API and a SQLite database; six planted fields where one layer disagrees, unique per learner; learners name the record, field and wrong layer; scored, 150 XP |
 | Lab 3 | Virtual QA Lab: Mobile Testing Lab | ✅ QuickBite on a simulated Android/iOS phone (rotation, offline, permissions, background/resume), 8 planted mobile bugs, an inspector with UiAutomator2/XCUITest page source, 2 locator missions, 5 Appium tasks and a playground whose Appium Python tests really run in the sandbox. Element playground: TouchKit, 11 gesture and element screens with Android/iOS Appium tests, all run by the backend tests. Real emulators/devices plug in through a provider interface later |
+| Tools | QA tools (`/tools`) | ✅ 8 browser-only utilities: boundary value calculator, pairwise generator, locator tester (sandboxed preview, fragility hints, sturdier suggestions), cURL to test code, JSON toolkit (exact error positions, diff, JSON Schema), JWT decoder, regex tester, seeded test data generator. Each links to its lessons; exported code (pytest, JUnit 5, requests, Playwright, Java HttpClient, Selenium, jsonschema, CSV/JSON/SQL) is run by `npm run check-tools` |
 | Lab admin | Admin panel for labs and challenges | ✅ `/admin/labs`: switch missions on/off, real submission stats, which planted bugs learners find, every report. `/admin/challenges`: switch any challenge on/off, create and edit custom function challenges whose expected outputs come from the admin's reference solution run in the sandbox (Java reference optional, must agree) |
 | 6 | Scoring, XP, leaderboards, achievements | ✅ XP ledger (`xp_events`) written whenever scored work earns XP; weekly, monthly, all-time and per-skill leaderboards; a daily challenge with a +10 bonus; streaks; 29 badges awarded from real records; dashboard, progress analytics (weekly XP, skill areas, activity heatmap) and richer public profiles; 104 API tests; checked in the browser |
 | 7 | Security/E2E testing, deployment prep | ✅ security suite (sign-in and admin checks on every private route, headers, SSRF, bad input; 82 tests), CSP and security headers on site and API, dependency audits clean, 32 end-to-end browser journeys (dev and production builds), Dockerfiles, compose + HTTPS, CI on GitHub Actions running the sandbox for real on Docker. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |
@@ -66,8 +67,30 @@ memory addresses ignored). Create that environment once:
 ```bash
 cd qa-arena
 python3 -m venv .venv-content
-.venv-content/bin/pip install pytest pytest-xdist pytest-rerunfailures pytest-html
+.venv-content/bin/pip install pytest pytest-xdist pytest-rerunfailures pytest-html requests jsonschema
 ```
+
+## Check the QA tools
+
+The tools in `/tools` run entirely in the browser; their logic lives in `frontend/src/lib/tools/`. The checker tests
+that logic and then really runs every kind of code the tools export, for dozens of sample inputs:
+
+```bash
+cd frontend && npm run check-tools
+```
+
+- boundary-value tests in pytest and JUnit 5 pass against a correct implementation, and the pytest ones fail
+  against the classic `<` instead of `<=` bug;
+- regex tests in Python and Java find exactly what JavaScript found;
+- our JSON Schema validator agrees with the `jsonschema` library on every sample;
+- every cURL sample, exported as requests, Playwright and Java HttpClient code, is sent to a local echo server
+  and must arrive with the same method, URL, headers, auth and body;
+- locator snippets for Selenium (Python, Java) and Playwright (Python, JS) match the expected elements in Chromium;
+- test data parses back from CSV and loads into SQLite unchanged.
+
+It needs `.venv-content` with `pytest requests jsonschema`, the `e2e/` environment (Selenium, Playwright with
+Chromium, `e2e/node_modules`), a JDK, and `e2e/.java-libs/{junit-console,selenium-server}.jar`. It is a local
+check; CI doesn't run it yet.
 
 ## Reference documents and admin review
 

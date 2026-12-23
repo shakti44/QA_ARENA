@@ -379,6 +379,26 @@ Tasks still count only requests to ShopLite, and Python automation stays offline
   each flavour fail.
 
 
+## QA tools
+
+* **What:** `/tools` and `/tools/[tool]`: boundary values, pairwise, locator tester, cURL to test code, JSON toolkit,
+  JWT decoder, regex tester and test data generator. Registry and logic in `frontend/src/lib/tools/` (plain
+  TypeScript, no React), screens in `components/tools/`. Each tool links to the lessons that teach the idea.
+* **Browser only:** nothing typed into a tool is sent anywhere (`e2e/tests/test_tools.py` checks no request carries
+  it). No backend routes, no storage. Results that need the DOM or today's date (locator matches, JWT expiry,
+  generated dates) are computed after hydration so server HTML and the first client render agree.
+* **Locator tester safety:** pasted HTML is parsed with `DOMParser` (scripts never run) and previewed in an
+  `<iframe sandbox="" srcdoc>` with scripts, frames and stylesheets stripped; the inherited CSP blocks remote
+  images. An e2e test pastes a script and an `onerror` handler and checks neither runs.
+* **Algorithms:** pairwise is AETG-style (40 seeded candidate runs per step, the one covering the most missing pairs
+  wins), capped at 5,000 pairs so it stays under a second; recomputed with `useDeferredValue`. JSON error
+  positions come from our own scanner because browsers word `JSON.parse` errors differently. Our JSON Schema
+  validator covers the keywords API tests use and names any it skipped; `multipleOf` divides like `jsonschema`
+  and Ajv do, and explains the floating-point cases. Test data uses a seeded PRNG (mulberry32), example.com
+  emails, 555-01xx phones and published test card numbers.
+* **Checked by running the exports:** `npm run check-tools` (see README) runs pytest, JUnit 5, requests,
+  Playwright, Java HttpClient, Selenium, jsonschema and SQLite on the generated code.
+
 ## Virtual QA Lab: SQL Testing Lab
 
 * **Data:** `backend/app/lab/sql/data.py` builds the shop database (customers, products, orders, order_items,

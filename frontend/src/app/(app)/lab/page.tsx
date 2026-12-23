@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Database, Globe, Layers, Smartphone, Waypoints } from "lucide-react";
+import { ArrowRight, Database, Globe, Layers, Smartphone, Waypoints, Wrench } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 export const metadata: Metadata = { title: "Virtual QA Lab" };
@@ -64,6 +64,11 @@ export default function Page() {
           </div>
           <span className="inline-flex shrink-0 items-center gap-1 text-[13px] font-medium text-accent-hi md:ml-auto">Start the capstone <ArrowRight className="size-3.5" /></span>
         </div>
+      </Link>
+      <Link href="/tools" className="group flex items-center gap-3 rounded-xl border border-line bg-bg-1 px-5 py-4 transition-colors hover:border-accent/50">
+        <Wrench className="size-4.5 shrink-0 text-accent" />
+        <p className="min-w-0 text-[13.5px] text-fg-mid"><span className="font-medium text-fg-hi">QA tools:</span> boundary values, pairwise, locator tester, cURL to test code, JSON schema, JWT, regex and test data.</p>
+        <ArrowRight className="ml-auto size-4 shrink-0 text-accent-hi" />
       </Link>
     </div>
   );
