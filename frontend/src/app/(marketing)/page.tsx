@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/card";
 import { CategoryIcon } from "@/components/category-icon";
 import { LeaderboardPodium } from "@/components/marketing/leaderboard-podium";
 import { Reveal } from "@/components/marketing/reveal";
+import { FeaturedChallenges as ArenaPicks } from "@/components/marketing/featured-challenges";
 import { tracks } from "@/content/curriculum";
 import { mcqCategories, mcqs, mcqsIn } from "@/content/question-bank";
 import { cn } from "@/lib/utils";
@@ -184,34 +185,10 @@ function Categories() {
 /* ---------- Featured challenges ---------- */
 
 function FeaturedChallenges() {
-  // Lessons with the most hands-on coding exercises in the two programming tracks.
-  const rows = tracks
-    .filter((t) => t.slug === "python-for-testers" || t.slug === "java-for-testers")
-    .flatMap((t) => t.modules.flatMap((m) => m.lessons.map((l) => ({ t, l }))))
-    .filter(({ l }) => (l.lesson?.practice?.length ?? 0) >= 4)
-    .sort((a, b) => (b.l.lesson!.practice!.length) - (a.l.lesson!.practice!.length))
-    .slice(0, 6);
   return (
-    <Section id="challenges" eyebrow="Coding practice" title="Write code. Check it against the expected output."
-      sub="Python exercises run right in your browser. Java exercises run in your IDE until the sandboxed coding arena ships.">
-      <Card className="overflow-hidden">
-        <div className="grid grid-cols-[1fr_auto_auto] gap-4 border-b border-line px-5 py-3 font-mono text-[11px] uppercase tracking-wider text-fg-lo md:grid-cols-[1fr_140px_120px_170px]">
-          <span>Exercise set</span><span className="hidden md:block">Track</span><span>Exercises</span><span>Runs</span>
-        </div>
-        {rows.map(({ t, l }) => (
-          <Link key={t.slug + l.slug} href={`/learn/${t.slug}/${l.slug}`}
-            className="grid grid-cols-[1fr_auto_auto] items-center gap-4 border-b border-line/60 px-5 py-3.5 text-sm transition-colors last:border-0 hover:bg-bg-2 md:grid-cols-[1fr_140px_120px_170px]">
-            <span className="flex items-center gap-3 font-medium">
-              <Code2 className="size-4 text-fg-lo" /> {l.title}
-            </span>
-            <span className="hidden text-fg-mid md:block">{t.title}</span>
-            <span className="font-mono text-xs text-fg-mid">{l.lesson!.practice!.length}</span>
-            <span>
-              {t.slug === "python-for-testers" ? <Badge tone="accent">In your browser</Badge> : <Badge>In your IDE</Badge>}
-            </span>
-          </Link>
-        ))}
-      </Card>
+    <Section id="challenges" eyebrow="Coding challenges" title="Write code. Run it. Get scored."
+      sub="Python and Java problems, classic interview questions, and Selenium, Playwright, API and pytest tasks. Every run executes in an isolated sandbox and is checked against hidden test cases.">
+      <ArenaPicks />
     </Section>
   );
 }

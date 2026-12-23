@@ -9,7 +9,7 @@ export function SiteHeader() {
         <Logo />
         <nav className="hidden items-center gap-1 text-sm md:flex">
           <Button asChild variant="ghost" size="sm"><Link href="/#categories">Categories</Link></Button>
-          <Button asChild variant="ghost" size="sm"><Link href="/#challenges">Challenges</Link></Button>
+          <Button asChild variant="ghost" size="sm"><Link href="/challenges">Challenges</Link></Button>
           <Button asChild variant="ghost" size="sm"><Link href="/#leaderboard">Leaderboard</Link></Button>
           <Button asChild variant="ghost" size="sm"><Link href="/learn">Learning hub</Link></Button>
         </nav>
