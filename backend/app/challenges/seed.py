@@ -23,7 +23,7 @@ def starters(c: FunctionChallenge) -> dict:
 
 
 def default_java(t: str) -> str:
-    return {"int": "0", "double": "0.0", "boolean": "false"}.get(t, "null")
+    return {"int": "0", "long": "0L", "double": "0.0", "boolean": "false"}.get(t, "null")
 
 
 def expected_values(c: FunctionChallenge) -> list:

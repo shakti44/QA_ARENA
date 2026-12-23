@@ -475,6 +475,9 @@ Tasks still count only requests to ShopLite, and Python automation stays offline
   - **Backfill:** the migration backfilled XP from existing `completions`.
 * **Skill categories** (`app/scoring.py`):
   - **coding:** coding challenges, including classic interview problems (`category = 'classic'`).
+    Classic problems live in `app/challenges/classic.py` and `interview_{beginner,intermediate,advanced}.py` (189 in all),
+    defined with the compact `P(...)` helper in `_spec.py`. The first two cases of each are shown as examples; the rest are hidden.
+    Types include `long` (Java `long`) and `list[float]`. `tests/test_challenges.py` runs every reference solution in both languages.
   - **automation:** pytest, Selenium and Playwright challenges.
   - **api:** API lab tasks and API automation challenges.
   - **manual:** web lab missions.

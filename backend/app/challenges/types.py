@@ -4,11 +4,13 @@ import json
 # type -> (Python annotation, Java type)
 TYPES = {
     "int": ("int", "int"),
+    "long": ("int", "long"),  # whole numbers beyond the Java int range
     "float": ("float", "double"),
     "bool": ("bool", "boolean"),
     "str": ("str", "String"),
     "str?": ("str | None", "String"),
     "list[int]": ("list[int]", "List<Integer>"),
+    "list[float]": ("list[float]", "List<Double>"),
     "list[str]": ("list[str]", "List<String>"),
     "list[list[int]]": ("list[list[int]]", "List<List<Integer>>"),
     "dict[str,int]": ("dict[str, int]", "Map<String, Integer>"),
@@ -20,6 +22,8 @@ def java_literal(value, t: str) -> str:
     """A Java expression for a JSON value of the given type (inputs are embedded in the generated Main.java)."""
     if t == "int":
         return str(int(value))
+    if t == "long":
+        return f"{int(value)}L"
     if t == "float":
         return repr(float(value))
     if t == "bool":
@@ -28,6 +32,8 @@ def java_literal(value, t: str) -> str:
         return "null" if value is None else json.dumps(value, ensure_ascii=True)
     if t == "list[int]":
         return "H.list(" + ", ".join(str(int(v)) for v in value) + ")"
+    if t == "list[float]":
+        return "H.list(" + ", ".join(repr(float(v)) for v in value) + ")"
     if t == "list[str]":
         return "H.list(" + ", ".join(java_literal(v, "str") for v in value) + ")"
     if t == "list[list[int]]":

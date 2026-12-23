@@ -18,6 +18,8 @@ export function ChallengeList() {
   const [all, setAll] = useState<ChallengeSummary[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<Record<string, Completion>>({});
+  const [query, setQuery] = useState("");
+  const [hideSolved, setHideSolved] = useState(false);
   const category = params.get("category") ?? "";
   const level = params.get("level") ?? "";
 
@@ -34,7 +36,10 @@ export function ChallengeList() {
     for (const c of all ?? []) m.set(c.category, c.category_name);
     return [...m];
   }, [all]);
-  const shown = (all ?? []).filter((c) => (!category || c.category === category) && (!level || c.difficulty === level));
+  const q = query.trim().toLowerCase();
+  const shown = (all ?? []).filter((c) => (!category || c.category === category) && (!level || c.difficulty === level)
+    && (!q || c.title.toLowerCase().includes(q) || c.summary.toLowerCase().includes(q))
+    && !(hideSolved && done[c.slug]?.completed));
 
   function set(key: string, value: string) {
     const p = new URLSearchParams(params.toString());
@@ -56,7 +61,19 @@ export function ChallengeList() {
           <option value="">All levels</option>{LEVELS.map((l) => <option key={l}>{l}</option>)}
         </select>
       </div>
-      {status === "signed-in" && <p className="text-sm text-fg-lo">{solved} of {all.filter((c) => c.executable).length} runnable challenges solved.</p>}
+      <div className="flex flex-wrap items-center gap-3">
+        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={`Search ${all.length} challenges…`} aria-label="Search challenges"
+          className="h-9 w-full max-w-sm rounded-[var(--radius-control)] border border-line bg-bg-2 px-3 text-sm text-fg-hi placeholder:text-fg-lo focus:border-accent focus:outline-none" />
+        {status === "signed-in" && (
+          <label className="flex items-center gap-2 text-sm text-fg-mid">
+            <input type="checkbox" checked={hideSolved} onChange={(e) => setHideSolved(e.target.checked)} className="accent-[var(--color-accent)]" />
+            Hide solved
+          </label>
+        )}
+        <p className="text-sm text-fg-lo sm:ml-auto">
+          {shown.length} shown{status === "signed-in" && <> · {solved} of {all.filter((c) => c.executable).length} runnable solved</>}
+        </p>
+      </div>
       {shown.length === 0 ? <p className="rounded-lg border border-line bg-bg-1 p-8 text-center text-sm text-fg-mid">No challenges match these filters.</p> : (
         <div className="space-y-8">
           {[...LEVELS, ...new Set(shown.map((c) => c.difficulty).filter((d) => !LEVELS.includes(d)))].map((lvl) => {

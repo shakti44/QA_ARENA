@@ -5,7 +5,7 @@ import uuid
 
 import pytest
 
-from app.challenges import BY_SLUG, api_challenges, browser_challenges, classic, coding, pytest_challenges
+from app.challenges import BY_SLUG, api_challenges, browser_challenges, classic, coding, interview_advanced, interview_beginner, interview_intermediate, pytest_challenges
 
 pytestmark = pytest.mark.usefixtures("execution_service")
 
@@ -33,7 +33,7 @@ async def test_catalogue_hides_hidden_cases(client):
     assert "round(price" not in json.dumps(pt) and pt["test_file"] == "test_pricing.py"  # module source stays hidden
 
 
-@pytest.mark.parametrize("challenge", [*coding.ALL, *classic.ALL], ids=lambda c: c.slug)
+@pytest.mark.parametrize("challenge", [*coding.ALL, *classic.ALL, *interview_beginner.ALL, *interview_intermediate.ALL, *interview_advanced.ALL], ids=lambda c: c.slug)
 async def test_reference_solutions_pass_in_both_languages(client, learner, challenge):
     py = await submit(client, learner, challenge.slug, challenge.solution_py)
     assert py["status"] == "passed" and py["score"] == 100, py
