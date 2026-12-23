@@ -64,6 +64,8 @@ export type Track = {
   summary: string;
   /** Interview-practice category to link to at the end of the track. */
   practiceCategory?: string;
+  /** Course home introduction: who it's for, what to know first (track slugs or plain text), what you'll be able to do. */
+  intro?: { forWho: string; before: { text: string; track?: string }[]; outcomes: string[] };
   modules: Module[];
 };
 

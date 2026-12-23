@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import {
   Award, BarChart3, Bookmark, BookOpen, Code2, FlaskConical, LayoutDashboard, Mic, Repeat, ShieldCheck, Swords, Trophy, type LucideIcon,
 } from "lucide-react";
-import { Logo } from "@/components/brand/logo";
+import { Logo, LogoMark } from "@/components/brand/logo";
 import { cn } from "@/lib/utils";
 import { useAccount } from "@/lib/account";
 
@@ -37,32 +37,39 @@ export function Sidebar() {
   // the account can load before this hydrates; adding the link only after mount keeps server and client HTML equal
   const mounted = useSyncExternalStore(noop, () => true, () => false);
   const nav = mounted && me?.is_admin ? [...NAV, ADMIN] : NAV;
+  // Reading a lesson: the app menu shrinks to an icon rail so the lesson list is the main navigation.
+  const compact = /^\/learn\/[^/]+\/[^/]+/.test(pathname);
   return (
-    <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r border-line bg-bg-1/60 lg:flex">
-      <div className="flex h-14 items-center border-b border-line px-5"><Logo /></div>
-      <nav className="flex flex-1 flex-col gap-0.5 p-3 text-sm">
+    <aside className={cn("sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-line bg-bg-1/60 lg:flex", compact ? "w-16" : "w-60")}>
+      <div className={cn("flex h-14 items-center border-b border-line", compact ? "justify-center" : "px-5")}>
+        {compact ? <Link href="/" aria-label="QA Arena home"><LogoMark /></Link> : <Logo />}
+      </div>
+      <nav className={cn("flex flex-1 flex-col gap-0.5 text-sm", compact ? "items-center p-2" : "p-3")}>
         {nav.map((n) => {
           const active = n.ready && pathname.startsWith(n.href);
           const inner = (
             <>
               <n.icon className={cn("size-4", active ? "text-accent-hi" : "text-fg-lo")} strokeWidth={1.75} />
-              <span>{n.label}</span>
-              {!n.ready && <span className="ml-auto font-mono text-[10px] uppercase tracking-wider text-fg-lo/70">soon</span>}
+              <span className={cn(compact && "sr-only")}>{n.label}</span>
+              {!compact && !n.ready && <span className="ml-auto font-mono text-[10px] uppercase tracking-wider text-fg-lo/70">soon</span>}
             </>
           );
           const cls = cn(
-            "flex h-9 items-center gap-3 rounded-md px-3 transition-colors",
+            "flex h-9 items-center gap-3 rounded-md transition-colors",
+            compact ? "w-10 justify-center" : "px-3",
             active ? "bg-bg-2 text-fg-hi shadow-[inset_2px_0_0_var(--accent)]" : "text-fg-mid",
             n.ready ? "hover:bg-bg-2 hover:text-fg-hi" : "cursor-default opacity-60",
           );
           return n.ready
-            ? <Link key={n.href} href={n.href} className={cls}>{inner}</Link>
+            ? <Link key={n.href} href={n.href} className={cls} title={compact ? n.label : undefined}>{inner}</Link>
             : <div key={n.href} className={cls} aria-disabled="true" title="Coming in a later build">{inner}</div>;
         })}
       </nav>
-      <div className="m-3 rounded-lg border border-line bg-bg-2/60 p-3 text-xs text-fg-lo">
-        Preview build. More disciplines and features are on the way.
-      </div>
+      {!compact && (
+        <div className="m-3 rounded-lg border border-line bg-bg-2/60 p-3 text-xs text-fg-lo">
+          Preview build. More disciplines and features are on the way.
+        </div>
+      )}
     </aside>
   );
 }

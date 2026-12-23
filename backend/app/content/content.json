@@ -32,8 +32,26 @@
      "written": true
     },
     {
+     "slug": "sdlc-models-compared-waterfall-v-model-iterative-spiral-agile",
+     "title": "SDLC models compared: Waterfall, V-model, iterative, spiral, Agile",
+     "module": "Testing fundamentals",
+     "written": true
+    },
+    {
      "slug": "verification-vs-validation",
      "title": "Verification vs validation",
+     "module": "Testing fundamentals",
+     "written": true
+    },
+    {
+     "slug": "qa-qc-and-testing-plus-the-requirement-documents-testers-read",
+     "title": "QA, QC and testing, plus the requirement documents testers read",
+     "module": "Testing fundamentals",
+     "written": true
+    },
+    {
+     "slug": "static-testing-reviews-walkthroughs-and-inspections",
+     "title": "Static testing: reviews, walkthroughs and inspections",
      "module": "Testing fundamentals",
      "written": true
     },
@@ -98,8 +116,26 @@
      "written": true
     },
     {
+     "slug": "white-box-techniques-statement-and-branch-coverage",
+     "title": "White-box techniques: statement and branch coverage",
+     "module": "Test design techniques",
+     "written": true
+    },
+    {
+     "slug": "use-case-and-pairwise-testing",
+     "title": "Use case and pairwise testing",
+     "module": "Test design techniques",
+     "written": true
+    },
+    {
      "slug": "test-strategy-vs-test-plan",
      "title": "Test strategy vs test plan",
+     "module": "Test artifacts",
+     "written": true
+    },
+    {
+     "slug": "product-risk-vs-project-risk",
+     "title": "Product risk vs project risk",
      "module": "Test artifacts",
      "written": true
     },
@@ -377,6 +413,30 @@
      "written": true
     },
     {
+     "slug": "choosing-collections-arraylist-vs-linkedlist-hashmap-vs-treemap",
+     "title": "Choosing collections: ArrayList vs LinkedList, HashMap vs TreeMap",
+     "module": "Modern Java and concurrency",
+     "written": true
+    },
+    {
+     "slug": "lambdas-functional-interfaces-and-streams",
+     "title": "Lambdas, functional interfaces and streams",
+     "module": "Modern Java and concurrency",
+     "written": true
+    },
+    {
+     "slug": "threads-synchronization-and-thread-safety",
+     "title": "Threads, synchronization and thread safety",
+     "module": "Modern Java and concurrency",
+     "written": true
+    },
+    {
+     "slug": "inner-classes-enums-and-serialization",
+     "title": "Inner classes, enums and serialization",
+     "module": "Modern Java and concurrency",
+     "written": true
+    },
+    {
      "slug": "string-problems-reverse-palindrome-anagram",
      "title": "String problems: reverse, palindrome, anagram",
      "module": "Coding round practice",
@@ -410,6 +470,12 @@
    "position": 2,
    "lessons": [
     {
+     "slug": "what-is-python-and-why-testers-use-it",
+     "title": "What is Python and why testers use it",
+     "module": "Getting started",
+     "written": true
+    },
+    {
      "slug": "installing-python-and-vs-code",
      "title": "Installing Python and VS Code",
      "module": "Getting started",
@@ -422,51 +488,93 @@
      "written": true
     },
     {
+     "slug": "python-syntax-indentation-comments-and-keywords",
+     "title": "Python syntax: indentation, comments and keywords",
+     "module": "Getting started",
+     "written": true
+    },
+    {
      "slug": "variables-and-naming-rules",
      "title": "Variables and naming rules",
-     "module": "Getting started",
+     "module": "Variables and data types",
      "written": true
     },
     {
      "slug": "numbers-strings-and-booleans",
      "title": "Numbers, strings and booleans",
-     "module": "Getting started",
-     "written": true
-    },
-    {
-     "slug": "string-indexing-and-slicing",
-     "title": "String indexing and slicing",
-     "module": "Getting started",
+     "module": "Variables and data types",
      "written": true
     },
     {
      "slug": "type-conversion",
      "title": "Type conversion",
-     "module": "Getting started",
+     "module": "Variables and data types",
      "written": true
     },
     {
      "slug": "input-and-output",
      "title": "Input and output",
-     "module": "Getting started",
+     "module": "Variables and data types",
      "written": true
     },
     {
-     "slug": "arithmetic-comparison-and-logical-operators",
-     "title": "Arithmetic, comparison and logical operators",
-     "module": "Operators and decisions",
+     "slug": "string-indexing-and-slicing",
+     "title": "String indexing and slicing",
+     "module": "Strings",
+     "written": true
+    },
+    {
+     "slug": "string-methods",
+     "title": "String methods",
+     "module": "Strings",
+     "written": true
+    },
+    {
+     "slug": "string-formatting-and-escape-characters",
+     "title": "String formatting and escape characters",
+     "module": "Strings",
+     "written": true
+    },
+    {
+     "slug": "arithmetic-and-assignment-operators",
+     "title": "Arithmetic and assignment operators",
+     "module": "Operators",
+     "written": true
+    },
+    {
+     "slug": "comparison-operators",
+     "title": "Comparison operators",
+     "module": "Operators",
+     "written": true
+    },
+    {
+     "slug": "logical-operators-and-short-circuiting",
+     "title": "Logical operators and short-circuiting",
+     "module": "Operators",
+     "written": true
+    },
+    {
+     "slug": "membership-and-identity-operators",
+     "title": "Membership and identity operators",
+     "module": "Operators",
+     "written": true
+    },
+    {
+     "slug": "operator-precedence",
+     "title": "Operator precedence",
+     "module": "Operators",
      "written": true
     },
     {
      "slug": "if-elif-and-else",
      "title": "if, elif and else",
-     "module": "Operators and decisions",
+     "module": "Decisions",
      "written": true
     },
     {
      "slug": "practice-decision-problems",
      "title": "Practice: decision problems",
-     "module": "Operators and decisions",
+     "module": "Decisions",
      "written": true
     },
     {
@@ -560,6 +668,18 @@
      "written": true
     },
     {
+     "slug": "built-in-functions-you-ll-use-every-day",
+     "title": "Built-in functions you'll use every day",
+     "module": "Functions",
+     "written": true
+    },
+    {
+     "slug": "recursion",
+     "title": "Recursion",
+     "module": "Functions",
+     "written": true
+    },
+    {
      "slug": "exceptions-and-try-except",
      "title": "Exceptions and try/except",
      "module": "Errors and files",
@@ -626,14 +746,26 @@
      "written": true
     },
     {
-     "slug": "decorators",
-     "title": "Decorators",
+     "slug": "modules-and-packages",
+     "title": "Modules and packages",
      "module": "Beyond the basics",
      "written": true
     },
     {
-     "slug": "modules-and-packages",
-     "title": "Modules and packages",
+     "slug": "standard-library-tour-math-random-datetime-and-os",
+     "title": "Standard library tour: math, random, datetime and os",
+     "module": "Beyond the basics",
+     "written": true
+    },
+    {
+     "slug": "regular-expressions-for-testers",
+     "title": "Regular expressions for testers",
+     "module": "Beyond the basics",
+     "written": true
+    },
+    {
+     "slug": "decorators",
+     "title": "Decorators",
      "module": "Beyond the basics",
      "written": true
     },
@@ -5174,6 +5306,57 @@
    "learn": "manual-testing/sdlc-and-stlc"
   },
   {
+   "id": "manual-testing.sdlc-models-compared-waterfall-v-model-iterative-spiral-agile.1",
+   "category": "manual-testing",
+   "topic": "Testing fundamentals",
+   "difficulty": "Beginner",
+   "prompt": "In the V-model, which test level checks the high-level (architectural) design?",
+   "code": null,
+   "options": [
+    "Integration testing",
+    "System testing",
+    "Unit testing",
+    "Acceptance testing"
+   ],
+   "answer": 0,
+   "explanation": "Architecture describes how components connect, so integration testing checks it.",
+   "learn": "manual-testing/sdlc-models-compared-waterfall-v-model-iterative-spiral-agile"
+  },
+  {
+   "id": "manual-testing.sdlc-models-compared-waterfall-v-model-iterative-spiral-agile.2",
+   "category": "manual-testing",
+   "topic": "Testing fundamentals",
+   "difficulty": "Beginner",
+   "prompt": "Which model is driven by repeated risk analysis in every loop?",
+   "code": null,
+   "options": [
+    "Spiral",
+    "Kanban",
+    "V-model",
+    "Waterfall"
+   ],
+   "answer": 0,
+   "explanation": "Each spiral loop starts by identifying and reducing the biggest risks.",
+   "learn": "manual-testing/sdlc-models-compared-waterfall-v-model-iterative-spiral-agile"
+  },
+  {
+   "id": "manual-testing.sdlc-models-compared-waterfall-v-model-iterative-spiral-agile.3",
+   "category": "manual-testing",
+   "topic": "Testing fundamentals",
+   "difficulty": "Beginner",
+   "prompt": "A product's requirements change every few weeks and it ships monthly. The best fit is usually…",
+   "code": null,
+   "options": [
+    "Big bang",
+    "Agile",
+    "Waterfall",
+    "V-model"
+   ],
+   "answer": 1,
+   "explanation": "Agile is built for changing requirements and frequent delivery.",
+   "learn": "manual-testing/sdlc-models-compared-waterfall-v-model-iterative-spiral-agile"
+  },
+  {
    "id": "manual-testing.verification-vs-validation.1",
    "category": "manual-testing",
    "topic": "Testing fundamentals",
@@ -5203,6 +5386,108 @@
    "answer": 1,
    "explanation": "UAT confirms the product meets real user needs.",
    "learn": "manual-testing/verification-vs-validation"
+  },
+  {
+   "id": "manual-testing.qa-qc-and-testing-plus-the-requirement-documents-testers-read.1",
+   "category": "manual-testing",
+   "topic": "Testing fundamentals",
+   "difficulty": "Beginner",
+   "prompt": "Introducing a peer-review checklist for test cases is an example of…",
+   "code": null,
+   "options": [
+    "Quality control",
+    "Quality assurance",
+    "Regression testing",
+    "Acceptance testing"
+   ],
+   "answer": 1,
+   "explanation": "It improves the process to prevent defects, which is QA.",
+   "learn": "manual-testing/qa-qc-and-testing-plus-the-requirement-documents-testers-read"
+  },
+  {
+   "id": "manual-testing.qa-qc-and-testing-plus-the-requirement-documents-testers-read.2",
+   "category": "manual-testing",
+   "topic": "Testing fundamentals",
+   "difficulty": "Beginner",
+   "prompt": "Which document describes in detail what the system shall do?",
+   "code": null,
+   "options": [
+    "Test summary report",
+    "Release notes",
+    "BRD",
+    "SRS / FRS"
+   ],
+   "answer": 3,
+   "explanation": "The SRS/FRS holds detailed functional requirements; the BRD holds the business need.",
+   "learn": "manual-testing/qa-qc-and-testing-plus-the-requirement-documents-testers-read"
+  },
+  {
+   "id": "manual-testing.qa-qc-and-testing-plus-the-requirement-documents-testers-read.3",
+   "category": "manual-testing",
+   "topic": "Testing fundamentals",
+   "difficulty": "Beginner",
+   "prompt": "“The app should be user-friendly” fails which testability check first?",
+   "code": null,
+   "options": [
+    "It is fine as written",
+    "Traceable",
+    "Consistent",
+    "Clear and testable"
+   ],
+   "answer": 3,
+   "explanation": "There is no measurable pass/fail condition, so it isn't clear or testable.",
+   "learn": "manual-testing/qa-qc-and-testing-plus-the-requirement-documents-testers-read"
+  },
+  {
+   "id": "manual-testing.static-testing-reviews-walkthroughs-and-inspections.1",
+   "category": "manual-testing",
+   "topic": "Testing fundamentals",
+   "difficulty": "Beginner",
+   "prompt": "Which review type is led by the author?",
+   "code": null,
+   "options": [
+    "Walkthrough",
+    "Audit",
+    "Technical review",
+    "Inspection"
+   ],
+   "answer": 0,
+   "explanation": "In a walkthrough the author guides the participants through the work.",
+   "learn": "manual-testing/static-testing-reviews-walkthroughs-and-inspections"
+  },
+  {
+   "id": "manual-testing.static-testing-reviews-walkthroughs-and-inspections.2",
+   "category": "manual-testing",
+   "topic": "Testing fundamentals",
+   "difficulty": "Beginner",
+   "prompt": "A linter flags unused variables in test code. This is…",
+   "code": null,
+   "options": [
+    "Regression testing",
+    "Static testing (static analysis)",
+    "Dynamic testing",
+    "Acceptance testing"
+   ],
+   "answer": 1,
+   "explanation": "The code isn't executed, so it's static testing done by a tool.",
+   "learn": "manual-testing/static-testing-reviews-walkthroughs-and-inspections"
+  },
+  {
+   "id": "manual-testing.static-testing-reviews-walkthroughs-and-inspections.3",
+   "category": "manual-testing",
+   "topic": "Testing fundamentals",
+   "difficulty": "Beginner",
+   "prompt": "In an inspection, who should NOT act as moderator?",
+   "code": null,
+   "options": [
+    "A senior developer",
+    "The author of the work product",
+    "A QA manager",
+    "A trained test lead"
+   ],
+   "answer": 1,
+   "explanation": "The moderator must be independent of the author.",
+   "learn": "manual-testing/static-testing-reviews-walkthroughs-and-inspections"
   },
   {
    "id": "manual-testing.test-levels-unit-integration-system-acceptance.1",
@@ -5544,6 +5829,108 @@
    "learn": "manual-testing/error-guessing-and-checklists"
   },
   {
+   "id": "manual-testing.white-box-techniques-statement-and-branch-coverage.1",
+   "category": "manual-testing",
+   "topic": "Test design techniques",
+   "difficulty": "Beginner",
+   "prompt": "100% branch coverage implies…",
+   "code": null,
+   "options": [
+    "100% statement coverage",
+    "100% path coverage",
+    "Nothing about statements",
+    "No defects remain"
+   ],
+   "answer": 0,
+   "explanation": "Taking every branch outcome executes every statement on those branches.",
+   "learn": "manual-testing/white-box-techniques-statement-and-branch-coverage"
+  },
+  {
+   "id": "manual-testing.white-box-techniques-statement-and-branch-coverage.2",
+   "category": "manual-testing",
+   "topic": "Test design techniques",
+   "difficulty": "Beginner",
+   "prompt": "A function has two independent `if` statements without `else`. Minimum tests for 100% branch coverage?",
+   "code": null,
+   "options": [
+    "8",
+    "1",
+    "4",
+    "2"
+   ],
+   "answer": 3,
+   "explanation": "One test takes both true outcomes, another both false outcomes (when the conditions allow it).",
+   "learn": "manual-testing/white-box-techniques-statement-and-branch-coverage"
+  },
+  {
+   "id": "manual-testing.white-box-techniques-statement-and-branch-coverage.3",
+   "category": "manual-testing",
+   "topic": "Test design techniques",
+   "difficulty": "Beginner",
+   "prompt": "Which problem can coverage NOT reveal?",
+   "code": null,
+   "options": [
+    "A function no test calls",
+    "An untested else branch",
+    "A loop that never runs",
+    "A requirement that was never implemented"
+   ],
+   "answer": 3,
+   "explanation": "You can't cover code that doesn't exist.",
+   "learn": "manual-testing/white-box-techniques-statement-and-branch-coverage"
+  },
+  {
+   "id": "manual-testing.use-case-and-pairwise-testing.1",
+   "category": "manual-testing",
+   "topic": "Test design techniques",
+   "difficulty": "Beginner",
+   "prompt": "A use case has 1 main flow, 2 alternate flows and 3 exception flows. Minimum use-case tests?",
+   "code": null,
+   "options": [
+    "6",
+    "36",
+    "1",
+    "3"
+   ],
+   "answer": 0,
+   "explanation": "At least one test per flow: 1 + 2 + 3.",
+   "learn": "manual-testing/use-case-and-pairwise-testing"
+  },
+  {
+   "id": "manual-testing.use-case-and-pairwise-testing.2",
+   "category": "manual-testing",
+   "topic": "Test design techniques",
+   "difficulty": "Beginner",
+   "prompt": "Pairwise testing guarantees that…",
+   "code": null,
+   "options": [
+    "Only the most common configuration is tested",
+    "Every pair of parameter values appears together in at least one test",
+    "No defects remain",
+    "Every combination of all parameters is tested"
+   ],
+   "answer": 1,
+   "explanation": "That's the definition of all-pairs coverage.",
+   "learn": "manual-testing/use-case-and-pairwise-testing"
+  },
+  {
+   "id": "manual-testing.use-case-and-pairwise-testing.3",
+   "category": "manual-testing",
+   "topic": "Test design techniques",
+   "difficulty": "Beginner",
+   "prompt": "4 parameters with 3 values each: all combinations need…",
+   "code": null,
+   "options": [
+    "9 runs",
+    "12 runs",
+    "27 runs",
+    "81 runs"
+   ],
+   "answer": 3,
+   "explanation": "3 × 3 × 3 × 3 = 81; a pairwise set needs only about 9.",
+   "learn": "manual-testing/use-case-and-pairwise-testing"
+  },
+  {
    "id": "manual-testing.test-strategy-vs-test-plan.1",
    "category": "manual-testing",
    "topic": "Test artifacts",
@@ -5576,6 +5963,40 @@
    "answer": 1,
    "explanation": "It defines when testing is suspended.",
    "learn": "manual-testing/test-strategy-vs-test-plan"
+  },
+  {
+   "id": "manual-testing.product-risk-vs-project-risk.1",
+   "category": "manual-testing",
+   "topic": "Test artifacts",
+   "difficulty": "Beginner",
+   "prompt": "“The test environment may not be ready until the last week” is…",
+   "code": null,
+   "options": [
+    "A product risk",
+    "A failure",
+    "A defect",
+    "A project risk"
+   ],
+   "answer": 3,
+   "explanation": "It threatens the schedule, not the software's behaviour.",
+   "learn": "manual-testing/product-risk-vs-project-risk"
+  },
+  {
+   "id": "manual-testing.product-risk-vs-project-risk.2",
+   "category": "manual-testing",
+   "topic": "Test artifacts",
+   "difficulty": "Beginner",
+   "prompt": "Likelihood 4, impact 2 vs likelihood 2, impact 5. Which should be tested first?",
+   "code": null,
+   "options": [
+    "Neither: risk doesn't matter",
+    "The second (score 10)",
+    "The first (score 8)",
+    "Both are equal"
+   ],
+   "answer": 1,
+   "explanation": "2 × 5 = 10 beats 4 × 2 = 8.",
+   "learn": "manual-testing/product-risk-vs-project-risk"
   },
   {
    "id": "manual-testing.writing-test-scenarios.1",
@@ -7240,6 +7661,227 @@
    "learn": "java-for-testers/custom-exceptions-in-frameworks"
   },
   {
+   "id": "java-for-testers.choosing-collections-arraylist-vs-linkedlist-hashmap-vs-treemap.1",
+   "category": "java-automation",
+   "topic": "Modern Java and concurrency",
+   "difficulty": "Beginner",
+   "prompt": "Which map keeps keys in sorted order?",
+   "code": null,
+   "options": [
+    "LinkedHashMap",
+    "HashMap",
+    "TreeMap",
+    "Hashtable"
+   ],
+   "answer": 2,
+   "explanation": "TreeMap is a red-black tree ordered by key.",
+   "learn": "java-for-testers/choosing-collections-arraylist-vs-linkedlist-hashmap-vs-treemap"
+  },
+  {
+   "id": "java-for-testers.choosing-collections-arraylist-vs-linkedlist-hashmap-vs-treemap.2",
+   "category": "java-automation",
+   "topic": "Modern Java and concurrency",
+   "difficulty": "Beginner",
+   "prompt": "To sort test results by duration without changing the result class, you use…",
+   "code": null,
+   "options": [
+    "Comparator",
+    "Cloneable",
+    "Comparable",
+    "Iterator"
+   ],
+   "answer": 0,
+   "explanation": "A Comparator defines an order from outside the class.",
+   "learn": "java-for-testers/choosing-collections-arraylist-vs-linkedlist-hashmap-vs-treemap"
+  },
+  {
+   "id": "java-for-testers.choosing-collections-arraylist-vs-linkedlist-hashmap-vs-treemap.3",
+   "category": "java-automation",
+   "topic": "Modern Java and concurrency",
+   "difficulty": "Beginner",
+   "prompt": "Removing items inside a for-each loop over an ArrayList usually causes…",
+   "code": null,
+   "options": [
+    "A compile error",
+    "NullPointerException",
+    "ConcurrentModificationException",
+    "Nothing"
+   ],
+   "answer": 2,
+   "explanation": "ArrayList's iterator is fail-fast.",
+   "learn": "java-for-testers/choosing-collections-arraylist-vs-linkedlist-hashmap-vs-treemap"
+  },
+  {
+   "id": "java-for-testers.lambdas-functional-interfaces-and-streams.1",
+   "category": "java-automation",
+   "topic": "Modern Java and concurrency",
+   "difficulty": "Beginner",
+   "prompt": "Which functional interface fits `() -> new ChromeDriver()`?",
+   "code": null,
+   "options": [
+    "Consumer",
+    "Function",
+    "Predicate",
+    "Supplier"
+   ],
+   "answer": 3,
+   "explanation": "It takes nothing and returns a value.",
+   "learn": "java-for-testers/lambdas-functional-interfaces-and-streams"
+  },
+  {
+   "id": "java-for-testers.lambdas-functional-interfaces-and-streams.2",
+   "category": "java-automation",
+   "topic": "Modern Java and concurrency",
+   "difficulty": "Beginner",
+   "prompt": "When does `list.stream().filter(...).map(...)` do any work?",
+   "code": null,
+   "options": [
+    "Never",
+    "When the JVM is idle",
+    "When a terminal operation such as toList() is called",
+    "Immediately"
+   ],
+   "answer": 2,
+   "explanation": "Intermediate operations are lazy.",
+   "learn": "java-for-testers/lambdas-functional-interfaces-and-streams"
+  },
+  {
+   "id": "java-for-testers.lambdas-functional-interfaces-and-streams.3",
+   "category": "java-automation",
+   "topic": "Modern Java and concurrency",
+   "difficulty": "Beginner",
+   "prompt": "You call `count()` on a stream and then `toList()` on the same stream. What happens?",
+   "code": null,
+   "options": [
+    "toList returns empty",
+    "IllegalStateException: the stream was already used",
+    "Both work",
+    "Compile error"
+   ],
+   "answer": 1,
+   "explanation": "A stream can be consumed only once.",
+   "learn": "java-for-testers/lambdas-functional-interfaces-and-streams"
+  },
+  {
+   "id": "java-for-testers.threads-synchronization-and-thread-safety.1",
+   "category": "java-automation",
+   "topic": "Modern Java and concurrency",
+   "difficulty": "Beginner",
+   "prompt": "Which of these releases the lock it holds?",
+   "code": null,
+   "options": [
+    "wait()",
+    "yield()",
+    "join() on another thread",
+    "sleep()"
+   ],
+   "answer": 0,
+   "explanation": "wait() releases the monitor until it's notified.",
+   "learn": "java-for-testers/threads-synchronization-and-thread-safety"
+  },
+  {
+   "id": "java-for-testers.threads-synchronization-and-thread-safety.2",
+   "category": "java-automation",
+   "topic": "Modern Java and concurrency",
+   "difficulty": "Beginner",
+   "prompt": "You call `t.start()` twice on the same thread. Result?",
+   "code": null,
+   "options": [
+    "IllegalThreadStateException",
+    "It runs twice",
+    "Compile error",
+    "The second call is ignored"
+   ],
+   "answer": 0,
+   "explanation": "A thread can be started only once.",
+   "learn": "java-for-testers/threads-synchronization-and-thread-safety"
+  },
+  {
+   "id": "java-for-testers.threads-synchronization-and-thread-safety.3",
+   "category": "java-automation",
+   "topic": "Modern Java and concurrency",
+   "difficulty": "Beginner",
+   "prompt": "Does `volatile int count` make `count++` thread-safe?",
+   "code": null,
+   "options": [
+    "Yes",
+    "No: volatile gives visibility, not atomic read-modify-write",
+    "Only inside static methods",
+    "Only on 64-bit JVMs"
+   ],
+   "answer": 1,
+   "explanation": "Use AtomicInteger or synchronization for atomic increments.",
+   "learn": "java-for-testers/threads-synchronization-and-thread-safety"
+  },
+  {
+   "id": "java-for-testers.threads-synchronization-and-thread-safety.4",
+   "category": "java-automation",
+   "topic": "Modern Java and concurrency",
+   "difficulty": "Beginner",
+   "prompt": "Why do parallel Selenium tests use ThreadLocal<WebDriver>?",
+   "code": null,
+   "options": [
+    "It's faster to create drivers",
+    "Each thread gets its own driver, so tests don't drive each other's browsers",
+    "Grid requires it",
+    "It closes browsers automatically"
+   ],
+   "answer": 1,
+   "explanation": "One shared static driver would be used by every thread at once.",
+   "learn": "java-for-testers/threads-synchronization-and-thread-safety"
+  },
+  {
+   "id": "java-for-testers.inner-classes-enums-and-serialization.1",
+   "category": "java-automation",
+   "topic": "Modern Java and concurrency",
+   "difficulty": "Beginner",
+   "prompt": "How do you create an inner (non-static) class instance from outside?",
+   "code": null,
+   "options": [
+    "outer.new Inner()",
+    "new Outer.Inner()",
+    "You can't",
+    "Inner.create()"
+   ],
+   "answer": 0,
+   "explanation": "An inner class instance is tied to an outer instance.",
+   "learn": "java-for-testers/inner-classes-enums-and-serialization"
+  },
+  {
+   "id": "java-for-testers.inner-classes-enums-and-serialization.2",
+   "category": "java-automation",
+   "topic": "Modern Java and concurrency",
+   "difficulty": "Beginner",
+   "prompt": "A `transient String token` field after deserialization is…",
+   "code": null,
+   "options": [
+    "The original value",
+    "A compile error",
+    "null",
+    "An empty string"
+   ],
+   "answer": 2,
+   "explanation": "Transient fields are skipped and come back with their default value.",
+   "learn": "java-for-testers/inner-classes-enums-and-serialization"
+  },
+  {
+   "id": "java-for-testers.inner-classes-enums-and-serialization.3",
+   "category": "java-automation",
+   "topic": "Modern Java and concurrency",
+   "difficulty": "Beginner",
+   "prompt": "Can an enum extend another class?",
+   "code": null,
+   "options": [
+    "Only in Java 17+",
+    "Yes",
+    "Only abstract classes",
+    "No: every enum already extends java.lang.Enum"
+   ],
+   "answer": 3,
+   "explanation": "Java has single inheritance and enums implicitly extend Enum; they can implement interfaces.",
+   "learn": "java-for-testers/inner-classes-enums-and-serialization"
+  },
+  {
    "id": "java-for-testers.string-problems-reverse-palindrome-anagram.1",
    "category": "java-automation",
    "topic": "Coding round practice",
@@ -7393,6 +8035,40 @@
    "learn": "java-for-testers/tricky-java-output-questions"
   },
   {
+   "id": "python-for-testers.what-is-python-and-why-testers-use-it.1",
+   "category": "python-automation",
+   "topic": "Getting started",
+   "difficulty": "Beginner",
+   "prompt": "Python code is run by…",
+   "code": null,
+   "options": [
+    "A compiler that produces an .exe first",
+    "The web browser only",
+    "The operating system directly",
+    "The Python interpreter, line by line"
+   ],
+   "answer": 3,
+   "explanation": "Python is interpreted; there's no separate compile step for you to run.",
+   "learn": "python-for-testers/what-is-python-and-why-testers-use-it"
+  },
+  {
+   "id": "python-for-testers.what-is-python-and-why-testers-use-it.2",
+   "category": "python-automation",
+   "topic": "Getting started",
+   "difficulty": "Beginner",
+   "prompt": "Which version of Python should you learn today?",
+   "code": null,
+   "options": [
+    "Python 1",
+    "Python 3",
+    "Either; they're identical",
+    "Python 2"
+   ],
+   "answer": 1,
+   "explanation": "Python 2 reached end of life in 2020.",
+   "learn": "python-for-testers/what-is-python-and-why-testers-use-it"
+  },
+  {
    "id": "python-for-testers.installing-python-and-vs-code.1",
    "category": "python-automation",
    "topic": "Getting started",
@@ -7444,9 +8120,60 @@
    "learn": "python-for-testers/your-first-python-program"
   },
   {
-   "id": "python-for-testers.variables-and-naming-rules.1",
+   "id": "python-for-testers.python-syntax-indentation-comments-and-keywords.1",
    "category": "python-automation",
    "topic": "Getting started",
+   "difficulty": "Beginner",
+   "prompt": "How does Python know which lines belong inside an if?",
+   "code": null,
+   "options": [
+    "Indentation",
+    "The word end",
+    "Curly braces",
+    "Semicolons"
+   ],
+   "answer": 0,
+   "explanation": "Indentation defines blocks in Python.",
+   "learn": "python-for-testers/python-syntax-indentation-comments-and-keywords"
+  },
+  {
+   "id": "python-for-testers.python-syntax-indentation-comments-and-keywords.2",
+   "category": "python-automation",
+   "topic": "Getting started",
+   "difficulty": "Beginner",
+   "prompt": "What does `pass` do inside a block?",
+   "code": null,
+   "options": [
+    "Ends the program",
+    "Marks a test as passed",
+    "Skips to the next loop",
+    "Nothing: it's a placeholder for an empty block"
+   ],
+   "answer": 3,
+   "explanation": "A block can't be empty; pass fills it and does nothing.",
+   "learn": "python-for-testers/python-syntax-indentation-comments-and-keywords"
+  },
+  {
+   "id": "python-for-testers.python-syntax-indentation-comments-and-keywords.3",
+   "category": "python-automation",
+   "topic": "Getting started",
+   "difficulty": "Beginner",
+   "prompt": "Can you name a variable `class`?",
+   "code": null,
+   "options": [
+    "No: it's a keyword",
+    "Only in Python 2",
+    "Only inside functions",
+    "Yes"
+   ],
+   "answer": 0,
+   "explanation": "Keywords are reserved by the language.",
+   "learn": "python-for-testers/python-syntax-indentation-comments-and-keywords"
+  },
+  {
+   "id": "python-for-testers.variables-and-naming-rules.1",
+   "category": "python-automation",
+   "topic": "Variables and data types",
    "difficulty": "Beginner",
    "prompt": "Which is the conventional Python name for a variable holding the login page URL?",
    "code": null,
@@ -7463,7 +8190,7 @@
   {
    "id": "python-for-testers.variables-and-naming-rules.2",
    "category": "python-automation",
-   "topic": "Getting started",
+   "topic": "Variables and data types",
    "difficulty": "Beginner",
    "prompt": "After `x = 5` then `x = x * 2`, what is x?",
    "code": null,
@@ -7480,7 +8207,7 @@
   {
    "id": "python-for-testers.numbers-strings-and-booleans.1",
    "category": "python-automation",
-   "topic": "Getting started",
+   "topic": "Variables and data types",
    "difficulty": "Beginner",
    "prompt": "What does `print(type(7 / 7))` show?",
    "code": null,
@@ -7497,7 +8224,7 @@
   {
    "id": "python-for-testers.numbers-strings-and-booleans.2",
    "category": "python-automation",
-   "topic": "Getting started",
+   "topic": "Variables and data types",
    "difficulty": "Beginner",
    "prompt": "Which is the right way to check that a variable holds None?",
    "code": null,
@@ -7514,7 +8241,7 @@
   {
    "id": "python-for-testers.numbers-strings-and-booleans.3",
    "category": "python-automation",
-   "topic": "Getting started",
+   "topic": "Variables and data types",
    "difficulty": "Beginner",
    "prompt": "Why might `price == 0.3` fail even when the maths looks right?",
    "code": null,
@@ -7529,43 +8256,9 @@
    "learn": "python-for-testers/numbers-strings-and-booleans"
   },
   {
-   "id": "python-for-testers.string-indexing-and-slicing.1",
-   "category": "python-automation",
-   "topic": "Getting started",
-   "difficulty": "Beginner",
-   "prompt": "What does `\"SELENIUM\"[2:5]` return?",
-   "code": null,
-   "options": [
-    "ENI",
-    "LEN",
-    "LENI",
-    "ELE"
-   ],
-   "answer": 1,
-   "explanation": "Indexes 2, 3, 4 → L, E, N. The stop index 5 is excluded.",
-   "learn": "python-for-testers/string-indexing-and-slicing"
-  },
-  {
-   "id": "python-for-testers.string-indexing-and-slicing.2",
-   "category": "python-automation",
-   "topic": "Getting started",
-   "difficulty": "Beginner",
-   "prompt": "What is `\"pytest\"[-2]`?",
-   "code": null,
-   "options": [
-    "e",
-    "t",
-    "s",
-    "p"
-   ],
-   "answer": 2,
-   "explanation": "-1 is t, -2 is s.",
-   "learn": "python-for-testers/string-indexing-and-slicing"
-  },
-  {
    "id": "python-for-testers.type-conversion.1",
    "category": "python-automation",
-   "topic": "Getting started",
+   "topic": "Variables and data types",
    "difficulty": "Beginner",
    "prompt": "What is `int(\"8\") + int(\"2\")`?",
    "code": null,
@@ -7582,7 +8275,7 @@
   {
    "id": "python-for-testers.type-conversion.2",
    "category": "python-automation",
-   "topic": "Getting started",
+   "topic": "Variables and data types",
    "difficulty": "Beginner",
    "prompt": "What is `int(4.99)`?",
    "code": null,
@@ -7599,7 +8292,7 @@
   {
    "id": "python-for-testers.type-conversion.3",
    "category": "python-automation",
-   "topic": "Getting started",
+   "topic": "Variables and data types",
    "difficulty": "Beginner",
    "prompt": "Which value is truthy?",
    "code": null,
@@ -7616,7 +8309,7 @@
   {
    "id": "python-for-testers.type-conversion.4",
    "category": "python-automation",
-   "topic": "Getting started",
+   "topic": "Variables and data types",
    "difficulty": "Beginner",
    "prompt": "`\"Count: \" + 5` raises which error?",
    "code": null,
@@ -7633,7 +8326,7 @@
   {
    "id": "python-for-testers.input-and-output.1",
    "category": "python-automation",
-   "topic": "Getting started",
+   "topic": "Variables and data types",
    "difficulty": "Beginner",
    "prompt": "The user types 5 at `x = input()`. What is `type(x)`?",
    "code": null,
@@ -7650,7 +8343,7 @@
   {
    "id": "python-for-testers.input-and-output.2",
    "category": "python-automation",
-   "topic": "Getting started",
+   "topic": "Variables and data types",
    "difficulty": "Beginner",
    "prompt": "What does `f\"{2/3:.2f}\"` produce?",
    "code": null,
@@ -7667,7 +8360,7 @@
   {
    "id": "python-for-testers.input-and-output.3",
    "category": "python-automation",
-   "topic": "Getting started",
+   "topic": "Variables and data types",
    "difficulty": "Beginner",
    "prompt": "What does `\"a,b,c\".split(\",\")` return?",
    "code": null,
@@ -7682,77 +8375,332 @@
    "learn": "python-for-testers/input-and-output"
   },
   {
-   "id": "python-for-testers.arithmetic-comparison-and-logical-operators.1",
+   "id": "python-for-testers.string-indexing-and-slicing.1",
    "category": "python-automation",
-   "topic": "Operators and decisions",
+   "topic": "Strings",
+   "difficulty": "Beginner",
+   "prompt": "What does `\"SELENIUM\"[2:5]` return?",
+   "code": null,
+   "options": [
+    "ENI",
+    "LEN",
+    "LENI",
+    "ELE"
+   ],
+   "answer": 1,
+   "explanation": "Indexes 2, 3, 4 → L, E, N. The stop index 5 is excluded.",
+   "learn": "python-for-testers/string-indexing-and-slicing"
+  },
+  {
+   "id": "python-for-testers.string-indexing-and-slicing.2",
+   "category": "python-automation",
+   "topic": "Strings",
+   "difficulty": "Beginner",
+   "prompt": "What is `\"pytest\"[-2]`?",
+   "code": null,
+   "options": [
+    "e",
+    "t",
+    "s",
+    "p"
+   ],
+   "answer": 2,
+   "explanation": "-1 is t, -2 is s.",
+   "learn": "python-for-testers/string-indexing-and-slicing"
+  },
+  {
+   "id": "python-for-testers.string-methods.1",
+   "category": "python-automation",
+   "topic": "Strings",
+   "difficulty": "Beginner",
+   "prompt": "`\"a,b,,c\".split(\",\")` gives…",
+   "code": null,
+   "options": [
+    "['a', 'b', '', 'c']",
+    "['a,b,,c']",
+    "['a', 'b', 'c']",
+    "An error"
+   ],
+   "answer": 0,
+   "explanation": "Splitting on an explicit separator keeps empty pieces.",
+   "learn": "python-for-testers/string-methods"
+  },
+  {
+   "id": "python-for-testers.string-methods.2",
+   "category": "python-automation",
+   "topic": "Strings",
+   "difficulty": "Beginner",
+   "prompt": "After `t = \" x \"` and `t.strip()`, what is t?",
+   "code": null,
+   "options": [
+    "None",
+    "\"\"",
+    "\"x\"",
+    "\" x \""
+   ],
+   "answer": 3,
+   "explanation": "strip() returns a new string; t is unchanged unless you reassign it.",
+   "learn": "python-for-testers/string-methods"
+  },
+  {
+   "id": "python-for-testers.string-methods.3",
+   "category": "python-automation",
+   "topic": "Strings",
+   "difficulty": "Beginner",
+   "prompt": "`\"-\".join([\"a\", \"b\", \"c\"])` is…",
+   "code": null,
+   "options": [
+    "a-b-c",
+    "['a-b-c']",
+    "-a-b-c-",
+    "abc-"
+   ],
+   "answer": 0,
+   "explanation": "join puts the separator between items.",
+   "learn": "python-for-testers/string-methods"
+  },
+  {
+   "id": "python-for-testers.string-formatting-and-escape-characters.1",
+   "category": "python-automation",
+   "topic": "Strings",
+   "difficulty": "Beginner",
+   "prompt": "`f\"{3.14159:.2f}\"` gives…",
+   "code": null,
+   "options": [
+    "3.14",
+    "3.14159",
+    "3.1",
+    "3"
+   ],
+   "answer": 0,
+   "explanation": ".2f rounds to two decimal places.",
+   "learn": "python-for-testers/string-formatting-and-escape-characters"
+  },
+  {
+   "id": "python-for-testers.string-formatting-and-escape-characters.2",
+   "category": "python-automation",
+   "topic": "Strings",
+   "difficulty": "Beginner",
+   "prompt": "What does `print(\"a\\tb\")` show?",
+   "code": null,
+   "options": [
+    "a, then a tab, then b",
+    "a\\tb",
+    "atb",
+    "An error"
+   ],
+   "answer": 0,
+   "explanation": "\\t is the tab escape.",
+   "learn": "python-for-testers/string-formatting-and-escape-characters"
+  },
+  {
+   "id": "python-for-testers.string-formatting-and-escape-characters.3",
+   "category": "python-automation",
+   "topic": "Strings",
+   "difficulty": "Beginner",
+   "prompt": "Why use `r\"C:\\new\\test\"`?",
+   "code": null,
+   "options": [
+    "It's faster",
+    "So \\n and \\t aren't treated as escapes",
+    "To make it read-only",
+    "To encrypt the path"
+   ],
+   "answer": 1,
+   "explanation": "Raw strings keep backslashes as typed.",
+   "learn": "python-for-testers/string-formatting-and-escape-characters"
+  },
+  {
+   "id": "python-for-testers.arithmetic-and-assignment-operators.1",
+   "category": "python-automation",
+   "topic": "Operators",
    "difficulty": "Beginner",
    "prompt": "What is `17 % 5`?",
    "code": null,
    "options": [
-    "2",
+    "5",
     "3",
-    "3.4",
-    "5"
+    "2",
+    "3.4"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "17 = 3 × 5 + 2, so the remainder is 2.",
-   "learn": "python-for-testers/arithmetic-comparison-and-logical-operators"
+   "learn": "python-for-testers/arithmetic-and-assignment-operators"
   },
   {
-   "id": "python-for-testers.arithmetic-comparison-and-logical-operators.2",
+   "id": "python-for-testers.arithmetic-and-assignment-operators.2",
    "category": "python-automation",
-   "topic": "Operators and decisions",
+   "topic": "Operators",
    "difficulty": "Beginner",
    "prompt": "What is `-7 // 2`?",
    "code": null,
    "options": [
+    "-3.5",
     "3",
     "-4",
-    "-3.5",
     "-3"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "// rounds down (towards negative infinity), so -3.5 becomes -4.",
-   "learn": "python-for-testers/arithmetic-comparison-and-logical-operators"
+   "learn": "python-for-testers/arithmetic-and-assignment-operators"
   },
   {
-   "id": "python-for-testers.arithmetic-comparison-and-logical-operators.3",
+   "id": "python-for-testers.arithmetic-and-assignment-operators.3",
    "category": "python-automation",
-   "topic": "Operators and decisions",
+   "topic": "Operators",
+   "difficulty": "Beginner",
+   "prompt": "After `x = 5` and `x *= 2`, what is x?",
+   "code": null,
+   "options": [
+    "52",
+    "10",
+    "25",
+    "7"
+   ],
+   "answer": 1,
+   "explanation": "`x *= 2` means `x = x * 2`.",
+   "learn": "python-for-testers/arithmetic-and-assignment-operators"
+  },
+  {
+   "id": "python-for-testers.comparison-operators.1",
+   "category": "python-automation",
+   "topic": "Operators",
+   "difficulty": "Beginner",
+   "prompt": "What does `print(\"Pass\" == \"pass\")` show?",
+   "code": null,
+   "options": [
+    "True",
+    "An error",
+    "False",
+    "None"
+   ],
+   "answer": 2,
+   "explanation": "String comparison is case-sensitive.",
+   "learn": "python-for-testers/comparison-operators"
+  },
+  {
+   "id": "python-for-testers.comparison-operators.2",
+   "category": "python-automation",
+   "topic": "Operators",
+   "difficulty": "Beginner",
+   "prompt": "`100 < x <= 200` is the same as…",
+   "code": null,
+   "options": [
+    "100 < x or x <= 200",
+    "It's a syntax error",
+    "100 < x and x <= 200",
+    "x > 100 > 200"
+   ],
+   "answer": 2,
+   "explanation": "A chained comparison joins its parts with and.",
+   "learn": "python-for-testers/comparison-operators"
+  },
+  {
+   "id": "python-for-testers.logical-operators-and-short-circuiting.1",
+   "category": "python-automation",
+   "topic": "Operators",
    "difficulty": "Beginner",
    "prompt": "What does `False and print(\"hi\")` print?",
    "code": null,
    "options": [
-    "Nothing: the right side never runs",
     "An error",
+    "Nothing: the right side never runs",
     "hi",
     "False hi"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "`and` short-circuits: once the left side is False, the right side isn't evaluated.",
-   "learn": "python-for-testers/arithmetic-comparison-and-logical-operators"
+   "learn": "python-for-testers/logical-operators-and-short-circuiting"
   },
   {
-   "id": "python-for-testers.arithmetic-comparison-and-logical-operators.4",
+   "id": "python-for-testers.logical-operators-and-short-circuiting.2",
    "category": "python-automation",
-   "topic": "Operators and decisions",
+   "topic": "Operators",
+   "difficulty": "Beginner",
+   "prompt": "`not (True and False)` is…",
+   "code": null,
+   "options": [
+    "True",
+    "None",
+    "False",
+    "An error"
+   ],
+   "answer": 0,
+   "explanation": "True and False is False; not False is True.",
+   "learn": "python-for-testers/logical-operators-and-short-circuiting"
+  },
+  {
+   "id": "python-for-testers.membership-and-identity-operators.1",
+   "category": "python-automation",
+   "topic": "Operators",
+   "difficulty": "Beginner",
+   "prompt": "`\"id\" in {\"id\": 7, \"name\": \"x\"}` is…",
+   "code": null,
+   "options": [
+    "7",
+    "True",
+    "False",
+    "An error"
+   ],
+   "answer": 1,
+   "explanation": "in on a dict checks its keys.",
+   "learn": "python-for-testers/membership-and-identity-operators"
+  },
+  {
+   "id": "python-for-testers.membership-and-identity-operators.2",
+   "category": "python-automation",
+   "topic": "Operators",
+   "difficulty": "Beginner",
+   "prompt": "a = [1]; b = [1]. What is `a is b`?",
+   "code": null,
+   "options": [
+    "True",
+    "[1]",
+    "False",
+    "An error"
+   ],
+   "answer": 2,
+   "explanation": "Equal values, but two separate list objects.",
+   "learn": "python-for-testers/membership-and-identity-operators"
+  },
+  {
+   "id": "python-for-testers.operator-precedence.1",
+   "category": "python-automation",
+   "topic": "Operators",
    "difficulty": "Beginner",
    "prompt": "What is `2 + 3 * 2 ** 2`?",
    "code": null,
    "options": [
     "20",
-    "14",
+    "100",
     "40",
-    "100"
+    "14"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "** first (4), then * (12), then + (14).",
-   "learn": "python-for-testers/arithmetic-comparison-and-logical-operators"
+   "learn": "python-for-testers/operator-precedence"
+  },
+  {
+   "id": "python-for-testers.operator-precedence.2",
+   "category": "python-automation",
+   "topic": "Operators",
+   "difficulty": "Beginner",
+   "prompt": "What is `-3 ** 2`?",
+   "code": null,
+   "options": [
+    "-6",
+    "6",
+    "9",
+    "-9"
+   ],
+   "answer": 3,
+   "explanation": "** runs before the unary minus: -(3 ** 2).",
+   "learn": "python-for-testers/operator-precedence"
   },
   {
    "id": "python-for-testers.if-elif-and-else.1",
    "category": "python-automation",
-   "topic": "Operators and decisions",
+   "topic": "Decisions",
    "difficulty": "Beginner",
    "prompt": "With `x = 15`, which branch runs?\n`if x > 10: A` / `elif x > 5: B` / `else: C`",
    "code": null,
@@ -7769,7 +8717,7 @@
   {
    "id": "python-for-testers.if-elif-and-else.2",
    "category": "python-automation",
-   "topic": "Operators and decisions",
+   "topic": "Decisions",
    "difficulty": "Beginner",
    "prompt": "What defines which lines belong to an if block in Python?",
    "code": null,
@@ -7786,7 +8734,7 @@
   {
    "id": "python-for-testers.if-elif-and-else.3",
    "category": "python-automation",
-   "topic": "Operators and decisions",
+   "topic": "Decisions",
    "difficulty": "Beginner",
    "prompt": "What does `\"pass\" if 0 else \"fail\"` evaluate to?",
    "code": null,
@@ -7803,7 +8751,7 @@
   {
    "id": "python-for-testers.practice-decision-problems.1",
    "category": "python-automation",
-   "topic": "Operators and decisions",
+   "topic": "Decisions",
    "difficulty": "Beginner",
    "prompt": "For the grade problem, which set of inputs best tests the boundaries?",
    "code": null,
@@ -8481,6 +9429,74 @@
    "learn": "python-for-testers/lambda-map-and-filter"
   },
   {
+   "id": "python-for-testers.built-in-functions-you-ll-use-every-day.1",
+   "category": "python-automation",
+   "topic": "Functions",
+   "difficulty": "Beginner",
+   "prompt": "`x = [3, 1]; y = x.sort(); print(y)` prints…",
+   "code": null,
+   "options": [
+    "[3, 1]",
+    "[1, 3]",
+    "None",
+    "An error"
+   ],
+   "answer": 2,
+   "explanation": "list.sort() sorts in place and returns None.",
+   "learn": "python-for-testers/built-in-functions-you-ll-use-every-day"
+  },
+  {
+   "id": "python-for-testers.built-in-functions-you-ll-use-every-day.2",
+   "category": "python-automation",
+   "topic": "Functions",
+   "difficulty": "Beginner",
+   "prompt": "`list(zip([1, 2, 3], [\"a\", \"b\"]))` is…",
+   "code": null,
+   "options": [
+    "[(1, 'a'), (2, 'b')]",
+    "An error",
+    "[(1, 'a'), (2, 'b'), (3, None)]",
+    "[1, 'a', 2, 'b', 3]"
+   ],
+   "answer": 0,
+   "explanation": "zip stops at the shortest input.",
+   "learn": "python-for-testers/built-in-functions-you-ll-use-every-day"
+  },
+  {
+   "id": "python-for-testers.recursion.1",
+   "category": "python-automation",
+   "topic": "Functions",
+   "difficulty": "Beginner",
+   "prompt": "What must every recursive function have?",
+   "code": null,
+   "options": [
+    "A loop",
+    "A global variable",
+    "A base case that stops the recursion",
+    "Two parameters"
+   ],
+   "answer": 2,
+   "explanation": "Without a base case it never stops.",
+   "learn": "python-for-testers/recursion"
+  },
+  {
+   "id": "python-for-testers.recursion.2",
+   "category": "python-automation",
+   "topic": "Functions",
+   "difficulty": "Beginner",
+   "prompt": "A recursive function with no base case eventually raises…",
+   "code": null,
+   "options": [
+    "RecursionError",
+    "IndexError",
+    "StopIteration",
+    "Nothing; it runs forever quietly"
+   ],
+   "answer": 0,
+   "explanation": "Python limits call depth and raises RecursionError.",
+   "learn": "python-for-testers/recursion"
+  },
+  {
    "id": "python-for-testers.exceptions-and-try-except.1",
    "category": "python-automation",
    "topic": "Errors and files",
@@ -8906,6 +9922,108 @@
    "learn": "python-for-testers/mini-project-a-page-object-in-python"
   },
   {
+   "id": "python-for-testers.modules-and-packages.1",
+   "category": "python-automation",
+   "topic": "Beyond the basics",
+   "difficulty": "Beginner",
+   "prompt": "When is `__name__ == \"__main__\"` true?",
+   "code": null,
+   "options": [
+    "When the file is imported",
+    "When the file is run directly",
+    "Always",
+    "Only inside packages"
+   ],
+   "answer": 1,
+   "explanation": "Imported modules get their own name; the file you run gets \"__main__\".",
+   "learn": "python-for-testers/modules-and-packages"
+  },
+  {
+   "id": "python-for-testers.modules-and-packages.2",
+   "category": "python-automation",
+   "topic": "Beyond the basics",
+   "difficulty": "Beginner",
+   "prompt": "What does `__init__.py` do in a folder?",
+   "code": null,
+   "options": [
+    "Runs tests",
+    "Nothing",
+    "Marks it as a package and runs on import",
+    "Installs packages"
+   ],
+   "answer": 2,
+   "explanation": "It makes the folder a regular package and can expose names.",
+   "learn": "python-for-testers/modules-and-packages"
+  },
+  {
+   "id": "python-for-testers.standard-library-tour-math-random-datetime-and-os.1",
+   "category": "python-automation",
+   "topic": "Beyond the basics",
+   "difficulty": "Beginner",
+   "prompt": "Why call `random.seed(42)` in a test?",
+   "code": null,
+   "options": [
+    "To make it faster",
+    "It's required before randint",
+    "So the same random values appear every run and failures can be reproduced",
+    "To pick 42 every time"
+   ],
+   "answer": 2,
+   "explanation": "A fixed seed makes pseudo-random output repeatable.",
+   "learn": "python-for-testers/standard-library-tour-math-random-datetime-and-os"
+  },
+  {
+   "id": "python-for-testers.standard-library-tour-math-random-datetime-and-os.2",
+   "category": "python-automation",
+   "topic": "Beyond the basics",
+   "difficulty": "Beginner",
+   "prompt": "`math.ceil(4.1)` is…",
+   "code": null,
+   "options": [
+    "4.1",
+    "5",
+    "4.0",
+    "4"
+   ],
+   "answer": 1,
+   "explanation": "ceil always rounds up.",
+   "learn": "python-for-testers/standard-library-tour-math-random-datetime-and-os"
+  },
+  {
+   "id": "python-for-testers.regular-expressions-for-testers.1",
+   "category": "python-automation",
+   "topic": "Beyond the basics",
+   "difficulty": "Beginner",
+   "prompt": "Which pattern matches exactly four digits and nothing else (with fullmatch)?",
+   "code": null,
+   "options": [
+    "[0-4]",
+    "\\d{4}",
+    "\\d+",
+    "\\w{4}"
+   ],
+   "answer": 1,
+   "explanation": "\\d{4} is exactly four digits; \\w would also allow letters.",
+   "learn": "python-for-testers/regular-expressions-for-testers"
+  },
+  {
+   "id": "python-for-testers.regular-expressions-for-testers.2",
+   "category": "python-automation",
+   "topic": "Beyond the basics",
+   "difficulty": "Beginner",
+   "prompt": "`re.search` vs `re.fullmatch`?",
+   "code": null,
+   "options": [
+    "search only checks the start",
+    "search finds the pattern anywhere; fullmatch needs the whole string to match",
+    "fullmatch is faster",
+    "They're identical"
+   ],
+   "answer": 1,
+   "explanation": "Use fullmatch to validate a whole value.",
+   "learn": "python-for-testers/regular-expressions-for-testers"
+  },
+  {
    "id": "python-for-testers.decorators.1",
    "category": "python-automation",
    "topic": "Beyond the basics",
@@ -8955,40 +10073,6 @@
    "answer": 2,
    "explanation": "It copies metadata from the original function onto the wrapper.",
    "learn": "python-for-testers/decorators"
-  },
-  {
-   "id": "python-for-testers.modules-and-packages.1",
-   "category": "python-automation",
-   "topic": "Beyond the basics",
-   "difficulty": "Beginner",
-   "prompt": "When is `__name__ == \"__main__\"` true?",
-   "code": null,
-   "options": [
-    "When the file is imported",
-    "When the file is run directly",
-    "Always",
-    "Only inside packages"
-   ],
-   "answer": 1,
-   "explanation": "Imported modules get their own name; the file you run gets \"__main__\".",
-   "learn": "python-for-testers/modules-and-packages"
-  },
-  {
-   "id": "python-for-testers.modules-and-packages.2",
-   "category": "python-automation",
-   "topic": "Beyond the basics",
-   "difficulty": "Beginner",
-   "prompt": "What does `__init__.py` do in a folder?",
-   "code": null,
-   "options": [
-    "Runs tests",
-    "Nothing",
-    "Marks it as a package and runs on import",
-    "Installs packages"
-   ],
-   "answer": 2,
-   "explanation": "It makes the folder a regular package and can expose names.",
-   "learn": "python-for-testers/modules-and-packages"
   },
   {
    "id": "python-for-testers.virtual-environments-and-pip.1",

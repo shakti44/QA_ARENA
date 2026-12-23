@@ -10,9 +10,34 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = { title: "Learning hub" };
 
 const STAGE_NOTE: Record<number, string> = {
-  2: "Pick one language to start: Java or Python. Add SQL alongside it.",
-  3: "Start with web (Selenium or Playwright) and API. Mobile, BDD and performance build on them.",
+  2: "Pick one language and finish it before moving on. Java pairs with Selenium; Python pairs with pytest and Playwright. Then do SQL.",
+  3: "Do web automation first (Selenium or Playwright), then API testing. Mobile, BDD and performance build on those two.",
 };
+
+/** One clear order through the courses. "Choose one" steps share a number. */
+const PATH: Record<string, { step: number; tag: "Required" | "Choose one" | "Optional" }> = {
+  "manual-testing": { step: 1, tag: "Required" },
+  "java-for-testers": { step: 2, tag: "Choose one" },
+  "python-for-testers": { step: 2, tag: "Choose one" },
+  "sql-for-testers": { step: 3, tag: "Required" },
+  "selenium-webdriver": { step: 4, tag: "Choose one" },
+  playwright: { step: 4, tag: "Choose one" },
+  "api-testing": { step: 5, tag: "Required" },
+  appium: { step: 6, tag: "Optional" },
+  "bdd-cucumber": { step: 7, tag: "Optional" },
+  "performance-testing": { step: 8, tag: "Optional" },
+  git: { step: 9, tag: "Required" },
+  "ci-cd": { step: 10, tag: "Required" },
+  "sdet-engineering": { step: 11, tag: "Required" },
+  "ai-testing": { step: 12, tag: "Optional" },
+};
+
+const STARTS = [
+  { who: "I'm completely new to testing", go: "Start at step 1", href: "/learn/manual-testing" },
+  { who: "I know manual testing, not coding", go: "Start at step 2", href: "#level-2" },
+  { who: "I can code and want automation", go: "Start at step 4", href: "#level-3" },
+  { who: "I automate already and want SDET", go: "Start at step 11", href: "#level-6" },
+];
 
 export default function LearnPage() {
   return (
@@ -25,13 +50,21 @@ export default function LearnPage() {
           Every lesson starts from scratch, then gives you practice and a quick check.
           Already experienced? Jump straight to any level.
         </p>
+        <div className="mt-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          {STARTS.map((s) => (
+            <Link key={s.who} href={s.href} className="rounded-lg border border-line bg-bg-1 p-3.5 transition-colors hover:border-accent/40 hover:bg-bg-2">
+              <p className="text-sm text-fg-hi">{s.who}</p>
+              <p className="mt-1 flex items-center gap-1 text-xs font-medium text-accent-hi">{s.go} <ArrowRight className="size-3" /></p>
+            </Link>
+          ))}
+        </div>
       </header>
 
       <ol className="relative">
         {stages.map((s, si) => {
-          const ts = tracks.filter((t) => t.stage === s.n);
+          const ts = tracks.filter((t) => t.stage === s.n).sort((a, b) => (PATH[a.slug]?.step ?? 99) - (PATH[b.slug]?.step ?? 99));
           return (
-            <li key={s.n} className="relative grid grid-cols-[40px_1fr] gap-5 pb-12 last:pb-0 md:grid-cols-[56px_1fr]">
+            <li key={s.n} id={`level-${s.n}`} className="relative scroll-mt-20 grid grid-cols-[40px_1fr] gap-5 pb-12 last:pb-0 md:grid-cols-[56px_1fr]">
               {si < stages.length - 1 && <span className="absolute top-12 bottom-0 left-[19px] w-px bg-gradient-to-b from-line-strong to-line md:left-[27px]" />}
               <span className={cn("relative z-10 grid size-10 place-items-center rounded-full border font-mono text-sm md:size-14 md:text-base",
                 s.n === 1 ? "border-accent/60 bg-accent/10 text-accent-hi shadow-[0_0_24px_-4px_rgba(16,185,129,.5)]" : "border-line-strong bg-bg-1 text-fg-mid")}>
@@ -56,6 +89,12 @@ export default function LearnPage() {
                             <CategoryIcon name={t.icon} className="size-5" />
                           </span>
                           <div className="min-w-0 flex-1">
+                            {PATH[t.slug] && (
+                              <p className="mb-1 flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider">
+                                <span className="text-accent-hi">Step {PATH[t.slug].step}</span>
+                                <span className={cn(PATH[t.slug].tag === "Optional" ? "text-fg-lo" : PATH[t.slug].tag === "Choose one" ? "text-amber-300/90" : "text-fg-mid")}>{PATH[t.slug].tag}</span>
+                              </p>
+                            )}
                             <div className="flex items-center justify-between gap-2">
                               <h3 className="font-medium">{t.title}</h3>
                               <ArrowRight className="size-4 text-fg-lo transition-transform group-hover:translate-x-0.5 group-hover:text-accent-hi" />

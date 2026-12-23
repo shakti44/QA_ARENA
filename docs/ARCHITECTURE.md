@@ -73,6 +73,13 @@
   6 SDET & AI quality. Each level has tracks; each track has modules and from-scratch lessons
   (explanation, examples, key points, practice exercises with solutions, quick-check quiz). Levels are
   recommended, not locked, so experienced testers can jump ahead.
+  The roadmap numbers every course as a step (Required / Choose one / Optional) and offers four
+  "where should I start?" entry points. Each course home shows who it's for, prerequisites and
+  outcomes (`Track.intro`), then numbered contents with a resume button. Lesson pages work like a
+  tutorial site: the app sidebar shrinks to an icon rail, a numbered course outline sits on the left
+  (a drawer on phones), and every lesson shows "Lesson X of Y" with Previous/Next at top and bottom.
+  Lessons teach **one concept each** (e.g. Python operators are five lessons, one per family) so a
+  complete beginner can follow from lesson 1.
   Content lives in `frontend/src/content/` (typed TS) until the `tracks/modules/lessons` tables exist.
   Every code sample and solution is executed before publishing.
 * **In-browser Python runner (lessons):** Python code blocks and Python practice exercises are editable
@@ -307,7 +314,7 @@ Tasks still count only requests to ShopLite, and Python automation stays offline
   plus bookmarks; `POST /me/revision/{id}` scores on the server and records a `review` attempt (counts as activity for
   streaks; no XP, so it can't be farmed). Signed out: the same schedule in the browser's local store.
 * Full questions for the due ids come from `POST /api/mcq` (a Next route over the built-in bank) plus admin-published
-  questions, so the page doesn't ship all 641 questions.
+  questions, so the page doesn't ship all 707 questions.
 
 ## Virtual QA Lab: capstone (UI, API and database agree)
 
