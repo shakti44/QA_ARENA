@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Braces, Calculator, Crosshair, Database, Grid3x3, KeyRound, Regex, Terminal, type LucideIcon } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { TOOL_ICONS } from "@/components/tools/icons";
 import { TOOLS } from "@/lib/tools/registry";
 
 export const metadata: Metadata = { title: "QA tools", description: "Free browser-based QA tools: boundary values, pairwise combinations, locator tester, cURL to test code, JSON schema, JWT decoder, regex tester and test data." };
 
-const TOOL_ICONS: Record<string, LucideIcon> = {
-  "boundary-values": Calculator, pairwise: Grid3x3, "locator-tester": Crosshair, "curl-converter": Terminal, json: Braces, jwt: KeyRound, regex: Regex, "test-data": Database,
-};
 const GROUPS = ["Test design", "API testing", "UI automation", "Test data"] as const;
 
 export default function Page() {

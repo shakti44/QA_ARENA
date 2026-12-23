@@ -9,6 +9,8 @@ import { Reveal } from "@/components/marketing/reveal";
 import { FeaturedChallenges as ArenaPicks } from "@/components/marketing/featured-challenges";
 import { tracks } from "@/content/curriculum";
 import { mcqCategories, mcqs, mcqsIn } from "@/content/question-bank";
+import { TOOL_ICONS } from "@/components/tools/icons";
+import { TOOLS } from "@/lib/tools/registry";
 import { cn } from "@/lib/utils";
 
 export default function LandingPage() {
@@ -18,6 +20,7 @@ export default function LandingPage() {
       <Stats />
       <Categories />
       <FeaturedChallenges />
+      <Tools />
       <Features />
       <LeaderboardPreview />
       <FinalCta />
@@ -189,6 +192,34 @@ function FeaturedChallenges() {
     <Section id="challenges" eyebrow="Coding challenges" title="Write code. Run it. Get scored."
       sub="Python and Java problems, classic interview questions, and Selenium, Playwright, API and pytest tasks. Every run executes in an isolated sandbox and is checked against hidden test cases.">
       <ArenaPicks />
+    </Section>
+  );
+}
+
+/* ---------- QA tools ---------- */
+
+function Tools() {
+  return (
+    <Section id="tools" eyebrow="QA tools" title="Free tools for everyday testing work"
+      sub="Boundary values, pairwise combinations, locators, cURL, JSON, JWTs, regex and test data. They run in your browser, need no account, and turn their results into test code you can use straight away.">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {TOOLS.map((t, i) => {
+          const Icon = TOOL_ICONS[t.slug];
+          return (
+            <Reveal key={t.slug} delay={i * 0.03} className="min-w-0">
+              <Link href={`/tools/${t.slug}`} className="group flex h-full flex-col gap-2 rounded-[var(--radius-card)] border border-line bg-bg-1 p-4 transition-colors hover:border-accent/50">
+                <Icon className="size-5 text-accent-hi" strokeWidth={1.75} />
+                <h3 className="font-medium text-fg-hi">{t.title}</h3>
+                <p className="line-clamp-3 text-[13px] leading-5 text-fg-lo">{t.summary}</p>
+                {t.exports.length > 0 && <p className="mt-auto pt-1 font-mono text-[11px] text-fg-lo">{t.exports.join(" · ")}</p>}
+              </Link>
+            </Reveal>
+          );
+        })}
+      </div>
+      <div className="mt-6">
+        <Button asChild variant="secondary"><Link href="/tools">See all tools <ArrowRight className="size-4" /></Link></Button>
+      </div>
     </Section>
   );
 }

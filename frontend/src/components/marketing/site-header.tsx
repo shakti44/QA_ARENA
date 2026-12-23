@@ -12,6 +12,7 @@ export function SiteHeader() {
           <Button asChild variant="ghost" size="sm"><Link href="/challenges">Challenges</Link></Button>
           <Button asChild variant="ghost" size="sm"><Link href="/#leaderboard">Leaderboard</Link></Button>
           <Button asChild variant="ghost" size="sm"><Link href="/learn">Learning hub</Link></Button>
+          <Button asChild variant="ghost" size="sm"><Link href="/tools">QA tools</Link></Button>
         </nav>
         <Button asChild size="sm"><Link href="/interview">Start practising</Link></Button>
       </div>

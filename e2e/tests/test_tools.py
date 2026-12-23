@@ -28,6 +28,14 @@ def test_hub_lists_every_tool(watched, base_url):
     assert watched.problems == []
 
 
+def test_home_page_shows_the_tools(watched, base_url):
+    watched.goto(base_url + "/")
+    expect(watched.locator("#tools a[href^='/tools/']")).to_have_count(len(TOOLS))
+    watched.get_by_role("banner").get_by_role("link", name="QA tools").click()
+    expect(watched.get_by_role("heading", name="Everyday testing tools")).to_be_visible()
+    assert watched.problems == []
+
+
 @pytest.mark.parametrize("slug", TOOLS)
 def test_tool_loads_and_its_lessons_exist(watched, base_url, slug):
     r = watched.goto(f"{base_url}/tools/{slug}")
