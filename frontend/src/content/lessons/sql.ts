@@ -1,7 +1,9 @@
 import type { Lesson } from "../types";
+import { applySplits } from "../split";
+import { sqlSplits } from "../splits/sql";
 import { SHOP_DB_SQL } from "../sql-shop";
 
-export const sqlLessons: Lesson[] = [
+const sqlLessonsRaw: Lesson[] = [
   /* ───────────── SELECT / WHERE / ORDER BY ───────────── */
   {
     slug: "select-where-and-order-by",
@@ -547,3 +549,5 @@ pending orders for out-of-stock items | 0` },
     ],
   },
 ];
+
+export const sqlLessons: Lesson[] = applySplits(sqlLessonsRaw, sqlSplits);

@@ -1,10 +1,12 @@
 import type { Lesson } from "../types";
+import { applySplits } from "../split";
+import { seleniumSplits } from "../splits/automation";
 
 const java = String.raw;
 const SEL = "Selenium 4 + Java 17 (Maven project)";
 const SEL_TESTNG = "Selenium 4 + TestNG (Maven project)";
 
-export const seleniumInteractions: Lesson[] = [
+const seleniumInteractionsRaw: Lesson[] = [
   /* ───────────── Interactions ───────────── */
   {
     slug: "dropdowns-checkboxes-and-radio-buttons",
@@ -532,3 +534,5 @@ public class CartTest extends BaseTest {
     ],
   },
 ];
+
+export const seleniumInteractions: Lesson[] = applySplits(seleniumInteractionsRaw, seleniumSplits);

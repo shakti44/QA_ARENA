@@ -30,6 +30,10 @@ async def seed(session: AsyncSession, path: Path = CONTENT) -> dict[str, int]:
             lv = dict(track_slug=t["slug"], slug=l["slug"], title=l["title"], module_title=l["module"], position=pos, published=l["written"])
             await session.execute(insert(Lesson).values(**lv).on_conflict_do_update(
                 constraint="uq_lessons_track_slug", set_={k: lv[k] for k in ("title", "module_title", "position", "published")}))
+        # Lessons dropped from the outline (e.g. split into smaller lessons) stay in the table so old
+        # progress rows remain valid, but they're unpublished so track totals and certificates ignore them.
+        await session.execute(update(Lesson).where(
+            Lesson.track_slug == t["slug"], Lesson.slug.not_in([l["slug"] for l in t["lessons"]])).values(published=False))
 
     for c in data["categories"]:
         values = dict(slug=c["slug"], name=c["name"], blurb=c["blurb"], icon=c["icon"], position=c["position"])

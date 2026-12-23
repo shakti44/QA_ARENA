@@ -1,8 +1,10 @@
 import type { Lesson } from "../types";
+import { applySplits } from "../split";
+import { javaSplits } from "../splits/java";
 
 const java = String.raw;
 
-export const javaStringsArrays: Lesson[] = [
+const javaStringsArraysRaw: Lesson[] = [
   /* ───────────── Strings & immutability ───────────── */
   {
     slug: "strings-and-immutability",
@@ -466,3 +468,5 @@ System.out.println("vowels=" + v + " consonants=" + c + " digits=" + d + " space
     ],
   },
 ];
+
+export const javaStringsArrays: Lesson[] = applySplits(javaStringsArraysRaw, javaSplits);

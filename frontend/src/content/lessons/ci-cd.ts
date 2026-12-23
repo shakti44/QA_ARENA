@@ -1,6 +1,8 @@
 import type { Lesson } from "../types";
+import { applySplits } from "../split";
+import { ciSplits } from "../splits/devops";
 
-export const ciCdLessons: Lesson[] = [
+const ciCdLessonsRaw: Lesson[] = [
   {
     slug: "what-ci-cd-is-and-where-tests-run",
     title: "What CI/CD is and where tests run",
@@ -326,3 +328,5 @@ jobs:
     ],
   },
 ];
+
+export const ciCdLessons: Lesson[] = applySplits(ciCdLessonsRaw, ciSplits);

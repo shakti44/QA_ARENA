@@ -1,8 +1,10 @@
 import type { Lesson } from "../types";
+import { applySplits } from "../split";
+import { javaSplits } from "../splits/java";
 
 const java = String.raw;
 
-export const javaGettingStarted: Lesson[] = [
+const javaGettingStartedRaw: Lesson[] = [
   /* ───────────── Install ───────────── */
   {
     slug: "installing-the-jdk-and-an-ide",
@@ -511,3 +513,5 @@ System.out.println("Average: " + (a + b) / 2.0 + " ms");`,
     ],
   },
 ];
+
+export const javaGettingStarted: Lesson[] = applySplits(javaGettingStartedRaw, javaSplits);

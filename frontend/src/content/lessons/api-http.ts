@@ -1,8 +1,10 @@
 import type { Lesson } from "../types";
+import { applySplits } from "../split";
+import { apiSplits } from "../splits/automation";
 
 const py = String.raw;
 
-export const apiHttp: Lesson[] = [
+const apiHttpRaw: Lesson[] = [
   {
     slug: "what-an-api-is-rest-vs-soap",
     title: "What an API is; REST vs SOAP",
@@ -280,3 +282,5 @@ print(order["coupon"] is None)` },
     ],
   },
 ];
+
+export const apiHttp: Lesson[] = applySplits(apiHttpRaw, apiSplits);

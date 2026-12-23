@@ -1,9 +1,11 @@
 import type { Lesson } from "../types";
+import { applySplits } from "../split";
+import { playwrightSplits } from "../splits/automation";
 
 const ts = String.raw;
 const PW = "@playwright/test (Node 18+), after npm init playwright@latest";
 
-export const playwrightLessons: Lesson[] = [
+const playwrightLessonsRaw: Lesson[] = [
   /* ───────────── Core concepts ───────────── */
   {
     slug: "browsers-contexts-and-pages",
@@ -602,3 +604,5 @@ await page.getByLabel('Upload invoice').setInputFiles({                 // in-me
     ],
   },
 ];
+
+export const playwrightLessons: Lesson[] = applySplits(playwrightLessonsRaw, playwrightSplits);

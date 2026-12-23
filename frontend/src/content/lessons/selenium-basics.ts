@@ -1,10 +1,12 @@
 import type { Lesson } from "../types";
+import { applySplits } from "../split";
+import { seleniumSplits } from "../splits/automation";
 
 const java = String.raw;
 const SEL = "Selenium 4 + Java 17 (Maven project)";
 const SEL_TESTNG = "Selenium 4 + TestNG (Maven project)";
 
-export const seleniumBasics: Lesson[] = [
+const seleniumBasicsRaw: Lesson[] = [
   /* ───────────── Getting started ───────────── */
   {
     slug: "how-webdriver-works",
@@ -480,3 +482,5 @@ String text = wait.until(ExpectedConditions.visibilityOfElementLocated(firstRow)
     ],
   },
 ];
+
+export const seleniumBasics: Lesson[] = applySplits(seleniumBasicsRaw, seleniumSplits);

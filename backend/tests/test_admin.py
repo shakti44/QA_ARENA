@@ -106,7 +106,7 @@ async def test_review_and_publish_flow(client, admin, document, auth):
     good = {"prompt": "A test fails because a button renders late. Which setting makes every element lookup retry for a while?",
             "options": ["Implicit wait", "Page load strategy", "Headless mode", "Thread.sleep in setUp"], "answer": 0,
             "explanation": "An implicit wait applies to each lookup: the driver keeps trying until the element shows up or the time runs out.",
-            "topic": "Waits", "difficulty": "Beginner", "learn": "selenium-webdriver/implicit-explicit-and-fluent-waits"}
+            "topic": "Waits", "difficulty": "Beginner", "learn": "selenium-webdriver/explicit-and-fluent-waits"}
     assert (await client.post(f"{url}/publish", headers=admin, json=good)).status_code == 409  # not approved yet
     assert (await client.post(f"{url}/decision", headers=admin, json={"action": "approve"})).json()["status"] == "approved"
 

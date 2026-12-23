@@ -1,6 +1,8 @@
 import type { Lesson } from "../types";
+import { applySplits } from "../split";
+import { gitSplits } from "../splits/devops";
 
-export const gitLessons: Lesson[] = [
+const gitLessonsRaw: Lesson[] = [
   {
     slug: "why-version-control",
     title: "Why version control",
@@ -204,3 +206,5 @@ export const gitLessons: Lesson[] = [
     ],
   },
 ];
+
+export const gitLessons: Lesson[] = applySplits(gitLessonsRaw, gitSplits);

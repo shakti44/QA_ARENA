@@ -1,11 +1,13 @@
 import type { Lesson } from "../types";
+import { applySplits } from "../split";
+import { apiSplits } from "../splits/automation";
 
 const js = String.raw;
 const java = String.raw;
 const POSTMAN = "Postman desktop app";
 const RA = "Rest Assured 5 + TestNG (Maven project)";
 
-export const apiPostmanRestAssured: Lesson[] = [
+const apiPostmanRestAssuredRaw: Lesson[] = [
   /* ───────────── Postman ───────────── */
   {
     slug: "requests-environments-and-variables",
@@ -569,3 +571,5 @@ List<Order> orders = given().spec(Specs.request()).get("/orders")
     ],
   },
 ];
+
+export const apiPostmanRestAssured: Lesson[] = applySplits(apiPostmanRestAssuredRaw, apiSplits);

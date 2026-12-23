@@ -1,8 +1,10 @@
 import type { Lesson } from "../types";
+import { applySplits } from "../split";
+import { javaSplits } from "../splits/java";
 
 const java = String.raw;
 
-export const javaCollections: Lesson[] = [
+const javaCollectionsRaw: Lesson[] = [
   /* ───────────── List, Set, Map ───────────── */
   {
     slug: "list-set-and-map",
@@ -735,3 +737,5 @@ public class Main {
     ],
   },
 ];
+
+export const javaCollections: Lesson[] = applySplits(javaCollectionsRaw, javaSplits);

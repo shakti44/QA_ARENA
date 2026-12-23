@@ -1,7 +1,9 @@
 import type { Lesson } from "../types";
+import { applySplits } from "../split";
+import { manualSplits } from "../splits/manual";
 
 /** Quality and process: SDLC models, QA vs QC, requirement documents, static testing and risk. */
-export const manualQualityProcess: Lesson[] = [
+const manualQualityProcessRaw: Lesson[] = [
   {
     slug: "sdlc-models-compared-waterfall-v-model-iterative-spiral-agile",
     title: "SDLC models compared: Waterfall, V-model, iterative, spiral, Agile",
@@ -179,7 +181,7 @@ export const manualQualityProcess: Lesson[] = [
 ];
 
 /** Extra test design techniques: white-box coverage, use cases and pairwise. */
-export const manualTestDesignExtra: Lesson[] = [
+const manualTestDesignExtraRaw: Lesson[] = [
   {
     slug: "white-box-techniques-statement-and-branch-coverage",
     title: "White-box techniques: statement and branch coverage",
@@ -275,3 +277,7 @@ export const manualTestDesignExtra: Lesson[] = [
     ],
   },
 ];
+
+export const manualQualityProcess: Lesson[] = applySplits(manualQualityProcessRaw, manualSplits);
+
+export const manualTestDesignExtra: Lesson[] = applySplits(manualTestDesignExtraRaw, manualSplits);

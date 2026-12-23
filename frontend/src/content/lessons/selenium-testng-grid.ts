@@ -1,10 +1,12 @@
 import type { Lesson } from "../types";
+import { applySplits } from "../split";
+import { seleniumSplits } from "../splits/automation";
 
 const java = String.raw;
 const SEL = "Selenium 4 + Java 17 (Maven project)";
 const TESTNG = "TestNG 7 (Maven project)";
 
-export const seleniumTestngGrid: Lesson[] = [
+const seleniumTestngGridRaw: Lesson[] = [
   /* ───────────── TestNG ───────────── */
   {
     slug: "annotations-and-execution-order",
@@ -397,3 +399,5 @@ edge.addArguments("--headless=new");` },
     ],
   },
 ];
+
+export const seleniumTestngGrid: Lesson[] = applySplits(seleniumTestngGridRaw, seleniumSplits);

@@ -1,4 +1,6 @@
 import type { Lesson } from "../types";
+import { applySplits } from "../split";
+import { javaSplits } from "../splits/java";
 import { javaOopAdvanced } from "./java-oop-advanced";
 
 const java = String.raw;
@@ -621,4 +623,4 @@ Bike: 2` },
   },
 ];
 
-export const javaOop: Lesson[] = [...javaOopBasics, ...javaOopAdvanced];
+export const javaOop: Lesson[] = [...applySplits(javaOopBasics, javaSplits), ...javaOopAdvanced];

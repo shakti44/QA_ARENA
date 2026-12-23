@@ -44,8 +44,14 @@
      "written": true
     },
     {
-     "slug": "qa-qc-and-testing-plus-the-requirement-documents-testers-read",
-     "title": "QA, QC and testing, plus the requirement documents testers read",
+     "slug": "qa-vs-qc-vs-testing",
+     "title": "QA vs QC vs testing",
+     "module": "Testing fundamentals",
+     "written": true
+    },
+    {
+     "slug": "requirement-documents-brd-srs-and-user-stories",
+     "title": "Requirement documents: BRD, SRS and user stories",
      "module": "Testing fundamentals",
      "written": true
     },
@@ -122,8 +128,14 @@
      "written": true
     },
     {
-     "slug": "use-case-and-pairwise-testing",
-     "title": "Use case and pairwise testing",
+     "slug": "use-case-testing",
+     "title": "Use case testing",
+     "module": "Test design techniques",
+     "written": true
+    },
+    {
+     "slug": "pairwise-testing",
+     "title": "Pairwise testing",
      "module": "Test design techniques",
      "written": true
     },
@@ -210,6 +222,30 @@
      "title": "Test metrics and reporting",
      "module": "QA in Agile teams",
      "written": true
+    },
+    {
+     "slug": "usability-and-accessibility-testing",
+     "title": "Usability and accessibility testing",
+     "module": "Specialised testing",
+     "written": true
+    },
+    {
+     "slug": "compatibility-and-cross-browser-testing",
+     "title": "Compatibility and cross-browser testing",
+     "module": "Specialised testing",
+     "written": true
+    },
+    {
+     "slug": "localization-and-globalization-testing",
+     "title": "Localization and globalization testing",
+     "module": "Specialised testing",
+     "written": true
+    },
+    {
+     "slug": "mobile-app-testing-checklist",
+     "title": "Mobile app testing checklist",
+     "module": "Specialised testing",
+     "written": true
     }
    ]
   },
@@ -220,6 +256,12 @@
    "level": "Beginner",
    "position": 1,
    "lessons": [
+    {
+     "slug": "what-is-java-and-why-testers-use-it",
+     "title": "What is Java and why testers use it",
+     "module": "Getting started",
+     "written": true
+    },
     {
      "slug": "installing-the-jdk-and-an-ide",
      "title": "Installing the JDK and an IDE",
@@ -239,32 +281,68 @@
      "written": true
     },
     {
-     "slug": "variables-and-data-types",
-     "title": "Variables and data types",
+     "slug": "java-syntax-comments-keywords-and-naming-conventions",
+     "title": "Java syntax: comments, keywords and naming conventions",
      "module": "Getting started",
      "written": true
     },
     {
-     "slug": "operators",
-     "title": "Operators",
-     "module": "Getting started",
+     "slug": "variables-and-primitive-data-types",
+     "title": "Variables and primitive data types",
+     "module": "Variables, operators and I/O",
      "written": true
     },
     {
-     "slug": "reading-input-and-printing-output",
-     "title": "Reading input and printing output",
-     "module": "Getting started",
+     "slug": "type-casting-and-wrapper-classes",
+     "title": "Type casting and wrapper classes",
+     "module": "Variables, operators and I/O",
      "written": true
     },
     {
-     "slug": "if-else-and-switch",
-     "title": "if, else and switch",
+     "slug": "arithmetic-assignment-and-increment-operators",
+     "title": "Arithmetic, assignment and increment operators",
+     "module": "Variables, operators and I/O",
+     "written": true
+    },
+    {
+     "slug": "comparison-logical-and-ternary-operators",
+     "title": "Comparison, logical and ternary operators",
+     "module": "Variables, operators and I/O",
+     "written": true
+    },
+    {
+     "slug": "printing-and-formatted-output",
+     "title": "Printing and formatted output",
+     "module": "Variables, operators and I/O",
+     "written": true
+    },
+    {
+     "slug": "reading-input-with-scanner",
+     "title": "Reading input with Scanner",
+     "module": "Variables, operators and I/O",
+     "written": true
+    },
+    {
+     "slug": "if-else-if-and-else",
+     "title": "if, else if and else",
      "module": "Control flow",
      "written": true
     },
     {
-     "slug": "for-while-and-do-while-loops",
-     "title": "for, while and do-while loops",
+     "slug": "switch-statements-and-switch-expressions",
+     "title": "switch statements and switch expressions",
+     "module": "Control flow",
+     "written": true
+    },
+    {
+     "slug": "for-and-for-each-loops",
+     "title": "for and for-each loops",
+     "module": "Control flow",
+     "written": true
+    },
+    {
+     "slug": "while-and-do-while-loops",
+     "title": "while and do-while loops",
      "module": "Control flow",
      "written": true
     },
@@ -287,8 +365,14 @@
      "written": true
     },
     {
-     "slug": "parameters-return-values-and-pass-by-value",
-     "title": "Parameters, return values and pass-by-value",
+     "slug": "pass-by-value-primitives-arrays-and-objects",
+     "title": "Pass-by-value: primitives, arrays and objects",
+     "module": "Methods",
+     "written": true
+    },
+    {
+     "slug": "returning-several-values-and-varargs",
+     "title": "Returning several values and varargs",
      "module": "Methods",
      "written": true
     },
@@ -305,8 +389,14 @@
      "written": true
     },
     {
-     "slug": "stringbuilder-and-common-string-methods",
-     "title": "StringBuilder and common String methods",
+     "slug": "common-string-methods",
+     "title": "Common String methods",
+     "module": "Strings and arrays",
+     "written": true
+    },
+    {
+     "slug": "stringbuilder",
+     "title": "StringBuilder",
      "module": "Strings and arrays",
      "written": true
     },
@@ -325,115 +415,163 @@
     {
      "slug": "classes-and-objects",
      "title": "Classes and objects",
-     "module": "Object-oriented programming",
+     "module": "Classes and objects",
      "written": true
     },
     {
      "slug": "constructors",
      "title": "Constructors",
-     "module": "Object-oriented programming",
+     "module": "Classes and objects",
      "written": true
     },
     {
      "slug": "this-and-super",
      "title": "this and super",
-     "module": "Object-oriented programming",
+     "module": "Classes and objects",
      "written": true
     },
     {
-     "slug": "static-and-final",
-     "title": "static and final",
-     "module": "Object-oriented programming",
+     "slug": "the-static-keyword",
+     "title": "The static keyword",
+     "module": "Classes and objects",
+     "written": true
+    },
+    {
+     "slug": "the-final-keyword",
+     "title": "The final keyword",
+     "module": "Classes and objects",
      "written": true
     },
     {
      "slug": "inheritance",
      "title": "Inheritance",
-     "module": "Object-oriented programming",
+     "module": "The four pillars of OOP",
      "written": true
     },
     {
      "slug": "polymorphism-overloading-vs-overriding",
      "title": "Polymorphism: overloading vs overriding",
-     "module": "Object-oriented programming",
+     "module": "The four pillars of OOP",
      "written": true
     },
     {
      "slug": "abstract-classes",
      "title": "Abstract classes",
-     "module": "Object-oriented programming",
+     "module": "The four pillars of OOP",
      "written": true
     },
     {
      "slug": "interfaces",
      "title": "Interfaces",
-     "module": "Object-oriented programming",
+     "module": "The four pillars of OOP",
      "written": true
     },
     {
      "slug": "encapsulation-and-access-modifiers",
      "title": "Encapsulation and access modifiers",
-     "module": "Object-oriented programming",
+     "module": "The four pillars of OOP",
      "written": true
     },
     {
      "slug": "packages-and-imports",
      "title": "Packages and imports",
-     "module": "Object-oriented programming",
+     "module": "The four pillars of OOP",
      "written": true
     },
     {
-     "slug": "list-set-and-map",
-     "title": "List, Set and Map",
-     "module": "Collections and exceptions",
+     "slug": "the-collections-framework-and-arraylist",
+     "title": "The Collections Framework and ArrayList",
+     "module": "Collections",
+     "written": true
+    },
+    {
+     "slug": "sets-hashset-linkedhashset-and-treeset",
+     "title": "Sets: HashSet, LinkedHashSet and TreeSet",
+     "module": "Collections",
+     "written": true
+    },
+    {
+     "slug": "maps-hashmap-linkedhashmap-and-treemap",
+     "title": "Maps: HashMap, LinkedHashMap and TreeMap",
+     "module": "Collections",
      "written": true
     },
     {
      "slug": "generics",
      "title": "Generics",
-     "module": "Collections and exceptions",
-     "written": true
-    },
-    {
-     "slug": "hashmap-internals-for-interviews",
-     "title": "HashMap internals for interviews",
-     "module": "Collections and exceptions",
-     "written": true
-    },
-    {
-     "slug": "exception-handling-checked-vs-unchecked",
-     "title": "Exception handling: checked vs unchecked",
-     "module": "Collections and exceptions",
-     "written": true
-    },
-    {
-     "slug": "custom-exceptions-in-frameworks",
-     "title": "Custom exceptions in frameworks",
-     "module": "Collections and exceptions",
+     "module": "Collections",
      "written": true
     },
     {
      "slug": "choosing-collections-arraylist-vs-linkedlist-hashmap-vs-treemap",
      "title": "Choosing collections: ArrayList vs LinkedList, HashMap vs TreeMap",
-     "module": "Modern Java and concurrency",
+     "module": "Collections",
      "written": true
     },
     {
-     "slug": "lambdas-functional-interfaces-and-streams",
-     "title": "Lambdas, functional interfaces and streams",
-     "module": "Modern Java and concurrency",
+     "slug": "sorting-with-comparable-and-comparator",
+     "title": "Sorting with Comparable and Comparator",
+     "module": "Collections",
      "written": true
     },
     {
-     "slug": "threads-synchronization-and-thread-safety",
-     "title": "Threads, synchronization and thread safety",
-     "module": "Modern Java and concurrency",
+     "slug": "hashmap-internals-for-interviews",
+     "title": "HashMap internals for interviews",
+     "module": "Collections",
      "written": true
     },
     {
-     "slug": "inner-classes-enums-and-serialization",
-     "title": "Inner classes, enums and serialization",
-     "module": "Modern Java and concurrency",
+     "slug": "exception-handling-checked-vs-unchecked",
+     "title": "Exception handling: checked vs unchecked",
+     "module": "Exceptions",
+     "written": true
+    },
+    {
+     "slug": "custom-exceptions-in-frameworks",
+     "title": "Custom exceptions in frameworks",
+     "module": "Exceptions",
+     "written": true
+    },
+    {
+     "slug": "lambdas-and-functional-interfaces",
+     "title": "Lambdas and functional interfaces",
+     "module": "Modern Java",
+     "written": true
+    },
+    {
+     "slug": "the-stream-api",
+     "title": "The Stream API",
+     "module": "Modern Java",
+     "written": true
+    },
+    {
+     "slug": "nested-and-inner-classes",
+     "title": "Nested and inner classes",
+     "module": "Modern Java",
+     "written": true
+    },
+    {
+     "slug": "enums",
+     "title": "Enums",
+     "module": "Modern Java",
+     "written": true
+    },
+    {
+     "slug": "serialization",
+     "title": "Serialization",
+     "module": "Modern Java",
+     "written": true
+    },
+    {
+     "slug": "creating-threads-runnable-thread-and-executorservice",
+     "title": "Creating threads: Runnable, Thread and ExecutorService",
+     "module": "Concurrency",
+     "written": true
+    },
+    {
+     "slug": "race-conditions-and-thread-safety",
+     "title": "Race conditions and thread safety",
+     "module": "Concurrency",
      "written": true
     },
     {
@@ -845,27 +983,99 @@
    "position": 3,
    "lessons": [
     {
-     "slug": "select-where-and-order-by",
-     "title": "SELECT, WHERE and ORDER BY",
-     "module": "Querying data",
+     "slug": "what-is-a-database-and-sql",
+     "title": "What is a database and SQL",
+     "module": "Getting started",
      "written": true
     },
     {
-     "slug": "aggregates-and-group-by",
-     "title": "Aggregates and GROUP BY",
-     "module": "Querying data",
+     "slug": "the-sample-database-and-select",
+     "title": "The sample database and SELECT",
+     "module": "Getting started",
      "written": true
     },
     {
-     "slug": "joins-explained-with-test-data",
-     "title": "Joins explained with test data",
-     "module": "Querying data",
+     "slug": "filtering-rows-with-where",
+     "title": "Filtering rows with WHERE",
+     "module": "Filtering and sorting",
      "written": true
     },
     {
-     "slug": "subqueries",
-     "title": "Subqueries",
-     "module": "Querying data",
+     "slug": "null-values",
+     "title": "NULL values",
+     "module": "Filtering and sorting",
+     "written": true
+    },
+    {
+     "slug": "sorting-limiting-and-distinct",
+     "title": "Sorting, limiting and DISTINCT",
+     "module": "Filtering and sorting",
+     "written": true
+    },
+    {
+     "slug": "aggregate-functions-count-sum-avg-min-and-max",
+     "title": "Aggregate functions: COUNT, SUM, AVG, MIN and MAX",
+     "module": "Summarising data",
+     "written": true
+    },
+    {
+     "slug": "group-by-and-having",
+     "title": "GROUP BY and HAVING",
+     "module": "Summarising data",
+     "written": true
+    },
+    {
+     "slug": "inner-join",
+     "title": "INNER JOIN",
+     "module": "Combining tables",
+     "written": true
+    },
+    {
+     "slug": "left-join-and-finding-missing-rows",
+     "title": "LEFT JOIN and finding missing rows",
+     "module": "Combining tables",
+     "written": true
+    },
+    {
+     "slug": "joining-several-tables-and-self-joins",
+     "title": "Joining several tables and self joins",
+     "module": "Combining tables",
+     "written": true
+    },
+    {
+     "slug": "subqueries-single-values-and-in-lists",
+     "title": "Subqueries: single values and IN lists",
+     "module": "Combining tables",
+     "written": true
+    },
+    {
+     "slug": "exists-correlated-subqueries-and-derived-tables",
+     "title": "EXISTS, correlated subqueries and derived tables",
+     "module": "Combining tables",
+     "written": true
+    },
+    {
+     "slug": "union-union-all-and-except",
+     "title": "UNION, UNION ALL and EXCEPT",
+     "module": "Combining tables",
+     "written": true
+    },
+    {
+     "slug": "insert-update-and-delete",
+     "title": "INSERT, UPDATE and DELETE",
+     "module": "Changing data",
+     "written": true
+    },
+    {
+     "slug": "case-string-and-date-functions",
+     "title": "CASE, string and date functions",
+     "module": "Changing data",
+     "written": true
+    },
+    {
+     "slug": "views-indexes-and-transactions",
+     "title": "Views, indexes and transactions",
+     "module": "Changing data",
      "written": true
     },
     {
@@ -875,14 +1085,20 @@
      "written": true
     },
     {
-     "slug": "classic-interview-queries-nth-highest-salary-duplicates",
-     "title": "Classic interview queries: nth highest salary, duplicates",
+     "slug": "constraints-keys-and-data-integrity-checks",
+     "title": "Constraints, keys and data integrity checks",
      "module": "SQL in testing",
      "written": true
     },
     {
-     "slug": "constraints-keys-and-data-integrity-checks",
-     "title": "Constraints, keys and data integrity checks",
+     "slug": "second-and-nth-highest-salary",
+     "title": "Second and nth highest salary",
+     "module": "SQL in testing",
+     "written": true
+    },
+    {
+     "slug": "finding-and-deleting-duplicates",
+     "title": "Finding and deleting duplicates",
      "module": "SQL in testing",
      "written": true
     }
@@ -938,8 +1154,14 @@
      "written": true
     },
     {
-     "slug": "implicit-explicit-and-fluent-waits",
-     "title": "Implicit, explicit and fluent waits",
+     "slug": "why-tests-need-waits-implicit-waits",
+     "title": "Why tests need waits: implicit waits",
+     "module": "Synchronisation",
+     "written": true
+    },
+    {
+     "slug": "explicit-and-fluent-waits",
+     "title": "Explicit and fluent waits",
      "module": "Synchronisation",
      "written": true
     },
@@ -956,14 +1178,32 @@
      "written": true
     },
     {
-     "slug": "dropdowns-checkboxes-and-radio-buttons",
-     "title": "Dropdowns, checkboxes and radio buttons",
+     "slug": "dropdowns-with-the-select-class",
+     "title": "Dropdowns with the Select class",
      "module": "Interactions",
      "written": true
     },
     {
-     "slug": "alerts-frames-and-multiple-windows",
-     "title": "Alerts, frames and multiple windows",
+     "slug": "checkboxes-and-radio-buttons",
+     "title": "Checkboxes and radio buttons",
+     "module": "Interactions",
+     "written": true
+    },
+    {
+     "slug": "javascript-alerts",
+     "title": "JavaScript alerts",
+     "module": "Interactions",
+     "written": true
+    },
+    {
+     "slug": "frames-and-iframes",
+     "title": "Frames and iframes",
+     "module": "Interactions",
+     "written": true
+    },
+    {
+     "slug": "multiple-windows-and-tabs",
+     "title": "Multiple windows and tabs",
      "module": "Interactions",
      "written": true
     },
@@ -1010,8 +1250,14 @@
      "written": true
     },
     {
-     "slug": "annotations-and-execution-order",
-     "title": "Annotations and execution order",
+     "slug": "testng-annotations-and-execution-order",
+     "title": "TestNG annotations and execution order",
+     "module": "TestNG",
+     "written": true
+    },
+    {
+     "slug": "hard-and-soft-assertions",
+     "title": "Hard and soft assertions",
      "module": "TestNG",
      "written": true
     },
@@ -1056,6 +1302,12 @@
      "title": "Running suites from Jenkins",
      "module": "Selenium Grid and CI",
      "written": true
+    },
+    {
+     "slug": "selenium-4-features-you-should-know",
+     "title": "Selenium 4 features you should know",
+     "module": "Selenium Grid and CI",
+     "written": true
     }
    ]
   },
@@ -1067,14 +1319,38 @@
    "position": 5,
    "lessons": [
     {
+     "slug": "what-is-playwright-and-how-to-install-it",
+     "title": "What is Playwright and how to install it",
+     "module": "Getting started",
+     "written": true
+    },
+    {
+     "slug": "your-first-playwright-test",
+     "title": "Your first Playwright test",
+     "module": "Getting started",
+     "written": true
+    },
+    {
+     "slug": "javascript-and-typescript-essentials-for-playwright",
+     "title": "JavaScript and TypeScript essentials for Playwright",
+     "module": "Getting started",
+     "written": true
+    },
+    {
      "slug": "browsers-contexts-and-pages",
      "title": "Browsers, contexts and pages",
      "module": "Core concepts",
      "written": true
     },
     {
-     "slug": "locators-and-auto-waiting",
-     "title": "Locators and auto-waiting",
+     "slug": "locators-getbyrole-getbylabel-and-friends",
+     "title": "Locators: getByRole, getByLabel and friends",
+     "module": "Core concepts",
+     "written": true
+    },
+    {
+     "slug": "auto-waiting-and-actionability",
+     "title": "Auto-waiting and actionability",
      "module": "Core concepts",
      "written": true
     },
@@ -1085,8 +1361,14 @@
      "written": true
     },
     {
-     "slug": "fixtures-and-test-hooks",
-     "title": "Fixtures and test hooks",
+     "slug": "built-in-fixtures-hooks-and-grouping",
+     "title": "Built-in fixtures, hooks and grouping",
+     "module": "Test runner",
+     "written": true
+    },
+    {
+     "slug": "custom-fixtures",
+     "title": "Custom fixtures",
      "module": "Test runner",
      "written": true
     },
@@ -1103,9 +1385,39 @@
      "written": true
     },
     {
+     "slug": "global-setup-annotations-and-reporters",
+     "title": "Global setup, annotations and reporters",
+     "module": "Test runner",
+     "written": true
+    },
+    {
      "slug": "authentication-state-reuse",
      "title": "Authentication state reuse",
      "module": "Test runner",
+     "written": true
+    },
+    {
+     "slug": "working-with-iframes",
+     "title": "Working with iframes",
+     "module": "Browser features",
+     "written": true
+    },
+    {
+     "slug": "popups-new-tabs-and-dialogs",
+     "title": "Popups, new tabs and dialogs",
+     "module": "Browser features",
+     "written": true
+    },
+    {
+     "slug": "downloads-and-file-uploads",
+     "title": "Downloads and file uploads",
+     "module": "Browser features",
+     "written": true
+    },
+    {
+     "slug": "visual-comparisons-and-screenshots",
+     "title": "Visual comparisons and screenshots",
+     "module": "Browser features",
      "written": true
     },
     {
@@ -1127,12 +1439,6 @@
      "written": true
     },
     {
-     "slug": "handling-iframes-popups-and-downloads",
-     "title": "Handling iframes, popups and downloads",
-     "module": "Advanced",
-     "written": true
-    },
-    {
      "slug": "scenario-based-playwright-questions",
      "title": "Scenario-based Playwright questions",
      "module": "Advanced",
@@ -1148,8 +1454,20 @@
    "position": 6,
    "lessons": [
     {
-     "slug": "what-an-api-is-rest-vs-soap",
-     "title": "What an API is; REST vs SOAP",
+     "slug": "what-an-api-is",
+     "title": "What an API is",
+     "module": "HTTP and REST fundamentals",
+     "written": true
+    },
+    {
+     "slug": "rest-vs-soap",
+     "title": "REST vs SOAP",
+     "module": "HTTP and REST fundamentals",
+     "written": true
+    },
+    {
+     "slug": "rest-principles-statelessness-and-versioning",
+     "title": "REST principles, statelessness and versioning",
      "module": "HTTP and REST fundamentals",
      "written": true
     },
@@ -1190,14 +1508,26 @@
      "written": true
     },
     {
-     "slug": "authentication-api-keys-basic-bearer-oauth-2-0",
-     "title": "Authentication: API keys, Basic, Bearer, OAuth 2.0",
+     "slug": "api-keys-basic-auth-and-bearer-tokens",
+     "title": "API keys, Basic auth and bearer tokens",
      "module": "Manual API testing with Postman",
      "written": true
     },
     {
-     "slug": "negative-and-security-checks",
-     "title": "Negative and security checks",
+     "slug": "oauth-2-0-and-testing-authentication",
+     "title": "OAuth 2.0 and testing authentication",
+     "module": "Manual API testing with Postman",
+     "written": true
+    },
+    {
+     "slug": "negative-api-testing",
+     "title": "Negative API testing",
+     "module": "Manual API testing with Postman",
+     "written": true
+    },
+    {
+     "slug": "api-security-checks-testers-can-run",
+     "title": "API security checks testers can run",
      "module": "Manual API testing with Postman",
      "written": true
     },
@@ -1205,6 +1535,24 @@
      "slug": "collections-and-newman-in-ci",
      "title": "Collections and Newman in CI",
      "module": "Manual API testing with Postman",
+     "written": true
+    },
+    {
+     "slug": "pagination-filtering-sorting-and-caching",
+     "title": "Pagination, filtering, sorting and caching",
+     "module": "Beyond the basics",
+     "written": true
+    },
+    {
+     "slug": "contract-testing-mock-servers-and-openapi",
+     "title": "Contract testing, mock servers and OpenAPI",
+     "module": "Beyond the basics",
+     "written": true
+    },
+    {
+     "slug": "graphql-basics-for-testers",
+     "title": "GraphQL basics for testers",
+     "module": "Beyond the basics",
      "written": true
     },
     {
@@ -1271,6 +1619,12 @@
      "written": true
     },
     {
+     "slug": "background-data-tables-and-doc-strings",
+     "title": "Background, data tables and doc strings",
+     "module": "Cucumber essentials",
+     "written": true
+    },
+    {
      "slug": "hooks-and-tags",
      "title": "Hooks and tags",
      "module": "Cucumber essentials",
@@ -1325,6 +1679,18 @@
      "slug": "real-devices-emulators-and-device-farms",
      "title": "Real devices, emulators and device farms",
      "module": "Appium fundamentals",
+     "written": true
+    },
+    {
+     "slug": "debugging-android-with-adb-and-logcat",
+     "title": "Debugging Android with adb and logcat",
+     "module": "Debugging and app state",
+     "written": true
+    },
+    {
+     "slug": "app-lifecycle-permissions-and-deep-links",
+     "title": "App lifecycle, permissions and deep links",
+     "module": "Debugging and app state",
      "written": true
     }
    ]
@@ -1396,37 +1762,67 @@
     {
      "slug": "why-version-control",
      "title": "Why version control",
-     "module": "Git essentials",
+     "module": "Git basics",
      "written": true
     },
     {
-     "slug": "core-git-commands",
-     "title": "Core Git commands",
-     "module": "Git essentials",
+     "slug": "setting-up-git-and-creating-a-repository",
+     "title": "Setting up Git and creating a repository",
+     "module": "Git basics",
      "written": true
     },
     {
-     "slug": "branching-merging-and-rebasing",
-     "title": "Branching, merging and rebasing",
-     "module": "Git essentials",
+     "slug": "the-everyday-loop-status-add-commit-and-diff",
+     "title": "The everyday loop: status, add, commit and diff",
+     "module": "Git basics",
+     "written": true
+    },
+    {
+     "slug": "working-with-remotes-push-pull-and-fetch",
+     "title": "Working with remotes: push, pull and fetch",
+     "module": "Git basics",
+     "written": true
+    },
+    {
+     "slug": "branches-and-merging",
+     "title": "Branches and merging",
+     "module": "Working in a team",
+     "written": true
+    },
+    {
+     "slug": "rebase-vs-merge",
+     "title": "Rebase vs merge",
+     "module": "Working in a team",
      "written": true
     },
     {
      "slug": "resolving-merge-conflicts",
      "title": "Resolving merge conflicts",
-     "module": "Git essentials",
+     "module": "Working in a team",
      "written": true
     },
     {
      "slug": "pull-requests-and-code-review",
      "title": "Pull requests and code review",
-     "module": "Git essentials",
+     "module": "Working in a team",
      "written": true
     },
     {
      "slug": "undoing-mistakes-restore-reset-and-revert",
      "title": "Undoing mistakes: restore, reset and revert",
-     "module": "Git essentials",
+     "module": "Fixing and tidying",
+     "written": true
+    },
+    {
+     "slug": "stash-and-cherry-pick",
+     "title": "Stash and cherry-pick",
+     "module": "Fixing and tidying",
+     "written": true
+    },
+    {
+     "slug": "tags-and-squashing-commits",
+     "title": "Tags and squashing commits",
+     "module": "Fixing and tidying",
      "written": true
     }
    ]
@@ -1457,14 +1853,26 @@
      "written": true
     },
     {
+     "slug": "jenkins-triggers-parameters-and-job-types",
+     "title": "Jenkins triggers, parameters and job types",
+     "module": "Pipelines",
+     "written": true
+    },
+    {
      "slug": "github-actions-for-test-suites",
      "title": "GitHub Actions for test suites",
      "module": "Pipelines",
      "written": true
     },
     {
-     "slug": "parallel-runs-reports-and-notifications",
-     "title": "Parallel runs, reports and notifications",
+     "slug": "running-tests-in-parallel-in-ci",
+     "title": "Running tests in parallel in CI",
+     "module": "Pipelines",
+     "written": true
+    },
+    {
+     "slug": "test-reports-and-notifications",
+     "title": "Test reports and notifications",
      "module": "Pipelines",
      "written": true
     },
@@ -1534,6 +1942,12 @@
     {
      "slug": "test-data-strategy-at-scale",
      "title": "Test data strategy at scale",
+     "module": "Quality strategy",
+     "written": true
+    },
+    {
+     "slug": "unit-testing-for-testers-aaa-test-doubles-and-coverage",
+     "title": "Unit testing for testers: AAA, test doubles and coverage",
      "module": "Quality strategy",
      "written": true
     },
@@ -1645,6 +2059,12 @@
     {
      "slug": "reviewing-ai-generated-test-code",
      "title": "Reviewing AI-generated test code",
+     "module": "AI-assisted testing",
+     "written": true
+    },
+    {
+     "slug": "ai-agents-and-mcp-in-test-automation",
+     "title": "AI agents and MCP in test automation",
      "module": "AI-assisted testing",
      "written": true
     }
@@ -2127,7 +2547,7 @@
    ],
    "answer": 1,
    "explanation": "`x++` returns the old value (5) and then increments; printing `x` afterwards shows 6.",
-   "learn": "java-for-testers/operators"
+   "learn": "java-for-testers/arithmetic-assignment-and-increment-operators"
   },
   {
    "id": "jv-06",
@@ -2144,7 +2564,7 @@
    ],
    "answer": 3,
    "explanation": "LinkedHashSet = set semantics + insertion order. TreeSet sorts; HashSet has no guaranteed order.",
-   "learn": "java-for-testers/list-set-and-map"
+   "learn": "java-for-testers/sets-hashset-linkedhashset-and-treeset"
   },
   {
    "id": "jv-07",
@@ -2229,7 +2649,7 @@
    ],
    "answer": 1,
    "explanation": "final variables can't be reassigned (objects they point to may still change internally).",
-   "learn": "java-for-testers/static-and-final"
+   "learn": "java-for-testers/the-final-keyword"
   },
   {
    "id": "jv-12",
@@ -2246,7 +2666,7 @@
    ],
    "answer": 0,
    "explanation": "A Set ignores the duplicate 3; TreeSet keeps elements sorted.",
-   "learn": "java-for-testers/list-set-and-map"
+   "learn": "java-for-testers/sets-hashset-linkedhashset-and-treeset"
   },
   {
    "id": "jv-13",
@@ -2263,7 +2683,7 @@
    ],
    "answer": 3,
    "explanation": "Static members belong to the class, not to objects.",
-   "learn": "java-for-testers/static-and-final"
+   "learn": "java-for-testers/the-static-keyword"
   },
   {
    "id": "jv-14",
@@ -2280,7 +2700,7 @@
    ],
    "answer": 0,
    "explanation": "Repeated `+` on Strings creates new objects each time; StringBuilder appends in place.",
-   "learn": "java-for-testers/stringbuilder-and-common-string-methods"
+   "learn": "java-for-testers/stringbuilder"
   },
   {
    "id": "jv-15",
@@ -2518,7 +2938,7 @@
    ],
    "answer": 1,
    "explanation": "Use HAVING for conditions on aggregates like COUNT(*) > 1.",
-   "learn": "sql-for-testers/aggregates-and-group-by"
+   "learn": "sql-for-testers/group-by-and-having"
   },
   {
    "id": "sq-02",
@@ -2535,7 +2955,7 @@
    ],
    "answer": 0,
    "explanation": "LEFT JOIN keeps every row from the left table; missing matches appear as NULL.",
-   "learn": "sql-for-testers/joins-explained-with-test-data"
+   "learn": "sql-for-testers/left-join-and-finding-missing-rows"
   },
   {
    "id": "sq-03",
@@ -2552,7 +2972,7 @@
    ],
    "answer": 3,
    "explanation": "Group by the column and keep groups with more than one row.",
-   "learn": "sql-for-testers/classic-interview-queries-nth-highest-salary-duplicates"
+   "learn": "sql-for-testers/finding-and-deleting-duplicates"
   },
   {
    "id": "sq-04",
@@ -2569,7 +2989,7 @@
    ],
    "answer": 1,
    "explanation": "The highest value below the overall maximum.",
-   "learn": "sql-for-testers/classic-interview-queries-nth-highest-salary-duplicates"
+   "learn": "sql-for-testers/second-and-nth-highest-salary"
   },
   {
    "id": "sq-05",
@@ -2586,7 +3006,7 @@
    ],
    "answer": 2,
    "explanation": "NULL isn't equal to anything, even NULL; use IS NULL / IS NOT NULL.",
-   "learn": "sql-for-testers/select-where-and-order-by"
+   "learn": "sql-for-testers/null-values"
   },
   {
    "id": "sq-06",
@@ -2671,7 +3091,7 @@
    ],
    "answer": 3,
    "explanation": "COUNT(column) skips NULLs; COUNT(*) counts every row.",
-   "learn": "sql-for-testers/aggregates-and-group-by"
+   "learn": "sql-for-testers/aggregate-functions-count-sum-avg-min-and-max"
   },
   {
    "id": "se-01",
@@ -2722,7 +3142,7 @@
    ],
    "answer": 1,
    "explanation": "Explicit waits target a condition; implicit waits apply globally to element lookups.",
-   "learn": "selenium-webdriver/implicit-explicit-and-fluent-waits"
+   "learn": "selenium-webdriver/explicit-and-fluent-waits"
   },
   {
    "id": "se-04",
@@ -2739,7 +3159,7 @@
    ],
    "answer": 1,
    "explanation": "The Selenium docs warn against mixing them; prefer explicit waits only.",
-   "learn": "selenium-webdriver/implicit-explicit-and-fluent-waits"
+   "learn": "selenium-webdriver/explicit-and-fluent-waits"
   },
   {
    "id": "se-05",
@@ -2807,7 +3227,7 @@
    ],
    "answer": 2,
    "explanation": "Custom div-based dropdowns need clicks instead.",
-   "learn": "selenium-webdriver/dropdowns-checkboxes-and-radio-buttons"
+   "learn": "selenium-webdriver/dropdowns-with-the-select-class"
   },
   {
    "id": "se-09",
@@ -2824,7 +3244,7 @@
    ],
    "answer": 2,
    "explanation": "defaultContent returns to the top-level document.",
-   "learn": "selenium-webdriver/alerts-frames-and-multiple-windows"
+   "learn": "selenium-webdriver/frames-and-iframes"
   },
   {
    "id": "se-10",
@@ -2875,7 +3295,7 @@
    ],
    "answer": 2,
    "explanation": "@BeforeMethod is per test method; @BeforeTest is per <test> tag in testng.xml.",
-   "learn": "selenium-webdriver/annotations-and-execution-order"
+   "learn": "selenium-webdriver/testng-annotations-and-execution-order"
   },
   {
    "id": "se-13",
@@ -2926,7 +3346,7 @@
    ],
    "answer": 1,
    "explanation": "A Locator is a description, not an element handle.",
-   "learn": "playwright/locators-and-auto-waiting"
+   "learn": "playwright/locators-getbyrole-getbylabel-and-friends"
   },
   {
    "id": "pw-03",
@@ -3028,7 +3448,7 @@
    ],
    "answer": 1,
    "explanation": "frameLocator scopes locators to the frame; no switching needed.",
-   "learn": "playwright/handling-iframes-popups-and-downloads"
+   "learn": "playwright/working-with-iframes"
   },
   {
    "id": "ap-01",
@@ -3096,7 +3516,7 @@
    ],
    "answer": 3,
    "explanation": "Input validation failures are client errors and must not leak internals.",
-   "learn": "api-testing/negative-and-security-checks"
+   "learn": "api-testing/negative-api-testing"
   },
   {
    "id": "ap-05",
@@ -3113,7 +3533,7 @@
    ],
    "answer": 0,
    "explanation": "The API must check that the resource belongs to the caller.",
-   "learn": "api-testing/negative-and-security-checks"
+   "learn": "api-testing/api-security-checks-testers-can-run"
   },
   {
    "id": "ap-06",
@@ -3691,7 +4111,7 @@
    ],
    "answer": 1,
    "explanation": "fetch is safe to run any time.",
-   "learn": "git/core-git-commands"
+   "learn": "git/working-with-remotes-push-pull-and-fetch"
   },
   {
    "id": "tl-02",
@@ -3725,7 +4145,7 @@
    ],
    "answer": 0,
    "explanation": "Don't rebase branches others have already pulled.",
-   "learn": "git/branching-merging-and-rebasing"
+   "learn": "git/rebase-vs-merge"
   },
   {
    "id": "tl-04",
@@ -4405,7 +4825,7 @@
    ],
    "answer": 0,
    "explanation": "new_window('tab') or ('window') opens it and switches focus; keep the original handle to switch back.",
-   "learn": "selenium-webdriver/alerts-frames-and-multiple-windows"
+   "learn": "selenium-webdriver/selenium-4-features-you-should-know"
   },
   {
    "id": "sds-05",
@@ -4456,7 +4876,7 @@
    ],
    "answer": 0,
    "explanation": "In Python: `WebDriverWait(driver, 10, poll_frequency=0.2, ignored_exceptions=[StaleElementReferenceException])`.",
-   "learn": "selenium-webdriver/implicit-explicit-and-fluent-waits"
+   "learn": "selenium-webdriver/explicit-and-fluent-waits"
   },
   {
    "id": "sds-08",
@@ -4490,7 +4910,7 @@
    ],
    "answer": 2,
    "explanation": "That built-in actionability check removes most sleep and wait code.",
-   "learn": "playwright/locators-and-auto-waiting"
+   "learn": "playwright/auto-waiting-and-actionability"
   },
   {
    "id": "sdw-02",
@@ -4558,7 +4978,7 @@
    ],
    "answer": 3,
    "explanation": "Common flows: authorization code (with PKCE) for users, client credentials for service-to-service.",
-   "learn": "api-testing/authentication-api-keys-basic-bearer-oauth-2-0"
+   "learn": "api-testing/oauth-2-0-and-testing-authentication"
   },
   {
    "id": "sda-03",
@@ -4575,7 +4995,7 @@
    ],
    "answer": 1,
    "explanation": "The signature lets the server detect tampering; the payload is readable by anyone.",
-   "learn": "api-testing/authentication-api-keys-basic-bearer-oauth-2-0"
+   "learn": "api-testing/api-keys-basic-auth-and-bearer-tokens"
   },
   {
    "id": "sda-04",
@@ -4626,7 +5046,7 @@
    ],
    "answer": 1,
    "explanation": "Keep a smaller set of tests against the real service too, or use contract tests.",
-   "learn": "api-testing/negative-and-security-checks"
+   "learn": "api-testing/contract-testing-mock-servers-and-openapi"
   },
   {
    "id": "sda-07",
@@ -4643,7 +5063,7 @@
    ],
    "answer": 1,
    "explanation": "Run it in an isolated environment so you don't block other testers.",
-   "learn": "api-testing/negative-and-security-checks"
+   "learn": "api-testing/api-security-checks-testers-can-run"
   },
   {
    "id": "sda-08",
@@ -4711,7 +5131,7 @@
    ],
    "answer": 1,
    "explanation": "Rebasing rewrites commit ids, which confuses anyone else using that branch.",
-   "learn": "git/branching-merging-and-rebasing"
+   "learn": "git/rebase-vs-merge"
   },
   {
    "id": "sdt-02",
@@ -4745,7 +5165,7 @@
    ],
    "answer": 0,
    "explanation": "`git stash list` shows what's stashed.",
-   "learn": "git/core-git-commands"
+   "learn": "git/stash-and-cherry-pick"
   },
   {
    "id": "sdt-04",
@@ -4762,7 +5182,7 @@
    ],
    "answer": 3,
    "explanation": "Fetch first when you want to look before you integrate.",
-   "learn": "git/core-git-commands"
+   "learn": "git/working-with-remotes-push-pull-and-fetch"
   },
   {
    "id": "sdt-05",
@@ -4813,7 +5233,7 @@
    ],
    "answer": 2,
    "explanation": "Upload them on failure at least; keep them for a limited time.",
-   "learn": "ci-cd/parallel-runs-reports-and-notifications"
+   "learn": "ci-cd/test-reports-and-notifications"
   },
   {
    "id": "sdt-08",
@@ -5017,7 +5437,7 @@
    ],
    "answer": 2,
    "explanation": "LEFT JOIN ... WHERE right.id IS NULL finds orphans, a common data-integrity check.",
-   "learn": "sql-for-testers/joins-explained-with-test-data"
+   "learn": "sql-for-testers/left-join-and-finding-missing-rows"
   },
   {
    "id": "sdq-02",
@@ -5388,7 +5808,7 @@
    "learn": "manual-testing/verification-vs-validation"
   },
   {
-   "id": "manual-testing.qa-qc-and-testing-plus-the-requirement-documents-testers-read.1",
+   "id": "manual-testing.qa-vs-qc-vs-testing.1",
    "category": "manual-testing",
    "topic": "Testing fundamentals",
    "difficulty": "Beginner",
@@ -5396,47 +5816,64 @@
    "code": null,
    "options": [
     "Quality control",
-    "Quality assurance",
     "Regression testing",
-    "Acceptance testing"
+    "Acceptance testing",
+    "Quality assurance"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "It improves the process to prevent defects, which is QA.",
-   "learn": "manual-testing/qa-qc-and-testing-plus-the-requirement-documents-testers-read"
+   "learn": "manual-testing/qa-vs-qc-vs-testing"
   },
   {
-   "id": "manual-testing.qa-qc-and-testing-plus-the-requirement-documents-testers-read.2",
+   "id": "manual-testing.qa-vs-qc-vs-testing.2",
+   "category": "manual-testing",
+   "topic": "Testing fundamentals",
+   "difficulty": "Beginner",
+   "prompt": "Which is quality control rather than quality assurance?",
+   "code": null,
+   "options": [
+    "Running test cases on a build",
+    "Defining a coding standard",
+    "Improving the release process",
+    "Training the team on reviews"
+   ],
+   "answer": 0,
+   "explanation": "QC inspects the product; the others improve the process.",
+   "learn": "manual-testing/qa-vs-qc-vs-testing"
+  },
+  {
+   "id": "manual-testing.requirement-documents-brd-srs-and-user-stories.1",
    "category": "manual-testing",
    "topic": "Testing fundamentals",
    "difficulty": "Beginner",
    "prompt": "Which document describes in detail what the system shall do?",
    "code": null,
    "options": [
-    "Test summary report",
     "Release notes",
-    "BRD",
-    "SRS / FRS"
+    "Test summary report",
+    "SRS / FRS",
+    "BRD"
    ],
-   "answer": 3,
+   "answer": 2,
    "explanation": "The SRS/FRS holds detailed functional requirements; the BRD holds the business need.",
-   "learn": "manual-testing/qa-qc-and-testing-plus-the-requirement-documents-testers-read"
+   "learn": "manual-testing/requirement-documents-brd-srs-and-user-stories"
   },
   {
-   "id": "manual-testing.qa-qc-and-testing-plus-the-requirement-documents-testers-read.3",
+   "id": "manual-testing.requirement-documents-brd-srs-and-user-stories.2",
    "category": "manual-testing",
    "topic": "Testing fundamentals",
    "difficulty": "Beginner",
    "prompt": "“The app should be user-friendly” fails which testability check first?",
    "code": null,
    "options": [
+    "Clear and testable",
     "It is fine as written",
-    "Traceable",
     "Consistent",
-    "Clear and testable"
+    "Traceable"
    ],
-   "answer": 3,
+   "answer": 0,
    "explanation": "There is no measurable pass/fail condition, so it isn't clear or testable.",
-   "learn": "manual-testing/qa-qc-and-testing-plus-the-requirement-documents-testers-read"
+   "learn": "manual-testing/requirement-documents-brd-srs-and-user-stories"
   },
   {
    "id": "manual-testing.static-testing-reviews-walkthroughs-and-inspections.1",
@@ -5880,7 +6317,7 @@
    "learn": "manual-testing/white-box-techniques-statement-and-branch-coverage"
   },
   {
-   "id": "manual-testing.use-case-and-pairwise-testing.1",
+   "id": "manual-testing.use-case-testing.1",
    "category": "manual-testing",
    "topic": "Test design techniques",
    "difficulty": "Beginner",
@@ -5889,32 +6326,49 @@
    "options": [
     "6",
     "36",
-    "1",
-    "3"
+    "3",
+    "1"
    ],
    "answer": 0,
    "explanation": "At least one test per flow: 1 + 2 + 3.",
-   "learn": "manual-testing/use-case-and-pairwise-testing"
+   "learn": "manual-testing/use-case-testing"
   },
   {
-   "id": "manual-testing.use-case-and-pairwise-testing.2",
+   "id": "manual-testing.use-case-testing.2",
+   "category": "manual-testing",
+   "topic": "Test design techniques",
+   "difficulty": "Beginner",
+   "prompt": "In a use case, what is the “main success scenario”?",
+   "code": null,
+   "options": [
+    "The admin's view",
+    "The normal path where the actor reaches the goal",
+    "The longest flow",
+    "The most common error"
+   ],
+   "answer": 1,
+   "explanation": "It's the happy path; alternate and exception flows branch off it.",
+   "learn": "manual-testing/use-case-testing"
+  },
+  {
+   "id": "manual-testing.pairwise-testing.1",
    "category": "manual-testing",
    "topic": "Test design techniques",
    "difficulty": "Beginner",
    "prompt": "Pairwise testing guarantees that…",
    "code": null,
    "options": [
-    "Only the most common configuration is tested",
     "Every pair of parameter values appears together in at least one test",
+    "Every combination of all parameters is tested",
     "No defects remain",
-    "Every combination of all parameters is tested"
+    "Only the most common configuration is tested"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "That's the definition of all-pairs coverage.",
-   "learn": "manual-testing/use-case-and-pairwise-testing"
+   "learn": "manual-testing/pairwise-testing"
   },
   {
-   "id": "manual-testing.use-case-and-pairwise-testing.3",
+   "id": "manual-testing.pairwise-testing.2",
    "category": "manual-testing",
    "topic": "Test design techniques",
    "difficulty": "Beginner",
@@ -5922,13 +6376,13 @@
    "code": null,
    "options": [
     "9 runs",
-    "12 runs",
+    "81 runs",
     "27 runs",
-    "81 runs"
+    "12 runs"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "3 × 3 × 3 × 3 = 81; a pairwise set needs only about 9.",
-   "learn": "manual-testing/use-case-and-pairwise-testing"
+   "learn": "manual-testing/pairwise-testing"
   },
   {
    "id": "manual-testing.test-strategy-vs-test-plan.1",
@@ -6305,6 +6759,176 @@
    "learn": "manual-testing/test-metrics-and-reporting"
   },
   {
+   "id": "manual-testing.usability-and-accessibility-testing.1",
+   "category": "manual-testing",
+   "topic": "Specialised testing",
+   "difficulty": "Beginner",
+   "prompt": "A form shows invalid fields only by turning their border red. Which problem is this?",
+   "code": null,
+   "options": [
+    "Security",
+    "Accessibility: information given by colour alone",
+    "Compatibility",
+    "Performance"
+   ],
+   "answer": 1,
+   "explanation": "Users who can't distinguish colours, and screen-reader users, get no message.",
+   "learn": "manual-testing/usability-and-accessibility-testing"
+  },
+  {
+   "id": "manual-testing.usability-and-accessibility-testing.2",
+   "category": "manual-testing",
+   "topic": "Specialised testing",
+   "difficulty": "Beginner",
+   "prompt": "What does the O in WCAG's POUR stand for?",
+   "code": null,
+   "options": [
+    "Observable",
+    "Optional",
+    "Organised",
+    "Operable"
+   ],
+   "answer": 3,
+   "explanation": "Operable: every function works with a keyboard and without timing traps.",
+   "learn": "manual-testing/usability-and-accessibility-testing"
+  },
+  {
+   "id": "manual-testing.compatibility-and-cross-browser-testing.1",
+   "category": "manual-testing",
+   "topic": "Specialised testing",
+   "difficulty": "Beginner",
+   "prompt": "The best source for choosing which browsers to test is…",
+   "code": null,
+   "options": [
+    "The application's real usage analytics",
+    "The developer's own browser",
+    "Testing every browser equally",
+    "The latest browser news"
+   ],
+   "answer": 0,
+   "explanation": "Analytics show what your users actually run.",
+   "learn": "manual-testing/compatibility-and-cross-browser-testing"
+  },
+  {
+   "id": "manual-testing.compatibility-and-cross-browser-testing.2",
+   "category": "manual-testing",
+   "topic": "Specialised testing",
+   "difficulty": "Beginner",
+   "prompt": "An old mobile app version must keep working with the new API. This is…",
+   "code": null,
+   "options": [
+    "Load testing",
+    "Forward compatibility",
+    "Backward compatibility",
+    "Localization"
+   ],
+   "answer": 2,
+   "explanation": "Backward compatibility: new releases support older clients and data.",
+   "learn": "manual-testing/compatibility-and-cross-browser-testing"
+  },
+  {
+   "id": "manual-testing.localization-and-globalization-testing.1",
+   "category": "manual-testing",
+   "topic": "Specialised testing",
+   "difficulty": "Beginner",
+   "prompt": "Translating the UI into French and showing prices in euros is…",
+   "code": null,
+   "options": [
+    "Accessibility",
+    "Internationalization",
+    "Localization",
+    "Compatibility testing"
+   ],
+   "answer": 2,
+   "explanation": "Localization adapts the product for one locale.",
+   "learn": "manual-testing/localization-and-globalization-testing"
+  },
+  {
+   "id": "manual-testing.localization-and-globalization-testing.2",
+   "category": "manual-testing",
+   "topic": "Specialised testing",
+   "difficulty": "Beginner",
+   "prompt": "What is pseudo-localization used for?",
+   "code": null,
+   "options": [
+    "Translating automatically",
+    "Testing payments",
+    "Speeding up the app",
+    "Finding hard-coded text and truncation before real translations exist"
+   ],
+   "answer": 3,
+   "explanation": "Fake, longer, accented text exposes i18n problems early.",
+   "learn": "manual-testing/localization-and-globalization-testing"
+  },
+  {
+   "id": "manual-testing.mobile-app-testing-checklist.1",
+   "category": "manual-testing",
+   "topic": "Specialised testing",
+   "difficulty": "Beginner",
+   "prompt": "A user denies camera permission, then taps “Scan”. What should a good app do?",
+   "code": null,
+   "options": [
+    "Silently do nothing",
+    "Crash",
+    "Explain why it needs the camera and how to enable it",
+    "Ask again in a loop"
+   ],
+   "answer": 2,
+   "explanation": "Denied permissions must be handled gracefully with guidance.",
+   "learn": "manual-testing/mobile-app-testing-checklist"
+  },
+  {
+   "id": "manual-testing.mobile-app-testing-checklist.2",
+   "category": "manual-testing",
+   "topic": "Specialised testing",
+   "difficulty": "Beginner",
+   "prompt": "Which is best tested on a real device rather than an emulator?",
+   "code": null,
+   "options": [
+    "Button labels",
+    "Navigation order",
+    "Form validation text",
+    "Battery drain and real network behaviour"
+   ],
+   "answer": 3,
+   "explanation": "Emulators don't reproduce real battery, sensors and networks well.",
+   "learn": "manual-testing/mobile-app-testing-checklist"
+  },
+  {
+   "id": "java-for-testers.what-is-java-and-why-testers-use-it.1",
+   "category": "java-automation",
+   "topic": "Getting started",
+   "difficulty": "Beginner",
+   "prompt": "What runs Java bytecode?",
+   "code": null,
+   "options": [
+    "The Java compiler",
+    "The browser",
+    "The operating system directly",
+    "The Java Virtual Machine (JVM)"
+   ],
+   "answer": 3,
+   "explanation": "javac produces bytecode; the JVM executes it.",
+   "learn": "java-for-testers/what-is-java-and-why-testers-use-it"
+  },
+  {
+   "id": "java-for-testers.what-is-java-and-why-testers-use-it.2",
+   "category": "java-automation",
+   "topic": "Getting started",
+   "difficulty": "Beginner",
+   "prompt": "Why do type errors in Java usually show up before the test runs?",
+   "code": null,
+   "options": [
+    "They don't",
+    "Java is statically typed and checked by the compiler",
+    "The JVM retries them",
+    "Java is interpreted"
+   ],
+   "answer": 1,
+   "explanation": "The compiler checks every variable's type before the program can run.",
+   "learn": "java-for-testers/what-is-java-and-why-testers-use-it"
+  },
+  {
    "id": "java-for-testers.installing-the-jdk-and-an-ide.1",
    "category": "java-automation",
    "topic": "Getting started",
@@ -6441,43 +7065,111 @@
    "learn": "java-for-testers/your-first-java-program-line-by-line"
   },
   {
-   "id": "java-for-testers.variables-and-data-types.1",
+   "id": "java-for-testers.java-syntax-comments-keywords-and-naming-conventions.1",
    "category": "java-automation",
    "topic": "Getting started",
+   "difficulty": "Beginner",
+   "prompt": "Which is a legal Java variable name?",
+   "code": null,
+   "options": [
+    "class",
+    "user-name",
+    "user2",
+    "2ndUser"
+   ],
+   "answer": 2,
+   "explanation": "Names can't start with a digit, contain hyphens or be keywords.",
+   "learn": "java-for-testers/java-syntax-comments-keywords-and-naming-conventions"
+  },
+  {
+   "id": "java-for-testers.java-syntax-comments-keywords-and-naming-conventions.2",
+   "category": "java-automation",
+   "topic": "Getting started",
+   "difficulty": "Beginner",
+   "prompt": "By convention, a constant holding the default timeout is named…",
+   "code": null,
+   "options": [
+    "DefaultTimeout",
+    "default_timeout",
+    "defaultTimeout",
+    "DEFAULT_TIMEOUT"
+   ],
+   "answer": 3,
+   "explanation": "static final constants use UPPER_SNAKE_CASE.",
+   "learn": "java-for-testers/java-syntax-comments-keywords-and-naming-conventions"
+  },
+  {
+   "id": "java-for-testers.java-syntax-comments-keywords-and-naming-conventions.3",
+   "category": "java-automation",
+   "topic": "Getting started",
+   "difficulty": "Beginner",
+   "prompt": "What does the compiler do with indentation?",
+   "code": null,
+   "options": [
+    "Requires 4 spaces",
+    "Requires tabs",
+    "Ignores it: braces define blocks",
+    "Uses it to find blocks"
+   ],
+   "answer": 2,
+   "explanation": "Unlike Python, Java blocks are defined by braces.",
+   "learn": "java-for-testers/java-syntax-comments-keywords-and-naming-conventions"
+  },
+  {
+   "id": "java-for-testers.variables-and-primitive-data-types.1",
+   "category": "java-automation",
+   "topic": "Variables, operators and I/O",
+   "difficulty": "Beginner",
+   "prompt": "Which line compiles?",
+   "code": null,
+   "options": [
+    "int x = 3.7;",
+    "float f = 1.5;",
+    "long n = 10L;",
+    "char c = \"A\";"
+   ],
+   "answer": 2,
+   "explanation": "A double can't go into int or float without a cast, and a char uses single quotes.",
+   "learn": "java-for-testers/variables-and-primitive-data-types"
+  },
+  {
+   "id": "java-for-testers.variables-and-primitive-data-types.2",
+   "category": "java-automation",
+   "topic": "Variables, operators and I/O",
+   "difficulty": "Beginner",
+   "prompt": "Default type of the literal `3.14`?",
+   "code": null,
+   "options": [
+    "double",
+    "float",
+    "BigDecimal",
+    "String"
+   ],
+   "answer": 0,
+   "explanation": "Decimal literals are double unless suffixed with f.",
+   "learn": "java-for-testers/variables-and-primitive-data-types"
+  },
+  {
+   "id": "java-for-testers.type-casting-and-wrapper-classes.1",
+   "category": "java-automation",
+   "topic": "Variables, operators and I/O",
    "difficulty": "Beginner",
    "prompt": "What is `5 / 2` in Java?",
    "code": null,
    "options": [
     "2",
+    "3",
     "2.5",
-    "Compile error",
-    "3"
+    "Compile error"
    ],
    "answer": 0,
    "explanation": "Both are ints, so it's integer division.",
-   "learn": "java-for-testers/variables-and-data-types"
+   "learn": "java-for-testers/type-casting-and-wrapper-classes"
   },
   {
-   "id": "java-for-testers.variables-and-data-types.2",
+   "id": "java-for-testers.type-casting-and-wrapper-classes.2",
    "category": "java-automation",
-   "topic": "Getting started",
-   "difficulty": "Beginner",
-   "prompt": "Which line compiles?",
-   "code": null,
-   "options": [
-    "long n = 10L;",
-    "float f = 1.5;",
-    "char c = \"A\";",
-    "int x = 3.7;"
-   ],
-   "answer": 0,
-   "explanation": "A double can't go into int or float without a cast, and a char uses single quotes.",
-   "learn": "java-for-testers/variables-and-data-types"
-  },
-  {
-   "id": "java-for-testers.variables-and-data-types.3",
-   "category": "java-automation",
-   "topic": "Getting started",
+   "topic": "Variables, operators and I/O",
    "difficulty": "Beginner",
    "prompt": "What does `(int) 9.99` give?",
    "code": null,
@@ -6489,146 +7181,214 @@
    ],
    "answer": 1,
    "explanation": "Casting to int truncates toward zero.",
-   "learn": "java-for-testers/variables-and-data-types"
+   "learn": "java-for-testers/type-casting-and-wrapper-classes"
   },
   {
-   "id": "java-for-testers.variables-and-data-types.4",
+   "id": "java-for-testers.arithmetic-assignment-and-increment-operators.1",
    "category": "java-automation",
-   "topic": "Getting started",
-   "difficulty": "Beginner",
-   "prompt": "Default type of the literal `3.14`?",
-   "code": null,
-   "options": [
-    "float",
-    "BigDecimal",
-    "String",
-    "double"
-   ],
-   "answer": 3,
-   "explanation": "Decimal literals are double unless suffixed with f.",
-   "learn": "java-for-testers/variables-and-data-types"
-  },
-  {
-   "id": "java-for-testers.operators.1",
-   "category": "java-automation",
-   "topic": "Getting started",
+   "topic": "Variables, operators and I/O",
    "difficulty": "Beginner",
    "prompt": "`int a = 5; int b = a++ * 2;` What is b?",
    "code": null,
    "options": [
-    "10",
-    "6",
     "11",
+    "6",
+    "10",
     "12"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "Post-increment uses 5 in the expression, then a becomes 6.",
-   "learn": "java-for-testers/operators"
+   "learn": "java-for-testers/arithmetic-assignment-and-increment-operators"
   },
   {
-   "id": "java-for-testers.operators.2",
+   "id": "java-for-testers.arithmetic-assignment-and-increment-operators.2",
    "category": "java-automation",
-   "topic": "Getting started",
-   "difficulty": "Beginner",
-   "prompt": "How should you compare two Strings' text?",
-   "code": null,
-   "options": [
-    "==",
-    "compareTo() == 1",
-    "=",
-    "equals()"
-   ],
-   "answer": 3,
-   "explanation": "== compares references; equals compares content.",
-   "learn": "java-for-testers/operators"
-  },
-  {
-   "id": "java-for-testers.operators.3",
-   "category": "java-automation",
-   "topic": "Getting started",
+   "topic": "Variables, operators and I/O",
    "difficulty": "Beginner",
    "prompt": "What is `10 % 3`?",
    "code": null,
    "options": [
     "1",
-    "3.33",
+    "0",
     "3",
-    "0"
+    "3.33"
    ],
    "answer": 0,
    "explanation": "10 = 3 × 3 + 1.",
-   "learn": "java-for-testers/operators"
+   "learn": "java-for-testers/arithmetic-assignment-and-increment-operators"
   },
   {
-   "id": "java-for-testers.reading-input-and-printing-output.1",
+   "id": "java-for-testers.comparison-logical-and-ternary-operators.1",
    "category": "java-automation",
-   "topic": "Getting started",
+   "topic": "Variables, operators and I/O",
+   "difficulty": "Beginner",
+   "prompt": "How should you compare two Strings' text?",
+   "code": null,
+   "options": [
+    "equals()",
+    "=",
+    "==",
+    "compareTo() == 1"
+   ],
+   "answer": 0,
+   "explanation": "== compares references; equals compares content.",
+   "learn": "java-for-testers/comparison-logical-and-ternary-operators"
+  },
+  {
+   "id": "java-for-testers.comparison-logical-and-ternary-operators.2",
+   "category": "java-automation",
+   "topic": "Variables, operators and I/O",
+   "difficulty": "Beginner",
+   "prompt": "What does `5 > 3 ? \"big\" : \"small\"` evaluate to?",
+   "code": null,
+   "options": [
+    "\"big\"",
+    "true",
+    "\"small\"",
+    "A compile error"
+   ],
+   "answer": 0,
+   "explanation": "The condition is true, so the value before the colon is chosen.",
+   "learn": "java-for-testers/comparison-logical-and-ternary-operators"
+  },
+  {
+   "id": "java-for-testers.printing-and-formatted-output.1",
+   "category": "java-automation",
+   "topic": "Variables, operators and I/O",
    "difficulty": "Beginner",
    "prompt": "Which specifier prints a double with two decimals?",
    "code": null,
    "options": [
-    "%s2",
-    "%2d",
     "%d",
-    "%.2f"
+    "%s2",
+    "%.2f",
+    "%2d"
    ],
-   "answer": 3,
+   "answer": 2,
    "explanation": "%.2f formats a floating-point value to 2 decimal places.",
-   "learn": "java-for-testers/reading-input-and-printing-output"
+   "learn": "java-for-testers/printing-and-formatted-output"
   },
   {
-   "id": "java-for-testers.reading-input-and-printing-output.2",
+   "id": "java-for-testers.printing-and-formatted-output.2",
    "category": "java-automation",
-   "topic": "Getting started",
+   "topic": "Variables, operators and I/O",
+   "difficulty": "Beginner",
+   "prompt": "What does `%n` do in printf?",
+   "code": null,
+   "options": [
+    "Prints null",
+    "Pads with zeros",
+    "Prints a line break that suits the operating system",
+    "Prints a number"
+   ],
+   "answer": 2,
+   "explanation": "%n is the portable newline; prefer it to \\n in printf.",
+   "learn": "java-for-testers/printing-and-formatted-output"
+  },
+  {
+   "id": "java-for-testers.reading-input-with-scanner.1",
+   "category": "java-automation",
+   "topic": "Variables, operators and I/O",
    "difficulty": "Beginner",
    "prompt": "After `nextInt()`, an immediate `nextLine()` returns…",
    "code": null,
    "options": [
-    "The next line of text",
     "An empty string",
+    "null",
     "The same number",
-    "null"
+    "The next line of text"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "It reads the leftover newline from the number's line.",
-   "learn": "java-for-testers/reading-input-and-printing-output"
+   "learn": "java-for-testers/reading-input-with-scanner"
   },
   {
-   "id": "java-for-testers.if-else-and-switch.1",
+   "id": "java-for-testers.reading-input-with-scanner.2",
+   "category": "java-automation",
+   "topic": "Variables, operators and I/O",
+   "difficulty": "Beginner",
+   "prompt": "Which Scanner method reads a whole line of text, spaces included?",
+   "code": null,
+   "options": [
+    "read()",
+    "next()",
+    "nextWord()",
+    "nextLine()"
+   ],
+   "answer": 3,
+   "explanation": "next() stops at whitespace; nextLine() reads to the end of the line.",
+   "learn": "java-for-testers/reading-input-with-scanner"
+  },
+  {
+   "id": "java-for-testers.if-else-if-and-else.1",
+   "category": "java-automation",
+   "topic": "Control flow",
+   "difficulty": "Beginner",
+   "prompt": "What prints? `int x = 7; if (x > 5) { System.out.println(\"A\"); } else if (x > 3) { System.out.println(\"B\"); }`",
+   "code": null,
+   "options": [
+    "B",
+    "Nothing",
+    "A",
+    "A then B"
+   ],
+   "answer": 2,
+   "explanation": "Only the first branch whose condition is true runs.",
+   "learn": "java-for-testers/if-else-if-and-else"
+  },
+  {
+   "id": "java-for-testers.if-else-if-and-else.2",
+   "category": "java-automation",
+   "topic": "Control flow",
+   "difficulty": "Beginner",
+   "prompt": "Why use braces even for a one-line if?",
+   "code": null,
+   "options": [
+    "The compiler requires them",
+    "Without them else is not allowed",
+    "So a line added later can't silently fall outside the if",
+    "They make code faster"
+   ],
+   "answer": 2,
+   "explanation": "Without braces only the next statement belongs to the if.",
+   "learn": "java-for-testers/if-else-if-and-else"
+  },
+  {
+   "id": "java-for-testers.switch-statements-and-switch-expressions.1",
    "category": "java-automation",
    "topic": "Control flow",
    "difficulty": "Beginner",
    "prompt": "What happens in a classic switch when a case has no break?",
    "code": null,
    "options": [
-    "default runs only",
-    "The switch exits",
+    "Compile error",
     "Execution continues into the next case",
-    "Compile error"
+    "default runs only",
+    "The switch exits"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "That's fall-through.",
-   "learn": "java-for-testers/if-else-and-switch"
+   "learn": "java-for-testers/switch-statements-and-switch-expressions"
   },
   {
-   "id": "java-for-testers.if-else-and-switch.2",
+   "id": "java-for-testers.switch-statements-and-switch-expressions.2",
    "category": "java-automation",
    "topic": "Control flow",
    "difficulty": "Beginner",
    "prompt": "Which can a classic switch NOT do?",
    "code": null,
    "options": [
+    "Match a String",
     "Share a branch between cases",
-    "Test a range like x > 10",
     "Match an enum",
-    "Match a String"
+    "Test a range like x > 10"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Cases are constant values; ranges need if/else.",
-   "learn": "java-for-testers/if-else-and-switch"
+   "learn": "java-for-testers/switch-statements-and-switch-expressions"
   },
   {
-   "id": "java-for-testers.for-while-and-do-while-loops.1",
+   "id": "java-for-testers.for-and-for-each-loops.1",
    "category": "java-automation",
    "topic": "Control flow",
    "difficulty": "Beginner",
@@ -6642,10 +7402,27 @@
    ],
    "answer": 3,
    "explanation": "i takes 0, 1, 2, 3, 4.",
-   "learn": "java-for-testers/for-while-and-do-while-loops"
+   "learn": "java-for-testers/for-and-for-each-loops"
   },
   {
-   "id": "java-for-testers.for-while-and-do-while-loops.2",
+   "id": "java-for-testers.for-and-for-each-loops.2",
+   "category": "java-automation",
+   "topic": "Control flow",
+   "difficulty": "Beginner",
+   "prompt": "Which loop suits visiting every element of an array when you don't need the index?",
+   "code": null,
+   "options": [
+    "switch",
+    "while",
+    "for-each",
+    "do-while"
+   ],
+   "answer": 2,
+   "explanation": "for-each is shorter and can't go out of bounds.",
+   "learn": "java-for-testers/for-and-for-each-loops"
+  },
+  {
+   "id": "java-for-testers.while-and-do-while-loops.1",
    "category": "java-automation",
    "topic": "Control flow",
    "difficulty": "Beginner",
@@ -6653,13 +7430,30 @@
    "code": null,
    "options": [
     "for-each",
-    "for",
+    "while",
     "do-while",
-    "while"
+    "for"
    ],
    "answer": 2,
    "explanation": "do-while checks its condition after the body.",
-   "learn": "java-for-testers/for-while-and-do-while-loops"
+   "learn": "java-for-testers/while-and-do-while-loops"
+  },
+  {
+   "id": "java-for-testers.while-and-do-while-loops.2",
+   "category": "java-automation",
+   "topic": "Control flow",
+   "difficulty": "Beginner",
+   "prompt": "`int n = 0; while (n < 3) { n++; }` What is n afterwards?",
+   "code": null,
+   "options": [
+    "0",
+    "3",
+    "2",
+    "4"
+   ],
+   "answer": 1,
+   "explanation": "The loop stops when n < 3 becomes false, at n = 3.",
+   "learn": "java-for-testers/while-and-do-while-loops"
   },
   {
    "id": "java-for-testers.break-and-continue.1",
@@ -6764,7 +7558,7 @@
    "learn": "java-for-testers/writing-and-calling-methods"
   },
   {
-   "id": "java-for-testers.parameters-return-values-and-pass-by-value.1",
+   "id": "java-for-testers.pass-by-value-primitives-arrays-and-objects.1",
    "category": "java-automation",
    "topic": "Methods",
    "difficulty": "Beginner",
@@ -6772,30 +7566,64 @@
    "code": null,
    "options": [
     "A compile error",
-    "Unchanged",
     "99",
+    "Unchanged",
     "0"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "Both references point to the same array object.",
-   "learn": "java-for-testers/parameters-return-values-and-pass-by-value"
+   "learn": "java-for-testers/pass-by-value-primitives-arrays-and-objects"
   },
   {
-   "id": "java-for-testers.parameters-return-values-and-pass-by-value.2",
+   "id": "java-for-testers.pass-by-value-primitives-arrays-and-objects.2",
    "category": "java-automation",
    "topic": "Methods",
    "difficulty": "Beginner",
    "prompt": "Java passes object arguments by…",
    "code": null,
    "options": [
-    "Pointer arithmetic",
-    "Name",
     "Reference",
-    "Value (a copy of the reference)"
+    "Value (a copy of the reference)",
+    "Name",
+    "Pointer arithmetic"
+   ],
+   "answer": 1,
+   "explanation": "Java is always pass-by-value; for objects the value is the reference.",
+   "learn": "java-for-testers/pass-by-value-primitives-arrays-and-objects"
+  },
+  {
+   "id": "java-for-testers.returning-several-values-and-varargs.1",
+   "category": "java-automation",
+   "topic": "Methods",
+   "difficulty": "Beginner",
+   "prompt": "Inside `static int sum(int... nums)`, what type is nums?",
+   "code": null,
+   "options": [
+    "List<Integer>",
+    "int[]",
+    "int",
+    "Object"
+   ],
+   "answer": 1,
+   "explanation": "Varargs arrive in the method as an array.",
+   "learn": "java-for-testers/returning-several-values-and-varargs"
+  },
+  {
+   "id": "java-for-testers.returning-several-values-and-varargs.2",
+   "category": "java-automation",
+   "topic": "Methods",
+   "difficulty": "Beginner",
+   "prompt": "A helper must return both a status code and a body. A clean way is to…",
+   "code": null,
+   "options": [
+    "It's impossible in Java",
+    "Store them in global variables",
+    "Use two return statements",
+    "Return a record or small class holding both"
    ],
    "answer": 3,
-   "explanation": "Java is always pass-by-value; for objects the value is the reference.",
-   "learn": "java-for-testers/parameters-return-values-and-pass-by-value"
+   "explanation": "A method returns one value, but that value can be an object with several fields.",
+   "learn": "java-for-testers/returning-several-values-and-varargs"
   },
   {
    "id": "java-for-testers.method-overloading.1",
@@ -6883,7 +7711,7 @@
    "learn": "java-for-testers/strings-and-immutability"
   },
   {
-   "id": "java-for-testers.stringbuilder-and-common-string-methods.1",
+   "id": "java-for-testers.common-string-methods.1",
    "category": "java-automation",
    "topic": "Strings and arrays",
    "difficulty": "Beginner",
@@ -6897,10 +7725,10 @@
    ],
    "answer": 1,
    "explanation": "Indexes 2, 3 and 4: t, o, m.",
-   "learn": "java-for-testers/stringbuilder-and-common-string-methods"
+   "learn": "java-for-testers/common-string-methods"
   },
   {
-   "id": "java-for-testers.stringbuilder-and-common-string-methods.2",
+   "id": "java-for-testers.common-string-methods.2",
    "category": "java-automation",
    "topic": "Strings and arrays",
    "difficulty": "Beginner",
@@ -6908,16 +7736,16 @@
    "code": null,
    "options": [
     "3",
-    "1",
     "5",
+    "1",
     "0"
    ],
    "answer": 3,
    "explanation": "\".\" is a regex matching every character, so all pieces are empty and get removed.",
-   "learn": "java-for-testers/stringbuilder-and-common-string-methods"
+   "learn": "java-for-testers/common-string-methods"
   },
   {
-   "id": "java-for-testers.stringbuilder-and-common-string-methods.3",
+   "id": "java-for-testers.stringbuilder.1",
    "category": "java-automation",
    "topic": "Strings and arrays",
    "difficulty": "Beginner",
@@ -6925,13 +7753,30 @@
    "code": null,
    "options": [
     "All are safe",
-    "StringBuilder",
     "StringBuffer",
+    "StringBuilder",
     "String"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "StringBuilder trades thread safety for speed.",
-   "learn": "java-for-testers/stringbuilder-and-common-string-methods"
+   "learn": "java-for-testers/stringbuilder"
+  },
+  {
+   "id": "java-for-testers.stringbuilder.2",
+   "category": "java-automation",
+   "topic": "Strings and arrays",
+   "difficulty": "Beginner",
+   "prompt": "What does `new StringBuilder(\"abc\").reverse().toString()` return?",
+   "code": null,
+   "options": [
+    "\"abc\"",
+    "\"[c, b, a]\"",
+    "\"cba\"",
+    "An error"
+   ],
+   "answer": 2,
+   "explanation": "reverse() reverses the builder's contents in place.",
+   "learn": "java-for-testers/stringbuilder"
   },
   {
    "id": "java-for-testers.arrays.1",
@@ -7021,7 +7866,7 @@
   {
    "id": "java-for-testers.classes-and-objects.1",
    "category": "java-automation",
-   "topic": "Object-oriented programming",
+   "topic": "Classes and objects",
    "difficulty": "Beginner",
    "prompt": "What does `new` return?",
    "code": null,
@@ -7038,7 +7883,7 @@
   {
    "id": "java-for-testers.classes-and-objects.2",
    "category": "java-automation",
-   "topic": "Object-oriented programming",
+   "topic": "Classes and objects",
    "difficulty": "Beginner",
    "prompt": "`Counter b = a; b.count = 9;` What is a.count?",
    "code": null,
@@ -7055,7 +7900,7 @@
   {
    "id": "java-for-testers.constructors.1",
    "category": "java-automation",
-   "topic": "Object-oriented programming",
+   "topic": "Classes and objects",
    "difficulty": "Beginner",
    "prompt": "What is the return type of a constructor?",
    "code": null,
@@ -7072,7 +7917,7 @@
   {
    "id": "java-for-testers.constructors.2",
    "category": "java-automation",
-   "topic": "Object-oriented programming",
+   "topic": "Classes and objects",
    "difficulty": "Beginner",
    "prompt": "A class defines `Car(String model)` only. Does `new Car()` compile?",
    "code": null,
@@ -7089,7 +7934,7 @@
   {
    "id": "java-for-testers.this-and-super.1",
    "category": "java-automation",
-   "topic": "Object-oriented programming",
+   "topic": "Classes and objects",
    "difficulty": "Beginner",
    "prompt": "Where must `super(...)` appear in a constructor?",
    "code": null,
@@ -7106,7 +7951,7 @@
   {
    "id": "java-for-testers.this-and-super.2",
    "category": "java-automation",
-   "topic": "Object-oriented programming",
+   "topic": "Classes and objects",
    "difficulty": "Beginner",
    "prompt": "Why do builder methods `return this`?",
    "code": null,
@@ -7121,60 +7966,77 @@
    "learn": "java-for-testers/this-and-super"
   },
   {
-   "id": "java-for-testers.static-and-final.1",
+   "id": "java-for-testers.the-static-keyword.1",
    "category": "java-automation",
-   "topic": "Object-oriented programming",
+   "topic": "Classes and objects",
    "difficulty": "Beginner",
    "prompt": "How many copies of a static field exist with 5 objects?",
    "code": null,
    "options": [
+    "5",
     "1",
     "6",
-    "5",
     "0"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Static fields belong to the class.",
-   "learn": "java-for-testers/static-and-final"
+   "learn": "java-for-testers/the-static-keyword"
   },
   {
-   "id": "java-for-testers.static-and-final.2",
+   "id": "java-for-testers.the-static-keyword.2",
    "category": "java-automation",
-   "topic": "Object-oriented programming",
+   "topic": "Classes and objects",
+   "difficulty": "Beginner",
+   "prompt": "Can a static method use `this`?",
+   "code": null,
+   "options": [
+    "Only if the method is final",
+    "Yes",
+    "No: there is no current object",
+    "Only inside constructors"
+   ],
+   "answer": 2,
+   "explanation": "A static method runs without any object, so there is no this.",
+   "learn": "java-for-testers/the-static-keyword"
+  },
+  {
+   "id": "java-for-testers.the-final-keyword.1",
+   "category": "java-automation",
+   "topic": "Classes and objects",
    "difficulty": "Beginner",
    "prompt": "`final StringBuilder sb = new StringBuilder(); sb.append(\"x\");` compiles?",
    "code": null,
    "options": [
     "Only with static",
-    "Yes",
     "Only in Java 8",
+    "Yes",
     "No"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "final stops reassignment, not changes to the object's contents.",
-   "learn": "java-for-testers/static-and-final"
+   "learn": "java-for-testers/the-final-keyword"
   },
   {
-   "id": "java-for-testers.static-and-final.3",
+   "id": "java-for-testers.the-final-keyword.2",
    "category": "java-automation",
-   "topic": "Object-oriented programming",
+   "topic": "Classes and objects",
    "difficulty": "Beginner",
    "prompt": "Which can't be subclassed?",
    "code": null,
    "options": [
-    "final class",
+    "abstract class",
     "static class",
     "public class",
-    "abstract class"
+    "final class"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "final classes can't be extended.",
-   "learn": "java-for-testers/static-and-final"
+   "learn": "java-for-testers/the-final-keyword"
   },
   {
    "id": "java-for-testers.inheritance.1",
    "category": "java-automation",
-   "topic": "Object-oriented programming",
+   "topic": "The four pillars of OOP",
    "difficulty": "Beginner",
    "prompt": "How many classes can a Java class directly extend?",
    "code": null,
@@ -7191,7 +8053,7 @@
   {
    "id": "java-for-testers.inheritance.2",
    "category": "java-automation",
-   "topic": "Object-oriented programming",
+   "topic": "The four pillars of OOP",
    "difficulty": "Beginner",
    "prompt": "What is the root of every class hierarchy?",
    "code": null,
@@ -7208,7 +8070,7 @@
   {
    "id": "java-for-testers.inheritance.3",
    "category": "java-automation",
-   "topic": "Object-oriented programming",
+   "topic": "The four pillars of OOP",
    "difficulty": "Beginner",
    "prompt": "What does @Override do?",
    "code": null,
@@ -7225,7 +8087,7 @@
   {
    "id": "java-for-testers.polymorphism-overloading-vs-overriding.1",
    "category": "java-automation",
-   "topic": "Object-oriented programming",
+   "topic": "The four pillars of OOP",
    "difficulty": "Beginner",
    "prompt": "In `WebDriver d = new ChromeDriver(); d.get(url);`, whose get() runs?",
    "code": null,
@@ -7242,7 +8104,7 @@
   {
    "id": "java-for-testers.polymorphism-overloading-vs-overriding.2",
    "category": "java-automation",
-   "topic": "Object-oriented programming",
+   "topic": "The four pillars of OOP",
    "difficulty": "Beginner",
    "prompt": "Which is runtime polymorphism?",
    "code": null,
@@ -7259,7 +8121,7 @@
   {
    "id": "java-for-testers.polymorphism-overloading-vs-overriding.3",
    "category": "java-automation",
-   "topic": "Object-oriented programming",
+   "topic": "The four pillars of OOP",
    "difficulty": "Beginner",
    "prompt": "Can you override a static method?",
    "code": null,
@@ -7276,7 +8138,7 @@
   {
    "id": "java-for-testers.abstract-classes.1",
    "category": "java-automation",
-   "topic": "Object-oriented programming",
+   "topic": "The four pillars of OOP",
    "difficulty": "Beginner",
    "prompt": "Can an abstract class have a constructor?",
    "code": null,
@@ -7293,7 +8155,7 @@
   {
    "id": "java-for-testers.abstract-classes.2",
    "category": "java-automation",
-   "topic": "Object-oriented programming",
+   "topic": "The four pillars of OOP",
    "difficulty": "Beginner",
    "prompt": "Can an abstract class have no abstract methods?",
    "code": null,
@@ -7308,7 +8170,7 @@
   {
    "id": "java-for-testers.interfaces.1",
    "category": "java-automation",
-   "topic": "Object-oriented programming",
+   "topic": "The four pillars of OOP",
    "difficulty": "Beginner",
    "prompt": "Interface fields are implicitly…",
    "code": null,
@@ -7325,7 +8187,7 @@
   {
    "id": "java-for-testers.interfaces.2",
    "category": "java-automation",
-   "topic": "Object-oriented programming",
+   "topic": "The four pillars of OOP",
    "difficulty": "Beginner",
    "prompt": "How many interfaces can one class implement?",
    "code": null,
@@ -7342,7 +8204,7 @@
   {
    "id": "java-for-testers.interfaces.3",
    "category": "java-automation",
-   "topic": "Object-oriented programming",
+   "topic": "The four pillars of OOP",
    "difficulty": "Beginner",
    "prompt": "Why must implemented interface methods be public?",
    "code": null,
@@ -7359,7 +8221,7 @@
   {
    "id": "java-for-testers.encapsulation-and-access-modifiers.1",
    "category": "java-automation",
-   "topic": "Object-oriented programming",
+   "topic": "The four pillars of OOP",
    "difficulty": "Beginner",
    "prompt": "Which modifier allows access only within the same package (and class)?",
    "code": null,
@@ -7376,7 +8238,7 @@
   {
    "id": "java-for-testers.encapsulation-and-access-modifiers.2",
    "category": "java-automation",
-   "topic": "Object-oriented programming",
+   "topic": "The four pillars of OOP",
    "difficulty": "Beginner",
    "prompt": "Main benefit of private locators in page objects?",
    "code": null,
@@ -7393,7 +8255,7 @@
   {
    "id": "java-for-testers.packages-and-imports.1",
    "category": "java-automation",
-   "topic": "Object-oriented programming",
+   "topic": "The four pillars of OOP",
    "difficulty": "Beginner",
    "prompt": "Which package is imported automatically?",
    "code": null,
@@ -7410,7 +8272,7 @@
   {
    "id": "java-for-testers.packages-and-imports.2",
    "category": "java-automation",
-   "topic": "Object-oriented programming",
+   "topic": "The four pillars of OOP",
    "difficulty": "Beginner",
    "prompt": "Does `import java.util.*;` import `java.util.concurrent.ConcurrentHashMap`?",
    "code": null,
@@ -7425,7 +8287,7 @@
   {
    "id": "java-for-testers.packages-and-imports.3",
    "category": "java-automation",
-   "topic": "Object-oriented programming",
+   "topic": "The four pillars of OOP",
    "difficulty": "Beginner",
    "prompt": "`import static org.testng.Assert.*;` lets you write…",
    "code": null,
@@ -7440,9 +8302,43 @@
    "learn": "java-for-testers/packages-and-imports"
   },
   {
-   "id": "java-for-testers.list-set-and-map.1",
+   "id": "java-for-testers.the-collections-framework-and-arraylist.1",
    "category": "java-automation",
-   "topic": "Collections and exceptions",
+   "topic": "Collections",
+   "difficulty": "Beginner",
+   "prompt": "Safe way to remove items while looping over a List?",
+   "code": null,
+   "options": [
+    "It's impossible",
+    "Iterator.remove() or removeIf",
+    "Use an array",
+    "for-each + list.remove"
+   ],
+   "answer": 1,
+   "explanation": "Direct removal inside for-each throws ConcurrentModificationException.",
+   "learn": "java-for-testers/the-collections-framework-and-arraylist"
+  },
+  {
+   "id": "java-for-testers.the-collections-framework-and-arraylist.2",
+   "category": "java-automation",
+   "topic": "Collections",
+   "difficulty": "Beginner",
+   "prompt": "Which interface allows duplicates and keeps insertion order?",
+   "code": null,
+   "options": [
+    "TreeSet",
+    "List",
+    "Map",
+    "Set"
+   ],
+   "answer": 1,
+   "explanation": "A List keeps every element in the order added, duplicates included.",
+   "learn": "java-for-testers/the-collections-framework-and-arraylist"
+  },
+  {
+   "id": "java-for-testers.sets-hashset-linkedhashset-and-treeset.1",
+   "category": "java-automation",
+   "topic": "Collections",
    "difficulty": "Beginner",
    "prompt": "Which keeps elements sorted?",
    "code": null,
@@ -7454,46 +8350,63 @@
    ],
    "answer": 2,
    "explanation": "TreeSet keeps natural (or comparator) order.",
-   "learn": "java-for-testers/list-set-and-map"
+   "learn": "java-for-testers/sets-hashset-linkedhashset-and-treeset"
   },
   {
-   "id": "java-for-testers.list-set-and-map.2",
+   "id": "java-for-testers.sets-hashset-linkedhashset-and-treeset.2",
    "category": "java-automation",
-   "topic": "Collections and exceptions",
+   "topic": "Collections",
+   "difficulty": "Beginner",
+   "prompt": "`new HashSet<>(List.of(1, 2, 2, 3)).size()` is…",
+   "code": null,
+   "options": [
+    "2",
+    "3",
+    "An error",
+    "4"
+   ],
+   "answer": 1,
+   "explanation": "The duplicate 2 is stored once.",
+   "learn": "java-for-testers/sets-hashset-linkedhashset-and-treeset"
+  },
+  {
+   "id": "java-for-testers.maps-hashmap-linkedhashmap-and-treemap.1",
+   "category": "java-automation",
+   "topic": "Collections",
    "difficulty": "Beginner",
    "prompt": "`map.put(\"a\", 1); map.put(\"a\", 2);` What's `map.get(\"a\")`?",
    "code": null,
    "options": [
-    "2",
-    "1",
     "Exception",
-    "[1, 2]"
+    "[1, 2]",
+    "1",
+    "2"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "Keys are unique; the second put replaces the value.",
-   "learn": "java-for-testers/list-set-and-map"
+   "learn": "java-for-testers/maps-hashmap-linkedhashmap-and-treemap"
   },
   {
-   "id": "java-for-testers.list-set-and-map.3",
+   "id": "java-for-testers.maps-hashmap-linkedhashmap-and-treemap.2",
    "category": "java-automation",
-   "topic": "Collections and exceptions",
+   "topic": "Collections",
    "difficulty": "Beginner",
-   "prompt": "Safe way to remove items while looping over a List?",
+   "prompt": "`map.get(\"missing\")` on a HashMap without that key returns…",
    "code": null,
    "options": [
-    "It's impossible",
-    "Iterator.remove() or removeIf",
-    "for-each + list.remove",
-    "Use an array"
+    "An empty string",
+    "0",
+    "null",
+    "An exception"
    ],
-   "answer": 1,
-   "explanation": "Direct removal inside for-each throws ConcurrentModificationException.",
-   "learn": "java-for-testers/list-set-and-map"
+   "answer": 2,
+   "explanation": "get returns null when the key isn't there.",
+   "learn": "java-for-testers/maps-hashmap-linkedhashmap-and-treemap"
   },
   {
    "id": "java-for-testers.generics.1",
    "category": "java-automation",
-   "topic": "Collections and exceptions",
+   "topic": "Collections",
    "difficulty": "Beginner",
    "prompt": "Can you write `List<int>`?",
    "code": null,
@@ -7510,7 +8423,7 @@
   {
    "id": "java-for-testers.generics.2",
    "category": "java-automation",
-   "topic": "Collections and exceptions",
+   "topic": "Collections",
    "difficulty": "Beginner",
    "prompt": "What does type erasure mean?",
    "code": null,
@@ -7525,145 +8438,9 @@
    "learn": "java-for-testers/generics"
   },
   {
-   "id": "java-for-testers.hashmap-internals-for-interviews.1",
-   "category": "java-automation",
-   "topic": "Collections and exceptions",
-   "difficulty": "Beginner",
-   "prompt": "Default load factor of HashMap?",
-   "code": null,
-   "options": [
-    "0.75",
-    "0.5",
-    "1.0",
-    "2.0"
-   ],
-   "answer": 0,
-   "explanation": "It resizes once 75% full.",
-   "learn": "java-for-testers/hashmap-internals-for-interviews"
-  },
-  {
-   "id": "java-for-testers.hashmap-internals-for-interviews.2",
-   "category": "java-automation",
-   "topic": "Collections and exceptions",
-   "difficulty": "Beginner",
-   "prompt": "If you override equals but not hashCode, HashMap.get with an equal key usually…",
-   "code": null,
-   "options": [
-    "Throws",
-    "Returns the first entry",
-    "Returns null",
-    "Works"
-   ],
-   "answer": 2,
-   "explanation": "The equal key hashes to a different bucket.",
-   "learn": "java-for-testers/hashmap-internals-for-interviews"
-  },
-  {
-   "id": "java-for-testers.hashmap-internals-for-interviews.3",
-   "category": "java-automation",
-   "topic": "Collections and exceptions",
-   "difficulty": "Beginner",
-   "prompt": "What happens to a bucket with more than 8 entries (Java 8+)?",
-   "code": null,
-   "options": [
-    "Map resizes to 1024",
-    "Error",
-    "Entries are dropped",
-    "It becomes a red-black tree"
-   ],
-   "answer": 3,
-   "explanation": "Treeification improves worst-case lookups.",
-   "learn": "java-for-testers/hashmap-internals-for-interviews"
-  },
-  {
-   "id": "java-for-testers.exception-handling-checked-vs-unchecked.1",
-   "category": "java-automation",
-   "topic": "Collections and exceptions",
-   "difficulty": "Beginner",
-   "prompt": "Which is a checked exception?",
-   "code": null,
-   "options": [
-    "ArithmeticException",
-    "NullPointerException",
-    "ClassCastException",
-    "IOException"
-   ],
-   "answer": 3,
-   "explanation": "IOException extends Exception, not RuntimeException.",
-   "learn": "java-for-testers/exception-handling-checked-vs-unchecked"
-  },
-  {
-   "id": "java-for-testers.exception-handling-checked-vs-unchecked.2",
-   "category": "java-automation",
-   "topic": "Collections and exceptions",
-   "difficulty": "Beginner",
-   "prompt": "When does a finally block NOT run?",
-   "code": null,
-   "options": [
-    "After catch",
-    "If the JVM exits (System.exit) or crashes",
-    "After an exception",
-    "After return in try"
-   ],
-   "answer": 1,
-   "explanation": "Otherwise finally always runs.",
-   "learn": "java-for-testers/exception-handling-checked-vs-unchecked"
-  },
-  {
-   "id": "java-for-testers.exception-handling-checked-vs-unchecked.3",
-   "category": "java-automation",
-   "topic": "Collections and exceptions",
-   "difficulty": "Beginner",
-   "prompt": "Selenium's NoSuchElementException is…",
-   "code": null,
-   "options": [
-    "Not an exception",
-    "An Error",
-    "Checked",
-    "Unchecked (a RuntimeException)"
-   ],
-   "answer": 3,
-   "explanation": "WebDriverException extends RuntimeException.",
-   "learn": "java-for-testers/exception-handling-checked-vs-unchecked"
-  },
-  {
-   "id": "java-for-testers.custom-exceptions-in-frameworks.1",
-   "category": "java-automation",
-   "topic": "Collections and exceptions",
-   "difficulty": "Beginner",
-   "prompt": "To make a custom unchecked exception, extend…",
-   "code": null,
-   "options": [
-    "Exception",
-    "Throwable directly",
-    "Error",
-    "RuntimeException"
-   ],
-   "answer": 3,
-   "explanation": "RuntimeException subclasses are unchecked.",
-   "learn": "java-for-testers/custom-exceptions-in-frameworks"
-  },
-  {
-   "id": "java-for-testers.custom-exceptions-in-frameworks.2",
-   "category": "java-automation",
-   "topic": "Collections and exceptions",
-   "difficulty": "Beginner",
-   "prompt": "Why pass the original exception as the cause?",
-   "code": null,
-   "options": [
-    "To make it checked",
-    "To keep the root stack trace for debugging",
-    "Required by Java",
-    "Speed"
-   ],
-   "answer": 1,
-   "explanation": "Otherwise the real origin of the failure is lost.",
-   "learn": "java-for-testers/custom-exceptions-in-frameworks"
-  },
-  {
    "id": "java-for-testers.choosing-collections-arraylist-vs-linkedlist-hashmap-vs-treemap.1",
    "category": "java-automation",
-   "topic": "Modern Java and concurrency",
+   "topic": "Collections",
    "difficulty": "Beginner",
    "prompt": "Which map keeps keys in sorted order?",
    "code": null,
@@ -7680,206 +8457,444 @@
   {
    "id": "java-for-testers.choosing-collections-arraylist-vs-linkedlist-hashmap-vs-treemap.2",
    "category": "java-automation",
-   "topic": "Modern Java and concurrency",
-   "difficulty": "Beginner",
-   "prompt": "To sort test results by duration without changing the result class, you use…",
-   "code": null,
-   "options": [
-    "Comparator",
-    "Cloneable",
-    "Comparable",
-    "Iterator"
-   ],
-   "answer": 0,
-   "explanation": "A Comparator defines an order from outside the class.",
-   "learn": "java-for-testers/choosing-collections-arraylist-vs-linkedlist-hashmap-vs-treemap"
-  },
-  {
-   "id": "java-for-testers.choosing-collections-arraylist-vs-linkedlist-hashmap-vs-treemap.3",
-   "category": "java-automation",
-   "topic": "Modern Java and concurrency",
+   "topic": "Collections",
    "difficulty": "Beginner",
    "prompt": "Removing items inside a for-each loop over an ArrayList usually causes…",
    "code": null,
    "options": [
-    "A compile error",
-    "NullPointerException",
     "ConcurrentModificationException",
-    "Nothing"
+    "A compile error",
+    "Nothing",
+    "NullPointerException"
    ],
-   "answer": 2,
+   "answer": 0,
    "explanation": "ArrayList's iterator is fail-fast.",
    "learn": "java-for-testers/choosing-collections-arraylist-vs-linkedlist-hashmap-vs-treemap"
   },
   {
-   "id": "java-for-testers.lambdas-functional-interfaces-and-streams.1",
+   "id": "java-for-testers.sorting-with-comparable-and-comparator.1",
    "category": "java-automation",
-   "topic": "Modern Java and concurrency",
+   "topic": "Collections",
+   "difficulty": "Beginner",
+   "prompt": "To sort test results by duration without changing the result class, you use…",
+   "code": null,
+   "options": [
+    "Comparable",
+    "Iterator",
+    "Cloneable",
+    "Comparator"
+   ],
+   "answer": 3,
+   "explanation": "A Comparator defines an order from outside the class.",
+   "learn": "java-for-testers/sorting-with-comparable-and-comparator"
+  },
+  {
+   "id": "java-for-testers.sorting-with-comparable-and-comparator.2",
+   "category": "java-automation",
+   "topic": "Collections",
+   "difficulty": "Beginner",
+   "prompt": "A class implements `Comparable<T>`. Which method must it provide?",
+   "code": null,
+   "options": [
+    "sort()",
+    "compareTo(other)",
+    "compare(a, b)",
+    "equals(other)"
+   ],
+   "answer": 1,
+   "explanation": "Comparable's single method is compareTo; Comparator's is compare.",
+   "learn": "java-for-testers/sorting-with-comparable-and-comparator"
+  },
+  {
+   "id": "java-for-testers.hashmap-internals-for-interviews.1",
+   "category": "java-automation",
+   "topic": "Collections",
+   "difficulty": "Beginner",
+   "prompt": "Default load factor of HashMap?",
+   "code": null,
+   "options": [
+    "0.75",
+    "0.5",
+    "1.0",
+    "2.0"
+   ],
+   "answer": 0,
+   "explanation": "It resizes once 75% full.",
+   "learn": "java-for-testers/hashmap-internals-for-interviews"
+  },
+  {
+   "id": "java-for-testers.hashmap-internals-for-interviews.2",
+   "category": "java-automation",
+   "topic": "Collections",
+   "difficulty": "Beginner",
+   "prompt": "If you override equals but not hashCode, HashMap.get with an equal key usually…",
+   "code": null,
+   "options": [
+    "Throws",
+    "Returns the first entry",
+    "Returns null",
+    "Works"
+   ],
+   "answer": 2,
+   "explanation": "The equal key hashes to a different bucket.",
+   "learn": "java-for-testers/hashmap-internals-for-interviews"
+  },
+  {
+   "id": "java-for-testers.hashmap-internals-for-interviews.3",
+   "category": "java-automation",
+   "topic": "Collections",
+   "difficulty": "Beginner",
+   "prompt": "What happens to a bucket with more than 8 entries (Java 8+)?",
+   "code": null,
+   "options": [
+    "Map resizes to 1024",
+    "Error",
+    "Entries are dropped",
+    "It becomes a red-black tree"
+   ],
+   "answer": 3,
+   "explanation": "Treeification improves worst-case lookups.",
+   "learn": "java-for-testers/hashmap-internals-for-interviews"
+  },
+  {
+   "id": "java-for-testers.exception-handling-checked-vs-unchecked.1",
+   "category": "java-automation",
+   "topic": "Exceptions",
+   "difficulty": "Beginner",
+   "prompt": "Which is a checked exception?",
+   "code": null,
+   "options": [
+    "ArithmeticException",
+    "NullPointerException",
+    "ClassCastException",
+    "IOException"
+   ],
+   "answer": 3,
+   "explanation": "IOException extends Exception, not RuntimeException.",
+   "learn": "java-for-testers/exception-handling-checked-vs-unchecked"
+  },
+  {
+   "id": "java-for-testers.exception-handling-checked-vs-unchecked.2",
+   "category": "java-automation",
+   "topic": "Exceptions",
+   "difficulty": "Beginner",
+   "prompt": "When does a finally block NOT run?",
+   "code": null,
+   "options": [
+    "After catch",
+    "If the JVM exits (System.exit) or crashes",
+    "After an exception",
+    "After return in try"
+   ],
+   "answer": 1,
+   "explanation": "Otherwise finally always runs.",
+   "learn": "java-for-testers/exception-handling-checked-vs-unchecked"
+  },
+  {
+   "id": "java-for-testers.exception-handling-checked-vs-unchecked.3",
+   "category": "java-automation",
+   "topic": "Exceptions",
+   "difficulty": "Beginner",
+   "prompt": "Selenium's NoSuchElementException is…",
+   "code": null,
+   "options": [
+    "Not an exception",
+    "An Error",
+    "Checked",
+    "Unchecked (a RuntimeException)"
+   ],
+   "answer": 3,
+   "explanation": "WebDriverException extends RuntimeException.",
+   "learn": "java-for-testers/exception-handling-checked-vs-unchecked"
+  },
+  {
+   "id": "java-for-testers.custom-exceptions-in-frameworks.1",
+   "category": "java-automation",
+   "topic": "Exceptions",
+   "difficulty": "Beginner",
+   "prompt": "To make a custom unchecked exception, extend…",
+   "code": null,
+   "options": [
+    "Exception",
+    "Throwable directly",
+    "Error",
+    "RuntimeException"
+   ],
+   "answer": 3,
+   "explanation": "RuntimeException subclasses are unchecked.",
+   "learn": "java-for-testers/custom-exceptions-in-frameworks"
+  },
+  {
+   "id": "java-for-testers.custom-exceptions-in-frameworks.2",
+   "category": "java-automation",
+   "topic": "Exceptions",
+   "difficulty": "Beginner",
+   "prompt": "Why pass the original exception as the cause?",
+   "code": null,
+   "options": [
+    "To make it checked",
+    "To keep the root stack trace for debugging",
+    "Required by Java",
+    "Speed"
+   ],
+   "answer": 1,
+   "explanation": "Otherwise the real origin of the failure is lost.",
+   "learn": "java-for-testers/custom-exceptions-in-frameworks"
+  },
+  {
+   "id": "java-for-testers.lambdas-and-functional-interfaces.1",
+   "category": "java-automation",
+   "topic": "Modern Java",
    "difficulty": "Beginner",
    "prompt": "Which functional interface fits `() -> new ChromeDriver()`?",
    "code": null,
    "options": [
     "Consumer",
+    "Supplier",
     "Function",
-    "Predicate",
-    "Supplier"
+    "Predicate"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "It takes nothing and returns a value.",
-   "learn": "java-for-testers/lambdas-functional-interfaces-and-streams"
+   "learn": "java-for-testers/lambdas-and-functional-interfaces"
   },
   {
-   "id": "java-for-testers.lambdas-functional-interfaces-and-streams.2",
+   "id": "java-for-testers.lambdas-and-functional-interfaces.2",
    "category": "java-automation",
-   "topic": "Modern Java and concurrency",
+   "topic": "Modern Java",
+   "difficulty": "Beginner",
+   "prompt": "Given `Predicate<String> empty = s -> s.isEmpty();`, what is `empty.test(\"\")`?",
+   "code": null,
+   "options": [
+    "false",
+    "true",
+    "\"\"",
+    "null"
+   ],
+   "answer": 1,
+   "explanation": "The empty string is empty, so the predicate returns true.",
+   "learn": "java-for-testers/lambdas-and-functional-interfaces"
+  },
+  {
+   "id": "java-for-testers.the-stream-api.1",
+   "category": "java-automation",
+   "topic": "Modern Java",
    "difficulty": "Beginner",
    "prompt": "When does `list.stream().filter(...).map(...)` do any work?",
    "code": null,
    "options": [
     "Never",
-    "When the JVM is idle",
     "When a terminal operation such as toList() is called",
-    "Immediately"
+    "Immediately",
+    "When the JVM is idle"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "Intermediate operations are lazy.",
-   "learn": "java-for-testers/lambdas-functional-interfaces-and-streams"
+   "learn": "java-for-testers/the-stream-api"
   },
   {
-   "id": "java-for-testers.lambdas-functional-interfaces-and-streams.3",
+   "id": "java-for-testers.the-stream-api.2",
    "category": "java-automation",
-   "topic": "Modern Java and concurrency",
+   "topic": "Modern Java",
    "difficulty": "Beginner",
    "prompt": "You call `count()` on a stream and then `toList()` on the same stream. What happens?",
    "code": null,
    "options": [
-    "toList returns empty",
+    "Compile error",
     "IllegalStateException: the stream was already used",
     "Both work",
-    "Compile error"
+    "toList returns empty"
    ],
    "answer": 1,
    "explanation": "A stream can be consumed only once.",
-   "learn": "java-for-testers/lambdas-functional-interfaces-and-streams"
+   "learn": "java-for-testers/the-stream-api"
   },
   {
-   "id": "java-for-testers.threads-synchronization-and-thread-safety.1",
+   "id": "java-for-testers.nested-and-inner-classes.1",
    "category": "java-automation",
-   "topic": "Modern Java and concurrency",
+   "topic": "Modern Java",
+   "difficulty": "Beginner",
+   "prompt": "How do you create an inner (non-static) class instance from outside?",
+   "code": null,
+   "options": [
+    "You can't",
+    "new Outer.Inner()",
+    "Inner.create()",
+    "outer.new Inner()"
+   ],
+   "answer": 3,
+   "explanation": "An inner class instance is tied to an outer instance.",
+   "learn": "java-for-testers/nested-and-inner-classes"
+  },
+  {
+   "id": "java-for-testers.nested-and-inner-classes.2",
+   "category": "java-automation",
+   "topic": "Modern Java",
+   "difficulty": "Beginner",
+   "prompt": "Which nested class needs no instance of the outer class?",
+   "code": null,
+   "options": [
+    "Anonymous class",
+    "Static nested class",
+    "Local class",
+    "Inner class"
+   ],
+   "answer": 1,
+   "explanation": "A static nested class is tied to the outer class, not to an object of it.",
+   "learn": "java-for-testers/nested-and-inner-classes"
+  },
+  {
+   "id": "java-for-testers.enums.1",
+   "category": "java-automation",
+   "topic": "Modern Java",
+   "difficulty": "Beginner",
+   "prompt": "Can an enum extend another class?",
+   "code": null,
+   "options": [
+    "Only abstract classes",
+    "Yes",
+    "Only in Java 17+",
+    "No: every enum already extends java.lang.Enum"
+   ],
+   "answer": 3,
+   "explanation": "Java has single inheritance and enums implicitly extend Enum; they can implement interfaces.",
+   "learn": "java-for-testers/enums"
+  },
+  {
+   "id": "java-for-testers.enums.2",
+   "category": "java-automation",
+   "topic": "Modern Java",
+   "difficulty": "Beginner",
+   "prompt": "Given `enum Browser { CHROME, FIREFOX }`, what does `Browser.valueOf(\"CHROME\")` return?",
+   "code": null,
+   "options": [
+    "The CHROME constant",
+    "The string \"CHROME\"",
+    "A new Browser object",
+    "It always throws"
+   ],
+   "answer": 0,
+   "explanation": "valueOf looks up the constant with that exact name.",
+   "learn": "java-for-testers/enums"
+  },
+  {
+   "id": "java-for-testers.serialization.1",
+   "category": "java-automation",
+   "topic": "Modern Java",
+   "difficulty": "Beginner",
+   "prompt": "A `transient String token` field after deserialization is…",
+   "code": null,
+   "options": [
+    "An empty string",
+    "null",
+    "A compile error",
+    "The original value"
+   ],
+   "answer": 1,
+   "explanation": "Transient fields are skipped and come back with their default value.",
+   "learn": "java-for-testers/serialization"
+  },
+  {
+   "id": "java-for-testers.serialization.2",
+   "category": "java-automation",
+   "topic": "Modern Java",
+   "difficulty": "Beginner",
+   "prompt": "Which interface must a class implement to be written with ObjectOutputStream?",
+   "code": null,
+   "options": [
+    "Serializable",
+    "Cloneable",
+    "Comparable",
+    "Runnable"
+   ],
+   "answer": 0,
+   "explanation": "Serializable is the marker interface that opts a class in.",
+   "learn": "java-for-testers/serialization"
+  },
+  {
+   "id": "java-for-testers.creating-threads-runnable-thread-and-executorservice.1",
+   "category": "java-automation",
+   "topic": "Concurrency",
+   "difficulty": "Beginner",
+   "prompt": "You call `t.start()` twice on the same thread. Result?",
+   "code": null,
+   "options": [
+    "Compile error",
+    "The second call is ignored",
+    "It runs twice",
+    "IllegalThreadStateException"
+   ],
+   "answer": 3,
+   "explanation": "A thread can be started only once.",
+   "learn": "java-for-testers/creating-threads-runnable-thread-and-executorservice"
+  },
+  {
+   "id": "java-for-testers.creating-threads-runnable-thread-and-executorservice.2",
+   "category": "java-automation",
+   "topic": "Concurrency",
+   "difficulty": "Beginner",
+   "prompt": "What's the difference between calling run() and start() on a Thread?",
+   "code": null,
+   "options": [
+    "start() runs the code on a new thread; run() runs it on the current thread",
+    "start() works only once per program",
+    "None",
+    "run() is faster"
+   ],
+   "answer": 0,
+   "explanation": "run() is an ordinary method call; only start() creates a new thread.",
+   "learn": "java-for-testers/creating-threads-runnable-thread-and-executorservice"
+  },
+  {
+   "id": "java-for-testers.race-conditions-and-thread-safety.1",
+   "category": "java-automation",
+   "topic": "Concurrency",
    "difficulty": "Beginner",
    "prompt": "Which of these releases the lock it holds?",
    "code": null,
    "options": [
     "wait()",
-    "yield()",
     "join() on another thread",
-    "sleep()"
+    "sleep()",
+    "yield()"
    ],
    "answer": 0,
    "explanation": "wait() releases the monitor until it's notified.",
-   "learn": "java-for-testers/threads-synchronization-and-thread-safety"
+   "learn": "java-for-testers/race-conditions-and-thread-safety"
   },
   {
-   "id": "java-for-testers.threads-synchronization-and-thread-safety.2",
+   "id": "java-for-testers.race-conditions-and-thread-safety.2",
    "category": "java-automation",
-   "topic": "Modern Java and concurrency",
-   "difficulty": "Beginner",
-   "prompt": "You call `t.start()` twice on the same thread. Result?",
-   "code": null,
-   "options": [
-    "IllegalThreadStateException",
-    "It runs twice",
-    "Compile error",
-    "The second call is ignored"
-   ],
-   "answer": 0,
-   "explanation": "A thread can be started only once.",
-   "learn": "java-for-testers/threads-synchronization-and-thread-safety"
-  },
-  {
-   "id": "java-for-testers.threads-synchronization-and-thread-safety.3",
-   "category": "java-automation",
-   "topic": "Modern Java and concurrency",
+   "topic": "Concurrency",
    "difficulty": "Beginner",
    "prompt": "Does `volatile int count` make `count++` thread-safe?",
    "code": null,
    "options": [
     "Yes",
-    "No: volatile gives visibility, not atomic read-modify-write",
     "Only inside static methods",
-    "Only on 64-bit JVMs"
+    "Only on 64-bit JVMs",
+    "No: volatile gives visibility, not atomic read-modify-write"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Use AtomicInteger or synchronization for atomic increments.",
-   "learn": "java-for-testers/threads-synchronization-and-thread-safety"
+   "learn": "java-for-testers/race-conditions-and-thread-safety"
   },
   {
-   "id": "java-for-testers.threads-synchronization-and-thread-safety.4",
+   "id": "java-for-testers.race-conditions-and-thread-safety.3",
    "category": "java-automation",
-   "topic": "Modern Java and concurrency",
+   "topic": "Concurrency",
    "difficulty": "Beginner",
    "prompt": "Why do parallel Selenium tests use ThreadLocal<WebDriver>?",
    "code": null,
    "options": [
     "It's faster to create drivers",
-    "Each thread gets its own driver, so tests don't drive each other's browsers",
     "Grid requires it",
+    "Each thread gets its own driver, so tests don't drive each other's browsers",
     "It closes browsers automatically"
    ],
-   "answer": 1,
-   "explanation": "One shared static driver would be used by every thread at once.",
-   "learn": "java-for-testers/threads-synchronization-and-thread-safety"
-  },
-  {
-   "id": "java-for-testers.inner-classes-enums-and-serialization.1",
-   "category": "java-automation",
-   "topic": "Modern Java and concurrency",
-   "difficulty": "Beginner",
-   "prompt": "How do you create an inner (non-static) class instance from outside?",
-   "code": null,
-   "options": [
-    "outer.new Inner()",
-    "new Outer.Inner()",
-    "You can't",
-    "Inner.create()"
-   ],
-   "answer": 0,
-   "explanation": "An inner class instance is tied to an outer instance.",
-   "learn": "java-for-testers/inner-classes-enums-and-serialization"
-  },
-  {
-   "id": "java-for-testers.inner-classes-enums-and-serialization.2",
-   "category": "java-automation",
-   "topic": "Modern Java and concurrency",
-   "difficulty": "Beginner",
-   "prompt": "A `transient String token` field after deserialization is…",
-   "code": null,
-   "options": [
-    "The original value",
-    "A compile error",
-    "null",
-    "An empty string"
-   ],
    "answer": 2,
-   "explanation": "Transient fields are skipped and come back with their default value.",
-   "learn": "java-for-testers/inner-classes-enums-and-serialization"
-  },
-  {
-   "id": "java-for-testers.inner-classes-enums-and-serialization.3",
-   "category": "java-automation",
-   "topic": "Modern Java and concurrency",
-   "difficulty": "Beginner",
-   "prompt": "Can an enum extend another class?",
-   "code": null,
-   "options": [
-    "Only in Java 17+",
-    "Yes",
-    "Only abstract classes",
-    "No: every enum already extends java.lang.Enum"
-   ],
-   "answer": 3,
-   "explanation": "Java has single inheritance and enums implicitly extend Enum; they can implement interfaces.",
-   "learn": "java-for-testers/inner-classes-enums-and-serialization"
+   "explanation": "One shared static driver would be used by every thread at once.",
+   "learn": "java-for-testers/race-conditions-and-thread-safety"
   },
   {
    "id": "java-for-testers.string-problems-reverse-palindrome-anagram.1",
@@ -10687,26 +11702,60 @@
    "learn": "python-for-testers/plugins-xdist-rerunfailures-html-reports"
   },
   {
-   "id": "sql-for-testers.select-where-and-order-by.1",
+   "id": "sql-for-testers.what-is-a-database-and-sql.1",
    "category": "sql",
-   "topic": "Querying data",
+   "topic": "Getting started",
    "difficulty": "Beginner",
-   "prompt": "Which finds customers with no email?",
+   "prompt": "`orders.customer_id` pointing at `customers.id` is a…",
    "code": null,
    "options": [
-    "WHERE email IS NULL",
-    "WHERE NOT email",
-    "WHERE email = NULL",
-    "WHERE email = ''"
+    "Foreign key",
+    "View",
+    "Index",
+    "Primary key"
    ],
    "answer": 0,
-   "explanation": "Comparisons with NULL are never true; use IS NULL.",
-   "learn": "sql-for-testers/select-where-and-order-by"
+   "explanation": "A foreign key refers to another table's primary key.",
+   "learn": "sql-for-testers/what-is-a-database-and-sql"
   },
   {
-   "id": "sql-for-testers.select-where-and-order-by.2",
+   "id": "sql-for-testers.what-is-a-database-and-sql.2",
    "category": "sql",
-   "topic": "Querying data",
+   "topic": "Getting started",
+   "difficulty": "Beginner",
+   "prompt": "Which command family does UPDATE belong to?",
+   "code": null,
+   "options": [
+    "TCL",
+    "DCL",
+    "DML",
+    "DDL"
+   ],
+   "answer": 2,
+   "explanation": "DML commands change rows: INSERT, UPDATE, DELETE.",
+   "learn": "sql-for-testers/what-is-a-database-and-sql"
+  },
+  {
+   "id": "sql-for-testers.the-sample-database-and-select.1",
+   "category": "sql",
+   "topic": "Getting started",
+   "difficulty": "Beginner",
+   "prompt": "What does `SELECT * FROM products` return?",
+   "code": null,
+   "options": [
+    "Every column of every product row",
+    "The table's structure",
+    "Only the product names",
+    "The number of products"
+   ],
+   "answer": 0,
+   "explanation": "* selects every column, and with no WHERE every row is returned.",
+   "learn": "sql-for-testers/the-sample-database-and-select"
+  },
+  {
+   "id": "sql-for-testers.filtering-rows-with-where.1",
+   "category": "sql",
+   "topic": "Filtering and sorting",
    "difficulty": "Beginner",
    "prompt": "`price BETWEEN 20 AND 300` includes 300?",
    "code": null,
@@ -10716,126 +11765,398 @@
    ],
    "answer": 0,
    "explanation": "BETWEEN is inclusive on both ends.",
-   "learn": "sql-for-testers/select-where-and-order-by"
+   "learn": "sql-for-testers/filtering-rows-with-where"
   },
   {
-   "id": "sql-for-testers.select-where-and-order-by.3",
+   "id": "sql-for-testers.filtering-rows-with-where.2",
    "category": "sql",
-   "topic": "Querying data",
+   "topic": "Filtering and sorting",
    "difficulty": "Beginner",
    "prompt": "In LIKE, `_` matches…",
    "code": null,
    "options": [
-    "Any text",
     "Exactly one character",
     "An underscore only",
+    "Any text",
     "Nothing"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "% is any sequence; _ is one character.",
-   "learn": "sql-for-testers/select-where-and-order-by"
+   "learn": "sql-for-testers/filtering-rows-with-where"
   },
   {
-   "id": "sql-for-testers.aggregates-and-group-by.1",
+   "id": "sql-for-testers.null-values.1",
    "category": "sql",
-   "topic": "Querying data",
+   "topic": "Filtering and sorting",
+   "difficulty": "Beginner",
+   "prompt": "Which finds customers with no email?",
+   "code": null,
+   "options": [
+    "WHERE email = ''",
+    "WHERE email IS NULL",
+    "WHERE email = NULL",
+    "WHERE NOT email"
+   ],
+   "answer": 1,
+   "explanation": "Comparisons with NULL are never true; use IS NULL.",
+   "learn": "sql-for-testers/null-values"
+  },
+  {
+   "id": "sql-for-testers.null-values.2",
+   "category": "sql",
+   "topic": "Filtering and sorting",
+   "difficulty": "Beginner",
+   "prompt": "How many rows does `WHERE city = NULL` return?",
+   "code": null,
+   "options": [
+    "Every row",
+    "None, ever",
+    "An error",
+    "Every row with no city"
+   ],
+   "answer": 1,
+   "explanation": "Comparing with = NULL is never true; use IS NULL.",
+   "learn": "sql-for-testers/null-values"
+  },
+  {
+   "id": "sql-for-testers.sorting-limiting-and-distinct.1",
+   "category": "sql",
+   "topic": "Filtering and sorting",
+   "difficulty": "Beginner",
+   "prompt": "Without ORDER BY, the order of rows returned is…",
+   "code": null,
+   "options": [
+    "Newest first",
+    "Not guaranteed",
+    "Always by primary key",
+    "Alphabetical"
+   ],
+   "answer": 1,
+   "explanation": "Only ORDER BY guarantees an order; tests must not rely on any other.",
+   "learn": "sql-for-testers/sorting-limiting-and-distinct"
+  },
+  {
+   "id": "sql-for-testers.aggregate-functions-count-sum-avg-min-and-max.1",
+   "category": "sql",
+   "topic": "Summarising data",
+   "difficulty": "Beginner",
+   "prompt": "A column has 10 rows, 2 of them NULL. COUNT(column) returns…",
+   "code": null,
+   "options": [
+    "NULL",
+    "8",
+    "2",
+    "10"
+   ],
+   "answer": 1,
+   "explanation": "COUNT(column) skips NULLs.",
+   "learn": "sql-for-testers/aggregate-functions-count-sum-avg-min-and-max"
+  },
+  {
+   "id": "sql-for-testers.aggregate-functions-count-sum-avg-min-and-max.2",
+   "category": "sql",
+   "topic": "Summarising data",
+   "difficulty": "Beginner",
+   "prompt": "Which returns the most expensive product's price?",
+   "code": null,
+   "options": [
+    "SELECT MAX(price) FROM products",
+    "SELECT COUNT(price) FROM products",
+    "SELECT price FROM products LIMIT MAX",
+    "SELECT TOP(price) FROM products"
+   ],
+   "answer": 0,
+   "explanation": "MAX returns the largest value in the column.",
+   "learn": "sql-for-testers/aggregate-functions-count-sum-avg-min-and-max"
+  },
+  {
+   "id": "sql-for-testers.group-by-and-having.1",
+   "category": "sql",
+   "topic": "Summarising data",
    "difficulty": "Beginner",
    "prompt": "To keep only groups with more than 5 rows, use…",
    "code": null,
    "options": [
     "LIMIT 5",
     "GROUP BY > 5",
-    "HAVING COUNT(*) > 5",
-    "WHERE COUNT(*) > 5"
-   ],
-   "answer": 2,
-   "explanation": "Aggregates can't be used in WHERE.",
-   "learn": "sql-for-testers/aggregates-and-group-by"
-  },
-  {
-   "id": "sql-for-testers.aggregates-and-group-by.2",
-   "category": "sql",
-   "topic": "Querying data",
-   "difficulty": "Beginner",
-   "prompt": "A column has 10 rows, 2 of them NULL. COUNT(column) returns…",
-   "code": null,
-   "options": [
-    "NULL",
-    "2",
-    "10",
-    "8"
+    "WHERE COUNT(*) > 5",
+    "HAVING COUNT(*) > 5"
    ],
    "answer": 3,
-   "explanation": "COUNT(column) skips NULLs.",
-   "learn": "sql-for-testers/aggregates-and-group-by"
+   "explanation": "Aggregates can't be used in WHERE.",
+   "learn": "sql-for-testers/group-by-and-having"
   },
   {
-   "id": "sql-for-testers.joins-explained-with-test-data.1",
+   "id": "sql-for-testers.inner-join.1",
    "category": "sql",
-   "topic": "Querying data",
-   "difficulty": "Beginner",
-   "prompt": "Which join returns every customer, even those without orders?",
-   "code": null,
-   "options": [
-    "INNER JOIN orders",
-    "customers LEFT JOIN orders",
-    "customers RIGHT JOIN orders",
-    "CROSS JOIN"
-   ],
-   "answer": 1,
-   "explanation": "LEFT JOIN keeps all rows from the left table.",
-   "learn": "sql-for-testers/joins-explained-with-test-data"
-  },
-  {
-   "id": "sql-for-testers.joins-explained-with-test-data.2",
-   "category": "sql",
-   "topic": "Querying data",
+   "topic": "Combining tables",
    "difficulty": "Beginner",
    "prompt": "Why did order 107 vanish from the INNER JOIN?",
    "code": null,
    "options": [
     "It has no items",
     "It was cancelled",
-    "LIMIT",
-    "Its customer_id has no matching customer"
+    "Its customer_id has no matching customer",
+    "LIMIT"
    ],
-   "answer": 3,
+   "answer": 2,
    "explanation": "INNER JOIN keeps only matching rows.",
-   "learn": "sql-for-testers/joins-explained-with-test-data"
+   "learn": "sql-for-testers/inner-join"
   },
   {
-   "id": "sql-for-testers.subqueries.1",
+   "id": "sql-for-testers.inner-join.2",
    "category": "sql",
-   "topic": "Querying data",
+   "topic": "Combining tables",
+   "difficulty": "Beginner",
+   "prompt": "Which part of a join says how rows match?",
+   "code": null,
+   "options": [
+    "ON",
+    "AS",
+    "GROUP BY",
+    "WHERE"
+   ],
+   "answer": 0,
+   "explanation": "The ON clause gives the matching condition between the tables.",
+   "learn": "sql-for-testers/inner-join"
+  },
+  {
+   "id": "sql-for-testers.left-join-and-finding-missing-rows.1",
+   "category": "sql",
+   "topic": "Combining tables",
+   "difficulty": "Beginner",
+   "prompt": "Which join returns every customer, even those without orders?",
+   "code": null,
+   "options": [
+    "customers RIGHT JOIN orders",
+    "INNER JOIN orders",
+    "customers LEFT JOIN orders",
+    "CROSS JOIN"
+   ],
+   "answer": 2,
+   "explanation": "LEFT JOIN keeps all rows from the left table.",
+   "learn": "sql-for-testers/left-join-and-finding-missing-rows"
+  },
+  {
+   "id": "sql-for-testers.joining-several-tables-and-self-joins.1",
+   "category": "sql",
+   "topic": "Combining tables",
+   "difficulty": "Beginner",
+   "prompt": "To list each employee next to their manager's name from one employees table, you use…",
+   "code": null,
+   "options": [
+    "UNION",
+    "A self join with two aliases",
+    "It needs two tables",
+    "A GROUP BY"
+   ],
+   "answer": 1,
+   "explanation": "Alias the table twice (e and m) and join e.manager_id = m.id.",
+   "learn": "sql-for-testers/joining-several-tables-and-self-joins"
+  },
+  {
+   "id": "sql-for-testers.subqueries-single-values-and-in-lists.1",
+   "category": "sql",
+   "topic": "Combining tables",
+   "difficulty": "Beginner",
+   "prompt": "`WHERE salary > (SELECT AVG(salary) FROM employees)` finds…",
+   "code": null,
+   "options": [
+    "Employees paid above the average",
+    "The average salary",
+    "An error: subqueries can't go in WHERE",
+    "Every employee"
+   ],
+   "answer": 0,
+   "explanation": "The inner query returns one value that the outer WHERE compares against.",
+   "learn": "sql-for-testers/subqueries-single-values-and-in-lists"
+  },
+  {
+   "id": "sql-for-testers.exists-correlated-subqueries-and-derived-tables.1",
+   "category": "sql",
+   "topic": "Combining tables",
    "difficulty": "Beginner",
    "prompt": "A correlated subquery…",
    "code": null,
    "options": [
-    "Can't use WHERE",
-    "Only works with IN",
     "Runs once in total",
+    "Only works with IN",
+    "Can't use WHERE",
     "References columns of the outer query"
    ],
    "answer": 3,
    "explanation": "It depends on the current outer row.",
-   "learn": "sql-for-testers/subqueries"
+   "learn": "sql-for-testers/exists-correlated-subqueries-and-derived-tables"
   },
   {
-   "id": "sql-for-testers.subqueries.2",
+   "id": "sql-for-testers.exists-correlated-subqueries-and-derived-tables.2",
    "category": "sql",
-   "topic": "Querying data",
+   "topic": "Combining tables",
    "difficulty": "Beginner",
    "prompt": "Why prefer NOT EXISTS over NOT IN?",
    "code": null,
    "options": [
-    "Shorter",
+    "NOT IN returns nothing if the list contains NULL",
     "NOT EXISTS is ANSI only",
     "No difference",
-    "NOT IN returns nothing if the list contains NULL"
+    "Shorter"
+   ],
+   "answer": 0,
+   "explanation": "NULL makes NOT IN comparisons unknown.",
+   "learn": "sql-for-testers/exists-correlated-subqueries-and-derived-tables"
+  },
+  {
+   "id": "sql-for-testers.union-union-all-and-except.1",
+   "category": "sql",
+   "topic": "Combining tables",
+   "difficulty": "Beginner",
+   "prompt": "UNION vs UNION ALL?",
+   "code": null,
+   "options": [
+    "UNION only works on one table",
+    "They're identical",
+    "UNION removes duplicates; UNION ALL keeps them",
+    "UNION ALL removes duplicates"
+   ],
+   "answer": 2,
+   "explanation": "UNION de-duplicates the combined result.",
+   "learn": "sql-for-testers/union-union-all-and-except"
+  },
+  {
+   "id": "sql-for-testers.union-union-all-and-except.2",
+   "category": "sql",
+   "topic": "Combining tables",
+   "difficulty": "Beginner",
+   "prompt": "Which finds IDs present in table A's result but not B's?",
+   "code": null,
+   "options": [
+    "UNION",
+    "EXCEPT",
+    "INTERSECT",
+    "JOIN"
+   ],
+   "answer": 1,
+   "explanation": "EXCEPT subtracts the second result from the first.",
+   "learn": "sql-for-testers/union-union-all-and-except"
+  },
+  {
+   "id": "sql-for-testers.insert-update-and-delete.1",
+   "category": "sql",
+   "topic": "Changing data",
+   "difficulty": "Beginner",
+   "prompt": "What does `DELETE FROM orders;` do?",
+   "code": null,
+   "options": [
+    "Deletes the orders table",
+    "Nothing without WHERE",
+    "An error",
+    "Deletes every row in orders"
    ],
    "answer": 3,
-   "explanation": "NULL makes NOT IN comparisons unknown.",
-   "learn": "sql-for-testers/subqueries"
+   "explanation": "With no WHERE, DELETE removes every row but keeps the table.",
+   "learn": "sql-for-testers/insert-update-and-delete"
+  },
+  {
+   "id": "sql-for-testers.insert-update-and-delete.2",
+   "category": "sql",
+   "topic": "Changing data",
+   "difficulty": "Beginner",
+   "prompt": "Which removes the table itself, structure included?",
+   "code": null,
+   "options": [
+    "UPDATE",
+    "TRUNCATE",
+    "DELETE",
+    "DROP"
+   ],
+   "answer": 3,
+   "explanation": "DROP TABLE removes the table definition and its data.",
+   "learn": "sql-for-testers/insert-update-and-delete"
+  },
+  {
+   "id": "sql-for-testers.insert-update-and-delete.3",
+   "category": "sql",
+   "topic": "Changing data",
+   "difficulty": "Beginner",
+   "prompt": "The safest habit before running an UPDATE is to…",
+   "code": null,
+   "options": [
+    "Use TRUNCATE instead",
+    "Run the same WHERE as a SELECT first",
+    "Add LIMIT 1",
+    "Drop the indexes"
+   ],
+   "answer": 1,
+   "explanation": "It shows exactly which rows will change.",
+   "learn": "sql-for-testers/insert-update-and-delete"
+  },
+  {
+   "id": "sql-for-testers.case-string-and-date-functions.1",
+   "category": "sql",
+   "topic": "Changing data",
+   "difficulty": "Beginner",
+   "prompt": "`COALESCE(NULL, NULL, 'x', 'y')` returns…",
+   "code": null,
+   "options": [
+    "'y'",
+    "'x'",
+    "An error",
+    "NULL"
+   ],
+   "answer": 1,
+   "explanation": "COALESCE returns the first non-NULL argument.",
+   "learn": "sql-for-testers/case-string-and-date-functions"
+  },
+  {
+   "id": "sql-for-testers.case-string-and-date-functions.2",
+   "category": "sql",
+   "topic": "Changing data",
+   "difficulty": "Beginner",
+   "prompt": "In a CASE with several matching WHEN branches, which result is used?",
+   "code": null,
+   "options": [
+    "ELSE",
+    "All of them",
+    "The last match",
+    "The first match"
+   ],
+   "answer": 3,
+   "explanation": "CASE stops at the first WHEN that is true.",
+   "learn": "sql-for-testers/case-string-and-date-functions"
+  },
+  {
+   "id": "sql-for-testers.views-indexes-and-transactions.1",
+   "category": "sql",
+   "topic": "Changing data",
+   "difficulty": "Beginner",
+   "prompt": "What does an index change about a SELECT's result?",
+   "code": null,
+   "options": [
+    "Only how fast they're found",
+    "The column order",
+    "It sorts the result",
+    "The rows returned"
+   ],
+   "answer": 0,
+   "explanation": "Indexes affect performance, not results.",
+   "learn": "sql-for-testers/views-indexes-and-transactions"
+  },
+  {
+   "id": "sql-for-testers.views-indexes-and-transactions.2",
+   "category": "sql",
+   "topic": "Changing data",
+   "difficulty": "Beginner",
+   "prompt": "Which ACID property guarantees a half-finished transfer never happens?",
+   "code": null,
+   "options": [
+    "Consistency",
+    "Durability",
+    "Isolation",
+    "Atomicity"
+   ],
+   "answer": 3,
+   "explanation": "Atomicity: all or nothing.",
+   "learn": "sql-for-testers/views-indexes-and-transactions"
   },
   {
    "id": "sql-for-testers.validating-ui-and-api-results-in-the-database.1",
@@ -10872,40 +12193,6 @@
    "learn": "sql-for-testers/validating-ui-and-api-results-in-the-database"
   },
   {
-   "id": "sql-for-testers.classic-interview-queries-nth-highest-salary-duplicates.1",
-   "category": "sql",
-   "topic": "SQL in testing",
-   "difficulty": "Beginner",
-   "prompt": "For salaries 100, 90, 90, 80, DENSE_RANK of 80 is…",
-   "code": null,
-   "options": [
-    "1",
-    "3",
-    "4",
-    "2"
-   ],
-   "answer": 1,
-   "explanation": "No gaps after ties: 1, 2, 2, 3.",
-   "learn": "sql-for-testers/classic-interview-queries-nth-highest-salary-duplicates"
-  },
-  {
-   "id": "sql-for-testers.classic-interview-queries-nth-highest-salary-duplicates.2",
-   "category": "sql",
-   "topic": "SQL in testing",
-   "difficulty": "Beginner",
-   "prompt": "Why DISTINCT in `ORDER BY salary DESC LIMIT 1 OFFSET 1`?",
-   "code": null,
-   "options": [
-    "Speed",
-    "So tied salaries don't count as separate positions",
-    "Required syntax",
-    "To remove NULLs"
-   ],
-   "answer": 1,
-   "explanation": "Without it, duplicate values shift the offset.",
-   "learn": "sql-for-testers/classic-interview-queries-nth-highest-salary-duplicates"
-  },
-  {
    "id": "sql-for-testers.constraints-keys-and-data-integrity-checks.1",
    "category": "sql",
    "topic": "SQL in testing",
@@ -10938,6 +12225,57 @@
    "answer": 3,
    "explanation": "The reference must exist.",
    "learn": "sql-for-testers/constraints-keys-and-data-integrity-checks"
+  },
+  {
+   "id": "sql-for-testers.second-and-nth-highest-salary.1",
+   "category": "sql",
+   "topic": "SQL in testing",
+   "difficulty": "Beginner",
+   "prompt": "For salaries 100, 90, 90, 80, DENSE_RANK of 80 is…",
+   "code": null,
+   "options": [
+    "3",
+    "4",
+    "1",
+    "2"
+   ],
+   "answer": 0,
+   "explanation": "No gaps after ties: 1, 2, 2, 3.",
+   "learn": "sql-for-testers/second-and-nth-highest-salary"
+  },
+  {
+   "id": "sql-for-testers.second-and-nth-highest-salary.2",
+   "category": "sql",
+   "topic": "SQL in testing",
+   "difficulty": "Beginner",
+   "prompt": "Why DISTINCT in `ORDER BY salary DESC LIMIT 1 OFFSET 1`?",
+   "code": null,
+   "options": [
+    "To remove NULLs",
+    "So tied salaries don't count as separate positions",
+    "Required syntax",
+    "Speed"
+   ],
+   "answer": 1,
+   "explanation": "Without it, duplicate values shift the offset.",
+   "learn": "sql-for-testers/second-and-nth-highest-salary"
+  },
+  {
+   "id": "sql-for-testers.finding-and-deleting-duplicates.1",
+   "category": "sql",
+   "topic": "SQL in testing",
+   "difficulty": "Beginner",
+   "prompt": "Which clause finds values that appear more than once?",
+   "code": null,
+   "options": [
+    "DISTINCT … > 1",
+    "ORDER BY COUNT(*)",
+    "GROUP BY … HAVING COUNT(*) > 1",
+    "WHERE COUNT(*) > 1"
+   ],
+   "answer": 2,
+   "explanation": "Group by the identifying columns and keep groups with more than one row.",
+   "learn": "sql-for-testers/finding-and-deleting-duplicates"
   },
   {
    "id": "selenium-webdriver.how-webdriver-works.1",
@@ -11144,7 +12482,24 @@
    "learn": "selenium-webdriver/choosing-stable-locators"
   },
   {
-   "id": "selenium-webdriver.implicit-explicit-and-fluent-waits.1",
+   "id": "selenium-webdriver.why-tests-need-waits-implicit-waits.1",
+   "category": "selenium",
+   "topic": "Synchronisation",
+   "difficulty": "Intermediate",
+   "prompt": "What does an implicit wait wait for?",
+   "code": null,
+   "options": [
+    "An element to be clickable",
+    "A fixed number of seconds every time",
+    "The page to finish all API calls",
+    "An element to be present in the DOM when finding it"
+   ],
+   "answer": 3,
+   "explanation": "Implicit waits only retry findElement until the element exists.",
+   "learn": "selenium-webdriver/why-tests-need-waits-implicit-waits"
+  },
+  {
+   "id": "selenium-webdriver.explicit-and-fluent-waits.1",
    "category": "selenium",
    "topic": "Synchronisation",
    "difficulty": "Intermediate",
@@ -11152,30 +12507,30 @@
    "code": null,
    "options": [
     "Implicit",
-    "Explicit (WebDriverWait)",
+    "Thread.sleep",
     "Page load timeout",
-    "Thread.sleep"
+    "Explicit (WebDriverWait)"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Implicit waits only check presence.",
-   "learn": "selenium-webdriver/implicit-explicit-and-fluent-waits"
+   "learn": "selenium-webdriver/explicit-and-fluent-waits"
   },
   {
-   "id": "selenium-webdriver.implicit-explicit-and-fluent-waits.2",
+   "id": "selenium-webdriver.explicit-and-fluent-waits.2",
    "category": "selenium",
    "topic": "Synchronisation",
    "difficulty": "Intermediate",
    "prompt": "Explicit wait default polling interval?",
    "code": null,
    "options": [
-    "5 s",
     "1 s",
+    "5 s",
     "100 ms",
     "500 ms"
    ],
    "answer": 3,
    "explanation": "WebDriverWait polls every 500 ms by default.",
-   "learn": "selenium-webdriver/implicit-explicit-and-fluent-waits"
+   "learn": "selenium-webdriver/explicit-and-fluent-waits"
   },
   {
    "id": "selenium-webdriver.expectedconditions-you-ll-actually-use.1",
@@ -11246,55 +12601,123 @@
    "learn": "selenium-webdriver/staleelementreferenceexception-and-how-to-fix-it"
   },
   {
-   "id": "selenium-webdriver.dropdowns-checkboxes-and-radio-buttons.1",
+   "id": "selenium-webdriver.dropdowns-with-the-select-class.1",
    "category": "selenium",
    "topic": "Interactions",
    "difficulty": "Intermediate",
    "prompt": "`new Select(div)` on a custom dropdown throws…",
    "code": null,
    "options": [
-    "TimeoutException",
     "UnexpectedTagNameException",
     "NoSuchElementException",
+    "TimeoutException",
     "Nothing"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "Select requires a <select> element.",
-   "learn": "selenium-webdriver/dropdowns-checkboxes-and-radio-buttons"
+   "learn": "selenium-webdriver/dropdowns-with-the-select-class"
   },
   {
-   "id": "selenium-webdriver.alerts-frames-and-multiple-windows.1",
+   "id": "selenium-webdriver.dropdowns-with-the-select-class.2",
+   "category": "selenium",
+   "topic": "Interactions",
+   "difficulty": "Intermediate",
+   "prompt": "Which Select method picks an option by the text the user sees?",
+   "code": null,
+   "options": [
+    "selectByValue",
+    "selectByVisibleText",
+    "selectByIndex",
+    "click"
+   ],
+   "answer": 1,
+   "explanation": "selectByVisibleText matches the option's displayed text.",
+   "learn": "selenium-webdriver/dropdowns-with-the-select-class"
+  },
+  {
+   "id": "selenium-webdriver.checkboxes-and-radio-buttons.1",
+   "category": "selenium",
+   "topic": "Interactions",
+   "difficulty": "Intermediate",
+   "prompt": "Why check `isSelected()` before clicking a checkbox you want ticked?",
+   "code": null,
+   "options": [
+    "isSelected scrolls it into view",
+    "Clicking is slow",
+    "Clicking toggles, so an already-ticked box would be unticked",
+    "It isn't needed"
+   ],
+   "answer": 2,
+   "explanation": "A click flips the state; tests should set the state they need.",
+   "learn": "selenium-webdriver/checkboxes-and-radio-buttons"
+  },
+  {
+   "id": "selenium-webdriver.javascript-alerts.1",
+   "category": "selenium",
+   "topic": "Interactions",
+   "difficulty": "Intermediate",
+   "prompt": "What must you do before reading a JavaScript alert's text?",
+   "code": null,
+   "options": [
+    "Switch to defaultContent",
+    "Take a screenshot",
+    "Nothing",
+    "Switch to it, ideally after waiting for alertIsPresent"
+   ],
+   "answer": 3,
+   "explanation": "driver.switchTo().alert() gives access to the alert.",
+   "learn": "selenium-webdriver/javascript-alerts"
+  },
+  {
+   "id": "selenium-webdriver.frames-and-iframes.1",
    "category": "selenium",
    "topic": "Interactions",
    "difficulty": "Intermediate",
    "prompt": "Elements inside an iframe aren't found. Why?",
    "code": null,
    "options": [
-    "Wrong browser",
     "Implicit wait too short",
+    "Wrong browser",
     "They're stale",
     "The driver is still focused on the main document"
    ],
    "answer": 3,
    "explanation": "You must switch into the frame first.",
-   "learn": "selenium-webdriver/alerts-frames-and-multiple-windows"
+   "learn": "selenium-webdriver/frames-and-iframes"
   },
   {
-   "id": "selenium-webdriver.alerts-frames-and-multiple-windows.2",
+   "id": "selenium-webdriver.frames-and-iframes.2",
    "category": "selenium",
    "topic": "Interactions",
    "difficulty": "Intermediate",
    "prompt": "Return to the main page from nested frames:",
    "code": null,
    "options": [
-    "defaultContent()",
-    "parentFrame()",
+    "window(\"main\")",
     "refresh()",
-    "window(\"main\")"
+    "parentFrame()",
+    "defaultContent()"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "defaultContent() goes to the top-level document.",
-   "learn": "selenium-webdriver/alerts-frames-and-multiple-windows"
+   "learn": "selenium-webdriver/frames-and-iframes"
+  },
+  {
+   "id": "selenium-webdriver.multiple-windows-and-tabs.1",
+   "category": "selenium",
+   "topic": "Interactions",
+   "difficulty": "Intermediate",
+   "prompt": "After closing a second tab, your next command fails with NoSuchWindowException. Why?",
+   "code": null,
+   "options": [
+    "The page didn't load",
+    "You didn't switch back to the original window handle",
+    "The driver crashed",
+    "Tabs can't be closed"
+   ],
+   "answer": 1,
+   "explanation": "The driver still points at the closed window until you switch.",
+   "learn": "selenium-webdriver/multiple-windows-and-tabs"
   },
   {
    "id": "selenium-webdriver.actions-class-hover-drag-and-drop-keyboard.1",
@@ -11450,24 +12873,41 @@
    "learn": "selenium-webdriver/base-page-and-base-test-classes"
   },
   {
-   "id": "selenium-webdriver.annotations-and-execution-order.1",
+   "id": "selenium-webdriver.testng-annotations-and-execution-order.1",
    "category": "selenium",
    "topic": "TestNG",
    "difficulty": "Intermediate",
    "prompt": "Which runs before every test method?",
    "code": null,
    "options": [
+    "@BeforeSuite",
     "@BeforeClass",
-    "@BeforeTest",
     "@BeforeMethod",
-    "@BeforeSuite"
+    "@BeforeTest"
    ],
    "answer": 2,
    "explanation": "@BeforeMethod is per test method.",
-   "learn": "selenium-webdriver/annotations-and-execution-order"
+   "learn": "selenium-webdriver/testng-annotations-and-execution-order"
   },
   {
-   "id": "selenium-webdriver.annotations-and-execution-order.2",
+   "id": "selenium-webdriver.testng-annotations-and-execution-order.2",
+   "category": "selenium",
+   "topic": "TestNG",
+   "difficulty": "Intermediate",
+   "prompt": "Without priority or dependencies, TestNG runs test methods in…",
+   "code": null,
+   "options": [
+    "The order written",
+    "Reverse order",
+    "Alphabetical order",
+    "Random order"
+   ],
+   "answer": 2,
+   "explanation": "TestNG sorts methods by name by default.",
+   "learn": "selenium-webdriver/testng-annotations-and-execution-order"
+  },
+  {
+   "id": "selenium-webdriver.hard-and-soft-assertions.1",
    "category": "selenium",
    "topic": "TestNG",
    "difficulty": "Intermediate",
@@ -11475,13 +12915,13 @@
    "code": null,
    "options": [
     "Never reports the failures",
-    "Retries",
     "Throws a compile error",
-    "Fails immediately"
+    "Fails immediately",
+    "Retries"
    ],
    "answer": 0,
    "explanation": "assertAll() raises the collected failures.",
-   "learn": "selenium-webdriver/annotations-and-execution-order"
+   "learn": "selenium-webdriver/hard-and-soft-assertions"
   },
   {
    "id": "selenium-webdriver.testng-xml-groups-and-priorities.1",
@@ -11620,6 +13060,176 @@
    "learn": "selenium-webdriver/running-suites-from-jenkins"
   },
   {
+   "id": "selenium-webdriver.selenium-4-features-you-should-know.1",
+   "category": "selenium",
+   "topic": "Selenium Grid and CI",
+   "difficulty": "Intermediate",
+   "prompt": "In Selenium 4.6+, how is the ChromeDriver binary usually found?",
+   "code": null,
+   "options": [
+    "Grid must be running",
+    "System.setProperty is mandatory",
+    "It's bundled inside Chrome",
+    "Selenium Manager finds or downloads it automatically"
+   ],
+   "answer": 3,
+   "explanation": "Selenium Manager resolves the driver when none is configured.",
+   "learn": "selenium-webdriver/selenium-4-features-you-should-know"
+  },
+  {
+   "id": "selenium-webdriver.selenium-4-features-you-should-know.2",
+   "category": "selenium",
+   "topic": "Selenium Grid and CI",
+   "difficulty": "Intermediate",
+   "prompt": "Which returns what the user has just typed into an input?",
+   "code": null,
+   "options": [
+    "getDomProperty(\"value\")",
+    "getCssValue(\"value\")",
+    "getTagName()",
+    "getDomAttribute(\"value\")"
+   ],
+   "answer": 0,
+   "explanation": "The DOM property holds the live value; the attribute keeps the markup's value.",
+   "learn": "selenium-webdriver/selenium-4-features-you-should-know"
+  },
+  {
+   "id": "selenium-webdriver.selenium-4-features-you-should-know.3",
+   "category": "selenium",
+   "topic": "Selenium Grid and CI",
+   "difficulty": "Intermediate",
+   "prompt": "A staging site uses a self-signed certificate. Which option lets tests continue?",
+   "code": null,
+   "options": [
+    "addExtensions",
+    "--incognito",
+    "setAcceptInsecureCerts(true)",
+    "setPageLoadStrategy"
+   ],
+   "answer": 2,
+   "explanation": "It tells the browser to accept invalid certificates for this session.",
+   "learn": "selenium-webdriver/selenium-4-features-you-should-know"
+  },
+  {
+   "id": "playwright.what-is-playwright-and-how-to-install-it.1",
+   "category": "playwright",
+   "topic": "Getting started",
+   "difficulty": "Intermediate",
+   "prompt": "Which engine does Playwright use to test Safari-like behaviour?",
+   "code": null,
+   "options": [
+    "Blink",
+    "Trident",
+    "WebKit",
+    "Gecko"
+   ],
+   "answer": 2,
+   "explanation": "WebKit is Safari's engine; Playwright ships a WebKit build.",
+   "learn": "playwright/what-is-playwright-and-how-to-install-it"
+  },
+  {
+   "id": "playwright.what-is-playwright-and-how-to-install-it.2",
+   "category": "playwright",
+   "topic": "Getting started",
+   "difficulty": "Intermediate",
+   "prompt": "Which command opens the last HTML report?",
+   "code": null,
+   "options": [
+    "npm test --report",
+    "npx playwright open",
+    "npx playwright show-report",
+    "npx playwright report"
+   ],
+   "answer": 2,
+   "explanation": "show-report serves the generated HTML report.",
+   "learn": "playwright/what-is-playwright-and-how-to-install-it"
+  },
+  {
+   "id": "playwright.your-first-playwright-test.1",
+   "category": "playwright",
+   "topic": "Getting started",
+   "difficulty": "Intermediate",
+   "prompt": "Which command runs only the tests whose title contains “valid details”?",
+   "code": null,
+   "options": [
+    "npx playwright show-report valid",
+    "npx playwright codegen valid",
+    "npx playwright test valid details",
+    "npx playwright test -g \"valid details\""
+   ],
+   "answer": 3,
+   "explanation": "-g (grep) filters tests by title.",
+   "learn": "playwright/your-first-playwright-test"
+  },
+  {
+   "id": "playwright.your-first-playwright-test.2",
+   "category": "playwright",
+   "topic": "Getting started",
+   "difficulty": "Intermediate",
+   "prompt": "Where does the `page` object in a test come from?",
+   "code": null,
+   "options": [
+    "It's a fixture the test runner supplies",
+    "playwright.config.ts exports it",
+    "A global variable",
+    "You create it with new Page()"
+   ],
+   "answer": 0,
+   "explanation": "Tests ask for fixtures by name in the callback's argument.",
+   "learn": "playwright/your-first-playwright-test"
+  },
+  {
+   "id": "playwright.javascript-and-typescript-essentials-for-playwright.1",
+   "category": "playwright",
+   "topic": "Getting started",
+   "difficulty": "Intermediate",
+   "prompt": "What does `const { page } = fixtures` do?",
+   "code": null,
+   "options": [
+    "Copies the whole object",
+    "Pulls the page property into a variable named page",
+    "Freezes the object",
+    "Creates a new page"
+   ],
+   "answer": 1,
+   "explanation": "That's object destructuring.",
+   "learn": "playwright/javascript-and-typescript-essentials-for-playwright"
+  },
+  {
+   "id": "playwright.javascript-and-typescript-essentials-for-playwright.2",
+   "category": "playwright",
+   "topic": "Getting started",
+   "difficulty": "Intermediate",
+   "prompt": "`const s = page.title();` without await gives you…",
+   "code": null,
+   "options": [
+    "undefined",
+    "An error",
+    "The title text",
+    "A Promise"
+   ],
+   "answer": 3,
+   "explanation": "Async methods return promises; await unwraps the value.",
+   "learn": "playwright/javascript-and-typescript-essentials-for-playwright"
+  },
+  {
+   "id": "playwright.javascript-and-typescript-essentials-for-playwright.3",
+   "category": "playwright",
+   "topic": "Getting started",
+   "difficulty": "Intermediate",
+   "prompt": "In TypeScript, `role?: 'admin' | 'buyer'` means…",
+   "code": null,
+   "options": [
+    "role is optional and can only be 'admin' or 'buyer'",
+    "role can be any string",
+    "role is a function",
+    "role is required"
+   ],
+   "answer": 0,
+   "explanation": "? makes it optional; the union restricts the values.",
+   "learn": "playwright/javascript-and-typescript-essentials-for-playwright"
+  },
+  {
    "id": "playwright.browsers-contexts-and-pages.1",
    "category": "playwright",
    "topic": "Core concepts",
@@ -11654,7 +13264,7 @@
    "learn": "playwright/browsers-contexts-and-pages"
   },
   {
-   "id": "playwright.locators-and-auto-waiting.1",
+   "id": "playwright.locators-getbyrole-getbylabel-and-friends.1",
    "category": "playwright",
    "topic": "Core concepts",
    "difficulty": "Intermediate",
@@ -11662,30 +13272,47 @@
    "code": null,
    "options": [
     "XPath by index",
-    "page.$('button')",
+    "page.locator('div > div:nth-child(3)')",
     "page.getByRole('button', { name: 'Save' })",
-    "page.locator('div > div:nth-child(3)')"
+    "page.$('button')"
    ],
    "answer": 2,
    "explanation": "User-facing and resilient.",
-   "learn": "playwright/locators-and-auto-waiting"
+   "learn": "playwright/locators-getbyrole-getbylabel-and-friends"
   },
   {
-   "id": "playwright.locators-and-auto-waiting.2",
+   "id": "playwright.locators-getbyrole-getbylabel-and-friends.2",
    "category": "playwright",
    "topic": "Core concepts",
    "difficulty": "Intermediate",
    "prompt": "A locator matches 3 buttons and you call click(). Result?",
    "code": null,
    "options": [
-    "Clicks the first",
-    "Strict-mode error",
     "Clicks all three",
+    "Strict-mode error",
+    "Clicks the first",
     "Clicks the last"
    ],
    "answer": 1,
    "explanation": "Playwright refuses to guess.",
-   "learn": "playwright/locators-and-auto-waiting"
+   "learn": "playwright/locators-getbyrole-getbylabel-and-friends"
+  },
+  {
+   "id": "playwright.auto-waiting-and-actionability.1",
+   "category": "playwright",
+   "topic": "Core concepts",
+   "difficulty": "Intermediate",
+   "prompt": "Before `click()`, Playwright waits for the element to be…",
+   "code": null,
+   "options": [
+    "Scrolled to the top",
+    "Only present in the DOM",
+    "Visible, stable, enabled and able to receive events",
+    "Focused"
+   ],
+   "answer": 2,
+   "explanation": "These actionability checks remove most manual waits.",
+   "learn": "playwright/auto-waiting-and-actionability"
   },
   {
    "id": "playwright.web-first-assertions.1",
@@ -11722,21 +13349,38 @@
    "learn": "playwright/web-first-assertions"
   },
   {
-   "id": "playwright.fixtures-and-test-hooks.1",
+   "id": "playwright.built-in-fixtures-hooks-and-grouping.1",
+   "category": "playwright",
+   "topic": "Test runner",
+   "difficulty": "Intermediate",
+   "prompt": "In `test('x', async ({ page }) => …)`, where does `page` come from?",
+   "code": null,
+   "options": [
+    "A global variable",
+    "A built-in fixture Playwright creates for each test",
+    "The config file",
+    "You must create it first"
+   ],
+   "answer": 1,
+   "explanation": "Tests ask for fixtures by name and Playwright supplies them.",
+   "learn": "playwright/built-in-fixtures-hooks-and-grouping"
+  },
+  {
+   "id": "playwright.custom-fixtures.1",
    "category": "playwright",
    "topic": "Test runner",
    "difficulty": "Intermediate",
    "prompt": "In a fixture, code after `await use(x)` runs…",
    "code": null,
    "options": [
-    "After the test, as teardown",
+    "Before the test",
     "Never",
-    "Only on failure",
-    "Before the test"
+    "After the test, as teardown",
+    "Only on failure"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "use() hands control to the test.",
-   "learn": "playwright/fixtures-and-test-hooks"
+   "learn": "playwright/custom-fixtures"
   },
   {
    "id": "playwright.page-objects-in-playwright.1",
@@ -11773,6 +13417,40 @@
    "learn": "playwright/configuration-projects-and-parallelism"
   },
   {
+   "id": "playwright.global-setup-annotations-and-reporters.1",
+   "category": "playwright",
+   "topic": "Test runner",
+   "difficulty": "Intermediate",
+   "prompt": "Which runs a file's tests in order and stops after the first failure?",
+   "code": null,
+   "options": [
+    "--workers=1 only",
+    "test.describe.configure({ mode: 'serial' })",
+    "test.fixme",
+    "test.slow()"
+   ],
+   "answer": 1,
+   "explanation": "Serial mode is for tests that depend on each other.",
+   "learn": "playwright/global-setup-annotations-and-reporters"
+  },
+  {
+   "id": "playwright.global-setup-annotations-and-reporters.2",
+   "category": "playwright",
+   "topic": "Test runner",
+   "difficulty": "Intermediate",
+   "prompt": "Which reporter do most CI servers read for test results?",
+   "code": null,
+   "options": [
+    "dot",
+    "junit",
+    "html",
+    "list"
+   ],
+   "answer": 1,
+   "explanation": "JUnit XML is the common format CI tools parse.",
+   "learn": "playwright/global-setup-annotations-and-reporters"
+  },
+  {
    "id": "playwright.authentication-state-reuse.1",
    "category": "playwright",
    "topic": "Test runner",
@@ -11788,6 +13466,91 @@
    "answer": 3,
    "explanation": "Enough to restore a logged-in session.",
    "learn": "playwright/authentication-state-reuse"
+  },
+  {
+   "id": "playwright.working-with-iframes.1",
+   "category": "playwright",
+   "topic": "Browser features",
+   "difficulty": "Intermediate",
+   "prompt": "How do you type into an input inside an iframe?",
+   "code": null,
+   "options": [
+    "page.frameLocator(sel).getBy…",
+    "page.switchTo().frame()",
+    "Not possible",
+    "page.evaluate only"
+   ],
+   "answer": 0,
+   "explanation": "frameLocator scopes the search.",
+   "learn": "playwright/working-with-iframes"
+  },
+  {
+   "id": "playwright.popups-new-tabs-and-dialogs.1",
+   "category": "playwright",
+   "topic": "Browser features",
+   "difficulty": "Intermediate",
+   "prompt": "Why start `waitForEvent('popup')` before clicking the link?",
+   "code": null,
+   "options": [
+    "Popups need permission",
+    "So the event can't fire before you're listening",
+    "It's faster",
+    "It isn't needed"
+   ],
+   "answer": 1,
+   "explanation": "If you wait after the click, the popup event may already be gone.",
+   "learn": "playwright/popups-new-tabs-and-dialogs"
+  },
+  {
+   "id": "playwright.downloads-and-file-uploads.1",
+   "category": "playwright",
+   "topic": "Browser features",
+   "difficulty": "Intermediate",
+   "prompt": "Which method uploads a file to an `<input type=\"file\">`?",
+   "code": null,
+   "options": [
+    "upload()",
+    "type()",
+    "setInputFiles()",
+    "fill()"
+   ],
+   "answer": 2,
+   "explanation": "setInputFiles sets the files directly; no OS dialog is involved.",
+   "learn": "playwright/downloads-and-file-uploads"
+  },
+  {
+   "id": "playwright.visual-comparisons-and-screenshots.1",
+   "category": "playwright",
+   "topic": "Browser features",
+   "difficulty": "Intermediate",
+   "prompt": "The first run of a new toHaveScreenshot test…",
+   "code": null,
+   "options": [
+    "Compares against Google's servers",
+    "Is skipped",
+    "Passes automatically",
+    "Fails and writes the baseline image"
+   ],
+   "answer": 3,
+   "explanation": "With no baseline there's nothing to compare, so Playwright creates one.",
+   "learn": "playwright/visual-comparisons-and-screenshots"
+  },
+  {
+   "id": "playwright.visual-comparisons-and-screenshots.2",
+   "category": "playwright",
+   "topic": "Browser features",
+   "difficulty": "Intermediate",
+   "prompt": "A visual test fails every run because of the current date in the header. Best fix?",
+   "code": null,
+   "options": [
+    "Delete the test",
+    "Raise the threshold to 50%",
+    "Retry it three times",
+    "Mask the date element"
+   ],
+   "answer": 3,
+   "explanation": "Masking hides changing content without weakening the rest of the comparison.",
+   "learn": "playwright/visual-comparisons-and-screenshots"
   },
   {
    "id": "playwright.network-interception-and-mocking.1",
@@ -11841,23 +13604,6 @@
    "learn": "playwright/tracing-debugging-and-the-ui-mode"
   },
   {
-   "id": "playwright.handling-iframes-popups-and-downloads.1",
-   "category": "playwright",
-   "topic": "Advanced",
-   "difficulty": "Intermediate",
-   "prompt": "How do you type into an input inside an iframe?",
-   "code": null,
-   "options": [
-    "Not possible",
-    "page.evaluate only",
-    "page.switchTo().frame()",
-    "page.frameLocator(sel).getBy…"
-   ],
-   "answer": 3,
-   "explanation": "frameLocator scopes the search.",
-   "learn": "playwright/handling-iframes-popups-and-downloads"
-  },
-  {
    "id": "playwright.scenario-based-playwright-questions.1",
    "category": "playwright",
    "topic": "Advanced",
@@ -11892,24 +13638,7 @@
    "learn": "playwright/scenario-based-playwright-questions"
   },
   {
-   "id": "api-testing.what-an-api-is-rest-vs-soap.1",
-   "category": "api-testing",
-   "topic": "HTTP and REST fundamentals",
-   "difficulty": "Intermediate",
-   "prompt": "Which is mandatory for SOAP services?",
-   "code": null,
-   "options": [
-    "WSDL",
-    "OAuth",
-    "OpenAPI file",
-    "JSON body"
-   ],
-   "answer": 0,
-   "explanation": "SOAP services are described by a WSDL.",
-   "learn": "api-testing/what-an-api-is-rest-vs-soap"
-  },
-  {
-   "id": "api-testing.what-an-api-is-rest-vs-soap.2",
+   "id": "api-testing.what-an-api-is.1",
    "category": "api-testing",
    "topic": "HTTP and REST fundamentals",
    "difficulty": "Intermediate",
@@ -11917,13 +13646,64 @@
    "code": null,
    "options": [
     "Request body",
+    "Response's first line",
     "Request headers",
-    "URL",
-    "Response's first line"
+    "URL"
+   ],
+   "answer": 1,
+   "explanation": "e.g. HTTP/1.1 201 Created.",
+   "learn": "api-testing/what-an-api-is"
+  },
+  {
+   "id": "api-testing.rest-vs-soap.1",
+   "category": "api-testing",
+   "topic": "HTTP and REST fundamentals",
+   "difficulty": "Intermediate",
+   "prompt": "Which is mandatory for SOAP services?",
+   "code": null,
+   "options": [
+    "OAuth",
+    "JSON body",
+    "WSDL",
+    "OpenAPI file"
+   ],
+   "answer": 2,
+   "explanation": "SOAP services are described by a WSDL.",
+   "learn": "api-testing/rest-vs-soap"
+  },
+  {
+   "id": "api-testing.rest-principles-statelessness-and-versioning.1",
+   "category": "api-testing",
+   "topic": "HTTP and REST fundamentals",
+   "difficulty": "Intermediate",
+   "prompt": "A request only works if you called another endpoint just before it on the same server. Which constraint is broken?",
+   "code": null,
+   "options": [
+    "Cacheable",
+    "Layered system",
+    "Code on demand",
+    "Stateless"
    ],
    "answer": 3,
-   "explanation": "e.g. HTTP/1.1 201 Created.",
-   "learn": "api-testing/what-an-api-is-rest-vs-soap"
+   "explanation": "Stateless requests must carry everything they need.",
+   "learn": "api-testing/rest-principles-statelessness-and-versioning"
+  },
+  {
+   "id": "api-testing.rest-principles-statelessness-and-versioning.2",
+   "category": "api-testing",
+   "topic": "HTTP and REST fundamentals",
+   "difficulty": "Intermediate",
+   "prompt": "Which change to a v1 response is breaking?",
+   "code": null,
+   "options": [
+    "Renaming an existing field",
+    "Improving performance",
+    "Adding an optional field",
+    "Adding a new endpoint"
+   ],
+   "answer": 0,
+   "explanation": "Clients reading the old field name will break.",
+   "learn": "api-testing/rest-principles-statelessness-and-versioning"
   },
   {
    "id": "api-testing.http-methods-and-idempotency.1",
@@ -12096,72 +13876,72 @@
    "learn": "api-testing/writing-postman-tests-and-chaining-requests"
   },
   {
-   "id": "api-testing.authentication-api-keys-basic-bearer-oauth-2-0.1",
+   "id": "api-testing.api-keys-basic-auth-and-bearer-tokens.1",
    "category": "api-testing",
    "topic": "Manual API testing with Postman",
    "difficulty": "Intermediate",
    "prompt": "Is Base64 in Basic auth secure on its own?",
    "code": null,
    "options": [
-    "Only with JSON",
     "No, it's reversible encoding; HTTPS is required",
+    "Only with JSON",
     "Yes, it's encryption",
     "Only for GET"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "Anyone can decode Base64.",
-   "learn": "api-testing/authentication-api-keys-basic-bearer-oauth-2-0"
+   "learn": "api-testing/api-keys-basic-auth-and-bearer-tokens"
   },
   {
-   "id": "api-testing.authentication-api-keys-basic-bearer-oauth-2-0.2",
+   "id": "api-testing.oauth-2-0-and-testing-authentication.1",
    "category": "api-testing",
    "topic": "Manual API testing with Postman",
    "difficulty": "Intermediate",
    "prompt": "OAuth flow for a test framework calling an API with no user:",
    "code": null,
    "options": [
-    "Client credentials",
-    "Implicit",
     "Authorization code",
-    "Basic"
+    "Basic",
+    "Client credentials",
+    "Implicit"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "Machine-to-machine.",
-   "learn": "api-testing/authentication-api-keys-basic-bearer-oauth-2-0"
+   "learn": "api-testing/oauth-2-0-and-testing-authentication"
   },
   {
-   "id": "api-testing.negative-and-security-checks.1",
-   "category": "api-testing",
-   "topic": "Manual API testing with Postman",
-   "difficulty": "Intermediate",
-   "prompt": "Sending `\"role\": \"admin\"` in a sign-up body tests for…",
-   "code": null,
-   "options": [
-    "Rate limiting",
-    "Mass assignment",
-    "CORS",
-    "Caching"
-   ],
-   "answer": 1,
-   "explanation": "Can the client set fields it shouldn't?",
-   "learn": "api-testing/negative-and-security-checks"
-  },
-  {
-   "id": "api-testing.negative-and-security-checks.2",
+   "id": "api-testing.negative-api-testing.1",
    "category": "api-testing",
    "topic": "Manual API testing with Postman",
    "difficulty": "Intermediate",
    "prompt": "An invalid quantity returns 500 with a stack trace. How many problems?",
    "code": null,
    "options": [
-    "It's correct",
-    "One: slow response",
     "None",
-    "Two: wrong status and information leak"
+    "Two: wrong status and information leak",
+    "It's correct",
+    "One: slow response"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "Should be 4xx, and stack traces leak internals.",
-   "learn": "api-testing/negative-and-security-checks"
+   "learn": "api-testing/negative-api-testing"
+  },
+  {
+   "id": "api-testing.api-security-checks-testers-can-run.1",
+   "category": "api-testing",
+   "topic": "Manual API testing with Postman",
+   "difficulty": "Intermediate",
+   "prompt": "Sending `\"role\": \"admin\"` in a sign-up body tests for…",
+   "code": null,
+   "options": [
+    "Mass assignment",
+    "Rate limiting",
+    "CORS",
+    "Caching"
+   ],
+   "answer": 0,
+   "explanation": "Can the client set fields it shouldn't?",
+   "learn": "api-testing/api-security-checks-testers-can-run"
   },
   {
    "id": "api-testing.collections-and-newman-in-ci.1",
@@ -12179,6 +13959,108 @@
    "answer": 2,
    "explanation": "iterationData holds the current row.",
    "learn": "api-testing/collections-and-newman-in-ci"
+  },
+  {
+   "id": "api-testing.pagination-filtering-sorting-and-caching.1",
+   "category": "api-testing",
+   "topic": "Beyond the basics",
+   "difficulty": "Intermediate",
+   "prompt": "Requesting a page beyond the last one should usually return…",
+   "code": null,
+   "options": [
+    "500 Internal Server Error",
+    "The first page again",
+    "200 with an empty list",
+    "404 for the whole collection"
+   ],
+   "answer": 2,
+   "explanation": "An empty page is a normal result; a crash is a bug.",
+   "learn": "api-testing/pagination-filtering-sorting-and-caching"
+  },
+  {
+   "id": "api-testing.pagination-filtering-sorting-and-caching.2",
+   "category": "api-testing",
+   "topic": "Beyond the basics",
+   "difficulty": "Intermediate",
+   "prompt": "After updating a product, a request with the old ETag returns 304. This means…",
+   "code": null,
+   "options": [
+    "The client keeps showing stale data: a bug",
+    "Caching works",
+    "ETags are optional",
+    "The update failed"
+   ],
+   "answer": 0,
+   "explanation": "A changed resource must get a new ETag and a 200 response.",
+   "learn": "api-testing/pagination-filtering-sorting-and-caching"
+  },
+  {
+   "id": "api-testing.contract-testing-mock-servers-and-openapi.1",
+   "category": "api-testing",
+   "topic": "Beyond the basics",
+   "difficulty": "Intermediate",
+   "prompt": "In consumer-driven contract testing, who verifies the contract against real code?",
+   "code": null,
+   "options": [
+    "The consumer",
+    "A manual tester",
+    "Nobody: it's documentation",
+    "The provider"
+   ],
+   "answer": 3,
+   "explanation": "The provider replays consumer contracts in its pipeline.",
+   "learn": "api-testing/contract-testing-mock-servers-and-openapi"
+  },
+  {
+   "id": "api-testing.contract-testing-mock-servers-and-openapi.2",
+   "category": "api-testing",
+   "topic": "Beyond the basics",
+   "difficulty": "Intermediate",
+   "prompt": "Swagger is now known as…",
+   "code": null,
+   "options": [
+    "Postman",
+    "OpenAPI",
+    "WSDL",
+    "GraphQL"
+   ],
+   "answer": 1,
+   "explanation": "The Swagger specification became the OpenAPI Specification.",
+   "learn": "api-testing/contract-testing-mock-servers-and-openapi"
+  },
+  {
+   "id": "api-testing.graphql-basics-for-testers.1",
+   "category": "api-testing",
+   "topic": "Beyond the basics",
+   "difficulty": "Intermediate",
+   "prompt": "A GraphQL request returns HTTP 200. Is the request definitely successful?",
+   "code": null,
+   "options": [
+    "No: check the errors array in the body",
+    "Only for mutations",
+    "Only if the body is empty",
+    "Yes"
+   ],
+   "answer": 0,
+   "explanation": "GraphQL commonly reports errors inside a 200 response.",
+   "learn": "api-testing/graphql-basics-for-testers"
+  },
+  {
+   "id": "api-testing.graphql-basics-for-testers.2",
+   "category": "api-testing",
+   "topic": "Beyond the basics",
+   "difficulty": "Intermediate",
+   "prompt": "Which GraphQL operation changes data?",
+   "code": null,
+   "options": [
+    "fragment",
+    "subscription",
+    "mutation",
+    "query"
+   ],
+   "answer": 2,
+   "explanation": "Mutations are for writes.",
+   "learn": "api-testing/graphql-basics-for-testers"
   },
   {
    "id": "api-testing.given-when-then-with-rest-assured.1",
@@ -12368,6 +14250,40 @@
    "learn": "bdd-cucumber/step-definitions-and-glue"
   },
   {
+   "id": "bdd-cucumber.background-data-tables-and-doc-strings.1",
+   "category": "java-automation",
+   "topic": "Cucumber essentials",
+   "difficulty": "Intermediate",
+   "prompt": "When does a Background run?",
+   "code": null,
+   "options": [
+    "Before each scenario in that feature",
+    "Once per feature file",
+    "Only for tagged scenarios",
+    "After each scenario"
+   ],
+   "answer": 0,
+   "explanation": "Background steps run before every scenario in the file.",
+   "learn": "bdd-cucumber/background-data-tables-and-doc-strings"
+  },
+  {
+   "id": "bdd-cucumber.background-data-tables-and-doc-strings.2",
+   "category": "java-automation",
+   "topic": "Cucumber essentials",
+   "difficulty": "Intermediate",
+   "prompt": "Data table vs Scenario Outline?",
+   "code": null,
+   "options": [
+    "Data tables only work in Java",
+    "Identical",
+    "Outlines can't have tables",
+    "A data table is input for one step; an outline repeats the whole scenario per Examples row"
+   ],
+   "answer": 3,
+   "explanation": "They solve different problems.",
+   "learn": "bdd-cucumber/background-data-tables-and-doc-strings"
+  },
+  {
    "id": "bdd-cucumber.hooks-and-tags.1",
    "category": "java-automation",
    "topic": "Cucumber essentials",
@@ -12519,6 +14435,74 @@
    "answer": 2,
    "explanation": "Cover what your users actually use.",
    "learn": "appium/real-devices-emulators-and-device-farms"
+  },
+  {
+   "id": "appium.debugging-android-with-adb-and-logcat.1",
+   "category": "appium",
+   "topic": "Debugging and app state",
+   "difficulty": "Advanced",
+   "prompt": "Which command gives an app a fresh-install state without reinstalling it?",
+   "code": null,
+   "options": [
+    "adb reboot",
+    "adb devices",
+    "adb shell pm clear <package>",
+    "adb logcat -c"
+   ],
+   "answer": 2,
+   "explanation": "pm clear wipes the app's data and cache.",
+   "learn": "appium/debugging-android-with-adb-and-logcat"
+  },
+  {
+   "id": "appium.debugging-android-with-adb-and-logcat.2",
+   "category": "appium",
+   "topic": "Debugging and app state",
+   "difficulty": "Advanced",
+   "prompt": "In logcat, which text marks an app crash?",
+   "code": null,
+   "options": [
+    "I/ActivityManager",
+    "D/OpenGL",
+    "FATAL EXCEPTION",
+    "W/Settings"
+   ],
+   "answer": 2,
+   "explanation": "AndroidRuntime logs FATAL EXCEPTION with the stack trace.",
+   "learn": "appium/debugging-android-with-adb-and-logcat"
+  },
+  {
+   "id": "appium.app-lifecycle-permissions-and-deep-links.1",
+   "category": "appium",
+   "topic": "Debugging and app state",
+   "difficulty": "Advanced",
+   "prompt": "Which capability keeps the user logged in between test sessions?",
+   "code": null,
+   "options": [
+    "newCommandTimeout",
+    "noReset",
+    "fullReset",
+    "autoGrantPermissions"
+   ],
+   "answer": 1,
+   "explanation": "noReset keeps the app's data.",
+   "learn": "appium/app-lifecycle-permissions-and-deep-links"
+  },
+  {
+   "id": "appium.app-lifecycle-permissions-and-deep-links.2",
+   "category": "appium",
+   "topic": "Debugging and app state",
+   "difficulty": "Advanced",
+   "prompt": "To test the permission-denied path on Android, you should…",
+   "code": null,
+   "options": [
+    "Leave auto-grant off and deny the dialog, or revoke with adb",
+    "Use autoGrantPermissions",
+    "It can't be automated",
+    "Use fullReset"
+   ],
+   "answer": 0,
+   "explanation": "Auto-granting would skip the very path you want to test.",
+   "learn": "appium/app-lifecycle-permissions-and-deep-links"
   },
   {
    "id": "performance-testing.load-stress-spike-and-soak-tests.1",
@@ -12710,7 +14694,7 @@
   {
    "id": "git.why-version-control.1",
    "category": "automation-tooling",
-   "topic": "Git essentials",
+   "topic": "Git basics",
    "difficulty": "Beginner",
    "prompt": "Which command moves changes into the staging area?",
    "code": null,
@@ -12727,7 +14711,7 @@
   {
    "id": "git.why-version-control.2",
    "category": "automation-tooling",
-   "topic": "Git essentials",
+   "topic": "Git basics",
    "difficulty": "Beginner",
    "prompt": "GitHub is…",
    "code": null,
@@ -12742,77 +14726,111 @@
    "learn": "git/why-version-control"
   },
   {
-   "id": "git.core-git-commands.1",
+   "id": "git.setting-up-git-and-creating-a-repository.1",
    "category": "automation-tooling",
-   "topic": "Git essentials",
+   "topic": "Git basics",
+   "difficulty": "Beginner",
+   "prompt": "You join a team whose tests are on GitHub. Which command gets you a working copy?",
+   "code": null,
+   "options": [
+    "git push",
+    "git init",
+    "git pull",
+    "git clone <url>"
+   ],
+   "answer": 3,
+   "explanation": "clone downloads the repository and its full history.",
+   "learn": "git/setting-up-git-and-creating-a-repository"
+  },
+  {
+   "id": "git.the-everyday-loop-status-add-commit-and-diff.1",
+   "category": "automation-tooling",
+   "topic": "Git basics",
    "difficulty": "Beginner",
    "prompt": "`??` in `git status --short` means…",
    "code": null,
    "options": [
     "Untracked file",
     "Deleted",
-    "Staged",
-    "Conflict"
+    "Conflict",
+    "Staged"
    ],
    "answer": 0,
    "explanation": "Git doesn't track it yet.",
-   "learn": "git/core-git-commands"
+   "learn": "git/the-everyday-loop-status-add-commit-and-diff"
   },
   {
-   "id": "git.core-git-commands.2",
+   "id": "git.the-everyday-loop-status-add-commit-and-diff.2",
    "category": "automation-tooling",
-   "topic": "Git essentials",
+   "topic": "Git basics",
    "difficulty": "Beginner",
    "prompt": "Where should API keys for tests live?",
    "code": null,
    "options": [
-    "In a committed config.json",
     "In environment variables or a secrets manager",
+    "In the README",
     "In the test file",
-    "In the README"
+    "In a committed config.json"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "Never in the repository.",
-   "learn": "git/core-git-commands"
+   "learn": "git/the-everyday-loop-status-add-commit-and-diff"
   },
   {
-   "id": "git.branching-merging-and-rebasing.1",
+   "id": "git.working-with-remotes-push-pull-and-fetch.1",
    "category": "automation-tooling",
-   "topic": "Git essentials",
+   "topic": "Git basics",
+   "difficulty": "Beginner",
+   "prompt": "What does `git fetch` do?",
+   "code": null,
+   "options": [
+    "Downloads new commits without changing your working files",
+    "Merges main into your branch",
+    "Uploads your commits",
+    "Deletes remote branches"
+   ],
+   "answer": 0,
+   "explanation": "fetch only updates your view of the remote; pull also merges.",
+   "learn": "git/working-with-remotes-push-pull-and-fetch"
+  },
+  {
+   "id": "git.branches-and-merging.1",
+   "category": "automation-tooling",
+   "topic": "Working in a team",
    "difficulty": "Beginner",
    "prompt": "Which creates and switches to a new branch?",
    "code": null,
    "options": [
-    "git merge x",
     "git switch -c x",
     "git push x",
+    "git merge x",
     "git branch -d x"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "switch -c (or checkout -b).",
-   "learn": "git/branching-merging-and-rebasing"
+   "learn": "git/branches-and-merging"
   },
   {
-   "id": "git.branching-merging-and-rebasing.2",
+   "id": "git.rebase-vs-merge.1",
    "category": "automation-tooling",
-   "topic": "Git essentials",
+   "topic": "Working in a team",
    "difficulty": "Beginner",
    "prompt": "Why avoid rebasing main?",
    "code": null,
    "options": [
-    "It's slow",
-    "It deletes files",
     "It's not allowed by Git",
-    "It rewrites shared history others depend on"
+    "It rewrites shared history others depend on",
+    "It deletes files",
+    "It's slow"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "New commit IDs break everyone else's copies.",
-   "learn": "git/branching-merging-and-rebasing"
+   "learn": "git/rebase-vs-merge"
   },
   {
    "id": "git.resolving-merge-conflicts.1",
    "category": "automation-tooling",
-   "topic": "Git essentials",
+   "topic": "Working in a team",
    "difficulty": "Beginner",
    "prompt": "After fixing a conflicted file, which command marks it resolved?",
    "code": null,
@@ -12829,7 +14847,7 @@
   {
    "id": "git.pull-requests-and-code-review.1",
    "category": "automation-tooling",
-   "topic": "Git essentials",
+   "topic": "Working in a team",
    "difficulty": "Beginner",
    "prompt": "You get review comments on your PR. You should…",
    "code": null,
@@ -12846,7 +14864,7 @@
   {
    "id": "git.undoing-mistakes-restore-reset-and-revert.1",
    "category": "automation-tooling",
-   "topic": "Git essentials",
+   "topic": "Fixing and tidying",
    "difficulty": "Beginner",
    "prompt": "Safest way to undo a commit already on the shared main branch?",
    "code": null,
@@ -12863,7 +14881,7 @@
   {
    "id": "git.undoing-mistakes-restore-reset-and-revert.2",
    "category": "automation-tooling",
-   "topic": "Git essentials",
+   "topic": "Fixing and tidying",
    "difficulty": "Beginner",
    "prompt": "`git reset --soft HEAD~1`…",
    "code": null,
@@ -12876,6 +14894,74 @@
    "answer": 2,
    "explanation": "Soft keeps the index and working tree.",
    "learn": "git/undoing-mistakes-restore-reset-and-revert"
+  },
+  {
+   "id": "git.stash-and-cherry-pick.1",
+   "category": "automation-tooling",
+   "topic": "Fixing and tidying",
+   "difficulty": "Beginner",
+   "prompt": "You stash, but your new untracked test file is still in the folder. Why?",
+   "code": null,
+   "options": [
+    "You must commit first",
+    "The file is too big",
+    "Untracked files need git stash -u",
+    "Stash is broken"
+   ],
+   "answer": 2,
+   "explanation": "By default stash only saves tracked changes.",
+   "learn": "git/stash-and-cherry-pick"
+  },
+  {
+   "id": "git.stash-and-cherry-pick.2",
+   "category": "automation-tooling",
+   "topic": "Fixing and tidying",
+   "difficulty": "Beginner",
+   "prompt": "Which applies one specific commit from another branch to the current branch?",
+   "code": null,
+   "options": [
+    "git merge",
+    "git rebase",
+    "git stash apply",
+    "git cherry-pick"
+   ],
+   "answer": 3,
+   "explanation": "cherry-pick copies a single commit.",
+   "learn": "git/stash-and-cherry-pick"
+  },
+  {
+   "id": "git.tags-and-squashing-commits.1",
+   "category": "automation-tooling",
+   "topic": "Fixing and tidying",
+   "difficulty": "Beginner",
+   "prompt": "You create a tag locally. Do teammates see it after `git push`?",
+   "code": null,
+   "options": [
+    "Yes, always",
+    "No: push the tag explicitly (git push origin <tag>)",
+    "Only if it's annotated",
+    "Only on main"
+   ],
+   "answer": 1,
+   "explanation": "Plain git push doesn't send tags.",
+   "learn": "git/tags-and-squashing-commits"
+  },
+  {
+   "id": "git.tags-and-squashing-commits.2",
+   "category": "automation-tooling",
+   "topic": "Fixing and tidying",
+   "difficulty": "Beginner",
+   "prompt": "In `git rebase -i`, which word folds a commit into the one above it?",
+   "code": null,
+   "options": [
+    "pick",
+    "edit",
+    "drop",
+    "squash"
+   ],
+   "answer": 3,
+   "explanation": "squash (s) combines it with the previous commit.",
+   "learn": "git/tags-and-squashing-commits"
   },
   {
    "id": "ci-cd.what-ci-cd-is-and-where-tests-run.1",
@@ -12963,6 +15049,40 @@
    "learn": "ci-cd/jenkins-jobs-and-pipelines"
   },
   {
+   "id": "ci-cd.jenkins-triggers-parameters-and-job-types.1",
+   "category": "automation-tooling",
+   "topic": "Pipelines",
+   "difficulty": "Intermediate",
+   "prompt": "Which job type automatically builds every branch and pull request?",
+   "code": null,
+   "options": [
+    "Upstream job",
+    "Freestyle",
+    "Multibranch pipeline",
+    "Matrix"
+   ],
+   "answer": 2,
+   "explanation": "Multibranch scans the repository and creates a pipeline per branch/PR.",
+   "learn": "ci-cd/jenkins-triggers-parameters-and-job-types"
+  },
+  {
+   "id": "ci-cd.jenkins-triggers-parameters-and-job-types.2",
+   "category": "automation-tooling",
+   "topic": "Pipelines",
+   "difficulty": "Intermediate",
+   "prompt": "What does `H` mean in a Jenkins cron expression like `H 2 * * 1-5`?",
+   "code": null,
+   "options": [
+    "A hashed minute, spreading jobs out",
+    "Hourly",
+    "Holiday",
+    "Headless"
+   ],
+   "answer": 0,
+   "explanation": "H picks a consistent but spread-out value to avoid load spikes.",
+   "learn": "ci-cd/jenkins-triggers-parameters-and-job-types"
+  },
+  {
    "id": "ci-cd.github-actions-for-test-suites.1",
    "category": "automation-tooling",
    "topic": "Pipelines",
@@ -12997,21 +15117,38 @@
    "learn": "ci-cd/github-actions-for-test-suites"
   },
   {
-   "id": "ci-cd.parallel-runs-reports-and-notifications.1",
+   "id": "ci-cd.running-tests-in-parallel-in-ci.1",
    "category": "automation-tooling",
    "topic": "Pipelines",
    "difficulty": "Intermediate",
    "prompt": "Tests pass alone but fail in parallel. First suspect?",
    "code": null,
    "options": [
+    "Shared state: static driver or shared test data",
     "CPU speed",
-    "Report plugin",
     "Network",
-    "Shared state: static driver or shared test data"
+    "Report plugin"
    ],
-   "answer": 3,
+   "answer": 0,
    "explanation": "Parallelism exposes hidden dependencies.",
-   "learn": "ci-cd/parallel-runs-reports-and-notifications"
+   "learn": "ci-cd/running-tests-in-parallel-in-ci"
+  },
+  {
+   "id": "ci-cd.test-reports-and-notifications.1",
+   "category": "automation-tooling",
+   "topic": "Pipelines",
+   "difficulty": "Intermediate",
+   "prompt": "Which notification policy causes the least noise?",
+   "code": null,
+   "options": [
+    "Notify on state changes (pass→fail, fail→pass) with counts and a link",
+    "Email the full log",
+    "Message everyone on every run",
+    "Never notify"
+   ],
+   "answer": 0,
+   "explanation": "State changes are what people need to act on.",
+   "learn": "ci-cd/test-reports-and-notifications"
   },
   {
    "id": "ci-cd.quality-gates-and-flaky-test-policies.1",
@@ -13216,6 +15353,40 @@
    "answer": 1,
    "explanation": "Find and remove everything a run created.",
    "learn": "sdet-engineering/test-data-strategy-at-scale"
+  },
+  {
+   "id": "sdet-engineering.unit-testing-for-testers-aaa-test-doubles-and-coverage.1",
+   "category": "career",
+   "topic": "Quality strategy",
+   "difficulty": "Expert",
+   "prompt": "A test double that returns canned answers and isn't verified is a…",
+   "code": null,
+   "options": [
+    "Mock",
+    "Spy",
+    "Stub",
+    "Dummy"
+   ],
+   "answer": 2,
+   "explanation": "Stubs provide answers; mocks also verify interactions.",
+   "learn": "sdet-engineering/unit-testing-for-testers-aaa-test-doubles-and-coverage"
+  },
+  {
+   "id": "sdet-engineering.unit-testing-for-testers-aaa-test-doubles-and-coverage.2",
+   "category": "career",
+   "topic": "Quality strategy",
+   "difficulty": "Expert",
+   "prompt": "A suite has 100% line coverage. Which is true?",
+   "code": null,
+   "options": [
+    "The code is bug-free",
+    "Branch coverage is also 100%",
+    "Every line ran, but the assertions may still be weak",
+    "No more tests are needed"
+   ],
+   "answer": 2,
+   "explanation": "Coverage measures execution, not checking.",
+   "learn": "sdet-engineering/unit-testing-for-testers-aaa-test-doubles-and-coverage"
   },
   {
    "id": "sdet-engineering.automation-code-review.1",
@@ -13743,6 +15914,40 @@
    "answer": 1,
    "explanation": "A test that can't fail proves nothing.",
    "learn": "ai-testing/reviewing-ai-generated-test-code"
+  },
+  {
+   "id": "ai-testing.ai-agents-and-mcp-in-test-automation.1",
+   "category": "ai-testing",
+   "topic": "AI-assisted testing",
+   "difficulty": "Advanced",
+   "prompt": "What is MCP?",
+   "code": null,
+   "options": [
+    "A mobile emulator",
+    "A Selenium plugin",
+    "A load-testing tool",
+    "An open protocol for connecting AI applications to tools and data"
+   ],
+   "answer": 3,
+   "explanation": "MCP standardises how AI clients talk to tool servers.",
+   "learn": "ai-testing/ai-agents-and-mcp-in-test-automation"
+  },
+  {
+   "id": "ai-testing.ai-agents-and-mcp-in-test-automation.2",
+   "category": "ai-testing",
+   "topic": "AI-assisted testing",
+   "difficulty": "Advanced",
+   "prompt": "An agent reports “checkout test passed”. What should you require?",
+   "code": null,
+   "options": [
+    "Nothing",
+    "A higher model temperature",
+    "A second agent's opinion",
+    "Evidence: steps, assertions, screenshots or a trace"
+   ],
+   "answer": 3,
+   "explanation": "Claims need evidence, the same as from any tester.",
+   "learn": "ai-testing/ai-agents-and-mcp-in-test-automation"
   }
  ]
 }

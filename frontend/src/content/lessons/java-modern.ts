@@ -1,7 +1,9 @@
 import type { Lesson } from "../types";
+import { applySplits } from "../split";
+import { javaSplits } from "../splits/java";
 
 /** Modern Java and concurrency: collection choices, lambdas and streams, threads, inner classes, enums, serialization. */
-export const javaModern: Lesson[] = [
+const javaModernRaw: Lesson[] = [
   {
     slug: "choosing-collections-arraylist-vs-linkedlist-hashmap-vs-treemap",
     title: "Choosing collections: ArrayList vs LinkedList, HashMap vs TreeMap",
@@ -202,3 +204,5 @@ export const javaModern: Lesson[] = [
     ],
   },
 ];
+
+export const javaModern: Lesson[] = applySplits(javaModernRaw, javaSplits);

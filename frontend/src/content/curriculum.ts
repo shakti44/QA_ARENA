@@ -5,6 +5,7 @@ import { manualLevels } from "./lessons/manual-levels";
 import { manualArtifacts } from "./lessons/manual-artifacts";
 import { manualDefectsAgile } from "./lessons/manual-defects-agile";
 import { javaModern } from "./lessons/java-modern";
+import { javaIntro } from "./lessons/java-intro";
 import { pythonOperators } from "./lessons/python-operators";
 import { pythonIntro } from "./lessons/python-intro";
 import { pythonStrings } from "./lessons/python-strings";
@@ -24,6 +25,8 @@ import { pythonFrameworks } from "./lessons/python-frameworks";
 import { pythonPytest } from "./lessons/python-pytest";
 import { javaGettingStarted } from "./lessons/java-getting-started";
 import { sqlLessons } from "./lessons/sql";
+import { sqlIntro, sqlChanging, sqlMore } from "./lessons/sql-basics";
+import { manualSpecialised } from "./lessons/manual-specialised";
 import { gitLessons } from "./lessons/git";
 import { seleniumBasics } from "./lessons/selenium-basics";
 import { seleniumInteractions } from "./lessons/selenium-interactions";
@@ -36,9 +39,14 @@ import { sdetModern } from "./lessons/sdet-modern";
 import { aiTestingLessons } from "./lessons/ai-testing";
 import { bddLessons } from "./lessons/bdd-cucumber";
 import { appiumLessons } from "./lessons/appium";
+import { appiumMore } from "./lessons/appium-more";
+import { seleniumModern } from "./lessons/selenium-modern";
+import { playwrightStart, playwrightMore } from "./lessons/playwright-start";
+import { apiRest, apiMore } from "./lessons/api-more";
 import { performanceLessons } from "./lessons/performance";
 import { apiPostmanRestAssured } from "./lessons/api-postman-restassured";
 import { ciCdLessons } from "./lessons/ci-cd";
+import { gitMore, ciMore, bddMore, sdetUnit, aiMore } from "./lessons/devops-more";
 import { javaControlMethods } from "./lessons/java-control-methods";
 import { javaStringsArrays } from "./lessons/java-strings-arrays";
 import { javaOop } from "./lessons/java-oop";
@@ -47,23 +55,23 @@ import { javaCodingRound } from "./lessons/java-coding-round";
 
 /** Written lessons per track. Slugs only need to be unique within a track (Java and Python share titles). */
 const writtenByTrack: Record<string, Lesson[]> = {
-  "manual-testing": [...manualFundamentals, ...manualQualityProcess, ...manualLevels, ...manualTestDesign, ...manualTestDesignExtra, ...manualArtifacts, ...manualDefectsAgile],
+  "manual-testing": [...manualFundamentals, ...manualQualityProcess, ...manualLevels, ...manualTestDesign, ...manualTestDesignExtra, ...manualArtifacts, ...manualDefectsAgile, ...manualSpecialised],
   "python-for-testers": [
     ...pythonIntro, ...pythonGettingStarted, ...pythonBasics, ...pythonStrings, ...pythonOperators, ...pythonDecisions, ...pythonLoops, ...pythonCollections,
     ...pythonCollectionsMore, ...pythonFunctions, ...pythonFunctionsMore, ...pythonErrorsFiles, ...pythonStdlib, ...pythonOop, ...pythonBeyond, ...pythonFrameworks, ...pythonPytest,
   ],
-  "sql-for-testers": sqlLessons,
-  git: gitLessons,
-  playwright: playwrightLessons,
-  "sdet-engineering": [...sdetFramework, ...sdetStrategy, ...sdetModern],
-  "ai-testing": aiTestingLessons,
-  "bdd-cucumber": bddLessons,
-  appium: appiumLessons,
+  "sql-for-testers": [...sqlIntro, ...sqlLessons, ...sqlChanging, ...sqlMore],
+  git: [...gitLessons, ...gitMore],
+  playwright: [...playwrightStart, ...playwrightLessons, ...playwrightMore],
+  "sdet-engineering": [...sdetFramework, ...sdetStrategy, ...sdetUnit, ...sdetModern],
+  "ai-testing": [...aiTestingLessons, ...aiMore],
+  "bdd-cucumber": [...bddLessons, ...bddMore],
+  appium: [...appiumLessons, ...appiumMore],
   "performance-testing": performanceLessons,
-  "api-testing": [...apiHttp, ...apiPostmanRestAssured],
-  "selenium-webdriver": [...seleniumBasics, ...seleniumInteractions, ...seleniumTestngGrid],
-  "ci-cd": ciCdLessons,
-  "java-for-testers": [...javaGettingStarted, ...javaControlMethods, ...javaStringsArrays, ...javaOop, ...javaCollections, ...javaModern, ...javaCodingRound],
+  "api-testing": [...apiHttp, ...apiRest, ...apiPostmanRestAssured, ...apiMore],
+  "selenium-webdriver": [...seleniumBasics, ...seleniumInteractions, ...seleniumTestngGrid, ...seleniumModern],
+  "ci-cd": [...ciCdLessons, ...ciMore],
+  "java-for-testers": [...javaIntro, ...javaGettingStarted, ...javaControlMethods, ...javaStringsArrays, ...javaOop, ...javaCollections, ...javaModern, ...javaCodingRound],
 };
 
 const slugify = (s: string) =>
@@ -97,7 +105,7 @@ export const tracks: Track[] = [
         "SDLC and STLC",
         "SDLC models compared: Waterfall, V-model, iterative, spiral, Agile",
         "Verification vs validation",
-        "QA, QC and testing, plus the requirement documents testers read",
+        "QA vs QC vs testing", "Requirement documents: BRD, SRS and user stories",
         "Static testing: reviews, walkthroughs and inspections",
       ]),
       mod("Levels and types of testing", "Know which test answers which question.", [
@@ -114,7 +122,7 @@ export const tracks: Track[] = [
         "State transition testing",
         "Error guessing and checklists",
         "White-box techniques: statement and branch coverage",
-        "Use case and pairwise testing",
+        "Use case testing", "Pairwise testing",
       ]),
       mod("Test artifacts", "The documents real QA teams produce and review.", [
         "Test strategy vs test plan",
@@ -136,6 +144,12 @@ export const tracks: Track[] = [
         "Shift-left testing and three amigos",
         "Test metrics and reporting",
       ]),
+      mod("Specialised testing", "Usability, accessibility, compatibility, localization and mobile.", [
+        "Usability and accessibility testing",
+        "Compatibility and cross-browser testing",
+        "Localization and globalization testing",
+        "Mobile app testing checklist",
+      ]),
     ],
   },
   /* ─────────────────────── PROGRAMMING ─────────────────────── */
@@ -149,13 +163,17 @@ export const tracks: Track[] = [
     },
     practiceCategory: "java-automation",
     modules: [
-      mod("Getting started", "Install, run and understand your first program.", ["Installing the JDK and an IDE", "How Java runs: JDK, JRE and JVM", "Your first Java program, line by line", "Variables and data types", "Operators", "Reading input and printing output"]),
-      mod("Control flow", "Make decisions and repeat work.", ["if, else and switch", "for, while and do-while loops", "break and continue", "Practice: number and pattern programs"]),
-      mod("Methods", "Package logic into reusable blocks.", ["Writing and calling methods", "Parameters, return values and pass-by-value", "Method overloading"]),
-      mod("Strings and arrays", "The data you'll handle most.", ["Strings and immutability", "StringBuilder and common String methods", "Arrays", "Practice: string and array programs"]),
-      mod("Object-oriented programming", "The four pillars, built up one step at a time.", ["Classes and objects", "Constructors", "this and super", "static and final", "Inheritance", "Polymorphism: overloading vs overriding", "Abstract classes", "Interfaces", "Encapsulation and access modifiers", "Packages and imports"]),
-      mod("Collections and exceptions", "Handle data and failures.", ["List, Set and Map", "Generics", "HashMap internals for interviews", "Exception handling: checked vs unchecked", "Custom exceptions in frameworks"]),
-      mod("Modern Java and concurrency", "Collections choices, streams, threads and the rest of the interview syllabus.", ["Choosing collections: ArrayList vs LinkedList, HashMap vs TreeMap", "Lambdas, functional interfaces and streams", "Threads, synchronization and thread safety", "Inner classes, enums and serialization"]),
+      mod("Getting started", "What Java is, how to install it and how a program runs.", ["What is Java and why testers use it", "Installing the JDK and an IDE", "How Java runs: JDK, JRE and JVM", "Your first Java program, line by line", "Java syntax: comments, keywords and naming conventions"]),
+      mod("Variables, operators and I/O", "Store values, calculate, compare, print and read input.", ["Variables and primitive data types", "Type casting and wrapper classes", "Arithmetic, assignment and increment operators", "Comparison, logical and ternary operators", "Printing and formatted output", "Reading input with Scanner"]),
+      mod("Control flow", "Make decisions and repeat work.", ["if, else if and else", "switch statements and switch expressions", "for and for-each loops", "while and do-while loops", "break and continue", "Practice: number and pattern programs"]),
+      mod("Methods", "Package logic into reusable blocks.", ["Writing and calling methods", "Pass-by-value: primitives, arrays and objects", "Returning several values and varargs", "Method overloading"]),
+      mod("Strings and arrays", "The data you'll handle most.", ["Strings and immutability", "Common String methods", "StringBuilder", "Arrays", "Practice: string and array programs"]),
+      mod("Classes and objects", "Model things in code: fields, constructors and keywords.", ["Classes and objects", "Constructors", "this and super", "The static keyword", "The final keyword"]),
+      mod("The four pillars of OOP", "Inheritance, polymorphism, abstraction and encapsulation.", ["Inheritance", "Polymorphism: overloading vs overriding", "Abstract classes", "Interfaces", "Encapsulation and access modifiers", "Packages and imports"]),
+      mod("Collections", "Lists, sets and maps, and how they work inside.", ["The Collections Framework and ArrayList", "Sets: HashSet, LinkedHashSet and TreeSet", "Maps: HashMap, LinkedHashMap and TreeMap", "Generics", "Choosing collections: ArrayList vs LinkedList, HashMap vs TreeMap", "Sorting with Comparable and Comparator", "HashMap internals for interviews"]),
+      mod("Exceptions", "Handle failures cleanly.", ["Exception handling: checked vs unchecked", "Custom exceptions in frameworks"]),
+      mod("Modern Java", "Lambdas, streams, enums and the rest of the interview syllabus.", ["Lambdas and functional interfaces", "The Stream API", "Nested and inner classes", "Enums", "Serialization"]),
+      mod("Concurrency", "Threads and parallel test runs.", ["Creating threads: Runnable, Thread and ExecutorService", "Race conditions and thread safety"]),
       mod("Coding round practice", "The programs interviewers ask testers.", ["String problems: reverse, palindrome, anagram", "Array problems: largest, second largest, missing number", "Counting characters and words", "Tricky Java output questions"]),
     ],
   },
@@ -195,8 +213,12 @@ export const tracks: Track[] = [
     },
     practiceCategory: "sql",
     modules: [
-      mod("Querying data", "Read data confidently.", ["SELECT, WHERE and ORDER BY", "Aggregates and GROUP BY", "Joins explained with test data", "Subqueries"]),
-      mod("SQL in testing", "Use the database as a test oracle.", ["Validating UI and API results in the database", "Classic interview queries: nth highest salary, duplicates", "Constraints, keys and data integrity checks"]),
+      mod("Getting started", "What databases are and how to read a table.", ["What is a database and SQL", "The sample database and SELECT"]),
+      mod("Filtering and sorting", "Ask for exactly the rows you need.", ["Filtering rows with WHERE", "NULL values", "Sorting, limiting and DISTINCT"]),
+      mod("Summarising data", "Counts, totals and groups.", ["Aggregate functions: COUNT, SUM, AVG, MIN and MAX", "GROUP BY and HAVING"]),
+      mod("Combining tables", "Joins, subqueries and set operations.", ["INNER JOIN", "LEFT JOIN and finding missing rows", "Joining several tables and self joins", "Subqueries: single values and IN lists", "EXISTS, correlated subqueries and derived tables", "UNION, UNION ALL and EXCEPT"]),
+      mod("Changing data", "Insert, update and delete safely.", ["INSERT, UPDATE and DELETE", "CASE, string and date functions", "Views, indexes and transactions"]),
+      mod("SQL in testing", "Use the database as a test oracle.", ["Validating UI and API results in the database", "Constraints, keys and data integrity checks", "Second and nth highest salary", "Finding and deleting duplicates"]),
     ],
   },
 
@@ -213,11 +235,11 @@ export const tracks: Track[] = [
     modules: [
       mod("Getting started", "Architecture and first script.", ["How WebDriver works", "Project setup with Maven", "Your first test: open, find, act, assert"]),
       mod("Locating elements", "Locators that survive UI changes.", ["The eight locator strategies", "XPath from basic to axes", "CSS selectors", "Choosing stable locators"]),
-      mod("Synchronisation", "Kill flaky waits.", ["Implicit, explicit and fluent waits", "ExpectedConditions you'll actually use", "StaleElementReferenceException and how to fix it"]),
-      mod("Interactions", "Everything beyond click and type.", ["Dropdowns, checkboxes and radio buttons", "Alerts, frames and multiple windows", "Actions class: hover, drag and drop, keyboard", "JavascriptExecutor: scroll, click, read values", "File upload and download", "Screenshots on failure"]),
+      mod("Synchronisation", "Kill flaky waits.", ["Why tests need waits: implicit waits", "Explicit and fluent waits", "ExpectedConditions you'll actually use", "StaleElementReferenceException and how to fix it"]),
+      mod("Interactions", "Everything beyond click and type.", ["Dropdowns with the Select class", "Checkboxes and radio buttons", "JavaScript alerts", "Frames and iframes", "Multiple windows and tabs", "Actions class: hover, drag and drop, keyboard", "JavascriptExecutor: scroll, click, read values", "File upload and download", "Screenshots on failure"]),
       mod("Page Object Model", "Structure that scales.", ["Page Object Model explained", "PageFactory and @FindBy", "Base page and base test classes"]),
-      mod("TestNG", "Run, group and report.", ["Annotations and execution order", "testng.xml, groups and priorities", "DataProvider for data-driven tests", "Listeners and retry analyzer", "Parallel execution"]),
-      mod("Selenium Grid and CI", "Scale and automate the runs.", ["Selenium Grid and cloud providers", "Headless and cross-browser runs", "Running suites from Jenkins"]),
+      mod("TestNG", "Run, group and report.", ["TestNG annotations and execution order", "Hard and soft assertions", "testng.xml, groups and priorities", "DataProvider for data-driven tests", "Listeners and retry analyzer", "Parallel execution"]),
+      mod("Selenium Grid and CI", "Scale and automate the runs.", ["Selenium Grid and cloud providers", "Headless and cross-browser runs", "Running suites from Jenkins", "Selenium 4 features you should know"]),
     ],
   },
   {
@@ -230,9 +252,11 @@ export const tracks: Track[] = [
     },
     practiceCategory: "playwright",
     modules: [
-      mod("Core concepts", "Why Playwright behaves differently.", ["Browsers, contexts and pages", "Locators and auto-waiting", "Web-first assertions"]),
-      mod("Test runner", "Organise and scale.", ["Fixtures and test hooks", "Page objects in Playwright", "Configuration, projects and parallelism", "Authentication state reuse"]),
-      mod("Advanced", "The features interviewers ask about.", ["Network interception and mocking", "API testing with request context", "Tracing, debugging and the UI mode", "Handling iframes, popups and downloads", "Scenario-based Playwright questions"]),
+      mod("Getting started", "Install Playwright and learn the language it's written in.", ["What is Playwright and how to install it", "Your first Playwright test", "JavaScript and TypeScript essentials for Playwright"]),
+      mod("Core concepts", "Why Playwright behaves differently.", ["Browsers, contexts and pages", "Locators: getByRole, getByLabel and friends", "Auto-waiting and actionability", "Web-first assertions"]),
+      mod("Test runner", "Organise and scale.", ["Built-in fixtures, hooks and grouping", "Custom fixtures", "Page objects in Playwright", "Configuration, projects and parallelism", "Global setup, annotations and reporters", "Authentication state reuse"]),
+      mod("Browser features", "Frames, popups, files and visuals.", ["Working with iframes", "Popups, new tabs and dialogs", "Downloads and file uploads", "Visual comparisons and screenshots"]),
+      mod("Advanced", "The features interviewers ask about.", ["Network interception and mocking", "API testing with request context", "Tracing, debugging and the UI mode", "Scenario-based Playwright questions"]),
     ],
   },
   {
@@ -245,8 +269,9 @@ export const tracks: Track[] = [
     },
     practiceCategory: "api-testing",
     modules: [
-      mod("HTTP and REST fundamentals", "The protocol under every API test.", ["What an API is; REST vs SOAP", "HTTP methods and idempotency", "Status codes that matter", "Headers, query params and path params", "JSON and schema basics"]),
-      mod("Manual API testing with Postman", "Explore and verify APIs by hand.", ["Requests, environments and variables", "Writing Postman tests and chaining requests", "Authentication: API keys, Basic, Bearer, OAuth 2.0", "Negative and security checks", "Collections and Newman in CI"]),
+      mod("HTTP and REST fundamentals", "The protocol under every API test.", ["What an API is", "REST vs SOAP", "REST principles, statelessness and versioning", "HTTP methods and idempotency", "Status codes that matter", "Headers, query params and path params", "JSON and schema basics"]),
+      mod("Manual API testing with Postman", "Explore and verify APIs by hand.", ["Requests, environments and variables", "Writing Postman tests and chaining requests", "API keys, Basic auth and bearer tokens", "OAuth 2.0 and testing authentication", "Negative API testing", "API security checks testers can run", "Collections and Newman in CI"]),
+      mod("Beyond the basics", "Paging, caching, contracts, mocks and GraphQL.", ["Pagination, filtering, sorting and caching", "Contract testing, mock servers and OpenAPI", "GraphQL basics for testers"]),
       mod("Rest Assured", "Automate APIs in Java.", ["Given–when–then with Rest Assured", "Request and response specifications", "Validating JSON: JsonPath and schema", "Serialization with POJOs", "Building an API framework"]),
     ],
   },
@@ -260,7 +285,7 @@ export const tracks: Track[] = [
     },
     practiceCategory: "java-automation",
     modules: [
-      mod("Cucumber essentials", "From feature file to green run.", ["BDD vs TDD", "Gherkin: Feature, Scenario, Given–When–Then", "Scenario Outline and Examples", "Step definitions and glue", "Hooks and tags", "Runner options and parallel runs"]),
+      mod("Cucumber essentials", "From feature file to green run.", ["BDD vs TDD", "Gherkin: Feature, Scenario, Given–When–Then", "Scenario Outline and Examples", "Step definitions and glue", "Background, data tables and doc strings", "Hooks and tags", "Runner options and parallel runs"]),
     ],
   },
   {
@@ -274,6 +299,7 @@ export const tracks: Track[] = [
     practiceCategory: "appium",
     modules: [
       mod("Appium fundamentals", "How mobile automation works.", ["Appium architecture and drivers", "Desired capabilities", "Locating mobile elements", "Gestures with W3C actions", "Native, hybrid and webview contexts", "Real devices, emulators and device farms"]),
+      mod("Debugging and app state", "adb, logcat, interruptions, permissions and deep links.", ["Debugging Android with adb and logcat", "App lifecycle, permissions and deep links"]),
     ],
   },
   {
@@ -300,7 +326,9 @@ export const tracks: Track[] = [
     },
     practiceCategory: "automation-tooling",
     modules: [
-      mod("Git essentials", "Daily workflow.", ["Why version control", "Core Git commands", "Branching, merging and rebasing", "Resolving merge conflicts", "Pull requests and code review", "Undoing mistakes: restore, reset and revert"]),
+      mod("Git basics", "Save and share your work.", ["Why version control", "Setting up Git and creating a repository", "The everyday loop: status, add, commit and diff", "Working with remotes: push, pull and fetch"]),
+      mod("Working in a team", "Branches, merges and reviews.", ["Branches and merging", "Rebase vs merge", "Resolving merge conflicts", "Pull requests and code review"]),
+      mod("Fixing and tidying", "Undo, park, copy and label work.", ["Undoing mistakes: restore, reset and revert", "Stash and cherry-pick", "Tags and squashing commits"]),
     ],
   },
   {
@@ -313,7 +341,7 @@ export const tracks: Track[] = [
     },
     practiceCategory: "automation-tooling",
     modules: [
-      mod("Pipelines", "Tests in the delivery pipeline.", ["What CI/CD is and where tests run", "Maven lifecycle for test projects", "Jenkins jobs and pipelines", "GitHub Actions for test suites", "Parallel runs, reports and notifications", "Quality gates and flaky-test policies"]),
+      mod("Pipelines", "Tests in the delivery pipeline.", ["What CI/CD is and where tests run", "Maven lifecycle for test projects", "Jenkins jobs and pipelines", "Jenkins triggers, parameters and job types", "GitHub Actions for test suites", "Running tests in parallel in CI", "Test reports and notifications", "Quality gates and flaky-test policies"]),
     ],
   },
 
@@ -329,7 +357,7 @@ export const tracks: Track[] = [
     practiceCategory: "career",
     modules: [
       mod("Framework architecture", "Design it, don't just use it.", ["Hybrid framework anatomy and folder structure", "Design patterns: Singleton, Factory, Builder", "Configuration and environment management", "Logging and reporting (Extent, Allure)", "API framework folder structure"]),
-      mod("Quality strategy", "Decide what to automate and why.", ["The test pyramid and automation ROI", "Choosing what to automate", "Flaky tests: causes and cures", "Test data strategy at scale", "Automation code review"]),
+      mod("Quality strategy", "Decide what to automate and why.", ["The test pyramid and automation ROI", "Choosing what to automate", "Flaky tests: causes and cures", "Test data strategy at scale", "Unit testing for testers: AAA, test doubles and coverage", "Automation code review"]),
       mod("Modern SDET topics", "Containers, distributed systems, security and observability.", ["Docker for test automation", "Testing microservices and event-driven systems", "Security testing basics for SDETs", "Observability and failure triage"]),
       mod("Leading quality", "The senior and managerial rounds.", ["A day in the life of an automation tester", "Estimating testing effort", "Handling deadlines and risk-based testing", "Managerial round scenarios"]),
     ],
@@ -345,7 +373,7 @@ export const tracks: Track[] = [
     practiceCategory: "ai-testing",
     modules: [
       mod("Testing AI systems", "New failure modes, new techniques.", ["How testing AI differs from testing code", "Evaluation sets and golden data", "Hallucination and grounding checks", "Prompt injection and safety testing", "Testing tool-using agents"]),
-      mod("AI-assisted testing", "Use AI in your own workflow.", ["AI for test design and data generation", "Self-healing locators: promise and limits", "Reviewing AI-generated test code"]),
+      mod("AI-assisted testing", "Use AI in your own workflow.", ["AI for test design and data generation", "Self-healing locators: promise and limits", "Reviewing AI-generated test code", "AI agents and MCP in test automation"]),
     ],
   },
 ];

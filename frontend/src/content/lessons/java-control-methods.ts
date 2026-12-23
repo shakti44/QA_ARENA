@@ -1,8 +1,10 @@
 import type { Lesson } from "../types";
+import { applySplits } from "../split";
+import { javaSplits } from "../splits/java";
 
 const java = String.raw;
 
-export const javaControlMethods: Lesson[] = [
+const javaControlMethodsRaw: Lesson[] = [
   /* ───────────── if / switch ───────────── */
   {
     slug: "if-else-and-switch",
@@ -812,3 +814,5 @@ Object text` },
     ],
   },
 ];
+
+export const javaControlMethods: Lesson[] = applySplits(javaControlMethodsRaw, javaSplits);
