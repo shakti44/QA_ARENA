@@ -10,6 +10,7 @@
 - Hidden test cases never leave the server.
 - Keep `docs/ARCHITECTURE.md`, `docs/CONTENT_INVENTORY.md` and `README.md` current when behaviour changes.
 - Don't claim a feature works without running it. Keep the app runnable at the end of every phase.
+- Grid and flex children that hold truncated or non-wrapping text need `min-w-0`, or they push past the screen on phones; code boxes scroll sideways (`overflow-x-auto`), never `overflow-hidden`. `e2e` `test_nothing_is_cut_off_on_phones` checks this at 375px.
 - Design tokens: see `docs/UI_DESIGN_PLAN.md` (near-black canvas, emerald #10B981 accent, Geist Sans/Mono).
 - Lessons (`frontend/src/content/lessons/`) and interview questions (`frontend/src/content/mcq/`) are written in our own words, never copied from the reference files. Interview practice is multiple choice; each question should link to the lesson that teaches it (`learn`).
 - Lessons teach one concept each. To divide a bundled lesson, add a spec in `frontend/src/content/splits/` (see `split.ts`) rather than retyping it; the new titles go in the course outline in `curriculum.ts`, and interview questions whose `learn` link pointed at the old lesson must be repointed (the checker flags them).

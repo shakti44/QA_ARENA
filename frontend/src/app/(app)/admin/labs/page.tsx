@@ -4,6 +4,8 @@ import { AdminNav } from "@/components/admin/admin-nav";
 import { LabsAdmin } from "@/components/admin/labs-admin";
 
 export const metadata: Metadata = { title: "Admin · Labs" };
+// The admin gate (layout) hides this page from non-admins, so it can't be prerendered for instant-navigation checks.
+export const instant = false;
 
 export default function Page() {
   return (

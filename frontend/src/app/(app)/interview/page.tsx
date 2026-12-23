@@ -32,7 +32,7 @@ export default function InterviewPage() {
           const count = topics.reduce((n, t) => n + t.count, 0);
           return (
             <Link key={c.slug} href={`/interview/${c.slug}`}
-              className="group rounded-[var(--radius-card)] border border-line bg-bg-1 p-5 transition-colors hover:border-accent/40 hover:bg-bg-2">
+              className="group min-w-0 rounded-[var(--radius-card)] border border-line bg-bg-1 p-5 transition-colors hover:border-accent/40 hover:bg-bg-2">
               <div className="flex items-center gap-4">
                 <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-line bg-bg-2 text-accent-hi">
                   <CategoryIcon name={c.icon} className="size-5" />

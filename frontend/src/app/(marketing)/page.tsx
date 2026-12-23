@@ -64,7 +64,7 @@ function Hero() {
     <section className="relative overflow-hidden border-b border-line">
       <div className="bg-grid pointer-events-none absolute inset-0" />
       <div className="glow-accent pointer-events-none absolute inset-x-0 top-0 h-[520px]" />
-      <div className="relative mx-auto grid max-w-[1200px] items-center gap-14 px-6 pt-20 pb-24 lg:grid-cols-[1.05fr_1fr] lg:pt-28">
+      <div className="relative mx-auto grid [&>*]:min-w-0 max-w-[1200px] items-center gap-14 px-6 pt-20 pb-24 lg:grid-cols-[1.05fr_1fr] lg:pt-28">
         <Reveal>
           <Badge tone="accent" className="mb-6">
             <span className="size-1.5 rounded-full bg-accent-hi" /> Built only for software testers
@@ -99,7 +99,7 @@ function Hero() {
               <span className="ml-3 font-mono text-xs text-fg-lo">ReverseString.java</span>
               <Badge tone="accent" className="ml-auto">Java · Coding round</Badge>
             </div>
-            <pre className="max-h-[300px] overflow-hidden px-0 py-4 font-mono text-[13px] leading-6">
+            <pre className="max-h-[300px] overflow-x-auto overflow-y-hidden px-0 py-4 font-mono text-[13px] leading-6">
               {code.split("\n").map((line, i) => (
                 <div key={i} className="flex">
                   <span className="w-10 shrink-0 select-none pr-4 text-right text-fg-lo/60">{i + 1}</span>

@@ -5,6 +5,8 @@ import { AdminOverview } from "@/components/admin/overview";
 import { mcqCategories } from "@/content/question-bank";
 
 export const metadata: Metadata = { title: "Admin" };
+// The admin gate (layout) hides this page from non-admins, so it can't be prerendered for instant-navigation checks.
+export const instant = false;
 
 export default function Page() {
   const categories = mcqCategories.map((c) => ({ value: c.slug, label: c.name }));

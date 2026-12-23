@@ -30,6 +30,28 @@ def test_no_sideways_scroll_on_phones(page, base_url, path):
     assert page.evaluate("document.documentElement.scrollWidth") <= 375
 
 
+CLIPPED_CONTROLS = """() => {
+  // Buttons, links and fields that stick out past the screen edge (outside a sideways-scrolling area) are cut off.
+  const W = window.innerWidth, out = [];
+  const scrolls = el => { for (let p = el.parentElement; p; p = p.parentElement) { const o = getComputedStyle(p).overflowX; if (o === 'auto' || o === 'scroll') return true; } return false; };
+  for (const el of document.querySelectorAll('button, a, input, select, textarea, pre')) {
+    const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+    if (!r.width || !r.height || cs.visibility === 'hidden' || cs.display === 'none') continue;
+    if ((r.right > W + 1 || r.left < -1) && !scrolls(el)) out.push(`${el.tagName} ${(el.innerText || el.getAttribute('aria-label') || '').trim().slice(0, 40)}`);
+  }
+  return out;
+}"""
+
+
+@pytest.mark.parametrize("path", ["/", "/interview", "/interview/selenium", "/learn", "/challenges", "/challenges/second-largest-number",
+                                  "/lab", "/lab/api", "/lab/web/playground", "/lab/sql", "/contests", "/leaderboard"])
+def test_nothing_is_cut_off_on_phones(page, base_url, path):
+    page.set_viewport_size({"width": 375, "height": 812})
+    page.goto(base_url + path)
+    page.wait_for_timeout(1500)
+    assert page.evaluate(CLIPPED_CONTROLS) == []
+
+
 def test_site_sends_security_headers(page, base_url):
     h = page.goto(base_url + "/").headers
     assert "frame-ancestors 'none'" in h["content-security-policy"]

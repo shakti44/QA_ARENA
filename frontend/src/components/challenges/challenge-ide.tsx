@@ -139,7 +139,7 @@ export function ChallengeIde({ slug }: { slug: string }) {
 
       {/* Editor + console */}
       <section className="flex min-h-[80dvh] min-w-0 flex-1 flex-col lg:min-h-0">
-        <div className="flex h-11 shrink-0 items-center gap-2 border-y border-line px-3 lg:border-t-0">
+        <div className="flex min-h-11 shrink-0 flex-wrap items-center gap-2 border-y border-line px-3 py-1.5 lg:border-t-0">
           {c.languages.length > 1 ? (
             <div className="flex rounded-md border border-line p-0.5 text-xs">
               {c.languages.map((l) => (
