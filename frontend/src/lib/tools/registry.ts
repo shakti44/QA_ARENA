@@ -1,15 +1,55 @@
-/** The QA tools: free, browser-only utilities. Nothing a learner types here is sent to a server. */
+/** The QA tools: free utilities. Everything runs in the browser and nothing typed is sent to a server, except the link
+ * checker, which sends only the link addresses (it has to visit them). */
 export type ToolLesson = { track: string; lesson: string; title: string };
 export type ToolInfo = {
   slug: string;
   title: string;
-  group: "Test design" | "API testing" | "UI automation" | "Test data";
+  group: "Test design" | "Manual testing" | "API testing" | "UI automation" | "Test data";
+  /** True when the tool needs our server (and so an account). */
+  server?: boolean;
   summary: string;
   exports: string[];
   lessons: ToolLesson[];
 };
 
 export const TOOLS: ToolInfo[] = [
+  {
+    slug: "test-case-writer", title: "Test case writer", group: "Manual testing",
+    summary: "Write test cases with steps, data and expected results, get a review of vague or missing parts, and export them for a spreadsheet or test-management import.",
+    exports: ["CSV", "Markdown", "Gherkin"],
+    lessons: [
+      { track: "manual-testing", lesson: "writing-effective-test-cases", title: "Writing effective test cases" },
+      { track: "manual-testing", lesson: "writing-test-scenarios", title: "Writing test scenarios" },
+      { track: "bdd-cucumber", lesson: "gherkin-feature-scenario-given-when-then", title: "Gherkin: Given–When–Then" },
+    ],
+  },
+  {
+    slug: "bug-report", title: "Bug report builder", group: "Manual testing",
+    summary: "Fill in a bug report step by step, see what a developer would still ask you, and copy it out ready for Jira, GitHub or email.",
+    exports: ["Markdown", "Jira", "Plain text"],
+    lessons: [
+      { track: "manual-testing", lesson: "writing-a-bug-report-developers-act-on", title: "Writing a bug report developers act on" },
+      { track: "manual-testing", lesson: "severity-vs-priority", title: "Severity vs priority" },
+      { track: "manual-testing", lesson: "the-defect-life-cycle", title: "The defect life cycle" },
+    ],
+  },
+  {
+    slug: "exploratory-session", title: "Exploratory session notes", group: "Manual testing",
+    summary: "Set a charter and a time-box, log bugs, questions and ideas as you test, and finish with a session report. Prompts help when you run out of ideas.",
+    exports: ["Markdown report"],
+    lessons: [
+      { track: "manual-testing", lesson: "exploratory-and-ad-hoc-testing", title: "Exploratory and ad-hoc testing" },
+    ],
+  },
+  {
+    slug: "link-checker", title: "Link checker", group: "Manual testing", server: true,
+    summary: "Find every link on a page, or in HTML you paste, and check which are broken, redirect or time out. Keep them checked in CI with the pytest export.",
+    exports: ["CSV", "pytest"],
+    lessons: [
+      { track: "api-testing", lesson: "status-codes-that-matter", title: "Status codes that matter" },
+      { track: "manual-testing", lesson: "smoke-sanity-regression-and-retesting", title: "Smoke, sanity and regression" },
+    ],
+  },
   {
     slug: "boundary-values", title: "Boundary value calculator", group: "Test design",
     summary: "Enter a field's valid range and get the boundary values, the equivalence partitions and the expected result for each.",
@@ -30,8 +70,8 @@ export const TOOLS: ToolInfo[] = [
   },
   {
     slug: "locator-tester", title: "Locator tester", group: "UI automation",
-    summary: "Paste some HTML, try a CSS selector or XPath, see exactly what it matches and how fragile it is, and get a sturdier suggestion.",
-    exports: ["Selenium Python", "Selenium Java", "Playwright Python", "Playwright TS"],
+    summary: "Paste HTML or XML, try a CSS selector or XPath, see exactly what it matches and how fragile it is, and get a sturdier suggestion. XML mode handles namespaces (SOAP, RSS).",
+    exports: ["Selenium Python", "Selenium Java", "Playwright Python", "Playwright TS", "lxml", "Java XPath"],
     lessons: [
       { track: "selenium-webdriver", lesson: "css-selectors", title: "CSS selectors" },
       { track: "selenium-webdriver", lesson: "xpath-from-basic-to-axes", title: "XPath from basic to axes" },

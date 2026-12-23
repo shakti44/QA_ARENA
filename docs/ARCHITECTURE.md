@@ -381,11 +381,13 @@ Tasks still count only requests to ShopLite, and Python automation stays offline
 
 ## QA tools
 
-* **What:** `/tools` and `/tools/[tool]`: boundary values, pairwise, locator tester, cURL to test code, JSON toolkit,
-  JWT decoder, regex tester and test data generator. Registry and logic in `frontend/src/lib/tools/` (plain
+* **What:** `/tools` and `/tools/[tool]`: test case writer, bug report builder, exploratory session notes, link
+  checker, boundary values, pairwise, locator tester (HTML and XML), cURL to test code, JSON toolkit, JWT decoder,
+  regex tester and test data generator. Registry and logic in `frontend/src/lib/tools/` (plain
   TypeScript, no React), screens in `components/tools/`. Each tool links to the lessons that teach the idea.
-* **Browser only:** nothing typed into a tool is sent anywhere (`e2e/tests/test_tools.py` checks no request carries
-  it). No backend routes, no storage. Results that need the DOM or today's date (locator matches, JWT expiry,
+* **Browser only (except the link checker):** nothing typed into a tool is sent anywhere (`e2e/tests/test_tools.py`
+  checks no request carries it). Drafts of test cases, bug reports and exploratory sessions are kept in
+  `localStorage` (`useDraft`), never on the server. Results that need the DOM or today's date (locator matches, JWT expiry,
   generated dates) are computed after hydration so server HTML and the first client render agree.
 * **Locator tester safety:** pasted HTML is parsed with `DOMParser` (scripts never run) and previewed in an
   `<iframe sandbox="" srcdoc>` with scripts, frames and stylesheets stripped; the inherited CSP blocks remote
@@ -396,8 +398,19 @@ Tasks still count only requests to ShopLite, and Python automation stays offline
   validator covers the keywords API tests use and names any it skipped; `multipleOf` divides like `jsonschema`
   and Ajv do, and explains the floating-point cases. Test data uses a seeded PRNG (mulberry32), example.com
   emails, 555-01xx phones and published test card numbers.
+* **Link checker (`/me/tools/links/check`, `/me/tools/links/page`, `backend/app/tools/links.py`):** the only tool
+  that needs the server, so it needs sign-in. Pasted HTML is parsed in the browser and only the URLs are sent. The
+  server checks http/https on ports 80/443 only, refuses IP literals, internal names and any name resolving to a
+  non-public address, pins the connection to the checked address (SNI and Host keep the real name), follows
+  redirects by hand re-checking each hop (max 5), never reads response bodies (HEAD, GET only if HEAD is refused),
+  times out after 8 s, takes at most 100 URLs a request and 600 a learner an hour. Page mode returns only the
+  links found, never the page. `backend/tests/test_link_checker.py` covers every refusal, including a redirect to
+  a private address.
+* **XML mode of the locator tester:** `document.evaluate` with a resolver built from the document's `xmlns:`
+  declarations; exports for lxml and the JDK's `javax.xml.xpath` register the same prefixes.
 * **Checked by running the exports:** `npm run check-tools` (see README) runs pytest, JUnit 5, requests,
-  Playwright, Java HttpClient, Selenium, jsonschema and SQLite on the generated code.
+  Playwright, Java HttpClient, Selenium, jsonschema, SQLite, lxml, the official Gherkin parser and a Markdown
+  parser on the generated code, and the link-checker pytest export against a local server.
 
 ## Virtual QA Lab: SQL Testing Lab
 

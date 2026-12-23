@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { SAMPLE_HTML, assess, code, detectKind, playwrightRole, suggest, type Kind } from "@/lib/tools/locator";
 import { cn } from "@/lib/utils";
 import { CodeTabs, ErrorNote, Findings, Panel, Segmented, TextArea, fieldCls, useMounted } from "./ui";
+import { XmlXpath } from "./xml-xpath";
 
 type Result = { matches: Element[]; error?: string; preview: string };
 
@@ -38,6 +39,17 @@ const describe = (el: Element) => {
 };
 
 export function LocatorTool() {
+  const [docType, setDocType] = useState<"html" | "xml">("html");
+  return (
+    <div className="space-y-5">
+      <Segmented label="Document type" value={docType} onChange={setDocType}
+        options={[{ value: "html", label: "Web page (HTML)" }, { value: "xml", label: "XML document" }]} />
+      {docType === "html" ? <HtmlLocators /> : <XmlXpath />}
+    </div>
+  );
+}
+
+function HtmlLocators() {
   const [html, setHtml] = useState(SAMPLE_HTML);
   const [sel, setSel] = useState("//form[@id='login-form']/button[1]");
   const [kindChoice, setKindChoice] = useState<"auto" | Kind>("auto");

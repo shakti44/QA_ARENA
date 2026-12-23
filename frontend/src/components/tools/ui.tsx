@@ -107,3 +107,38 @@ export function DownloadButton({ text, file, mime = "text/plain", label = "Downl
     </button>
   );
 }
+
+// ---------- drafts kept in this browser (localStorage), shared across tabs of the same tool ----------
+const draftCache = new Map<string, unknown>();
+const draftListeners = new Set<() => void>();
+const draftSubscribe = (fn: () => void) => { draftListeners.add(fn); return () => { draftListeners.delete(fn); }; };
+/** Like useState, but the value survives reloads. Nothing leaves the browser. `initial` must be a stable (module-level) value. */
+export function useDraft<T>(key: string, initial: T): [T, (v: T | ((prev: T) => T)) => void] {
+  const k = `qa-arena:tool:${key}`;
+  const read = (): T => {
+    if (!draftCache.has(k)) {
+      let v: unknown = initial;
+      try { const raw = localStorage.getItem(k); if (raw) v = JSON.parse(raw); } catch {}
+      draftCache.set(k, v);
+    }
+    return draftCache.get(k) as T;
+  };
+  const value = useSyncExternalStore(draftSubscribe, read, () => initial);
+  const set = (v: T | ((prev: T) => T)) => {
+    const next = typeof v === "function" ? (v as (p: T) => T)(read()) : v;
+    draftCache.set(k, next);
+    try { localStorage.setItem(k, JSON.stringify(next)); } catch {}
+    draftListeners.forEach((fn) => fn());
+  };
+  return [value, set];
+}
+
+export function SmallButton({ children, onClick, tone = "plain", ...p }: React.ButtonHTMLAttributes<HTMLButtonElement> & { tone?: "plain" | "accent" | "danger" }) {
+  return (
+    <button type="button" onClick={onClick} {...p}
+      className={cn("inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border px-2.5 py-1 text-[12px] transition-colors disabled:opacity-50",
+        tone === "accent" ? "border-accent/50 bg-accent/15 text-accent-hi hover:bg-accent/25" : tone === "danger" ? "border-line bg-bg-2 text-fg-lo hover:border-danger/50 hover:text-danger" : "border-line bg-bg-2 text-fg-mid hover:text-fg-hi", p.className)}>
+      {children}
+    </button>
+  );
+}

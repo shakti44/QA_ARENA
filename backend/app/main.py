@@ -4,7 +4,7 @@ from sqlalchemy.exc import DataError, DBAPIError
 from fastapi.middleware.cors import CORSMiddleware
 
 from .config import get_settings
-from .routers import admin, admin_challenges, admin_labs, capstone, certificates, challenges, contests, revision, lab, me, mobilelab, progress, public, sqllab, weblab
+from .routers import admin, admin_challenges, admin_labs, capstone, certificates, challenges, contests, revision, lab, me, mobilelab, progress, public, sqllab, tools, weblab
 
 settings = get_settings()
 if settings.production and (problems := settings.problems()):
@@ -53,3 +53,4 @@ app.include_router(certificates.router)
 app.include_router(progress.router)
 app.include_router(admin_labs.router)
 app.include_router(admin_challenges.router)
+app.include_router(tools.router)

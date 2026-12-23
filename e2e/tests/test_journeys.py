@@ -45,7 +45,7 @@ CLIPPED_CONTROLS = """() => {
 
 @pytest.mark.parametrize("path", ["/", "/interview", "/interview/selenium", "/learn", "/challenges", "/challenges/second-largest-number",
                                   "/lab", "/lab/api", "/lab/web/playground", "/lab/sql", "/contests", "/leaderboard",
-                                  "/tools", "/tools/boundary-values", "/tools/locator-tester", "/tools/curl-converter", "/tools/json", "/tools/test-data"])
+                                  "/tools", "/tools/test-case-writer", "/tools/bug-report", "/tools/exploratory-session", "/tools/link-checker", "/tools/boundary-values", "/tools/locator-tester", "/tools/curl-converter", "/tools/json", "/tools/test-data"])
 def test_nothing_is_cut_off_on_phones(page, base_url, path):
     page.set_viewport_size({"width": 375, "height": 812})
     page.goto(base_url + path)

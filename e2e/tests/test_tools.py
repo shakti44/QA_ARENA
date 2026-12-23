@@ -16,7 +16,7 @@ def open_tool(page, base_url, slug):
     page.wait_for_load_state("networkidle")
 
 
-TOOLS = ["boundary-values", "pairwise", "locator-tester", "curl-converter", "json", "jwt", "regex", "test-data"]
+TOOLS = ["test-case-writer", "bug-report", "exploratory-session", "link-checker", "boundary-values", "pairwise", "locator-tester", "curl-converter", "json", "jwt", "regex", "test-data"]
 
 
 def test_hub_lists_every_tool(watched, base_url):
@@ -166,5 +166,102 @@ def test_nothing_typed_leaves_the_page(page, base_url):
     page.get_by_label("JSON input").fill(f'{{"secret": "{marker}"}}')
     open_tool(page, base_url, "regex")
     page.get_by_label("Test text").fill(marker)
+    open_tool(page, base_url, "bug-report")
+    page.get_by_label(re.compile(r"^Title")).fill(f"Checkout breaks with code {marker}")
+    open_tool(page, base_url, "test-case-writer")
+    page.get_by_label("Step 1 action").fill(marker)
+    open_tool(page, base_url, "exploratory-session")
+    page.get_by_label("Note", exact=True).fill(marker)
+    page.get_by_label("Note", exact=True).press("Enter")
+    open_tool(page, base_url, "link-checker")
+    page.get_by_role("radio", name="Paste HTML or URLs").click()
+    page.get_by_label("HTML or URLs").fill(f"<p>{marker}</p><a href='https://example.com/{marker}'>x</a>")
     page.wait_for_timeout(1000)
     assert not [s for s in sent if marker in s]
+
+
+def test_xml_mode_in_locator_tester(page, base_url):
+    open_tool(page, base_url, "locator-tester")
+    page.get_by_role("radio", name="XML document").click()
+    expr = page.get_by_label("XPath expression")
+    expect(page.get_by_text("2 matches")).to_be_visible()
+    expect(page.locator("table").first).to_contain_text("Ana Silva")
+    expr.fill("count(//o:order)")
+    expect(page.get_by_text("Result (number): 3")).to_be_visible()
+    expr.fill("//x:order")
+    expect(alert(page)).to_contain_text("prefix")
+    page.get_by_label("XML", exact=True).fill('<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>A</title></entry></feed>')
+    expr.fill("/feed/entry")
+    expect(page.get_by_text("default namespace")).to_be_visible()
+    expr.fill("//*[local-name()='title']")
+    expect(page.get_by_text("1 match", exact=True)).to_be_visible()
+    page.get_by_label("XML", exact=True).fill("<a><b></a>")
+    expect(alert(page)).to_contain_text("well-formed")
+
+
+def test_test_case_writer(page, base_url):
+    open_tool(page, base_url, "test-case-writer")
+    expect(page.get_by_text("Clear, checkable and ready to run.")).to_be_visible()
+    page.get_by_role("button", name="New").click()
+    page.get_by_label(re.compile(r"^Title")).fill("Login works")
+    page.get_by_label("Step 1 action").fill("Log in with valid data")
+    page.get_by_label("Step 1 expected result").fill("It works properly")
+    expect(page.get_by_text("is vague")).to_be_visible()
+    expect(page.get_by_text("no test data is given")).to_be_visible()
+    page.get_by_role("button", name="Add step").click()
+    page.get_by_label("Step 2 action").fill("Open the profile page")
+    page.get_by_role("tab", name="Gherkin").click()
+    expect(page.locator("pre").last).to_contain_text("Scenario: Login works")
+    page.reload()
+    page.wait_for_load_state("networkidle")
+    expect(page.get_by_label("Test cases").get_by_text("Login works")).to_be_visible()  # the draft survived a reload
+    page.get_by_role("tab", name="CSV").click()
+    expect(page.locator("pre").last).to_contain_text("ID,Title,Feature,Priority,Type,Preconditions,Test data,Step,Action,Expected result")
+    page.evaluate("localStorage.clear()")
+
+
+def test_bug_report_builder(page, base_url):
+    open_tool(page, base_url, "bug-report")
+    expect(page.get_by_text("8/8")).to_be_visible()
+    page.once("dialog", lambda d: d.accept())
+    page.get_by_role("button", name="Clear").click()
+    page.get_by_label(re.compile(r"^Title")).fill("Not working!!")
+    page.get_by_label(re.compile(r"^Actual result")).fill("doesn't work")
+    expect(page.get_by_text("Drop the exclamation marks")).to_be_visible()
+    expect(page.get_by_text('"doesn\'t work" doesn\'t say what you saw')).to_be_visible()
+    page.get_by_role("button", name="Load example").click()
+    page.get_by_role("tab", name="Jira wiki").click()
+    expect(page.locator("pre").last).to_contain_text("h3. Steps to reproduce")
+    page.evaluate("localStorage.clear()")
+
+
+def test_exploratory_session(page, base_url):
+    open_tool(page, base_url, "exploratory-session")
+    page.get_by_label(re.compile(r"^Explore…")).fill("the cart")
+    page.get_by_label(re.compile(r"^To discover…")).fill("rounding errors")
+    page.get_by_role("button", name="Start").click()
+    page.wait_for_timeout(1300)
+    expect(page.get_by_label("Elapsed time")).not_to_contain_text("0:00 ")
+    page.get_by_role("radio", name="Question").click()
+    page.get_by_label("Note", exact=True).fill("Does tax round per line?")
+    page.get_by_label("Note", exact=True).press("Enter")
+    page.get_by_role("button", name="Pause").click()
+    report = page.locator("pre").last
+    expect(report).to_contain_text("Explore the cart to discover rounding errors")
+    expect(report).to_contain_text("Does tax round per line?")
+    page.reload()
+    page.wait_for_load_state("networkidle")
+    expect(page.get_by_label("Session notes")).to_contain_text("Does tax round per line?")
+    page.evaluate("localStorage.clear()")
+
+
+def test_link_checker_signed_out(page, base_url):
+    open_tool(page, base_url, "link-checker")
+    expect(page.get_by_text("needs an account")).to_be_visible()
+    expect(page.get_by_role("button", name="Find links")).to_be_disabled()
+    page.get_by_role("radio", name="Paste HTML or URLs").click()
+    expect(page.get_by_text("5 unique links (1 skipped")).to_be_visible()
+    expect(page.get_by_role("button", name="Check 5 links")).to_be_disabled()
+    page.get_by_label(re.compile(r"^Base URL")).fill("")
+    expect(alert(page)).to_contain_text("need a base URL")
+    expect(page.locator("pre").last).to_contain_text('"https://example.com/",')

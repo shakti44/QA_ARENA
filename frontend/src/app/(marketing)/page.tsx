@@ -201,7 +201,7 @@ function FeaturedChallenges() {
 function Tools() {
   return (
     <Section id="tools" eyebrow="QA tools" title="Free tools for everyday testing work"
-      sub="Boundary values, pairwise combinations, locators, cURL, JSON, JWTs, regex and test data. They run in your browser, need no account, and turn their results into test code you can use straight away.">
+      sub="Test cases, bug reports, exploratory sessions, link checks, boundary values, pairwise combinations, locators, cURL, JSON, JWTs, regex and test data. They run in your browser and turn their results into test code or ready-to-paste reports.">
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {TOOLS.map((t, i) => {
           const Icon = TOOL_ICONS[t.slug];

@@ -25,12 +25,12 @@ for (const f of readdirSync(src).filter((f) => f.endsWith(".ts"))) {
 writeFileSync(join(out, "package.json"), '{"type":"commonjs"}');
 const require = createRequire(import.meta.url);
 const T = (m) => require(join(out, "lib", m + ".js"));
-const bva = T("bva"), pw = T("pairwise"), regex = T("regex"), json = T("json"), jwt = T("jwt"), curl = T("curl"), loc = T("locator"), td = T("testdata"), reg = T("registry");
+const tcw = T("testcase"), bug = T("bugreport"), exp = T("exploratory"), lnk = T("links"), xml = T("xml"), bva = T("bva"), pw = T("pairwise"), regex = T("regex"), json = T("json"), jwt = T("jwt"), curl = T("curl"), loc = T("locator"), td = T("testdata"), reg = T("registry");
 
 let failures = 0, checks = 0;
 const ok = (cond, what) => { checks++; if (!cond) { failures++; console.log("✗", what); } };
 const eq = (a, b, what) => ok(JSON.stringify(a) === JSON.stringify(b), `${what}: expected ${JSON.stringify(b)}, got ${JSON.stringify(a)}`);
-const manifest = { bva: [], pairwise: [], regex: [], schema: [], curl: [], locator: [], testdata: null };
+const manifest = { testcase: null, links: null, xml: [], bva: [], pairwise: [], regex: [], schema: [], curl: [], locator: [], testdata: null };
 
 // ---------- registry: every tool links to lessons that exist ----------
 function transpileDir(from, to) {
@@ -229,6 +229,84 @@ const L = [
 ];
 for (const [sel, count] of L) manifest.locator.push({ sel, count, kind: loc.detectKind(sel), ...loc.code(sel, loc.detectKind(sel)) });
 manifest.locatorHtml = loc.SAMPLE_HTML;
+
+// ---------- test case writer ----------
+{
+  const tricky = { id: "TC-007", title: 'Verify "Save, then close" keeps a | pipe and, commas', feature: "Editor", priority: "P3", type: "UI",
+    preconditions: "Line one\nLine two", data: " leading space", steps: [{ action: "Type a, b and \"c\"", expected: "Shows a, b and \"c\"\non two lines" }, { action: "", expected: "" }, { action: "Click Close", expected: "" }] };
+  const cases = [...tcw.SAMPLE, tricky];
+  manifest.testcase = { csv: tcw.toCsv(cases), md: tcw.toMarkdown(cases), gherkin: tcw.toGherkin(cases), header: tcw.CSV_HEADER,
+    expected: cases.map((c) => ({ id: c.id, title: c.title, preconditions: c.preconditions, data: c.data, steps: c.steps.filter((x) => x.action.trim() || x.expected.trim()) })) };
+  const lv = (c) => tcw.review(c, cases).map((x) => x.level);
+  eq(lv(tcw.SAMPLE[0]), ["ok"], "test case: the sample passes review");
+  const bad = { ...tcw.blankCase(9), title: "Login works", steps: [{ action: "Log in with valid data and then open profile then log out", expected: "Works properly" }] };
+  const msgs = tcw.review(bad, [bad]).map((x) => x.text).join(" | ");
+  for (const want of ["very short", "several actions", "vague", "preconditions", "test data"]) ok(msgs.includes(want), `test case review flags "${want}": ${msgs}`);
+  ok(tcw.review({ ...bad, id: "TC-001" }, [bad, { ...bad, id: "TC-001" }, tcw.SAMPLE[0]]).some((x) => /used twice/.test(x.text)), "test case review flags duplicate IDs");
+  ok(tcw.review({ ...tcw.blankCase(1), title: "Verify the cart total updates", steps: [{ action: "Add an item", expected: "" }] }, []).some((x) => x.level === "bad" && /last step/.test(x.text)), "test case review needs an expected result on the last step");
+}
+
+// ---------- bug report builder ----------
+{
+  const r = bug.review(bug.SAMPLE);
+  eq([r.score, r.total], [8, 8], "bug report: the sample scores full marks");
+  const weak = bug.review({ ...bug.BLANK, title: "Login not working!!", steps: "login", actual: "doesn't work", severity: "Trivial", priority: "P1", preconditions: "User test1, password: hunter2" });
+  const t = weak.checks.map((x) => x.text).join(" | ");
+  for (const want of ["exclamation", "with versions", "one action per line", "expected and the actual", "doesn't say what you saw", "screenshot", "unusual", "password or token"]) ok(t.includes(want), `bug review flags "${want}": ${t}`);
+  ok(weak.score <= 2, "bug report: a weak report scores low");
+  const md = bug.toMarkdown(bug.SAMPLE);
+  ok(md.includes("1. Open the cart\n2. Enter the code SAVE10") && md.includes("### Actual result") && md.includes("```\nPOST /api/cart/discount"), "bug report: Markdown steps renumbered and logs fenced");
+  ok(bug.toMarkdown({ ...bug.SAMPLE, steps: "- a\n* b\n3) c" }).includes("1. a\n2. b\n3. c"), "bug report: mixed bullets become one numbered list");
+  const jira = bug.toJira({ ...bug.SAMPLE, title: "Price [USD] shows *0*" });
+  ok(jira.includes("h2. Price \\[USD\\] shows \\*0\\*") && jira.includes("# Open the cart") && jira.includes("{noformat}\nPOST"), "bug report: Jira markup escapes and numbers steps");
+  ok(bug.toText(bug.SAMPLE).includes("  3. Tap Checkout"), "bug report: plain text");
+}
+
+// ---------- exploratory session ----------
+{
+  let s = { ...exp.BLANK, target: "checkout", information: "pricing bugs", timeboxMin: 1 };
+  s = exp.start(s, 1000);
+  s = exp.addNote(s, "bug", "Total ignores code", 61000);
+  s = exp.pause(s, 91000);
+  s = exp.addNote(s, "idea", "  ", 500000);
+  eq(exp.elapsed(s, 999999), 90000, "exploratory: paused clock stops");
+  s = exp.start(s, 200000);
+  s = exp.addNote(s, "question", "Are codes case-sensitive?", 230000);
+  s = exp.end(s, 240000);
+  eq(exp.elapsed(s, 999999), 130000, "exploratory: resumed and ended");
+  eq(s.notes.map((n) => [n.type, n.at]), [["bug", 60000], ["question", 120000]], "exploratory: notes stamped with session time, blanks dropped");
+  eq(exp.clock(3723000), "1:02:03", "exploratory: clock with hours");
+  const rep = exp.report(s, 0);
+  ok(rep.includes("Explore checkout to discover pricing bugs") && rep.includes("2:10 (over the time-box)") && rep.includes("- [1:00] Total ignores code") && rep.includes("1 bugs, 1 questions"), "exploratory: report");
+}
+
+// ---------- link checker exports ----------
+manifest.links = { pass: lnk.pytestCode(["{BASE}/ok", "{BASE}/moved", "{BASE}/nohead"]), fail: lnk.pytestCode(["{BASE}/ok", "{BASE}/gone", "{BASE}/error"]) };
+eq(lnk.verdict({ error: null, ok: true, redirects: [{}] }), "redirect", "links: verdict");
+
+// ---------- XPath on XML ----------
+eq(xml.namespaces(xml.SAMPLE_XML).map, { soap: "http://schemas.xmlsoap.org/soap/envelope/", o: "urn:example:orders" }, "XML namespace prefixes");
+const ATOM = '<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>A</title></entry><entry><title> B\n  c </title></entry></feed>';
+const RSS = '<rss version="2.0"><channel><item><title>One &amp; two</title><link>https://example.com/1</link></item><item><title>Zoë</title><link>https://example.com/2</link></item></channel></rss>';
+eq(xml.namespaces(ATOM).defaultNs, "http://www.w3.org/2005/Atom", "XML default namespace");
+const nodes = (...v) => ({ kind: "nodes", values: v.map((value) => ({ type: "element", name: "x", value })) });
+// Expected results are written by hand; the exports must reproduce them (the browser is checked in e2e).
+const X = [
+  [xml.SAMPLE_XML, "//o:order[@status='shipped']/o:customer", nodes("Ana Silva", "Jia Chen")],
+  [xml.SAMPLE_XML, "//o:order/@id", nodes("1042", "1043", "1044")],
+  [xml.SAMPLE_XML, "//o:total[@currency='USD']/text()", nodes("31.50", "99.90")],
+  [xml.SAMPLE_XML, "count(//o:order)", { kind: "number", value: "3" }],
+  [xml.SAMPLE_XML, "sum(//o:total)", { kind: "number", value: String(31.5 + 12 + 99.9) }],
+  [xml.SAMPLE_XML, "count(//o:order) > 2", { kind: "boolean", value: "true" }],
+  [xml.SAMPLE_XML, "string(//o:order[2]/@status)", { kind: "string", value: "pending" }],
+  [xml.SAMPLE_XML, "//*[local-name()='customer']", nodes("Ana Silva", "Kofi Mensah", "Jia Chen")],
+  [xml.SAMPLE_XML, "//o:order[@id='1043']", nodes("Kofi Mensah 12.00")],
+  [ATOM, "//*[local-name()='title']", nodes("A", "B c")],
+  [RSS, "//item[title='Zoë']/link", nodes("https://example.com/2")],
+  [RSS, "//item/title", nodes("One & two", "Zoë")],
+];
+X.forEach(([doc, expr, r], i) => manifest.xml.push({ py: xml.pythonCode(doc, expr, r), java: xml.javaCode(doc, expr, r, `XmlCase${i}Test`) }));
+ok(xml.hints(ATOM, "/feed/entry", { kind: "nodes", values: [] }).some((h) => /default namespace/.test(h)), "default-namespace hint");
 
 // ---------- test data ----------
 const fields = [

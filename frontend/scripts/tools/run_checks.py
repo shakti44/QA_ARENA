@@ -41,8 +41,8 @@ def run(cmd, cwd, timeout=600):
 
 def need():
     missing = []
-    if run([PY, "-c", "import pytest, requests, jsonschema"], WORK).returncode:
-        missing.append(f"{PY} with pytest, requests and jsonschema")
+    if run([PY, "-c", "import pytest, requests, jsonschema, lxml, gherkin, markdown_it"], WORK).returncode:
+        missing.append(f"{PY} with pytest, requests, jsonschema, lxml, gherkin-official and markdown-it-py")
     if run([E2E_PY, "-c", "import selenium, playwright, pytest"], WORK).returncode:
         missing.append(f"{E2E_PY} with selenium, playwright and pytest")
     if not JUNIT.exists() or not SELENIUM.exists():
@@ -131,6 +131,110 @@ def check_regex():
     report(f"regex: Python finds what JavaScript found ({len(M['regex'])} patterns)", rc == 0 and count(r"(\d+) passed", out) == len(M["regex"]), out[-2500:])
     ok, out = junit({f"{r['cls']}.java": r["java"] for r in M["regex"]})
     report(f"regex: Java finds what JavaScript found ({len(M['regex'])} patterns)", ok and count(r"(\d+) tests successful", out) == len(M["regex"]), out)
+
+
+# ---------------------------------------------------------------- test case writer
+PARSE_TC = r"""
+import json, sys
+from gherkin.parser import Parser
+from markdown_it import MarkdownIt
+d = json.load(open(sys.argv[1]))
+doc = Parser().parse(d["gherkin"])
+scen = [c["scenario"] for c in doc["feature"]["children"]]
+md = MarkdownIt().enable("table").parse(d["md"])
+tables, cur, row, cell = [], None, None, None
+for t in md:
+    if t.type == "table_open": cur = []; tables.append(cur)
+    elif t.type == "tr_open": row = []; cur.append(row)
+    elif t.type == "inline" and row is not None and cur is not None and cell: row.append(t.content)
+    if t.type in ("th_open", "td_open"): cell = True
+    elif t.type in ("th_close", "td_close"): cell = False
+    elif t.type == "table_close": cur = None; row = None
+print(json.dumps({"scenarios": [{"name": s["name"], "tags": [t["name"] for t in s["tags"]], "steps": [[x["keyword"].strip(), x["text"]] for x in s["steps"]]} for s in scen],
+                  "tables": tables}))
+"""
+
+
+def check_testcase():
+    t = M["testcase"]
+    rows = list(csv.reader(io.StringIO(t["csv"], newline="")))
+    got, want = [], []
+    for r in rows[1:]:
+        if r[0]:
+            got.append({"id": r[0], "title": r[1], "preconditions": r[5], "data": r[6], "steps": []})
+        got[-1]["steps"].append({"action": r[8], "expected": r[9]})
+    want = t["expected"]
+    report(f"test case writer: CSV parses back to the same {len(want)} cases and their steps", rows[0] == t["header"] and got == want,
+           json.dumps(got)[:800])
+    d = WORK / "testcase"
+    d.mkdir()
+    (d / "in.json").write_text(json.dumps(t))
+    (d / "parse.py").write_text(PARSE_TC)
+    r = run([PY, "-I", str(d / "parse.py"), str(d / "in.json")], d)
+    if r.returncode:
+        report("test case writer: Gherkin and Markdown parse", False, r.stderr[-1500:])
+        return
+    p = json.loads(r.stdout)
+    sc = p["scenarios"]
+    ok = len(sc) == len(want) and all(s["name"] == w["title"] for s, w in zip(sc, want)) and sc[0]["tags"] == ["@TC-001", "@p1", "@functional"] \
+        and sc[0]["steps"][:3] == [["Given", "A registered account exists for ana.silva@example.com"], ["And", "The user is signed out"], ["When", "Open the sign-in page"]] \
+        and [k for k, _ in sc[2]["steps"]] == ["Given", "And", "When", "Then", "When"]
+    report("test case writer: Gherkin export parses with the official Gherkin parser", ok, json.dumps(sc)[:1500])
+    tables = p["tables"]
+    ok = len(tables) == len(want) and all(len(tb) == len(w["steps"]) + 1 and all(len(row) == 3 for row in tb) for tb, w in zip(tables, want)) \
+        and tables[2][1][1] == 'Type a, b and "c"' and "<br>" in tables[2][1][2]
+    report("test case writer: Markdown tables keep 3 columns (pipes and newlines escaped)", ok, json.dumps(tables)[:1500])
+
+
+# ---------------------------------------------------------------- link checker
+LINK_SERVER = r"""
+import http.server, sys
+class H(http.server.BaseHTTPRequestHandler):
+    def log_message(self, *a): pass
+    def _go(self, body):
+        p = self.path
+        if p == "/nohead" and self.command == "HEAD": return self.send_error(405)
+        code = {"/ok": 200, "/nohead": 200, "/gone": 404, "/error": 500}.get(p)
+        if p == "/moved":
+            self.send_response(301); self.send_header("Location", "/ok"); self.send_header("Content-Length", "0"); self.end_headers(); return
+        if code is None or code >= 400: return self.send_error(code or 404)
+        self.send_response(code); self.send_header("Content-Length", "2"); self.end_headers()
+        if body: self.wfile.write(b"ok")
+    def do_HEAD(self): self._go(False)
+    def do_GET(self): self._go(True)
+s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+print(s.server_address[1], flush=True)
+s.serve_forever()
+"""
+
+
+def check_links():
+    d = WORK / "links"
+    d.mkdir()
+    (d / "server.py").write_text(LINK_SERVER)
+    srv = subprocess.Popen([sys.executable, "-I", str(d / "server.py")], stdout=subprocess.PIPE, text=True)
+    try:
+        base = f"http://127.0.0.1:{srv.stdout.readline().strip()}"
+        for name in ("pass", "fail"):
+            (d / f"test_links_{name}.py").write_text(M["links"][name].replace("{BASE}", base))
+        rc, out = pytest(PY, d, "test_links_pass.py")
+        report("link checker: pytest export passes for working, redirecting and HEAD-refusing links (3)", rc == 0 and count(r"(\d+) passed", out) == 3, out[-2000:])
+        rc, out = pytest(PY, d, "test_links_fail.py")
+        report("link checker: pytest export fails for 404 and 500 links (2 of 3)", count(r"(\d+) failed", out) == 2 and count(r"(\d+) passed", out) == 1, out[-2000:])
+    finally:
+        srv.kill()
+
+
+# ---------------------------------------------------------------- XPath on XML
+def check_xml():
+    d = WORK / "xml"
+    d.mkdir()
+    for i, x in enumerate(M["xml"]):
+        (d / f"test_xml_{i}.py").write_text(x["py"])
+    rc, out = pytest(PY, d)
+    report(f"XPath on XML: lxml exports give the expected results ({len(M['xml'])} expressions)", rc == 0 and count(r"(\d+) passed", out) == len(M["xml"]), out[-2500:])
+    ok, out = junit({f"XmlCase{i}Test.java": x["java"] for i, x in enumerate(M["xml"])})
+    report(f"XPath on XML: Java exports give the expected results ({len(M['xml'])} expressions)", ok and count(r"(\d+) tests successful", out) == len(M["xml"]), out)
 
 
 # ---------------------------------------------------------------- JSON Schema
@@ -329,7 +433,7 @@ def check_testdata():
 
 
 need()
-for fn in (check_bva, check_pairwise, check_regex, check_schema, check_curl, check_locators, check_testdata):
+for fn in (check_testcase, check_links, check_bva, check_pairwise, check_regex, check_xml, check_schema, check_curl, check_locators, check_testdata):
     try:
         fn()
     except Exception as e:  # a crash in one section shouldn't hide the others

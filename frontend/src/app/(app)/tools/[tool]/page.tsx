@@ -31,7 +31,9 @@ async function ToolPage({ params }: Pick<PageProps<"/tools/[tool]">, "params">) 
         <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-accent">{tool.group}</p>
         <h1 className="text-2xl font-semibold tracking-tight text-fg-hi sm:text-3xl">{tool.title}</h1>
         <p className="max-w-3xl text-fg-mid">{tool.summary}</p>
-        <p className="inline-flex items-center gap-1.5 text-[12.5px] text-fg-lo"><ShieldCheck className="size-3.5 text-accent" /> Runs in your browser. Nothing you paste here is sent to a server.</p>
+        <p className="inline-flex items-center gap-1.5 text-[12.5px] text-fg-lo"><ShieldCheck className="size-3.5 text-accent" /> {tool.server
+          ? "Only the link addresses are sent to our server, which visits them and reports the status. Pasted HTML stays in your browser."
+          : "Runs in your browser. Nothing you type here is sent to a server."}</p>
       </header>
       <ToolView slug={tool.slug} />
       <section className="rounded-xl border border-line bg-bg-1 p-5">
