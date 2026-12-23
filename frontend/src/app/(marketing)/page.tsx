@@ -6,6 +6,9 @@ import { Card } from "@/components/ui/card";
 import { CategoryIcon } from "@/components/category-icon";
 import { LeaderboardPodium } from "@/components/marketing/leaderboard-podium";
 import { Reveal } from "@/components/marketing/reveal";
+import { FeaturePreview } from "@/components/marketing/feature-preview";
+import { CountUp } from "@/components/marketing/count-up";
+import { HeroDemo, type DemoQuestion } from "@/components/marketing/hero-demo";
 import { FeaturedChallenges as ArenaPicks } from "@/components/marketing/featured-challenges";
 import { tracks } from "@/content/curriculum";
 import { mcqCategories, mcqs, mcqsIn } from "@/content/question-bank";
@@ -45,24 +48,12 @@ function Section({ id, eyebrow, title, sub, children, className }: {
 
 /* ---------- Hero ---------- */
 
-// Output verified by compiling and running it (prints "noitamotuA").
-const HERO_CODE = `public class ReverseString {
-    static String reverse(String text) {
-        StringBuilder out = new StringBuilder();
-        for (int i = text.length() - 1; i >= 0; i--) {
-            out.append(text.charAt(i));
-        }
-        return out.toString();
-    }
-
-    public static void main(String[] args) {
-        String word = "Automation";
-        System.out.println(reverse(word));
-    }
-}`;
+function demoQuestion(): DemoQuestion {
+  const m = mcqs.find((x) => x.id === "mt-02")!;
+  return { q: m.q, options: m.options, answer: m.answer, explanation: m.why, category: mcqCategories.find((c) => c.slug === m.category)?.name ?? m.category };
+}
 
 function Hero() {
-  const code = HERO_CODE;
   return (
     <section className="relative overflow-hidden border-b border-line">
       <div className="bg-grid pointer-events-none absolute inset-0" />
@@ -70,7 +61,7 @@ function Hero() {
       <div className="relative mx-auto grid [&>*]:min-w-0 max-w-[1200px] items-center gap-14 px-6 pt-20 pb-24 lg:grid-cols-[1.05fr_1fr] lg:pt-28">
         <Reveal>
           <Badge tone="accent" className="mb-6">
-            <span className="size-1.5 rounded-full bg-accent-hi" /> Built only for software testers
+            <span className="relative flex size-1.5"><span className="absolute inset-0 animate-ping rounded-full bg-accent-hi/70 [animation-duration:2.4s]" /><span className="relative size-1.5 rounded-full bg-accent-hi" /></span> Built only for software testers
           </Badge>
           <h1 className="text-[44px] leading-[1.04] font-semibold tracking-[-0.035em] text-balance md:text-[64px]">
             Practice. Test. Automate.{" "}
@@ -94,43 +85,13 @@ function Hero() {
         </Reveal>
 
         <Reveal delay={0.12}>
-          <div className="overflow-hidden rounded-[var(--radius-panel)] border border-line bg-bg-1 shadow-[0_30px_80px_-30px_rgba(0,0,0,.8),0_0_0_1px_rgba(16,185,129,.06)]">
-            <div className="flex items-center gap-2 border-b border-line px-4 py-3">
-              <span className="size-2.5 rounded-full bg-[#3f3f46]" />
-              <span className="size-2.5 rounded-full bg-[#3f3f46]" />
-              <span className="size-2.5 rounded-full bg-[#3f3f46]" />
-              <span className="ml-3 font-mono text-xs text-fg-lo">ReverseString.java</span>
-              <Badge tone="accent" className="ml-auto">Java · Coding round</Badge>
-            </div>
-            <pre className="max-h-[300px] overflow-x-auto overflow-y-hidden px-0 py-4 font-mono text-[13px] leading-6">
-              {code.split("\n").map((line, i) => (
-                <div key={i} className="flex">
-                  <span className="w-10 shrink-0 select-none pr-4 text-right text-fg-lo/60">{i + 1}</span>
-                  <span className="whitespace-pre text-fg-mid">{highlight(line)}</span>
-                </div>
-              ))}
-            </pre>
-            <div className="flex items-center justify-between border-t border-line bg-bg-0/60 px-4 py-3 font-mono text-xs">
-              <span className="text-fg-lo">expected stdout</span>
-              <span className="text-accent-hi">noitamotuA</span>
-            </div>
-          </div>
+          <HeroDemo question={demoQuestion()} />
           <p className="mt-3 text-center text-xs text-fg-lo">
-            From the Java coding-round lessons. Every expected output in QA Arena is checked by running the code.
+            A real challenge, the practice API and a question from the interview bank. Hover to stay on a scene.
           </p>
         </Reveal>
       </div>
     </section>
-  );
-}
-
-/** Tiny keyword tint for the hero snippet (Monaco handles real highlighting in the IDE). */
-function highlight(line: string) {
-  const parts = line.split(/(\b(?:public|static|void|class|for|int|String|new)\b|"[^"]*")/g);
-  return parts.map((p, i) =>
-    /^"/.test(p) ? <span key={i} className="text-amber-200/90">{p}</span>
-      : /^(public|static|void|class|for|int|String|new)$/.test(p) ? <span key={i} className="text-accent-hi">{p}</span>
-      : <span key={i}>{p}</span>,
   );
 }
 
@@ -149,7 +110,7 @@ function Stats() {
       <div className="mx-auto grid max-w-[1200px] grid-cols-2 divide-line px-6 md:grid-cols-4 md:divide-x">
         {tiles.map((t) => (
           <div key={t.v} className="px-2 py-8 md:px-8">
-            <div className="font-mono text-3xl font-semibold tracking-tight">{t.k}</div>
+            <div className="font-mono text-3xl font-semibold tracking-tight tabular-nums"><CountUp value={Number(t.k)} /></div>
             <div className="mt-1 text-sm text-fg-lo">{t.v}</div>
           </div>
         ))}
@@ -168,9 +129,9 @@ function Categories() {
         {mcqCategories.map((c, i) => (
           <Reveal key={c.slug} delay={i * 0.03}>
             <Link href={`/interview/${c.slug}`}
-              className="group flex h-full flex-col rounded-[var(--radius-card)] border border-line bg-bg-1 p-5 transition-colors hover:border-accent/40 hover:bg-bg-2">
+              className="group flex h-full flex-col rounded-[var(--radius-card)] border border-line bg-bg-1 p-5 transition-[transform,border-color,background-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-accent/40 hover:bg-bg-2 hover:shadow-[0_12px_30px_-18px_rgba(16,185,129,.45)]">
               <div className="flex items-start justify-between">
-                <span className="grid size-10 place-items-center rounded-lg border border-line bg-bg-2 text-accent-hi transition-colors group-hover:border-accent/40">
+                <span className="grid size-10 place-items-center rounded-lg border border-line bg-bg-2 text-accent-hi transition-[border-color,transform] duration-200 group-hover:scale-105 group-hover:border-accent/40">
                   <CategoryIcon name={c.icon} className="size-5" />
                 </span>
                 <span className="font-mono text-xs text-fg-mid">{mcqsIn(c.slug).length} questions</span>
@@ -207,8 +168,8 @@ function Tools() {
           const Icon = TOOL_ICONS[t.slug];
           return (
             <Reveal key={t.slug} delay={i * 0.03} className="min-w-0">
-              <Link href={`/tools/${t.slug}`} className="group flex h-full flex-col gap-2 rounded-[var(--radius-card)] border border-line bg-bg-1 p-4 transition-colors hover:border-accent/50">
-                <Icon className="size-5 text-accent-hi" strokeWidth={1.75} />
+              <Link href={`/tools/${t.slug}`} className="group flex h-full flex-col gap-2 rounded-[var(--radius-card)] border border-line bg-bg-1 p-4 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-[0_12px_30px_-18px_rgba(16,185,129,.45)]">
+                <Icon className="size-5 text-accent-hi transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} />
                 <h3 className="font-medium text-fg-hi">{t.title}</h3>
                 <p className="line-clamp-3 text-[13px] leading-5 text-fg-lo">{t.summary}</p>
                 {t.exports.length > 0 && <p className="mt-auto pt-1 font-mono text-[11px] text-fg-lo">{t.exports.join(" · ")}</p>}
@@ -227,12 +188,12 @@ function Tools() {
 /* ---------- Platform features (with honest build status) ---------- */
 
 const FEATURES = [
-  { icon: BookOpen, title: "Learning hub", body: "Step-by-step tracks from fundamentals to framework design, with examples and quick checks.", status: "Live" },
-  { icon: Mic, title: "Interview practice", body: "Multiple-choice drills by topic with instant explanations, plus timed 15-question mock interviews.", status: "Live" },
-  { icon: Code2, title: "Coding arena", body: "Monaco IDE, Python and Java, sandboxed runs with hidden test cases and logs.", status: "Live" },
-  { icon: FlaskConical, title: "Virtual QA Lab", body: "Buggy web and mobile apps plus a practice API. Hunt planted bugs, design tests and automate, all scored.", status: "Live" },
-  { icon: Trophy, title: "Leaderboards & XP", body: "Global, weekly, monthly and per-category rankings from real scored work only.", status: "Live" },
-  { icon: UserRound, title: "Public skill profile", body: "Category scores, badges and activity in one shareable profile.", status: "Live" },
+  { icon: BookOpen, kind: "learn" as const, title: "Learning hub", body: "Step-by-step tracks from fundamentals to framework design, with examples and quick checks.", status: "Live" },
+  { icon: Mic, kind: "interview" as const, title: "Interview practice", body: "Multiple-choice drills by topic with instant explanations, plus timed 15-question mock interviews.", status: "Live" },
+  { icon: Code2, kind: "code" as const, title: "Coding arena", body: "Monaco IDE, Python and Java, sandboxed runs with hidden test cases and logs.", status: "Live" },
+  { icon: FlaskConical, kind: "lab" as const, title: "Virtual QA Lab", body: "Buggy web and mobile apps plus a practice API. Hunt planted bugs, design tests and automate, all scored.", status: "Live" },
+  { icon: Trophy, kind: "leaderboard" as const, title: "Leaderboards & XP", body: "Global, weekly, monthly and per-category rankings from real scored work only.", status: "Live" },
+  { icon: UserRound, kind: "profile" as const, title: "Public skill profile", body: "Category scores, badges and activity in one shareable profile.", status: "Live" },
 ];
 
 function Features() {
@@ -241,7 +202,8 @@ function Features() {
       sub="QA Arena is built around doing: writing tests, filing bugs, automating flows, and having that work scored.">
       <div className="grid gap-px overflow-hidden rounded-[var(--radius-panel)] border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
         {FEATURES.map((f, i) => (
-          <Reveal key={f.title} delay={i * 0.04} className="bg-bg-1 p-6">
+          <Reveal key={f.title} delay={i * 0.04} className="group bg-bg-1 p-6 transition-colors hover:bg-bg-2/60">
+            <FeaturePreview kind={f.kind} />
             <div className="flex items-center justify-between">
               <f.icon className="size-5 text-accent-hi" strokeWidth={1.75} />
               <Badge tone={f.status === "In build" ? "neutral" : "accent"}>{f.status}</Badge>

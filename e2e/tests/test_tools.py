@@ -265,3 +265,25 @@ def test_link_checker_signed_out(page, base_url):
     page.get_by_label(re.compile(r"^Base URL")).fill("")
     expect(alert(page)).to_contain_text("need a base URL")
     expect(page.locator("pre").last).to_contain_text('"https://example.com/",')
+
+
+def test_home_demo_plays_and_respects_reduced_motion(browser, base_url):
+    ctx = browser.new_context(viewport={"width": 1400, "height": 900})
+    page = ctx.new_page()
+    page.goto(base_url + "/")
+    demo = page.get_by_role("tablist", name="Demo")
+    expect(page.get_by_text("6/6 passed")).to_be_visible(timeout=12000)  # the coding scene plays to the end
+    demo.get_by_role("tab", name="API lab").click()
+    expect(page.get_by_text("200 OK")).to_be_visible(timeout=6000)
+    ctx.close()
+
+    ctx = browser.new_context(viewport={"width": 1400, "height": 900}, reduced_motion="reduce")
+    page = ctx.new_page()
+    page.goto(base_url + "/")
+    page.wait_for_load_state("networkidle")
+    expect(page.get_by_text("6/6 passed")).to_be_visible(timeout=2000)  # finished state straight away
+    page.wait_for_timeout(9500)
+    expect(page.get_by_role("tab", name="Coding challenge")).to_have_attribute("aria-selected", "true")  # never advances by itself
+    page.get_by_role("tab", name="Interview practice").click()
+    expect(page.get_by_text("Correct.")).to_be_visible(timeout=2000)
+    ctx.close()

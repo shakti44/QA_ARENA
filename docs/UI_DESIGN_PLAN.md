@@ -15,7 +15,7 @@
 | radius | 6px controls · 10px cards · 14px hero panels | |
 | spacing | 4px grid; page gutter 24/32px; card padding 20px | |
 | type | **Geist Sans** (UI), **Geist Mono** (code, stats, IDs); 13/14/16/20/28/48/64 scale | |
-| motion | 150ms ease-out hovers; 250ms layout (Framer `layout`); no motion on data tables | |
+| motion | 150–200ms ease-out hovers; 250ms layout (Motion `layout`); no motion on data tables. Home page: the hero demo (`hero-demo.tsx`, a timeline of three real scenes, ~12 renders/s, holds a scene on hover, stops off-screen), CSS loops on the platform cards (`feature-preview.tsx`, paused off-screen by `PlayInView`), count-up stats. `MotionProvider` applies the visitor's reduce-motion setting app-wide; reduced motion shows finished states and nothing advances by itself | |
 
 Gradient use is limited to the hero glow and the XP progress ring (an emerald→teal radial gradient
 at low opacity). Light mode is not in milestone 1, but tokens are CSS variables, so it can be added later.
