@@ -102,6 +102,8 @@
   built from (1) every lesson's quiz and (2) extra interview-style questions in `frontend/src/content/mcq/`,
   all written in our own words. 12 practice categories; each question has a topic, difficulty, explanation and
   a "Study this" link to the lesson that teaches it, so the learning hub is the knowledge base behind the bank.
+  Every lesson has at least one interview question (not counting its own quiz) linked to it; when adding a
+  lesson, add one to `mcq/lesson-linked.ts` or another mcq file.
   Modes: practice in order, Quick 10, and a 15-question / 15-minute mock interview whose results appear only at the end.
   Options are shuffled with a seed from the question id (`content/shuffle.ts`), so the right answer isn't always in
   the same position yet stays stable between visits. Answers and bookmarks are saved on the device and, when signed in, on the account. `/bookmarks` lists saved
@@ -319,7 +321,7 @@ Tasks still count only requests to ShopLite, and Python automation stays offline
   plus bookmarks; `POST /me/revision/{id}` scores on the server and records a `review` attempt (counts as activity for
   streaks; no XP, so it can't be farmed). Signed out: the same schedule in the browser's local store.
 * Full questions for the due ids come from `POST /api/mcq` (a Next route over the built-in bank) plus admin-published
-  questions, so the page doesn't ship all 812 questions.
+  questions, so the page doesn't ship all 1,021 questions.
 
 ## Virtual QA Lab: capstone (UI, API and database agree)
 

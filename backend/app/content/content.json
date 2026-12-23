@@ -5593,6 +5593,3559 @@
    "learn": "ai-testing/reviewing-ai-generated-test-code"
   },
   {
+   "id": "lxj-01",
+   "category": "java-automation",
+   "topic": "Java basics",
+   "difficulty": "Beginner",
+   "prompt": "What lets the same compiled Java program run on Windows, macOS and Linux?",
+   "code": null,
+   "options": [
+    "It is compiled to bytecode that any JVM can run",
+    "Each OS ships its own Java compiler",
+    "It is interpreted from source by the browser",
+    "It is compiled to native machine code for each OS"
+   ],
+   "answer": 0,
+   "explanation": "javac produces platform-neutral bytecode; each operating system has a JVM that runs it.",
+   "learn": "java-for-testers/what-is-java-and-why-testers-use-it"
+  },
+  {
+   "id": "lxj-02",
+   "category": "java-automation",
+   "topic": "Java basics",
+   "difficulty": "Beginner",
+   "prompt": "Which name follows Java conventions for a class that models the login page?",
+   "code": null,
+   "options": [
+    "LOGIN_PAGE",
+    "login_page",
+    "loginPage",
+    "LoginPage"
+   ],
+   "answer": 3,
+   "explanation": "Classes use PascalCase nouns; camelCase is for methods and variables, UPPER_SNAKE_CASE for constants.",
+   "learn": "java-for-testers/java-syntax-comments-keywords-and-naming-conventions"
+  },
+  {
+   "id": "lxj-03",
+   "category": "java-automation",
+   "topic": "Java basics",
+   "difficulty": "Intermediate",
+   "prompt": "Why does `float price = 9.99;` fail to compile?",
+   "code": null,
+   "options": [
+    "float can't hold decimals",
+    "It needs a cast to int",
+    "price is a reserved word",
+    "Decimal literals are double by default; write 9.99f"
+   ],
+   "answer": 3,
+   "explanation": "A double doesn't fit a float without an explicit f suffix or cast.",
+   "learn": "java-for-testers/variables-and-primitive-data-types"
+  },
+  {
+   "id": "lxj-04",
+   "category": "java-automation",
+   "topic": "Java basics",
+   "difficulty": "Intermediate",
+   "prompt": "A method declares `int count;` and prints it without assigning a value. What happens?",
+   "code": null,
+   "options": [
+    "It prints 0",
+    "A NullPointerException at run time",
+    "Compile error: the local variable may not have been initialised",
+    "It prints null"
+   ],
+   "answer": 2,
+   "explanation": "Fields get default values, but local variables must be assigned before use, and the compiler checks.",
+   "learn": "java-for-testers/variables-and-primitive-data-types"
+  },
+  {
+   "id": "lxj-05",
+   "category": "java-automation",
+   "topic": "Java basics",
+   "difficulty": "Intermediate",
+   "prompt": "What does this print?",
+   "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println((int) 'A' + 1);\n    }\n}",
+   "options": [
+    "B",
+    "A1",
+    "65",
+    "66"
+   ],
+   "answer": 3,
+   "explanation": "'A' is the char code 65; adding an int promotes it to int, giving 66.",
+   "learn": "java-for-testers/type-casting-and-wrapper-classes"
+  },
+  {
+   "id": "lxj-06",
+   "category": "java-automation",
+   "topic": "Java basics",
+   "difficulty": "Beginner",
+   "prompt": "What does `Integer.parseInt(\"12a\")` do?",
+   "code": null,
+   "options": [
+    "Returns 12",
+    "Returns null",
+    "Returns 0",
+    "Throws NumberFormatException"
+   ],
+   "answer": 3,
+   "explanation": "parseInt rejects text that isn't a valid number. Test data read from files needs this handled.",
+   "learn": "java-for-testers/type-casting-and-wrapper-classes"
+  },
+  {
+   "id": "lxj-07",
+   "category": "java-automation",
+   "topic": "Operators",
+   "difficulty": "Beginner",
+   "prompt": "What does this print?",
+   "code": "public class Main {\n    public static void main(String[] args) {\n        int stock = 0;\n        System.out.println(stock > 0 ? \"In stock\" : \"Sold out\");\n    }\n}",
+   "options": [
+    "0",
+    "Sold out",
+    "true",
+    "In stock"
+   ],
+   "answer": 1,
+   "explanation": "The condition is false, so the value after the colon is chosen.",
+   "learn": "java-for-testers/comparison-logical-and-ternary-operators"
+  },
+  {
+   "id": "lxj-08",
+   "category": "java-automation",
+   "topic": "Java basics",
+   "difficulty": "Intermediate",
+   "prompt": "What does this print?",
+   "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.printf(\"%-5s|%3d%n\", \"QA\", 7);\n    }\n}",
+   "options": [
+    "QA   |  7",
+    "QA|7",
+    "QA    |7",
+    "  QA|7  "
+   ],
+   "answer": 0,
+   "explanation": "%-5s left-aligns in 5 characters; %3d right-aligns the number in 3.",
+   "learn": "java-for-testers/printing-and-formatted-output"
+  },
+  {
+   "id": "lxj-09",
+   "category": "java-automation",
+   "topic": "Java basics",
+   "difficulty": "Beginner",
+   "prompt": "Where do command-line arguments (e.g. `java Runner smoke`) arrive?",
+   "code": null,
+   "options": [
+    "In the String[] args parameter of main",
+    "In a Scanner",
+    "In System.in",
+    "In environment variables only"
+   ],
+   "answer": 0,
+   "explanation": "args[0] would be \"smoke\".",
+   "learn": "java-for-testers/reading-input-with-scanner"
+  },
+  {
+   "id": "lxj-10",
+   "category": "java-automation",
+   "topic": "Control flow",
+   "difficulty": "Intermediate",
+   "prompt": "What does this print?",
+   "code": "public class Main {\n    public static void main(String[] args) {\n        int day = 2;\n        switch (day) {\n            case 1: System.out.print(\"A\");\n            case 2: System.out.print(\"B\");\n            case 3: System.out.print(\"C\"); break;\n            default: System.out.print(\"D\");\n        }\n        System.out.println();\n    }\n}",
+   "options": [
+    "ABC",
+    "BCD",
+    "BC",
+    "B"
+   ],
+   "answer": 2,
+   "explanation": "Classic switch falls through from case 2 into case 3 until it reaches break.",
+   "learn": "java-for-testers/switch-statements-and-switch-expressions"
+  },
+  {
+   "id": "lxj-11",
+   "category": "java-automation",
+   "topic": "Control flow",
+   "difficulty": "Intermediate",
+   "prompt": "Compared with a classic switch, an arrow-style switch expression (`case \"qa\" -> ...`)…",
+   "code": null,
+   "options": [
+    "Doesn't fall through and can return a value",
+    "Only works with enums",
+    "Can't use Strings",
+    "Needs break after every case"
+   ],
+   "answer": 0,
+   "explanation": "Java 14+ switch expressions are safer and more concise.",
+   "learn": "java-for-testers/switch-statements-and-switch-expressions"
+  },
+  {
+   "id": "lxj-12",
+   "category": "java-automation",
+   "topic": "Control flow",
+   "difficulty": "Beginner",
+   "prompt": "What does this print?",
+   "code": "public class Main {\n    public static void main(String[] args) {\n        int sum = 0;\n        for (int i = 1; i <= 5; i++) {\n            if (i % 2 == 0) continue;\n            sum += i;\n        }\n        System.out.println(sum);\n    }\n}",
+   "options": [
+    "15",
+    "5",
+    "6",
+    "9"
+   ],
+   "answer": 3,
+   "explanation": "continue skips even numbers, so the sum is 1 + 3 + 5.",
+   "learn": "java-for-testers/for-and-for-each-loops"
+  },
+  {
+   "id": "lxj-13",
+   "category": "java-automation",
+   "topic": "Control flow",
+   "difficulty": "Intermediate",
+   "prompt": "What does this print?",
+   "code": "public class Main {\n    public static void main(String[] args) {\n        int n = 5;\n        do {\n            n++;\n        } while (n < 3);\n        System.out.println(n);\n    }\n}",
+   "options": [
+    "Nothing: the loop never runs",
+    "5",
+    "6",
+    "3"
+   ],
+   "answer": 2,
+   "explanation": "A do-while body always runs once before the condition is checked.",
+   "learn": "java-for-testers/while-and-do-while-loops"
+  },
+  {
+   "id": "lxj-14",
+   "category": "java-automation",
+   "topic": "Methods",
+   "difficulty": "Advanced",
+   "prompt": "What does this print?",
+   "code": "public class Main {\n    static void add(StringBuilder sb) {\n        sb.append(\"!\");\n        sb = new StringBuilder(\"new\");\n    }\n    public static void main(String[] args) {\n        StringBuilder sb = new StringBuilder(\"hi\");\n        add(sb);\n        System.out.println(sb);\n    }\n}",
+   "options": [
+    "hi",
+    "hi!",
+    "new!",
+    "new"
+   ],
+   "answer": 1,
+   "explanation": "The method gets a copy of the reference: appending changes the shared object, but re-pointing the copy doesn't affect the caller.",
+   "learn": "java-for-testers/pass-by-value-primitives-arrays-and-objects"
+  },
+  {
+   "id": "lxj-15",
+   "category": "java-automation",
+   "topic": "Methods",
+   "difficulty": "Beginner",
+   "prompt": "Which signature accepts any number of String arguments?",
+   "code": null,
+   "options": [
+    "void log(...String parts)",
+    "void log(String... parts)",
+    "void log(String[] parts...)",
+    "void log(String parts*)"
+   ],
+   "answer": 1,
+   "explanation": "Varargs use Type... name and must be the last parameter.",
+   "learn": "java-for-testers/returning-several-values-and-varargs"
+  },
+  {
+   "id": "lxj-16",
+   "category": "java-automation",
+   "topic": "Strings",
+   "difficulty": "Beginner",
+   "prompt": "What does this print?",
+   "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Selenium\".indexOf(\"e\") + \" \" + \"Selenium\".lastIndexOf(\"e\"));\n    }\n}",
+   "options": [
+    "1 1",
+    "1 3",
+    "2 4",
+    "1 7"
+   ],
+   "answer": 1,
+   "explanation": "\"Selenium\": S(0) e(1) l(2) e(3). indexOf finds the first e, lastIndexOf the last.",
+   "learn": "java-for-testers/common-string-methods"
+  },
+  {
+   "id": "lxj-17",
+   "category": "java-automation",
+   "topic": "Strings",
+   "difficulty": "Advanced",
+   "prompt": "What does this print?",
+   "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"a,b,,c,,\".split(\",\").length);\n    }\n}",
+   "options": [
+    "4",
+    "5",
+    "6",
+    "3"
+   ],
+   "answer": 0,
+   "explanation": "split keeps the empty string between the two commas but drops trailing empty strings: [a, b, , c].",
+   "learn": "java-for-testers/common-string-methods"
+  },
+  {
+   "id": "lxj-18",
+   "category": "java-automation",
+   "topic": "Collections",
+   "difficulty": "Intermediate",
+   "prompt": "What does this print?",
+   "code": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<Integer> list = new ArrayList<>(List.of(10, 20, 30));\n        list.remove(1);\n        System.out.println(list);\n    }\n}",
+   "options": [
+    "An exception",
+    "[10, 20]",
+    "[10, 30]",
+    "[20, 30]"
+   ],
+   "answer": 2,
+   "explanation": "remove(1) on a List<Integer> removes by index, not the value 1.",
+   "learn": "java-for-testers/the-collections-framework-and-arraylist"
+  },
+  {
+   "id": "lxj-19",
+   "category": "java-automation",
+   "topic": "Collections",
+   "difficulty": "Beginner",
+   "prompt": "What does this print?",
+   "code": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Map<String, Integer> m = new TreeMap<>();\n        m.put(\"b\", 2);\n        m.put(\"a\", 1);\n        m.put(\"c\", 3);\n        System.out.println(m.keySet());\n    }\n}",
+   "options": [
+    "[c, b, a]",
+    "In any order",
+    "[b, a, c]",
+    "[a, b, c]"
+   ],
+   "answer": 3,
+   "explanation": "TreeMap keeps its keys sorted.",
+   "learn": "java-for-testers/maps-hashmap-linkedhashmap-and-treemap"
+  },
+  {
+   "id": "lxj-20",
+   "category": "java-automation",
+   "topic": "Collections",
+   "difficulty": "Intermediate",
+   "prompt": "How does HashMap treat null?",
+   "code": null,
+   "options": [
+    "No null keys or values",
+    "One null key and any number of null values",
+    "Null values only",
+    "Any number of null keys"
+   ],
+   "answer": 1,
+   "explanation": "Hashtable and ConcurrentHashMap allow neither null keys nor null values.",
+   "learn": "java-for-testers/maps-hashmap-linkedhashmap-and-treemap"
+  },
+  {
+   "id": "lxj-21",
+   "category": "java-automation",
+   "topic": "Collections",
+   "difficulty": "Intermediate",
+   "prompt": "A test-data queue mostly adds and removes at both ends and rarely reads by index. Best fit?",
+   "code": null,
+   "options": [
+    "ArrayList",
+    "LinkedList (or ArrayDeque)",
+    "HashMap",
+    "TreeSet"
+   ],
+   "answer": 1,
+   "explanation": "Linked structures make end operations cheap; ArrayList shines at index access.",
+   "learn": "java-for-testers/choosing-collections-arraylist-vs-linkedlist-hashmap-vs-treemap"
+  },
+  {
+   "id": "lxj-22",
+   "category": "java-automation",
+   "topic": "Collections",
+   "difficulty": "Intermediate",
+   "prompt": "Which sorts a List<Result> by duration, longest first?",
+   "code": null,
+   "options": [
+    "results.sort(Comparator.comparing(Result::duration).reversed())",
+    "results.sortDescending(Result::duration)",
+    "results.sort(Comparable.reverse())",
+    "Collections.sort(results, true)"
+   ],
+   "answer": 0,
+   "explanation": "Comparator.comparing builds a comparator from a key; reversed() flips the order.",
+   "learn": "java-for-testers/sorting-with-comparable-and-comparator"
+  },
+  {
+   "id": "lxj-23",
+   "category": "java-automation",
+   "topic": "Collections",
+   "difficulty": "Beginner",
+   "prompt": "What do generics such as `List<String>` give you?",
+   "code": null,
+   "options": [
+    "Compile-time type checks and no casts when reading items",
+    "Thread safety",
+    "Automatic sorting",
+    "Faster loops"
+   ],
+   "answer": 0,
+   "explanation": "Adding an Integer to a List<String> fails at compile time instead of at run time.",
+   "learn": "java-for-testers/generics"
+  },
+  {
+   "id": "lxj-24",
+   "category": "java-automation",
+   "topic": "Modern Java",
+   "difficulty": "Beginner",
+   "prompt": "Which functional interface takes one value and returns a boolean?",
+   "code": null,
+   "options": [
+    "Predicate<T>",
+    "Runnable",
+    "Consumer<T>",
+    "Supplier<T>"
+   ],
+   "answer": 0,
+   "explanation": "Predicate.test(t) answers yes/no; filter() takes a Predicate.",
+   "learn": "java-for-testers/lambdas-and-functional-interfaces"
+  },
+  {
+   "id": "lxj-25",
+   "category": "java-automation",
+   "topic": "Modern Java",
+   "difficulty": "Intermediate",
+   "prompt": "What does this print?",
+   "code": "import java.util.stream.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(Stream.of(5, 2, 8, 2).distinct().sorted()\n                .map(String::valueOf).collect(Collectors.joining(\",\")));\n    }\n}",
+   "options": [
+    "2,5,8",
+    "2,2,5,8",
+    "5,2,8,2",
+    "8,5,2"
+   ],
+   "answer": 0,
+   "explanation": "distinct removes the second 2, sorted orders the rest, joining builds the text.",
+   "learn": "java-for-testers/the-stream-api"
+  },
+  {
+   "id": "lxj-26",
+   "category": "java-automation",
+   "topic": "Modern Java",
+   "difficulty": "Beginner",
+   "prompt": "Which is a terminal stream operation?",
+   "code": null,
+   "options": [
+    "map",
+    "collect",
+    "filter",
+    "sorted"
+   ],
+   "answer": 1,
+   "explanation": "Terminal operations (collect, count, forEach, anyMatch…) trigger the lazy pipeline.",
+   "learn": "java-for-testers/the-stream-api"
+  },
+  {
+   "id": "lxj-27",
+   "category": "java-automation",
+   "topic": "Modern Java",
+   "difficulty": "Intermediate",
+   "prompt": "For a one-method interface, an anonymous inner class is usually replaced today by…",
+   "code": null,
+   "options": [
+    "An enum",
+    "A static nested class",
+    "A lambda expression",
+    "A record"
+   ],
+   "answer": 2,
+   "explanation": "A lambda implements a functional interface with far less code.",
+   "learn": "java-for-testers/nested-and-inner-classes"
+  },
+  {
+   "id": "lxj-28",
+   "category": "java-automation",
+   "topic": "Modern Java",
+   "difficulty": "Intermediate",
+   "prompt": "What does this print?",
+   "code": "public class Main {\n    enum Env { QA, STAGING, PROD }\n\n    public static void main(String[] args) {\n        System.out.println(Env.STAGING.ordinal() + \" \" + Env.valueOf(\"PROD\"));\n    }\n}",
+   "options": [
+    "1 PROD",
+    "2 PROD",
+    "1 2",
+    "STAGING PROD"
+   ],
+   "answer": 0,
+   "explanation": "ordinal() is the zero-based position; valueOf returns the constant, which prints its name.",
+   "learn": "java-for-testers/enums"
+  },
+  {
+   "id": "lxj-29",
+   "category": "java-automation",
+   "topic": "Modern Java",
+   "difficulty": "Intermediate",
+   "prompt": "Which fields are skipped when an object is serialized?",
+   "code": null,
+   "options": [
+    "transient and static fields",
+    "private fields",
+    "final fields",
+    "Fields with getters"
+   ],
+   "answer": 0,
+   "explanation": "transient opts a field out; static fields belong to the class, not the object.",
+   "learn": "java-for-testers/serialization"
+  },
+  {
+   "id": "lxj-30",
+   "category": "java-automation",
+   "topic": "Concurrency",
+   "difficulty": "Intermediate",
+   "prompt": "Why use an ExecutorService instead of creating a new Thread per task?",
+   "code": null,
+   "options": [
+    "It makes code single-threaded",
+    "It reuses a pool of threads and manages queuing and shutdown",
+    "Threads can't run in parallel otherwise",
+    "It runs tasks on the main thread"
+   ],
+   "answer": 1,
+   "explanation": "Thread pools avoid the cost of creating threads and cap how many run at once.",
+   "learn": "java-for-testers/creating-threads-runnable-thread-and-executorservice"
+  },
+  {
+   "id": "lxj-31",
+   "category": "java-automation",
+   "topic": "Concurrency",
+   "difficulty": "Intermediate",
+   "prompt": "Which class makes a shared counter's increments atomic without `synchronized`?",
+   "code": null,
+   "options": [
+    "ThreadLocal<Integer>",
+    "Integer",
+    "volatile int",
+    "AtomicInteger"
+   ],
+   "answer": 3,
+   "explanation": "AtomicInteger.incrementAndGet() is a single atomic step.",
+   "learn": "java-for-testers/race-conditions-and-thread-safety"
+  },
+  {
+   "id": "lxj-32",
+   "category": "java-automation",
+   "topic": "Exceptions",
+   "difficulty": "Intermediate",
+   "prompt": "Your framework's `ElementNotReadyException` should not force every caller to catch it. It should extend…",
+   "code": null,
+   "options": [
+    "Error",
+    "RuntimeException",
+    "Throwable",
+    "Exception"
+   ],
+   "answer": 1,
+   "explanation": "RuntimeException subclasses are unchecked; Exception subclasses are checked.",
+   "learn": "java-for-testers/custom-exceptions-in-frameworks"
+  },
+  {
+   "id": "lxj-33",
+   "category": "java-automation",
+   "topic": "OOP",
+   "difficulty": "Intermediate",
+   "prompt": "A BasePage class should hold shared code but never be created on its own. Declare it…",
+   "code": null,
+   "options": [
+    "final",
+    "static",
+    "private",
+    "abstract"
+   ],
+   "answer": 3,
+   "explanation": "abstract blocks `new BasePage()` while letting LoginPage and CartPage extend it.",
+   "learn": "java-for-testers/abstract-classes"
+  },
+  {
+   "id": "lxj-34",
+   "category": "java-automation",
+   "topic": "OOP",
+   "difficulty": "Intermediate",
+   "prompt": "A member with no access modifier is visible…",
+   "code": null,
+   "options": [
+    "In subclasses anywhere",
+    "Everywhere",
+    "Inside its package only",
+    "Only inside its class"
+   ],
+   "answer": 2,
+   "explanation": "Default (package-private) access is narrower than protected.",
+   "learn": "java-for-testers/encapsulation-and-access-modifiers"
+  },
+  {
+   "id": "lxp-01",
+   "category": "python-automation",
+   "topic": "Python basics",
+   "difficulty": "Beginner",
+   "prompt": "Why is Python a common choice for test automation?",
+   "code": null,
+   "options": [
+    "It's the only language Selenium supports",
+    "It compiles to the fastest machine code",
+    "Readable syntax plus a large testing ecosystem (pytest, requests, Playwright, Selenium)",
+    "It runs only in browsers"
+   ],
+   "answer": 2,
+   "explanation": "Readability and libraries matter more for test code than raw speed.",
+   "learn": "python-for-testers/what-is-python-and-why-testers-use-it"
+  },
+  {
+   "id": "lxp-02",
+   "category": "python-automation",
+   "topic": "Python basics",
+   "difficulty": "Beginner",
+   "prompt": "Are `status` and `Status` the same variable in Python?",
+   "code": null,
+   "options": [
+    "Only for strings",
+    "Yes",
+    "Only inside functions",
+    "No: names are case-sensitive"
+   ],
+   "answer": 3,
+   "explanation": "Python treats them as two different names.",
+   "learn": "python-for-testers/python-syntax-indentation-comments-and-keywords"
+  },
+  {
+   "id": "lxp-03",
+   "category": "python-automation",
+   "topic": "Strings",
+   "difficulty": "Beginner",
+   "prompt": "What does this print?",
+   "code": "print(\"  Order Placed \".strip().lower().replace(\" \", \"_\"))",
+   "options": [
+    "Order_Placed",
+    "_order_placed_",
+    "order placed",
+    "order_placed"
+   ],
+   "answer": 3,
+   "explanation": "strip removes the outer spaces, lower lower-cases, replace swaps the inner space.",
+   "learn": "python-for-testers/string-methods"
+  },
+  {
+   "id": "lxp-04",
+   "category": "python-automation",
+   "topic": "Strings",
+   "difficulty": "Intermediate",
+   "prompt": "What does this print?",
+   "code": "print(f\"{7:03d}|{0.4567:.1%}\")",
+   "options": [
+    "7|45.67%",
+    "007|46%",
+    "007|45.7%",
+    "7|0.4567"
+   ],
+   "answer": 2,
+   "explanation": "03d pads to three digits with zeros; .1% shows a percentage with one decimal.",
+   "learn": "python-for-testers/string-formatting-and-escape-characters"
+  },
+  {
+   "id": "lxp-05",
+   "category": "python-automation",
+   "topic": "Operators",
+   "difficulty": "Beginner",
+   "prompt": "What does this print?",
+   "code": "code = 204\nprint(200 <= code < 300, code == \"204\")",
+   "options": [
+    "An error",
+    "True False",
+    "True True",
+    "False False"
+   ],
+   "answer": 1,
+   "explanation": "The chained check is true; an int never equals a string.",
+   "learn": "python-for-testers/comparison-operators"
+  },
+  {
+   "id": "lxp-06",
+   "category": "python-automation",
+   "topic": "Operators",
+   "difficulty": "Advanced",
+   "prompt": "What does this print?",
+   "code": "print(0 or \"default\", [] and \"x\")",
+   "options": [
+    "0 []",
+    "default []",
+    "True False",
+    "default x"
+   ],
+   "answer": 1,
+   "explanation": "`or` returns the first truthy value; `and` returns the first falsy one.",
+   "learn": "python-for-testers/logical-operators-and-short-circuiting"
+  },
+  {
+   "id": "lxp-07",
+   "category": "python-automation",
+   "topic": "Operators",
+   "difficulty": "Intermediate",
+   "prompt": "What does this print?",
+   "code": "headers = {\"Accept\": \"json\"}\nprint(\"json\" in headers, \"Accept\" in headers)",
+   "options": [
+    "False True",
+    "True True",
+    "True False",
+    "False False"
+   ],
+   "answer": 0,
+   "explanation": "`in` on a dict checks keys, not values.",
+   "learn": "python-for-testers/membership-and-identity-operators"
+  },
+  {
+   "id": "lxp-08",
+   "category": "python-automation",
+   "topic": "Operators",
+   "difficulty": "Advanced",
+   "prompt": "What does this print?",
+   "code": "print(2 ** 3 ** 2)",
+   "options": [
+    "18",
+    "36",
+    "512",
+    "64"
+   ],
+   "answer": 2,
+   "explanation": "** is right-associative: 2 ** (3 ** 2) = 2 ** 9.",
+   "learn": "python-for-testers/operator-precedence"
+  },
+  {
+   "id": "lxp-09",
+   "category": "python-automation",
+   "topic": "Functions",
+   "difficulty": "Intermediate",
+   "prompt": "What does this print?",
+   "code": "print(sorted([\"b\", \"A\", \"c\"]))",
+   "options": [
+    "['b', 'A', 'c']",
+    "['A', 'b', 'c']",
+    "['A', 'c', 'b']",
+    "['a', 'b', 'c']"
+   ],
+   "answer": 1,
+   "explanation": "Strings sort by character code, and uppercase letters come before lowercase.",
+   "learn": "python-for-testers/built-in-functions-you-ll-use-every-day"
+  },
+  {
+   "id": "lxp-10",
+   "category": "python-automation",
+   "topic": "Functions",
+   "difficulty": "Intermediate",
+   "prompt": "Which task suits recursion best?",
+   "code": null,
+   "options": [
+    "Collecting every key from deeply nested JSON",
+    "Printing one line",
+    "Reading an environment variable",
+    "Adding two numbers"
+   ],
+   "answer": 0,
+   "explanation": "Tree-shaped data has the same structure at every level, which recursion follows naturally.",
+   "learn": "python-for-testers/recursion"
+  },
+  {
+   "id": "lxp-11",
+   "category": "python-automation",
+   "topic": "Standard library",
+   "difficulty": "Intermediate",
+   "prompt": "What does this print?",
+   "code": "from datetime import date, timedelta\nprint(date(2024, 2, 28) + timedelta(days=1))",
+   "options": [
+    "2024-02-28",
+    "An error",
+    "2024-03-01",
+    "2024-02-29"
+   ],
+   "answer": 3,
+   "explanation": "2024 is a leap year, so the day after 28 February is the 29th.",
+   "learn": "python-for-testers/standard-library-tour-math-random-datetime-and-os"
+  },
+  {
+   "id": "lxp-12",
+   "category": "python-automation",
+   "topic": "Standard library",
+   "difficulty": "Intermediate",
+   "prompt": "What does this print?",
+   "code": "import re\nprint(re.findall(r\"\\d+\", \"Order 12 has 3 items\"))",
+   "options": [
+    "[12, 3]",
+    "['1', '2', '3']",
+    "12 3",
+    "['12', '3']"
+   ],
+   "answer": 3,
+   "explanation": "findall returns every match as a string; \\d+ matches runs of digits.",
+   "learn": "python-for-testers/regular-expressions-for-testers"
+  },
+  {
+   "id": "lxp-13",
+   "category": "python-automation",
+   "topic": "Standard library",
+   "difficulty": "Intermediate",
+   "prompt": "`re.match` vs `re.search`:",
+   "code": null,
+   "options": [
+    "match only matches at the start of the string; search looks anywhere",
+    "match returns a list",
+    "search only checks the start",
+    "Identical"
+   ],
+   "answer": 0,
+   "explanation": "Use fullmatch to validate a whole value, search to find a pattern inside text.",
+   "learn": "python-for-testers/regular-expressions-for-testers"
+  },
+  {
+   "id": "lxs-01",
+   "category": "sql",
+   "topic": "SQL basics",
+   "difficulty": "Beginner",
+   "prompt": "A primary key column must be…",
+   "code": null,
+   "options": [
+    "The first column",
+    "Indexed by the tester",
+    "Unique and not NULL",
+    "Text"
+   ],
+   "answer": 2,
+   "explanation": "It identifies exactly one row; foreign keys in other tables point at it.",
+   "learn": "sql-for-testers/what-is-a-database-and-sql"
+  },
+  {
+   "id": "lxs-02",
+   "category": "sql",
+   "topic": "SQL basics",
+   "difficulty": "Beginner",
+   "prompt": "What does `SELECT DISTINCT city FROM customers` return?",
+   "code": null,
+   "options": [
+    "Every customer row",
+    "Each city once",
+    "The number of cities",
+    "Only cities with one customer"
+   ],
+   "answer": 1,
+   "explanation": "DISTINCT removes duplicate rows from the result.",
+   "learn": "sql-for-testers/sorting-limiting-and-distinct"
+  },
+  {
+   "id": "lxs-03",
+   "category": "sql",
+   "topic": "SQL basics",
+   "difficulty": "Beginner",
+   "prompt": "`WHERE name LIKE 'A%'` matches names that…",
+   "code": null,
+   "options": [
+    "Are exactly 'A%'",
+    "End with A",
+    "Contain A",
+    "Start with A"
+   ],
+   "answer": 3,
+   "explanation": "% stands for any run of characters after the A.",
+   "learn": "sql-for-testers/filtering-rows-with-where"
+  },
+  {
+   "id": "lxs-04",
+   "category": "sql",
+   "topic": "SQL basics",
+   "difficulty": "Beginner",
+   "prompt": "Which is equivalent to `status IN ('PENDING', 'SHIPPED')`?",
+   "code": null,
+   "options": [
+    "status = 'PENDING' OR status = 'SHIPPED'",
+    "status BETWEEN 'PENDING' AND 'SHIPPED'",
+    "status LIKE 'PENDING%SHIPPED'",
+    "status = 'PENDING' AND status = 'SHIPPED'"
+   ],
+   "answer": 0,
+   "explanation": "IN is shorthand for several ORed equality checks.",
+   "learn": "sql-for-testers/the-sample-database-and-select"
+  },
+  {
+   "id": "lxs-05",
+   "category": "sql",
+   "topic": "SQL basics",
+   "difficulty": "Beginner",
+   "prompt": "`ORDER BY total DESC LIMIT 3` returns…",
+   "code": null,
+   "options": [
+    "3 random rows",
+    "The 3 largest totals",
+    "The 3 smallest totals",
+    "Totals greater than 3"
+   ],
+   "answer": 1,
+   "explanation": "Sort descending, then keep the first three rows.",
+   "learn": "sql-for-testers/sorting-limiting-and-distinct"
+  },
+  {
+   "id": "lxs-06",
+   "category": "sql",
+   "topic": "Joins",
+   "difficulty": "Intermediate",
+   "prompt": "An order has customer_id 9 but customer 9 doesn't exist. What does `orders INNER JOIN customers` do with it?",
+   "code": null,
+   "options": [
+    "Shows it twice",
+    "Shows it with NULL customer columns",
+    "Raises an error",
+    "Leaves it out of the result"
+   ],
+   "answer": 3,
+   "explanation": "INNER JOIN keeps only matched rows, which can hide orphan records. Use LEFT JOIN to find them.",
+   "learn": "sql-for-testers/inner-join"
+  },
+  {
+   "id": "lxs-07",
+   "category": "sql",
+   "topic": "Joins",
+   "difficulty": "Intermediate",
+   "prompt": "In a self join of `employees`, why are table aliases (e, m) required?",
+   "code": null,
+   "options": [
+    "To rename the result columns",
+    "SQL requires aliases on every join",
+    "To tell the two copies of the same table apart",
+    "For speed"
+   ],
+   "answer": 2,
+   "explanation": "Without aliases, employees.id would be ambiguous.",
+   "learn": "sql-for-testers/joining-several-tables-and-self-joins"
+  },
+  {
+   "id": "lxs-08",
+   "category": "sql",
+   "topic": "Subqueries",
+   "difficulty": "Intermediate",
+   "prompt": "`SELECT name FROM customers WHERE id IN (SELECT customer_id FROM orders)` returns…",
+   "code": null,
+   "options": [
+    "Customers who have placed at least one order",
+    "An error",
+    "Every order",
+    "Customers without orders"
+   ],
+   "answer": 0,
+   "explanation": "The subquery builds the list of customer IDs that appear in orders.",
+   "learn": "sql-for-testers/subqueries-single-values-and-in-lists"
+  },
+  {
+   "id": "lxs-09",
+   "category": "sql",
+   "topic": "Subqueries",
+   "difficulty": "Intermediate",
+   "prompt": "Testers often use `NOT EXISTS` to…",
+   "code": null,
+   "options": [
+    "Count rows",
+    "Sort results",
+    "Find rows that have no matching row elsewhere (orphans or gaps)",
+    "Remove duplicates"
+   ],
+   "answer": 2,
+   "explanation": "Example: customers for whom no order exists.",
+   "learn": "sql-for-testers/exists-correlated-subqueries-and-derived-tables"
+  },
+  {
+   "id": "lxs-10",
+   "category": "sql",
+   "topic": "Set operations",
+   "difficulty": "Intermediate",
+   "prompt": "Two queries combined with UNION must…",
+   "code": null,
+   "options": [
+    "Return the same number of columns with compatible types",
+    "Have no WHERE clause",
+    "Read from the same table",
+    "Be sorted first"
+   ],
+   "answer": 0,
+   "explanation": "Rows are stacked, so their shapes must match.",
+   "learn": "sql-for-testers/union-union-all-and-except"
+  },
+  {
+   "id": "lxs-11",
+   "category": "sql",
+   "topic": "Set operations",
+   "difficulty": "Beginner",
+   "prompt": "Oracle's name for EXCEPT is…",
+   "code": null,
+   "options": [
+    "DIFF",
+    "MINUS",
+    "SUBTRACT",
+    "EXCLUDE"
+   ],
+   "answer": 1,
+   "explanation": "Both return rows in the first result that aren't in the second.",
+   "learn": "sql-for-testers/union-union-all-and-except"
+  },
+  {
+   "id": "lxs-12",
+   "category": "sql",
+   "topic": "Changing data",
+   "difficulty": "Beginner",
+   "prompt": "What does `UPDATE products SET stock = 0;` do?",
+   "code": null,
+   "options": [
+    "Updates the first product",
+    "Sets stock to 0 for every product",
+    "Deletes products",
+    "Fails without WHERE"
+   ],
+   "answer": 1,
+   "explanation": "Without WHERE, an UPDATE changes every row.",
+   "learn": "sql-for-testers/insert-update-and-delete"
+  },
+  {
+   "id": "lxs-13",
+   "category": "sql",
+   "topic": "Changing data",
+   "difficulty": "Intermediate",
+   "prompt": "TRUNCATE belongs to which SQL command family?",
+   "code": null,
+   "options": [
+    "DCL",
+    "DML",
+    "DQL",
+    "DDL"
+   ],
+   "answer": 3,
+   "explanation": "TRUNCATE is DDL: it empties the table without row-by-row deletes.",
+   "learn": "sql-for-testers/insert-update-and-delete"
+  },
+  {
+   "id": "lxs-14",
+   "category": "sql",
+   "topic": "Functions",
+   "difficulty": "Beginner",
+   "prompt": "`SELECT COALESCE(email, 'n/a') FROM customers` shows…",
+   "code": null,
+   "options": [
+    "Only customers with email",
+    "An error",
+    "The email, or n/a where email is NULL",
+    "n/a for every row"
+   ],
+   "answer": 2,
+   "explanation": "COALESCE returns its first non-NULL argument.",
+   "learn": "sql-for-testers/case-string-and-date-functions"
+  },
+  {
+   "id": "lxs-15",
+   "category": "sql",
+   "topic": "Functions",
+   "difficulty": "Beginner",
+   "prompt": "Which expression labels orders over 500 as 'big' and the rest as 'small'?",
+   "code": null,
+   "options": [
+    "DECODE total > 500",
+    "IF(total > 500, 'big')",
+    "CASE WHEN total > 500 THEN 'big' ELSE 'small' END",
+    "SWITCH total WHEN > 500 'big'"
+   ],
+   "answer": 2,
+   "explanation": "CASE is the standard SQL if/else.",
+   "learn": "sql-for-testers/case-string-and-date-functions"
+  },
+  {
+   "id": "lxs-16",
+   "category": "sql",
+   "topic": "Database objects",
+   "difficulty": "Intermediate",
+   "prompt": "A (normal) view stores…",
+   "code": null,
+   "options": [
+    "An index",
+    "A backup of the table",
+    "A saved query that runs when the view is read",
+    "A copy of the data"
+   ],
+   "answer": 2,
+   "explanation": "Materialised views are the exception that store results.",
+   "learn": "sql-for-testers/views-indexes-and-transactions"
+  },
+  {
+   "id": "lxs-17",
+   "category": "sql",
+   "topic": "Database objects",
+   "difficulty": "Beginner",
+   "prompt": "Which command undoes the uncommitted changes in a transaction?",
+   "code": null,
+   "options": [
+    "UNDO",
+    "COMMIT",
+    "ROLLBACK",
+    "REVERT"
+   ],
+   "answer": 2,
+   "explanation": "ROLLBACK discards them; COMMIT makes them permanent.",
+   "learn": "sql-for-testers/views-indexes-and-transactions"
+  },
+  {
+   "id": "lxs-18",
+   "category": "sql",
+   "topic": "Database objects",
+   "difficulty": "Intermediate",
+   "prompt": "What's the cost of adding many indexes to a table?",
+   "code": null,
+   "options": [
+    "INSERT, UPDATE and DELETE get slower and storage grows",
+    "None",
+    "Queries return different results",
+    "SELECTs get slower"
+   ],
+   "answer": 0,
+   "explanation": "Every write must update each index too.",
+   "learn": "sql-for-testers/views-indexes-and-transactions"
+  },
+  {
+   "id": "lxm-01",
+   "category": "manual-testing",
+   "topic": "Quality basics",
+   "difficulty": "Beginner",
+   "prompt": "Improving how the team plans and reviews its testing is an example of…",
+   "code": null,
+   "options": [
+    "Retesting",
+    "Defect triage",
+    "Quality assurance",
+    "Quality control"
+   ],
+   "answer": 2,
+   "explanation": "QA improves the process; QC checks the product.",
+   "learn": "manual-testing/qa-vs-qc-vs-testing"
+  },
+  {
+   "id": "lxm-02",
+   "category": "manual-testing",
+   "topic": "Quality basics",
+   "difficulty": "Beginner",
+   "prompt": "In Agile teams, acceptance criteria usually live in…",
+   "code": null,
+   "options": [
+    "The defect log",
+    "The BRD",
+    "The user story",
+    "The test summary report"
+   ],
+   "answer": 2,
+   "explanation": "Each story carries the criteria that define done for it.",
+   "learn": "manual-testing/requirement-documents-brd-srs-and-user-stories"
+  },
+  {
+   "id": "lxm-03",
+   "category": "manual-testing",
+   "topic": "Quality basics",
+   "difficulty": "Beginner",
+   "prompt": "Static testing finds defects…",
+   "code": null,
+   "options": [
+    "Only after release",
+    "Only with automation",
+    "Without executing the code: reviews of requirements, designs and code",
+    "Only in production logs"
+   ],
+   "answer": 2,
+   "explanation": "Reviews and walkthroughs catch problems before anything runs.",
+   "learn": "manual-testing/static-testing-reviews-walkthroughs-and-inspections"
+  },
+  {
+   "id": "lxm-04",
+   "category": "manual-testing",
+   "topic": "Test design",
+   "difficulty": "Intermediate",
+   "prompt": "Code has `if (total > 100) applyDiscount();` and no else. 100% branch coverage needs…",
+   "code": null,
+   "options": [
+    "No tests: there's no else",
+    "Two tests: one with total > 100 and one with total ≤ 100",
+    "One test with total 150",
+    "Three tests"
+   ],
+   "answer": 1,
+   "explanation": "Branch coverage needs both the true and the false outcome, even without an else.",
+   "learn": "manual-testing/white-box-techniques-statement-and-branch-coverage"
+  },
+  {
+   "id": "lxm-05",
+   "category": "manual-testing",
+   "topic": "Test design",
+   "difficulty": "Intermediate",
+   "prompt": "For the use case “Log in”, which is an exception flow?",
+   "code": null,
+   "options": [
+    "Account is locked after three failed attempts",
+    "User sees the dashboard",
+    "User logs in with valid details",
+    "User clicks Sign in"
+   ],
+   "answer": 0,
+   "explanation": "Exception flows describe how the system responds when the goal can't be reached.",
+   "learn": "manual-testing/use-case-testing"
+  },
+  {
+   "id": "lxm-06",
+   "category": "manual-testing",
+   "topic": "Test design",
+   "difficulty": "Intermediate",
+   "prompt": "Why does pairwise testing find most combination bugs with few tests?",
+   "code": null,
+   "options": [
+    "It tests every combination",
+    "It runs tests in parallel",
+    "Most defects are triggered by one parameter or by the interaction of two",
+    "It skips invalid values"
+   ],
+   "answer": 2,
+   "explanation": "Covering every pair catches those, and the number of tests grows slowly.",
+   "learn": "manual-testing/pairwise-testing"
+  },
+  {
+   "id": "lxm-07",
+   "category": "manual-testing",
+   "topic": "Test design",
+   "difficulty": "Beginner",
+   "prompt": "An age field accepts 18 to 60. How many equivalence partitions are there?",
+   "code": null,
+   "options": [
+    "43",
+    "1",
+    "3: below 18, 18–60, above 60",
+    "2"
+   ],
+   "answer": 2,
+   "explanation": "One valid partition and two invalid ones; test one value from each.",
+   "learn": "manual-testing/equivalence-partitioning"
+  },
+  {
+   "id": "lxm-08",
+   "category": "manual-testing",
+   "topic": "Testing types",
+   "difficulty": "Beginner",
+   "prompt": "Which is a non-functional requirement?",
+   "code": null,
+   "options": [
+    "User can reset their password",
+    "Admin can delete a user",
+    "Checkout page loads within 2 seconds for 500 users",
+    "Search returns matching products"
+   ],
+   "answer": 2,
+   "explanation": "Performance is about how well the system works, not what it does.",
+   "learn": "manual-testing/functional-vs-non-functional-testing"
+  },
+  {
+   "id": "lxm-09",
+   "category": "manual-testing",
+   "topic": "Specialised testing",
+   "difficulty": "Beginner",
+   "prompt": "Which is a usability defect rather than a functional one?",
+   "code": null,
+   "options": [
+    "Totals are calculated incorrectly",
+    "The error message doesn't say which field is wrong",
+    "Payment fails with a valid card",
+    "Login accepts a wrong password"
+   ],
+   "answer": 1,
+   "explanation": "The feature works, but the user can't easily recover.",
+   "learn": "manual-testing/usability-and-accessibility-testing"
+  },
+  {
+   "id": "lxm-10",
+   "category": "manual-testing",
+   "topic": "Specialised testing",
+   "difficulty": "Beginner",
+   "prompt": "Which accessibility check needs no tools at all?",
+   "code": null,
+   "options": [
+    "Running axe",
+    "Reading the HTML source",
+    "Completing the whole flow with the keyboard only",
+    "Measuring contrast ratios"
+   ],
+   "answer": 2,
+   "explanation": "Unplug the mouse: every control must be reachable, usable and visibly focused.",
+   "learn": "manual-testing/usability-and-accessibility-testing"
+  },
+  {
+   "id": "lxm-11",
+   "category": "manual-testing",
+   "topic": "Specialised testing",
+   "difficulty": "Intermediate",
+   "prompt": "Which WCAG conformance level do most organisations and regulations target?",
+   "code": null,
+   "options": [
+    "None",
+    "A",
+    "AA",
+    "AAA"
+   ],
+   "answer": 2,
+   "explanation": "AA is the usual legal and contractual target.",
+   "learn": "manual-testing/usability-and-accessibility-testing"
+  },
+  {
+   "id": "lxm-12",
+   "category": "manual-testing",
+   "topic": "Specialised testing",
+   "difficulty": "Intermediate",
+   "prompt": "The new release must still open reports saved by the previous version. This is…",
+   "code": null,
+   "options": [
+    "Forward compatibility",
+    "Localization",
+    "Usability",
+    "Backward compatibility"
+   ],
+   "answer": 3,
+   "explanation": "Backward compatibility protects existing users' data and clients.",
+   "learn": "manual-testing/compatibility-and-cross-browser-testing"
+  },
+  {
+   "id": "lxm-13",
+   "category": "manual-testing",
+   "topic": "Specialised testing",
+   "difficulty": "Intermediate",
+   "prompt": "The date 04/05/2026 shows in a UI. What should a localization tester check?",
+   "code": null,
+   "options": [
+    "That it's in bold",
+    "Nothing: dates are universal",
+    "That it matches the server's time zone only",
+    "That it follows the user's locale (4 May vs April 5)"
+   ],
+   "answer": 3,
+   "explanation": "Date order, separators and time zones vary by locale.",
+   "learn": "manual-testing/localization-and-globalization-testing"
+  },
+  {
+   "id": "lxm-14",
+   "category": "manual-testing",
+   "topic": "Specialised testing",
+   "difficulty": "Beginner",
+   "prompt": "Right-to-left (RTL) layout testing matters for which languages?",
+   "code": null,
+   "options": [
+    "Spanish and Portuguese",
+    "Arabic and Hebrew",
+    "Japanese and Korean",
+    "German and French"
+   ],
+   "answer": 1,
+   "explanation": "RTL languages need the whole layout mirrored.",
+   "learn": "manual-testing/localization-and-globalization-testing"
+  },
+  {
+   "id": "lxm-15",
+   "category": "manual-testing",
+   "topic": "Specialised testing",
+   "difficulty": "Beginner",
+   "prompt": "Which is an interruption test for a mobile app?",
+   "code": null,
+   "options": [
+    "Receiving a phone call in the middle of a payment",
+    "Reading the privacy policy",
+    "Changing the app icon",
+    "Checking the logo"
+   ],
+   "answer": 0,
+   "explanation": "The app should pause safely and resume without losing or duplicating the payment.",
+   "learn": "manual-testing/mobile-app-testing-checklist"
+  },
+  {
+   "id": "lxm-16",
+   "category": "manual-testing",
+   "topic": "Specialised testing",
+   "difficulty": "Intermediate",
+   "prompt": "Upgrade testing of a mobile app mainly checks that…",
+   "code": null,
+   "options": [
+    "Updating from the previous version keeps the user's data and login",
+    "The app is smaller",
+    "Fresh installs work",
+    "The new icon looks good"
+   ],
+   "answer": 0,
+   "explanation": "Many users never reinstall; they upgrade with existing data.",
+   "learn": "manual-testing/mobile-app-testing-checklist"
+  },
+  {
+   "id": "lxse-01",
+   "category": "selenium",
+   "topic": "Setup",
+   "difficulty": "Beginner",
+   "prompt": "In a Maven Selenium project, where do test classes belong?",
+   "code": null,
+   "options": [
+    "resources/tests",
+    "target/classes",
+    "src/test/java",
+    "src/main/java"
+   ],
+   "answer": 2,
+   "explanation": "Maven compiles and runs tests from src/test/java during the test phase.",
+   "learn": "selenium-webdriver/project-setup-with-maven"
+  },
+  {
+   "id": "lxse-02",
+   "category": "selenium",
+   "topic": "Locators",
+   "difficulty": "Beginner",
+   "prompt": "Which locator is usually the most stable?",
+   "code": null,
+   "options": [
+    "An auto-generated class like css-1x9f",
+    "//div[3]/span[2]",
+    "A unique id or data-testid attribute",
+    "Text that changes with the language"
+   ],
+   "answer": 2,
+   "explanation": "Attributes added for testing don't change when the layout or styling does.",
+   "learn": "selenium-webdriver/choosing-stable-locators"
+  },
+  {
+   "id": "lxse-03",
+   "category": "selenium",
+   "topic": "Waits",
+   "difficulty": "Intermediate",
+   "prompt": "An implicit wait of 10 seconds is set. What happens when `findElement` looks for an element that never appears?",
+   "code": null,
+   "options": [
+    "Keeps polling for up to 10 seconds, then throws NoSuchElementException",
+    "Waits forever",
+    "Returns an empty list",
+    "Returns null immediately"
+   ],
+   "answer": 0,
+   "explanation": "The implicit wait applies to every element lookup in the session.",
+   "learn": "selenium-webdriver/why-tests-need-waits-implicit-waits"
+  },
+  {
+   "id": "lxse-04",
+   "category": "selenium",
+   "topic": "Waits",
+   "difficulty": "Intermediate",
+   "prompt": "Before clicking a button that's disabled until a form is valid, wait for…",
+   "code": null,
+   "options": [
+    "alertIsPresent",
+    "titleIs",
+    "presenceOfElementLocated",
+    "elementToBeClickable"
+   ],
+   "answer": 3,
+   "explanation": "Presence only means it's in the DOM; clickable means visible and enabled.",
+   "learn": "selenium-webdriver/expectedconditions-you-ll-actually-use"
+  },
+  {
+   "id": "lxse-05",
+   "category": "selenium",
+   "topic": "Elements",
+   "difficulty": "Beginner",
+   "prompt": "Which method tells you whether a checkbox is ticked?",
+   "code": null,
+   "options": [
+    "isSelected()",
+    "isEnabled()",
+    "getText()",
+    "isDisplayed()"
+   ],
+   "answer": 0,
+   "explanation": "Check isSelected() before clicking so the test doesn't untick it by mistake.",
+   "learn": "selenium-webdriver/checkboxes-and-radio-buttons"
+  },
+  {
+   "id": "lxse-06",
+   "category": "selenium",
+   "topic": "Alerts",
+   "difficulty": "Beginner",
+   "prompt": "How do you click Cancel on a JavaScript confirm dialog?",
+   "code": null,
+   "options": [
+    "driver.close()",
+    "driver.findElement(By.id(\"cancel\")).click()",
+    "driver.switchTo().alert().accept()",
+    "driver.switchTo().alert().dismiss()"
+   ],
+   "answer": 3,
+   "explanation": "accept() is OK; dismiss() is Cancel.",
+   "learn": "selenium-webdriver/javascript-alerts"
+  },
+  {
+   "id": "lxse-07",
+   "category": "selenium",
+   "topic": "Windows",
+   "difficulty": "Intermediate",
+   "prompt": "After a link opens a new tab, how do you move control to it?",
+   "code": null,
+   "options": [
+    "Selenium switches automatically",
+    "driver.navigate().forward()",
+    "driver.switchTo().frame(1)",
+    "Loop over driver.getWindowHandles() and switchTo().window() the handle that isn't the original"
+   ],
+   "answer": 3,
+   "explanation": "Save the original handle first so you can switch back.",
+   "learn": "selenium-webdriver/multiple-windows-and-tabs"
+  },
+  {
+   "id": "lxse-08",
+   "category": "selenium",
+   "topic": "Actions",
+   "difficulty": "Intermediate",
+   "prompt": "Which code hovers over a menu to reveal its submenu?",
+   "code": null,
+   "options": [
+    "element.hover()",
+    "menu.click(true)",
+    "new Actions(driver).moveToElement(menu).perform()",
+    "driver.hover(menu)"
+   ],
+   "answer": 2,
+   "explanation": "Actions builds the gesture; nothing happens until perform().",
+   "learn": "selenium-webdriver/actions-class-hover-drag-and-drop-keyboard"
+  },
+  {
+   "id": "lxse-09",
+   "category": "selenium",
+   "topic": "Reporting",
+   "difficulty": "Intermediate",
+   "prompt": "Where is the usual place to take a screenshot only when a TestNG test fails?",
+   "code": null,
+   "options": [
+    "In the page objects",
+    "In @BeforeSuite",
+    "In every @Test method",
+    "In ITestListener.onTestFailure (or an @AfterMethod that checks the result)"
+   ],
+   "answer": 3,
+   "explanation": "One listener covers every test without repeating code.",
+   "learn": "selenium-webdriver/screenshots-on-failure"
+  },
+  {
+   "id": "lxse-10",
+   "category": "selenium",
+   "topic": "Framework",
+   "difficulty": "Beginner",
+   "prompt": "In the Page Object Model, assertions should usually live in…",
+   "code": null,
+   "options": [
+    "Locator files",
+    "Page classes",
+    "The driver factory",
+    "Test classes"
+   ],
+   "answer": 3,
+   "explanation": "Pages expose actions and state; tests decide what is correct.",
+   "learn": "selenium-webdriver/page-object-model-explained"
+  },
+  {
+   "id": "lxse-11",
+   "category": "selenium",
+   "topic": "Framework",
+   "difficulty": "Intermediate",
+   "prompt": "What does `PageFactory.initElements(driver, this)` do?",
+   "code": null,
+   "options": [
+    "Finds every element immediately",
+    "Generates locators automatically",
+    "Opens the page",
+    "Creates proxies for @FindBy fields that look up the element when it's used"
+   ],
+   "answer": 3,
+   "explanation": "Lookups are lazy, at the moment the field is used.",
+   "learn": "selenium-webdriver/pagefactory-and-findby"
+  },
+  {
+   "id": "lxse-12",
+   "category": "selenium",
+   "topic": "Framework",
+   "difficulty": "Intermediate",
+   "prompt": "What usually belongs in a BaseTest class?",
+   "code": null,
+   "options": [
+    "Test data for one test",
+    "Driver setup and teardown, config loading and shared hooks",
+    "Page locators",
+    "Assertions for every page"
+   ],
+   "answer": 1,
+   "explanation": "Tests extend it so setup lives in one place.",
+   "learn": "selenium-webdriver/base-page-and-base-test-classes"
+  },
+  {
+   "id": "lxse-13",
+   "category": "selenium",
+   "topic": "TestNG",
+   "difficulty": "Intermediate",
+   "prompt": "With SoftAssert, what happens if you forget `softly.assertAll()`?",
+   "code": null,
+   "options": [
+    "The test fails at the first error",
+    "It doesn't compile",
+    "Failures are collected but never reported, so the test passes",
+    "TestNG calls it automatically"
+   ],
+   "answer": 2,
+   "explanation": "assertAll() is what turns the collected failures into a test failure.",
+   "learn": "selenium-webdriver/hard-and-soft-assertions"
+  },
+  {
+   "id": "lxse-14",
+   "category": "selenium",
+   "topic": "TestNG",
+   "difficulty": "Beginner",
+   "prompt": "In TestNG, how do you run only tests marked `groups = \"smoke\"`?",
+   "code": null,
+   "options": [
+    "Use @Smoke",
+    "Set priority = 0",
+    "Rename the classes",
+    "Include the smoke group in testng.xml (or pass -Dgroups=smoke)"
+   ],
+   "answer": 3,
+   "explanation": "Groups let one suite file pick a subset of tests.",
+   "learn": "selenium-webdriver/testng-xml-groups-and-priorities"
+  },
+  {
+   "id": "lxse-15",
+   "category": "selenium",
+   "topic": "TestNG",
+   "difficulty": "Intermediate",
+   "prompt": "A @DataProvider returns `Object[][]` with 4 rows. How many times does the linked test run?",
+   "code": null,
+   "options": [
+    "1",
+    "It depends on the columns",
+    "4",
+    "Until one fails"
+   ],
+   "answer": 2,
+   "explanation": "Each row becomes one invocation with its values as parameters.",
+   "learn": "selenium-webdriver/dataprovider-for-data-driven-tests"
+  },
+  {
+   "id": "lxse-16",
+   "category": "selenium",
+   "topic": "TestNG",
+   "difficulty": "Intermediate",
+   "prompt": "What is IRetryAnalyzer for?",
+   "code": null,
+   "options": [
+    "Skipping slow tests",
+    "Sorting tests",
+    "Running a failed test again a set number of times",
+    "Reporting to Jira"
+   ],
+   "answer": 2,
+   "explanation": "Use it sparingly: retries can hide genuinely flaky tests.",
+   "learn": "selenium-webdriver/listeners-and-retry-analyzer"
+  },
+  {
+   "id": "lxse-17",
+   "category": "selenium",
+   "topic": "Grid",
+   "difficulty": "Intermediate",
+   "prompt": "How does a test run on Selenium Grid instead of a local browser?",
+   "code": null,
+   "options": [
+    "Set headless mode",
+    "new ChromeDriver(gridUrl)",
+    "new RemoteWebDriver(gridUrl, options)",
+    "Install the Grid in the project"
+   ],
+   "answer": 2,
+   "explanation": "RemoteWebDriver sends commands to the hub, which picks a matching node.",
+   "learn": "selenium-webdriver/selenium-grid-and-cloud-providers"
+  },
+  {
+   "id": "lxse-18",
+   "category": "selenium",
+   "topic": "Grid",
+   "difficulty": "Beginner",
+   "prompt": "Which option runs Chrome without a visible window?",
+   "code": null,
+   "options": [
+    "--headless=new",
+    "--incognito",
+    "--disable-gpu only",
+    "--kiosk"
+   ],
+   "answer": 0,
+   "explanation": "Headless runs are common on CI servers with no screen.",
+   "learn": "selenium-webdriver/headless-and-cross-browser-runs"
+  },
+  {
+   "id": "lxse-19",
+   "category": "selenium",
+   "topic": "CI",
+   "difficulty": "Intermediate",
+   "prompt": "Jenkins runs your Selenium suite with `mvn test -Dbrowser=firefox`. How does the code read that value?",
+   "code": null,
+   "options": [
+    "args[0]",
+    "System.getProperty(\"browser\")",
+    "It can't",
+    "System.getenv(\"browser\")"
+   ],
+   "answer": 1,
+   "explanation": "-D sets a JVM system property; environment variables are a different mechanism.",
+   "learn": "selenium-webdriver/running-suites-from-jenkins"
+  },
+  {
+   "id": "lxpw-01",
+   "category": "playwright",
+   "topic": "Setup",
+   "difficulty": "Beginner",
+   "prompt": "Which command creates a new Playwright Test project?",
+   "code": null,
+   "options": [
+    "npm install selenium",
+    "npx create-react-app",
+    "pip install pytest",
+    "npm init playwright@latest"
+   ],
+   "answer": 3,
+   "explanation": "It adds the config, an example test and the browsers.",
+   "learn": "playwright/what-is-playwright-and-how-to-install-it"
+  },
+  {
+   "id": "lxpw-02",
+   "category": "playwright",
+   "topic": "Setup",
+   "difficulty": "Beginner",
+   "prompt": "Which command opens the HTML report after a run?",
+   "code": null,
+   "options": [
+    "npx playwright report --open",
+    "npx playwright show-report",
+    "npx playwright codegen",
+    "npm test --report"
+   ],
+   "answer": 1,
+   "explanation": "The report has each test's steps, errors and attached traces.",
+   "learn": "playwright/your-first-playwright-test"
+  },
+  {
+   "id": "lxpw-03",
+   "category": "playwright",
+   "topic": "JS essentials",
+   "difficulty": "Beginner",
+   "prompt": "In JavaScript, `const user = { name: \"Asha\" }; user.name = \"Bo\";` …",
+   "code": null,
+   "options": [
+    "Creates a new object",
+    "Fails: const can't change",
+    "Is a syntax error",
+    "Works: const stops reassignment, not changes inside the object"
+   ],
+   "answer": 3,
+   "explanation": "Only `user = {...}` would be rejected.",
+   "learn": "playwright/javascript-and-typescript-essentials-for-playwright"
+  },
+  {
+   "id": "lxpw-04",
+   "category": "playwright",
+   "topic": "JS essentials",
+   "difficulty": "Intermediate",
+   "prompt": "Why do Playwright tests write `await` before most page actions?",
+   "code": null,
+   "options": [
+    "To make them faster",
+    "To retry failed steps",
+    "Actions return promises; await makes each step finish before the next",
+    "It's required by TypeScript only"
+   ],
+   "answer": 2,
+   "explanation": "Missing awaits cause steps to race each other.",
+   "learn": "playwright/javascript-and-typescript-essentials-for-playwright"
+  },
+  {
+   "id": "lxpw-05",
+   "category": "playwright",
+   "topic": "Assertions",
+   "difficulty": "Intermediate",
+   "prompt": "Why prefer `await expect(locator).toHaveText(\"Saved\")` over reading the text and comparing it yourself?",
+   "code": null,
+   "options": [
+    "It retries until the text matches or the timeout ends",
+    "It checks every page",
+    "It doesn't need await",
+    "It's shorter only"
+   ],
+   "answer": 0,
+   "explanation": "Web-first assertions wait for the UI to settle, so they aren't flaky.",
+   "learn": "playwright/web-first-assertions"
+  },
+  {
+   "id": "lxpw-06",
+   "category": "playwright",
+   "topic": "Test runner",
+   "difficulty": "Beginner",
+   "prompt": "Which runs once before each test in the file?",
+   "code": null,
+   "options": [
+    "test.step",
+    "test.beforeEach",
+    "test.describe",
+    "test.beforeAll"
+   ],
+   "answer": 1,
+   "explanation": "beforeAll runs once per worker for the whole group.",
+   "learn": "playwright/built-in-fixtures-hooks-and-grouping"
+  },
+  {
+   "id": "lxpw-07",
+   "category": "playwright",
+   "topic": "Test runner",
+   "difficulty": "Intermediate",
+   "prompt": "What does a custom fixture defined with `test.extend` give you?",
+   "code": null,
+   "options": [
+    "Reusable setup that tests request by name, with teardown after `use()`",
+    "Parallel runs",
+    "A report",
+    "A new browser engine"
+   ],
+   "answer": 0,
+   "explanation": "Example: a loggedInPage fixture that signs in before the test and cleans up after.",
+   "learn": "playwright/custom-fixtures"
+  },
+  {
+   "id": "lxpw-08",
+   "category": "playwright",
+   "topic": "Framework",
+   "difficulty": "Intermediate",
+   "prompt": "In a Playwright page object, locators are usually defined…",
+   "code": null,
+   "options": [
+    "In a JSON file only",
+    "Inside each assertion",
+    "As Locator properties built from the page in the constructor",
+    "As strings in the test"
+   ],
+   "answer": 2,
+   "explanation": "Locators are lazy, so creating them up front is safe.",
+   "learn": "playwright/page-objects-in-playwright"
+  },
+  {
+   "id": "lxpw-09",
+   "category": "playwright",
+   "topic": "Test runner",
+   "difficulty": "Intermediate",
+   "prompt": "What is globalSetup commonly used for?",
+   "code": null,
+   "options": [
+    "Signing in once and saving storageState for all tests",
+    "Running each test twice",
+    "Taking screenshots",
+    "Choosing locators"
+   ],
+   "answer": 0,
+   "explanation": "Tests then start already authenticated without repeating the login.",
+   "learn": "playwright/global-setup-annotations-and-reporters"
+  },
+  {
+   "id": "lxpw-10",
+   "category": "playwright",
+   "topic": "Browser features",
+   "difficulty": "Intermediate",
+   "prompt": "How do you catch a new tab opened by a click?",
+   "code": null,
+   "options": [
+    "page.switchTo().window()",
+    "page.tabs[1]",
+    "Start `context.waitForEvent('page')` before the click and await it",
+    "It opens in the same page"
+   ],
+   "answer": 2,
+   "explanation": "Waiting first avoids missing the event.",
+   "learn": "playwright/popups-new-tabs-and-dialogs"
+  },
+  {
+   "id": "lxpw-11",
+   "category": "playwright",
+   "topic": "Browser features",
+   "difficulty": "Intermediate",
+   "prompt": "By default, what does Playwright do with a JavaScript `confirm()` dialog?",
+   "code": null,
+   "options": [
+    "Accepts it",
+    "Fails the test",
+    "Waits forever",
+    "Dismisses it automatically unless you handle the dialog event"
+   ],
+   "answer": 3,
+   "explanation": "Register page.on('dialog') to accept it or check its message.",
+   "learn": "playwright/popups-new-tabs-and-dialogs"
+  },
+  {
+   "id": "lxpw-12",
+   "category": "playwright",
+   "topic": "Browser features",
+   "difficulty": "Beginner",
+   "prompt": "Which method uploads a file through an `<input type=\"file\">`?",
+   "code": null,
+   "options": [
+    "locator.upload()",
+    "locator.fill(path)",
+    "locator.setInputFiles(path)",
+    "page.attach(path)"
+   ],
+   "answer": 2,
+   "explanation": "No OS file dialog is opened.",
+   "learn": "playwright/downloads-and-file-uploads"
+  },
+  {
+   "id": "lxpw-13",
+   "category": "playwright",
+   "topic": "Visual testing",
+   "difficulty": "Intermediate",
+   "prompt": "The first run of `toHaveScreenshot()` with no saved baseline…",
+   "code": null,
+   "options": [
+    "Fails and writes the screenshot as the new baseline",
+    "Downloads a baseline",
+    "Skips the test",
+    "Passes silently"
+   ],
+   "answer": 0,
+   "explanation": "Review the image, commit it, and later runs compare against it.",
+   "learn": "playwright/visual-comparisons-and-screenshots"
+  },
+  {
+   "id": "lxpw-14",
+   "category": "playwright",
+   "topic": "API",
+   "difficulty": "Intermediate",
+   "prompt": "What does the `request` fixture let you do?",
+   "code": null,
+   "options": [
+    "Send HTTP calls directly, e.g. to create test data before UI steps",
+    "Open a new browser",
+    "Record videos",
+    "Mock the network only"
+   ],
+   "answer": 0,
+   "explanation": "API setup is faster and more reliable than clicking through the UI.",
+   "learn": "playwright/api-testing-with-request-context"
+  },
+  {
+   "id": "lxpw-15",
+   "category": "playwright",
+   "topic": "Scenarios",
+   "difficulty": "Advanced",
+   "prompt": "A test passes locally but fails on CI because a toast vanishes before it's checked. Best fix?",
+   "code": null,
+   "options": [
+    "Assert the toast with a web-first expect right after the action",
+    "Retry the whole test 3 times",
+    "Run CI headed",
+    "Add a 5-second sleep"
+   ],
+   "answer": 0,
+   "explanation": "Auto-retrying assertions catch short-lived UI without fixed waits.",
+   "learn": "playwright/scenario-based-playwright-questions"
+  },
+  {
+   "id": "lxap-01",
+   "category": "api-testing",
+   "topic": "API basics",
+   "difficulty": "Beginner",
+   "prompt": "In a client-server API call, which side sends the response?",
+   "code": null,
+   "options": [
+    "The browser cache",
+    "The client",
+    "The server",
+    "DNS"
+   ],
+   "answer": 2,
+   "explanation": "The client sends a request; the server processes it and responds.",
+   "learn": "api-testing/what-an-api-is"
+  },
+  {
+   "id": "lxap-02",
+   "category": "api-testing",
+   "topic": "API basics",
+   "difficulty": "Beginner",
+   "prompt": "SOAP messages are always formatted as…",
+   "code": null,
+   "options": [
+    "YAML",
+    "XML",
+    "Plain text",
+    "JSON"
+   ],
+   "answer": 1,
+   "explanation": "REST can use JSON, XML or others; SOAP is XML envelopes.",
+   "learn": "api-testing/rest-vs-soap"
+  },
+  {
+   "id": "lxap-03",
+   "category": "api-testing",
+   "topic": "API basics",
+   "difficulty": "Intermediate",
+   "prompt": "“Stateless” in REST means…",
+   "code": null,
+   "options": [
+    "The API has no database",
+    "No authentication",
+    "Each request carries everything needed; the server keeps no client session between calls",
+    "Responses never change"
+   ],
+   "answer": 2,
+   "explanation": "That's why each request carries its auth token.",
+   "learn": "api-testing/rest-principles-statelessness-and-versioning"
+  },
+  {
+   "id": "lxap-04",
+   "category": "api-testing",
+   "topic": "API basics",
+   "difficulty": "Intermediate",
+   "prompt": "Why do APIs use versions like /v1 and /v2?",
+   "code": null,
+   "options": [
+    "To slow clients down",
+    "For caching only",
+    "So breaking changes don't break existing clients",
+    "It's required by HTTP"
+   ],
+   "answer": 2,
+   "explanation": "Testers check old versions keep working until they're retired.",
+   "learn": "api-testing/rest-principles-statelessness-and-versioning"
+  },
+  {
+   "id": "lxap-05",
+   "category": "api-testing",
+   "topic": "Postman",
+   "difficulty": "Beginner",
+   "prompt": "In Postman, why use `{{baseUrl}}` instead of a hard-coded host?",
+   "code": null,
+   "options": [
+    "It's faster",
+    "Switching environment (dev, staging) changes the host for every request",
+    "To hide the URL",
+    "Postman requires it"
+   ],
+   "answer": 1,
+   "explanation": "Environments hold values that differ between servers.",
+   "learn": "api-testing/requests-environments-and-variables"
+  },
+  {
+   "id": "lxap-06",
+   "category": "api-testing",
+   "topic": "Beyond basics",
+   "difficulty": "Intermediate",
+   "prompt": "Page 1 returns 20 items and page 2 returns 20 items, but one item appears on both. Likely problem?",
+   "code": null,
+   "options": [
+    "Wrong status code",
+    "None",
+    "Unstable ordering (or data changing between calls) in the pagination",
+    "A caching header"
+   ],
+   "answer": 2,
+   "explanation": "Pages need a stable sort; check for duplicates and gaps across pages.",
+   "learn": "api-testing/pagination-filtering-sorting-and-caching"
+  },
+  {
+   "id": "lxap-07",
+   "category": "api-testing",
+   "topic": "Beyond basics",
+   "difficulty": "Intermediate",
+   "prompt": "A server answers a request carrying If-None-Match with 304. That means…",
+   "code": null,
+   "options": [
+    "Rate limited",
+    "The resource hasn't changed; use your cached copy",
+    "Error",
+    "Moved permanently"
+   ],
+   "answer": 1,
+   "explanation": "ETags let clients skip downloading unchanged data.",
+   "learn": "api-testing/pagination-filtering-sorting-and-caching"
+  },
+  {
+   "id": "lxap-08",
+   "category": "api-testing",
+   "topic": "Beyond basics",
+   "difficulty": "Intermediate",
+   "prompt": "GraphQL usually reports a field error with which HTTP status?",
+   "code": null,
+   "options": [
+    "200, with an `errors` array in the body",
+    "404",
+    "500 always",
+    "400"
+   ],
+   "answer": 0,
+   "explanation": "Test the body's errors, not just the status code.",
+   "learn": "api-testing/graphql-basics-for-testers"
+  },
+  {
+   "id": "lxap-09",
+   "category": "api-testing",
+   "topic": "Beyond basics",
+   "difficulty": "Intermediate",
+   "prompt": "What does a consumer-driven contract test (e.g. Pact) check?",
+   "code": null,
+   "options": [
+    "Load capacity",
+    "Page layout",
+    "Database indexes",
+    "That the provider still returns what each consumer actually relies on"
+   ],
+   "answer": 3,
+   "explanation": "It catches breaking API changes without a full end-to-end environment.",
+   "learn": "api-testing/contract-testing-mock-servers-and-openapi"
+  },
+  {
+   "id": "lxap-10",
+   "category": "api-testing",
+   "topic": "Rest Assured",
+   "difficulty": "Intermediate",
+   "prompt": "What is a RequestSpecification used for in Rest Assured?",
+   "code": null,
+   "options": [
+    "Asserting responses",
+    "Generating reports",
+    "Starting the server",
+    "Reusing shared request settings: base URI, headers, auth"
+   ],
+   "answer": 3,
+   "explanation": "ResponseSpecification is the matching reuse for expected responses.",
+   "learn": "api-testing/request-and-response-specifications"
+  },
+  {
+   "id": "lxap-11",
+   "category": "api-testing",
+   "topic": "Rest Assured",
+   "difficulty": "Intermediate",
+   "prompt": "In an API test framework, endpoint calls are usually wrapped in…",
+   "code": null,
+   "options": [
+    "Static strings",
+    "The tests themselves",
+    "Client or service classes (e.g. OrdersClient.create(order))",
+    "The pom.xml"
+   ],
+   "answer": 2,
+   "explanation": "Tests stay readable and URL changes are fixed in one place.",
+   "learn": "api-testing/building-an-api-framework"
+  },
+  {
+   "id": "lxam-01",
+   "category": "appium",
+   "topic": "Debugging",
+   "difficulty": "Beginner",
+   "prompt": "Which command lists the Android devices and emulators adb can see?",
+   "code": null,
+   "options": [
+    "adb show",
+    "adb list",
+    "adb devices",
+    "appium devices"
+   ],
+   "answer": 2,
+   "explanation": "Each needs to show as `device`, not `unauthorized` or `offline`.",
+   "learn": "appium/debugging-android-with-adb-and-logcat"
+  },
+  {
+   "id": "lxam-02",
+   "category": "appium",
+   "topic": "Debugging",
+   "difficulty": "Intermediate",
+   "prompt": "An Android app crashes during a test. Where do you find the stack trace?",
+   "code": null,
+   "options": [
+    "In the test report automatically",
+    "adb logcat (filter for the app or AndroidRuntime)",
+    "In the APK",
+    "In the Appium server log only"
+   ],
+   "answer": 1,
+   "explanation": "logcat shows the device's own log, including uncaught exceptions.",
+   "learn": "appium/debugging-android-with-adb-and-logcat"
+  },
+  {
+   "id": "lxam-03",
+   "category": "appium",
+   "topic": "App state",
+   "difficulty": "Intermediate",
+   "prompt": "Which Appium capability grants Android runtime permissions automatically?",
+   "code": null,
+   "options": [
+    "appium:noReset",
+    "appium:fullReset",
+    "appium:permissions",
+    "appium:autoGrantPermissions"
+   ],
+   "answer": 3,
+   "explanation": "Turn it off when the permission dialog itself is what you're testing.",
+   "learn": "appium/app-lifecycle-permissions-and-deep-links"
+  },
+  {
+   "id": "lxam-04",
+   "category": "appium",
+   "topic": "App state",
+   "difficulty": "Intermediate",
+   "prompt": "Why use deep links in mobile tests?",
+   "code": null,
+   "options": [
+    "To install the app",
+    "To open a specific screen directly, skipping slow navigation",
+    "To grant permissions",
+    "To capture logs"
+   ],
+   "answer": 1,
+   "explanation": "Also test them on their own: a broken deep link is a real defect.",
+   "learn": "appium/app-lifecycle-permissions-and-deep-links"
+  },
+  {
+   "id": "lxgt-01",
+   "category": "automation-tooling",
+   "topic": "Git",
+   "difficulty": "Beginner",
+   "prompt": "What is the main reason teams use version control?",
+   "code": null,
+   "options": [
+    "To track every change, collaborate safely and roll back when needed",
+    "To run tests",
+    "To deploy",
+    "To compile code"
+   ],
+   "answer": 0,
+   "explanation": "History shows who changed what, when and why.",
+   "learn": "git/why-version-control"
+  },
+  {
+   "id": "lxgt-02",
+   "category": "automation-tooling",
+   "topic": "Git",
+   "difficulty": "Beginner",
+   "prompt": "Which command starts tracking a new folder as a Git repository?",
+   "code": null,
+   "options": [
+    "git init",
+    "git clone",
+    "git start",
+    "git new"
+   ],
+   "answer": 0,
+   "explanation": "clone copies an existing remote repository instead.",
+   "learn": "git/setting-up-git-and-creating-a-repository"
+  },
+  {
+   "id": "lxgt-03",
+   "category": "automation-tooling",
+   "topic": "Git",
+   "difficulty": "Beginner",
+   "prompt": "What does `git add login_test.py` do?",
+   "code": null,
+   "options": [
+    "Stages the file's current changes for the next commit",
+    "Pushes it",
+    "Commits the file",
+    "Creates the file"
+   ],
+   "answer": 0,
+   "explanation": "Only staged changes go into the commit.",
+   "learn": "git/the-everyday-loop-status-add-commit-and-diff"
+  },
+  {
+   "id": "lxgt-04",
+   "category": "automation-tooling",
+   "topic": "Git",
+   "difficulty": "Beginner",
+   "prompt": "Which command creates a new branch and switches to it?",
+   "code": null,
+   "options": [
+    "git push feature",
+    "git switch -c feature",
+    "git branch -d feature",
+    "git merge feature"
+   ],
+   "answer": 1,
+   "explanation": "`git checkout -b feature` is the older equivalent.",
+   "learn": "git/branches-and-merging"
+  },
+  {
+   "id": "lxgt-05",
+   "category": "automation-tooling",
+   "topic": "Git",
+   "difficulty": "Beginner",
+   "prompt": "What does a pull request ask for?",
+   "code": null,
+   "options": [
+    "Review and approval to merge a branch's changes",
+    "To roll back a release",
+    "To download the repository",
+    "To delete a branch"
+   ],
+   "answer": 0,
+   "explanation": "Checks such as CI tests usually run on it before merging.",
+   "learn": "git/pull-requests-and-code-review"
+  },
+  {
+   "id": "lxgt-06",
+   "category": "automation-tooling",
+   "topic": "Git",
+   "difficulty": "Intermediate",
+   "prompt": "Why tag a commit as `v2.3.0`?",
+   "code": null,
+   "options": [
+    "To hide it",
+    "To delete it later",
+    "To merge it",
+    "To mark a release so you can find, test or rebuild exactly that version"
+   ],
+   "answer": 3,
+   "explanation": "Tags are fixed names for important commits.",
+   "learn": "git/tags-and-squashing-commits"
+  },
+  {
+   "id": "lxci-01",
+   "category": "automation-tooling",
+   "topic": "CI/CD",
+   "difficulty": "Intermediate",
+   "prompt": "Which Jenkins trigger runs a job whenever code is pushed?",
+   "code": null,
+   "options": [
+    "A webhook from the Git host (or SCM polling)",
+    "Manual Build Now only",
+    "A cron schedule only",
+    "A downstream job"
+   ],
+   "answer": 0,
+   "explanation": "Nightly regression suits a cron trigger instead.",
+   "learn": "ci-cd/jenkins-triggers-parameters-and-job-types"
+  },
+  {
+   "id": "lxci-02",
+   "category": "automation-tooling",
+   "topic": "CI/CD",
+   "difficulty": "Intermediate",
+   "prompt": "A 40-minute suite is split across 4 CI machines. What must be true for that to work?",
+   "code": null,
+   "options": [
+    "Tests run alphabetically",
+    "Each machine runs all tests",
+    "Tests share one browser",
+    "Tests are independent: no shared state or required order"
+   ],
+   "answer": 3,
+   "explanation": "Dependent tests fail randomly when sharded.",
+   "learn": "ci-cd/running-tests-in-parallel-in-ci"
+  },
+  {
+   "id": "lxbd-01",
+   "category": "java-automation",
+   "topic": "BDD with Cucumber",
+   "difficulty": "Intermediate",
+   "prompt": "Several rows of user details are passed to one step. Which Gherkin feature fits?",
+   "code": null,
+   "options": [
+    "A data table under the step",
+    "Hooks",
+    "Tags",
+    "Background"
+   ],
+   "answer": 0,
+   "explanation": "The step definition receives it as a DataTable.",
+   "learn": "bdd-cucumber/background-data-tables-and-doc-strings"
+  },
+  {
+   "id": "lxpf-01",
+   "category": "performance-testing",
+   "topic": "JMeter",
+   "difficulty": "Intermediate",
+   "prompt": "Why add timers between requests in a JMeter test plan?",
+   "code": null,
+   "options": [
+    "To speed up the test",
+    "To check responses",
+    "To make the report prettier",
+    "To simulate real user think time instead of firing requests back to back"
+   ],
+   "answer": 3,
+   "explanation": "Without them, a few threads generate unrealistic load.",
+   "learn": "performance-testing/assertions-and-timers"
+  },
+  {
+   "id": "lxsd-01",
+   "category": "career",
+   "topic": "Frameworks",
+   "difficulty": "Intermediate",
+   "prompt": "In an API framework, where should request and response models (POJOs or dataclasses) live?",
+   "code": null,
+   "options": [
+    "Inside each test",
+    "In the CI config",
+    "In the report folder",
+    "In a shared models package"
+   ],
+   "answer": 3,
+   "explanation": "Tests and clients reuse them, and a schema change is fixed once.",
+   "learn": "sdet-engineering/api-framework-folder-structure"
+  },
+  {
+   "id": "lxsd-02",
+   "category": "career",
+   "topic": "Strategy",
+   "difficulty": "Intermediate",
+   "prompt": "Tests running in parallel keep colliding on the same user account. Best fix?",
+   "code": null,
+   "options": [
+    "Run them one by one forever",
+    "Add sleeps",
+    "Give each test its own data, created by API and cleaned up after",
+    "Share one login"
+   ],
+   "answer": 2,
+   "explanation": "Independent data makes tests parallel-safe and repeatable.",
+   "learn": "sdet-engineering/test-data-strategy-at-scale"
+  },
+  {
+   "id": "lxsd-03",
+   "category": "career",
+   "topic": "Strategy",
+   "difficulty": "Intermediate",
+   "prompt": "In a unit test, which test double returns canned answers and nothing else?",
+   "code": null,
+   "options": [
+    "The real class",
+    "A stub",
+    "A spy",
+    "A mock that verifies calls"
+   ],
+   "answer": 1,
+   "explanation": "Mocks also check how they were called.",
+   "learn": "sdet-engineering/unit-testing-for-testers-aaa-test-doubles-and-coverage"
+  },
+  {
+   "id": "lxsd-04",
+   "category": "career",
+   "topic": "Strategy",
+   "difficulty": "Beginner",
+   "prompt": "AAA stands for…",
+   "code": null,
+   "options": [
+    "Add, Assert, Archive",
+    "Arrange, Act, Assert",
+    "Assert, Act, Arrange",
+    "Automate, Analyse, Approve"
+   ],
+   "answer": 1,
+   "explanation": "Set up, do the thing, check the result: one clear block each.",
+   "learn": "sdet-engineering/unit-testing-for-testers-aaa-test-doubles-and-coverage"
+  },
+  {
+   "id": "lxsd-05",
+   "category": "career",
+   "topic": "Strategy",
+   "difficulty": "Intermediate",
+   "prompt": "Which is the biggest red flag when reviewing an automation pull request?",
+   "code": null,
+   "options": [
+    "Thread.sleep(5000) added to make a test pass",
+    "A new page object",
+    "A helpful comment",
+    "Long but clear names"
+   ],
+   "answer": 0,
+   "explanation": "Fixed sleeps slow suites and hide timing issues.",
+   "learn": "sdet-engineering/automation-code-review"
+  },
+  {
+   "id": "lxsd-06",
+   "category": "career",
+   "topic": "Modern SDET",
+   "difficulty": "Intermediate",
+   "prompt": "A tester changes a user ID in the URL and sees someone else's data. What class of bug is this?",
+   "code": null,
+   "options": [
+    "Broken access control (IDOR)",
+    "Usability",
+    "Localization",
+    "Performance"
+   ],
+   "answer": 0,
+   "explanation": "Always check that the server enforces ownership, not just the UI.",
+   "learn": "sdet-engineering/security-testing-basics-for-sdets"
+  },
+  {
+   "id": "lxsd-07",
+   "category": "career",
+   "topic": "Modern SDET",
+   "difficulty": "Intermediate",
+   "prompt": "A test fails with a 500 from a downstream service. What speeds up triage most?",
+   "code": null,
+   "options": [
+    "Lowering timeouts",
+    "Rerunning until it passes",
+    "A correlation/trace ID logged with the failure to follow the request across services",
+    "Adding screenshots"
+   ],
+   "answer": 2,
+   "explanation": "Trace IDs connect the test failure to the server logs.",
+   "learn": "sdet-engineering/observability-and-failure-triage"
+  },
+  {
+   "id": "lxsd-08",
+   "category": "career",
+   "topic": "Career",
+   "difficulty": "Beginner",
+   "prompt": "Morning standup: what's useful for an automation tester to share?",
+   "code": null,
+   "options": [
+    "Yesterday's results and failures, today's plan and any blockers",
+    "Nothing",
+    "Every passing test name",
+    "Only bugs found by others"
+   ],
+   "answer": 0,
+   "explanation": "Keep it short; failures and blockers matter most.",
+   "learn": "sdet-engineering/a-day-in-the-life-of-an-automation-tester"
+  },
+  {
+   "id": "lxai-01",
+   "category": "ai-testing",
+   "topic": "AI-assisted testing",
+   "difficulty": "Intermediate",
+   "prompt": "AI generates 50 test cases for a checkout page. What should a tester do first?",
+   "code": null,
+   "options": [
+    "Ask the AI if they're correct",
+    "Review them against the requirements, remove wrong or duplicate ones and add missing risks",
+    "Automate all 50 immediately",
+    "Delete them"
+   ],
+   "answer": 1,
+   "explanation": "AI drafts are a starting point; a human checks coverage and correctness.",
+   "learn": "ai-testing/ai-for-test-design-and-data-generation"
+  },
+  {
+   "id": "lxai-02",
+   "category": "ai-testing",
+   "topic": "AI-assisted testing",
+   "difficulty": "Intermediate",
+   "prompt": "What is MCP (Model Context Protocol) used for in test automation?",
+   "code": null,
+   "options": [
+    "Measuring CPU",
+    "Compressing screenshots",
+    "Giving an AI agent a standard way to call tools, such as driving a browser",
+    "Merging pull requests"
+   ],
+   "answer": 2,
+   "explanation": "An agent can then open pages and read their structure through tool calls.",
+   "learn": "ai-testing/ai-agents-and-mcp-in-test-automation"
+  },
+  {
+   "id": "lxb-m01",
+   "category": "manual-testing",
+   "topic": "Fundamentals",
+   "difficulty": "Beginner",
+   "prompt": "What is the main purpose of testing?",
+   "code": null,
+   "options": [
+    "To find defects and give information about quality and risk before users are affected",
+    "To replace code reviews",
+    "To write documentation",
+    "To prove the software has no bugs"
+   ],
+   "answer": 0,
+   "explanation": "Testing can show defects exist, but it can't prove there are none.",
+   "learn": "manual-testing/what-software-testing-is-and-why-it-matters"
+  },
+  {
+   "id": "lxb-m02",
+   "category": "manual-testing",
+   "topic": "Fundamentals",
+   "difficulty": "Beginner",
+   "prompt": "A developer's mistake leaves a wrong condition in the code, and a user later sees the wrong total. The wrong condition is…",
+   "code": null,
+   "options": [
+    "The error",
+    "The incident report",
+    "The defect (bug)",
+    "The failure"
+   ],
+   "answer": 2,
+   "explanation": "Error (human mistake) → defect (in the code) → failure (what the user sees).",
+   "learn": "manual-testing/errors-defects-and-failures"
+  },
+  {
+   "id": "lxb-m03",
+   "category": "manual-testing",
+   "topic": "Fundamentals",
+   "difficulty": "Beginner",
+   "prompt": "Which STLC phase comes right after requirement analysis?",
+   "code": null,
+   "options": [
+    "Defect reporting",
+    "Test closure",
+    "Test planning",
+    "Test execution"
+   ],
+   "answer": 2,
+   "explanation": "Analysis → planning → design → environment setup → execution → closure.",
+   "learn": "manual-testing/sdlc-and-stlc"
+  },
+  {
+   "id": "lxb-m04",
+   "category": "manual-testing",
+   "topic": "Fundamentals",
+   "difficulty": "Intermediate",
+   "prompt": "In the V-model, acceptance testing is planned against…",
+   "code": null,
+   "options": [
+    "The test data",
+    "The business requirements",
+    "The unit design",
+    "The code"
+   ],
+   "answer": 1,
+   "explanation": "Each development phase on the left pairs with a test level on the right.",
+   "learn": "manual-testing/sdlc-models-compared-waterfall-v-model-iterative-spiral-agile"
+  },
+  {
+   "id": "lxb-m05",
+   "category": "manual-testing",
+   "topic": "Test design",
+   "difficulty": "Beginner",
+   "prompt": "Trying an empty name, a 300-character name and emoji because those often break forms is…",
+   "code": null,
+   "options": [
+    "Error guessing",
+    "Regression testing",
+    "Pairwise testing",
+    "Equivalence partitioning"
+   ],
+   "answer": 0,
+   "explanation": "It relies on experience of where bugs usually hide.",
+   "learn": "manual-testing/error-guessing-and-checklists"
+  },
+  {
+   "id": "lxb-m06",
+   "category": "manual-testing",
+   "topic": "Planning",
+   "difficulty": "Intermediate",
+   "prompt": "“The test environment may not be ready on time” is a…",
+   "code": null,
+   "options": [
+    "Project risk",
+    "Test case",
+    "Product risk",
+    "Defect"
+   ],
+   "answer": 0,
+   "explanation": "Project risks threaten the plan; product risks threaten the software's quality.",
+   "learn": "manual-testing/product-risk-vs-project-risk"
+  },
+  {
+   "id": "lxb-m07",
+   "category": "manual-testing",
+   "topic": "Test design",
+   "difficulty": "Beginner",
+   "prompt": "A test scenario differs from a test case because a scenario…",
+   "code": null,
+   "options": [
+    "Is a one-line description of what to test, which several test cases cover",
+    "Is written by developers",
+    "Is always automated",
+    "Has detailed steps and data"
+   ],
+   "answer": 0,
+   "explanation": "Example scenario: “Verify checkout with a saved card.”",
+   "learn": "manual-testing/writing-test-scenarios"
+  },
+  {
+   "id": "lxb-m08",
+   "category": "manual-testing",
+   "topic": "Test design",
+   "difficulty": "Beginner",
+   "prompt": "Which belongs in a good test case?",
+   "code": null,
+   "options": [
+    "“Test the login page”",
+    "The developer's name only",
+    "Preconditions, clear steps, test data and an expected result",
+    "Only the actual result"
+   ],
+   "answer": 2,
+   "explanation": "Anyone should be able to run it and get the same verdict.",
+   "learn": "manual-testing/writing-effective-test-cases"
+  },
+  {
+   "id": "lxb-m09",
+   "category": "manual-testing",
+   "topic": "Test data",
+   "difficulty": "Intermediate",
+   "prompt": "Why shouldn't real customer data be copied into a test environment as is?",
+   "code": null,
+   "options": [
+    "Tests can't read it",
+    "It exposes personal data; mask or generate it instead",
+    "It's too slow",
+    "It's always invalid"
+   ],
+   "answer": 1,
+   "explanation": "Privacy laws apply to test environments too.",
+   "learn": "manual-testing/test-data-management"
+  },
+  {
+   "id": "lxb-m10",
+   "category": "manual-testing",
+   "topic": "Defects",
+   "difficulty": "Beginner",
+   "prompt": "After a developer marks a bug Fixed, what does the tester do?",
+   "code": null,
+   "options": [
+    "Retest it; close it if it passes or reopen it if it doesn't",
+    "Assign it to the manager",
+    "Delete it",
+    "Close it immediately"
+   ],
+   "answer": 0,
+   "explanation": "Regression testing around the fix is also wise.",
+   "learn": "manual-testing/the-defect-life-cycle"
+  },
+  {
+   "id": "lxb-m11",
+   "category": "manual-testing",
+   "topic": "Agile",
+   "difficulty": "Beginner",
+   "prompt": "Who prioritises the product backlog in Scrum?",
+   "code": null,
+   "options": [
+    "The Product Owner",
+    "The testers",
+    "The Scrum Master",
+    "The whole company"
+   ],
+   "answer": 0,
+   "explanation": "The Scrum Master coaches the process; the developers do the work.",
+   "learn": "manual-testing/scrum-roles-and-ceremonies-for-testers"
+  },
+  {
+   "id": "lxb-m12",
+   "category": "manual-testing",
+   "topic": "Agile",
+   "difficulty": "Intermediate",
+   "prompt": "When should testers start working on a sprint's story?",
+   "code": null,
+   "options": [
+    "After development is fully finished",
+    "From refinement and planning: clarifying acceptance criteria and preparing tests early",
+    "Only at the sprint review",
+    "In the next sprint"
+   ],
+   "answer": 1,
+   "explanation": "Early involvement prevents bugs instead of only finding them.",
+   "learn": "manual-testing/testing-inside-a-sprint"
+  },
+  {
+   "id": "lxb-j01",
+   "category": "java-automation",
+   "topic": "Java basics",
+   "difficulty": "Beginner",
+   "prompt": "Which command shows the installed Java version?",
+   "code": null,
+   "options": [
+    "java -version",
+    "java version()",
+    "javac -run",
+    "jdk --show"
+   ],
+   "answer": 0,
+   "explanation": "Check `javac -version` too, to confirm the full JDK is installed.",
+   "learn": "java-for-testers/installing-the-jdk-and-an-ide"
+  },
+  {
+   "id": "lxb-j02",
+   "category": "java-automation",
+   "topic": "Java basics",
+   "difficulty": "Beginner",
+   "prompt": "To compile Java code you need the…",
+   "code": null,
+   "options": [
+    "Browser",
+    "JRE only",
+    "JVM only",
+    "JDK"
+   ],
+   "answer": 3,
+   "explanation": "The JDK includes the compiler (javac) as well as the runtime.",
+   "learn": "java-for-testers/how-java-runs-jdk-jre-and-jvm"
+  },
+  {
+   "id": "lxb-j03",
+   "category": "java-automation",
+   "topic": "Java basics",
+   "difficulty": "Beginner",
+   "prompt": "Which is the correct entry point for a Java program?",
+   "code": null,
+   "options": [
+    "public void main()",
+    "static main(String args)",
+    "void start()",
+    "public static void main(String[] args)"
+   ],
+   "answer": 3,
+   "explanation": "The JVM looks for exactly this signature.",
+   "learn": "java-for-testers/your-first-java-program-line-by-line"
+  },
+  {
+   "id": "lxb-j04",
+   "category": "java-automation",
+   "topic": "Control flow",
+   "difficulty": "Beginner",
+   "prompt": "What does this print?",
+   "code": "public class Main {\n    public static void main(String[] args) {\n        int score = 75;\n        if (score >= 90) System.out.println(\"A\");\n        else if (score >= 70) System.out.println(\"B\");\n        else System.out.println(\"C\");\n    }\n}",
+   "options": [
+    "B",
+    "AB",
+    "A",
+    "C"
+   ],
+   "answer": 0,
+   "explanation": "Conditions are checked top to bottom; 75 fails >= 90 and passes >= 70.",
+   "learn": "java-for-testers/if-else-if-and-else"
+  },
+  {
+   "id": "lxb-j05",
+   "category": "java-automation",
+   "topic": "Control flow",
+   "difficulty": "Beginner",
+   "prompt": "What does this print?",
+   "code": "public class Main {\n    public static void main(String[] args) {\n        for (int i = 1; i <= 4; i++) {\n            if (i == 3) break;\n            System.out.print(i);\n        }\n        System.out.println();\n    }\n}",
+   "options": [
+    "1",
+    "12",
+    "1234",
+    "123"
+   ],
+   "answer": 1,
+   "explanation": "break leaves the loop as soon as i reaches 3.",
+   "learn": "java-for-testers/break-and-continue"
+  },
+  {
+   "id": "lxb-j06",
+   "category": "java-automation",
+   "topic": "Practice",
+   "difficulty": "Beginner",
+   "prompt": "What does this print?",
+   "code": "public class Main {\n    public static void main(String[] args) {\n        int n = 123, rev = 0;\n        while (n > 0) {\n            rev = rev * 10 + n % 10;\n            n /= 10;\n        }\n        System.out.println(rev);\n    }\n}",
+   "options": [
+    "123",
+    "321",
+    "3",
+    "6"
+   ],
+   "answer": 1,
+   "explanation": "% 10 takes the last digit; / 10 drops it.",
+   "learn": "java-for-testers/practice-number-and-pattern-programs"
+  },
+  {
+   "id": "lxb-j07",
+   "category": "java-automation",
+   "topic": "Methods",
+   "difficulty": "Beginner",
+   "prompt": "A method declared `void` …",
+   "code": null,
+   "options": [
+    "Can't take parameters",
+    "Returns 0",
+    "Can't be called",
+    "Returns nothing"
+   ],
+   "answer": 3,
+   "explanation": "Methods that return a value declare its type instead, e.g. int or String.",
+   "learn": "java-for-testers/writing-and-calling-methods"
+  },
+  {
+   "id": "lxb-j08",
+   "category": "java-automation",
+   "topic": "Methods",
+   "difficulty": "Intermediate",
+   "prompt": "Two methods named `login` in one class must differ in…",
+   "code": null,
+   "options": [
+    "Access modifier",
+    "Return type only",
+    "Their parameter list (number, types or order)",
+    "Comments"
+   ],
+   "answer": 2,
+   "explanation": "Changing only the return type is a compile error.",
+   "learn": "java-for-testers/method-overloading"
+  },
+  {
+   "id": "lxb-j09",
+   "category": "java-automation",
+   "topic": "Arrays",
+   "difficulty": "Beginner",
+   "prompt": "Accessing `arr[arr.length]` gives…",
+   "code": null,
+   "options": [
+    "null",
+    "ArrayIndexOutOfBoundsException",
+    "The last element",
+    "0"
+   ],
+   "answer": 1,
+   "explanation": "Indexes run from 0 to length − 1.",
+   "learn": "java-for-testers/arrays"
+  },
+  {
+   "id": "lxb-j10",
+   "category": "java-automation",
+   "topic": "Practice",
+   "difficulty": "Beginner",
+   "prompt": "What does this print?",
+   "code": "public class Main {\n    public static void main(String[] args) {\n        int count = 0;\n        for (char c : \"Playwright\".toCharArray()) {\n            if (\"aeiou\".indexOf(c) >= 0) count++;\n        }\n        System.out.println(count);\n    }\n}",
+   "options": [
+    "3",
+    "0",
+    "2",
+    "4"
+   ],
+   "answer": 2,
+   "explanation": "Only a and i are vowels in \"Playwright\"; y isn't in \"aeiou\".",
+   "learn": "java-for-testers/practice-string-and-array-programs"
+  },
+  {
+   "id": "lxb-j11",
+   "category": "java-automation",
+   "topic": "OOP",
+   "difficulty": "Beginner",
+   "prompt": "A class is to an object as…",
+   "code": null,
+   "options": [
+    "A method is to a field",
+    "An object is to a variable",
+    "A package is to a file",
+    "A blueprint is to a house built from it"
+   ],
+   "answer": 3,
+   "explanation": "Each object is one instance created from the class with new.",
+   "learn": "java-for-testers/classes-and-objects"
+  },
+  {
+   "id": "lxb-j12",
+   "category": "java-automation",
+   "topic": "OOP",
+   "difficulty": "Beginner",
+   "prompt": "If you write a constructor with parameters and no other constructor, can you still call `new Page()`?",
+   "code": null,
+   "options": [
+    "Yes, Java always adds a no-argument one",
+    "Only in subclasses",
+    "Only with static",
+    "No: the default constructor is only added when you write none"
+   ],
+   "answer": 3,
+   "explanation": "Add an explicit no-argument constructor if you still need one.",
+   "learn": "java-for-testers/constructors"
+  },
+  {
+   "id": "lxb-j13",
+   "category": "java-automation",
+   "topic": "OOP",
+   "difficulty": "Intermediate",
+   "prompt": "Where must a `super(...)` call appear in a constructor?",
+   "code": null,
+   "options": [
+    "As the last statement",
+    "Anywhere",
+    "As the first statement",
+    "Only in static methods"
+   ],
+   "answer": 2,
+   "explanation": "The parent part of the object is built before the child's.",
+   "learn": "java-for-testers/this-and-super"
+  },
+  {
+   "id": "lxb-j14",
+   "category": "java-automation",
+   "topic": "OOP",
+   "difficulty": "Beginner",
+   "prompt": "Which keyword makes LoginPage inherit from BasePage?",
+   "code": null,
+   "options": [
+    "inherits",
+    "implements",
+    "super",
+    "extends"
+   ],
+   "answer": 3,
+   "explanation": "Classes extend one class; they implement interfaces.",
+   "learn": "java-for-testers/inheritance"
+  },
+  {
+   "id": "lxb-j15",
+   "category": "java-automation",
+   "topic": "OOP",
+   "difficulty": "Beginner",
+   "prompt": "Which classes can you use without an import?",
+   "code": null,
+   "options": [
+    "Everything in java.util",
+    "Classes in java.lang (String, Math, System) and your own package",
+    "Nothing",
+    "Only your own classes"
+   ],
+   "answer": 1,
+   "explanation": "java.util.List, for example, needs an import.",
+   "learn": "java-for-testers/packages-and-imports"
+  },
+  {
+   "id": "lxb-j16",
+   "category": "java-automation",
+   "topic": "Coding round",
+   "difficulty": "Beginner",
+   "prompt": "What does this print?",
+   "code": "public class Main {\n    public static void main(String[] args) {\n        String s = \"level\";\n        System.out.println(new StringBuilder(s).reverse().toString().equals(s));\n    }\n}",
+   "options": [
+    "true",
+    "false",
+    "An error",
+    "level"
+   ],
+   "answer": 0,
+   "explanation": "The reversed text equals the original, so it's a palindrome.",
+   "learn": "java-for-testers/string-problems-reverse-palindrome-anagram"
+  },
+  {
+   "id": "lxb-j17",
+   "category": "java-automation",
+   "topic": "Coding round",
+   "difficulty": "Intermediate",
+   "prompt": "What does this print?",
+   "code": "public class Main {\n    public static void main(String[] args) {\n        int[] a = {1, 2, 3, 5};\n        int n = 5, sum = 0;\n        for (int x : a) sum += x;\n        System.out.println(n * (n + 1) / 2 - sum);\n    }\n}",
+   "options": [
+    "4",
+    "15",
+    "5",
+    "3"
+   ],
+   "answer": 0,
+   "explanation": "Numbers 1–5 should sum to 15; the array sums to 11, so 4 is missing.",
+   "learn": "java-for-testers/array-problems-largest-second-largest-missing-number"
+  },
+  {
+   "id": "lxb-j18",
+   "category": "java-automation",
+   "topic": "Coding round",
+   "difficulty": "Beginner",
+   "prompt": "What does this print?",
+   "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"  run   smoke tests \".trim().split(\"\\\\s+\").length);\n    }\n}",
+   "options": [
+    "3",
+    "4",
+    "2",
+    "5"
+   ],
+   "answer": 0,
+   "explanation": "trim removes the outer spaces and \\s+ treats several spaces as one separator.",
+   "learn": "java-for-testers/counting-characters-and-words"
+  },
+  {
+   "id": "lxb-p01",
+   "category": "python-automation",
+   "topic": "Python basics",
+   "difficulty": "Beginner",
+   "prompt": "Why create a virtual environment for a test project?",
+   "code": null,
+   "options": [
+    "It installs VS Code",
+    "It makes Python faster",
+    "It's needed to print",
+    "It keeps the project's package versions separate from other projects"
+   ],
+   "answer": 3,
+   "explanation": "`python -m venv .venv`, then install requirements inside it.",
+   "learn": "python-for-testers/installing-python-and-vs-code"
+  },
+  {
+   "id": "lxb-p02",
+   "category": "python-automation",
+   "topic": "Python basics",
+   "difficulty": "Beginner",
+   "prompt": "What does this print?",
+   "code": "print(\"QA\", \"Arena\", sep=\"-\")",
+   "options": [
+    "QA Arena",
+    "QA, Arena",
+    "QA-Arena",
+    "QAArena"
+   ],
+   "answer": 2,
+   "explanation": "sep sets what goes between the values.",
+   "learn": "python-for-testers/your-first-python-program"
+  },
+  {
+   "id": "lxb-p03",
+   "category": "python-automation",
+   "topic": "Python basics",
+   "difficulty": "Beginner",
+   "prompt": "Which is a valid Python variable name?",
+   "code": null,
+   "options": [
+    "class",
+    "2nd_user",
+    "user_name",
+    "user-name"
+   ],
+   "answer": 2,
+   "explanation": "Names can't start with a digit, contain hyphens or be keywords.",
+   "learn": "python-for-testers/variables-and-naming-rules"
+  },
+  {
+   "id": "lxb-p04",
+   "category": "python-automation",
+   "topic": "Python basics",
+   "difficulty": "Beginner",
+   "prompt": "What does this print?",
+   "code": "print(5 / 2, 5 // 2)",
+   "options": [
+    "2 2.5",
+    "2.5 2",
+    "2.5 2.5",
+    "2 2"
+   ],
+   "answer": 1,
+   "explanation": "/ always gives a float; // is floor division.",
+   "learn": "python-for-testers/numbers-strings-and-booleans"
+  },
+  {
+   "id": "lxb-p05",
+   "category": "python-automation",
+   "topic": "Python basics",
+   "difficulty": "Beginner",
+   "prompt": "What does this print?",
+   "code": "print(\"1\" + str(2))",
+   "options": [
+    "3",
+    "An error",
+    "21",
+    "12"
+   ],
+   "answer": 3,
+   "explanation": "str + str joins text; convert with int() before adding numbers.",
+   "learn": "python-for-testers/type-conversion"
+  },
+  {
+   "id": "lxb-p06",
+   "category": "python-automation",
+   "topic": "Python basics",
+   "difficulty": "Beginner",
+   "prompt": "What type does `input()` return?",
+   "code": null,
+   "options": [
+    "str, always",
+    "float",
+    "int",
+    "Whatever the user typed"
+   ],
+   "answer": 0,
+   "explanation": "Convert it, e.g. int(input()), when you need a number.",
+   "learn": "python-for-testers/input-and-output"
+  },
+  {
+   "id": "lxb-p07",
+   "category": "python-automation",
+   "topic": "Operators",
+   "difficulty": "Beginner",
+   "prompt": "What does this print?",
+   "code": "print(7 % 3, 2 ** 3)",
+   "options": [
+    "1 8",
+    "2 6",
+    "2 8",
+    "1 6"
+   ],
+   "answer": 0,
+   "explanation": "% is the remainder; ** is power.",
+   "learn": "python-for-testers/arithmetic-and-assignment-operators"
+  },
+  {
+   "id": "lxb-p08",
+   "category": "python-automation",
+   "topic": "Decisions",
+   "difficulty": "Beginner",
+   "prompt": "What does this print?",
+   "code": "code = 404\nif code < 300:\n    print(\"ok\")\nelif code < 500:\n    print(\"client error\")\nelse:\n    print(\"server error\")",
+   "options": [
+    "client error",
+    "server error",
+    "ok",
+    "Nothing"
+   ],
+   "answer": 0,
+   "explanation": "404 isn't below 300, but it is below 500.",
+   "learn": "python-for-testers/if-elif-and-else"
+  },
+  {
+   "id": "lxb-p09",
+   "category": "python-automation",
+   "topic": "Decisions",
+   "difficulty": "Beginner",
+   "prompt": "What does this print?",
+   "code": "y = 2024\nprint(\"leap\" if (y % 4 == 0 and y % 100 != 0) or y % 400 == 0 else \"not leap\")",
+   "options": [
+    "not leap",
+    "2024",
+    "leap",
+    "An error"
+   ],
+   "answer": 2,
+   "explanation": "Divisible by 4 and not by 100 (or divisible by 400).",
+   "learn": "python-for-testers/practice-decision-problems"
+  },
+  {
+   "id": "lxb-p10",
+   "category": "python-automation",
+   "topic": "Loops",
+   "difficulty": "Beginner",
+   "prompt": "What does this print?",
+   "code": "print(list(range(0, 6, 2)))",
+   "options": [
+    "[0, 2, 4, 6]",
+    "[2, 4]",
+    "[2, 4, 6]",
+    "[0, 2, 4]"
+   ],
+   "answer": 3,
+   "explanation": "range(start, stop, step) stops before stop.",
+   "learn": "python-for-testers/for-loops-and-range"
+  },
+  {
+   "id": "lxb-p11",
+   "category": "python-automation",
+   "topic": "Loops",
+   "difficulty": "Beginner",
+   "prompt": "What does this print?",
+   "code": "print(sum(1 for ch in \"Arena\" if ch.lower() in \"aeiou\"))",
+   "options": [
+    "4",
+    "2",
+    "3",
+    "1"
+   ],
+   "answer": 2,
+   "explanation": "Count the letters that appear in \"aeiou\": a, e, a.",
+   "learn": "python-for-testers/looping-over-strings"
+  },
+  {
+   "id": "lxb-p12",
+   "category": "python-automation",
+   "topic": "Loops",
+   "difficulty": "Intermediate",
+   "prompt": "What does this print?",
+   "code": "for r in [\"pass\", \"fail\", \"pass\"]:\n    if r == \"fail\":\n        print(\"found\")\n        break\nelse:\n    print(\"no failure\")",
+   "options": [
+    "Nothing",
+    "found",
+    "found no failure",
+    "no failure"
+   ],
+   "answer": 1,
+   "explanation": "A loop's else runs only when the loop wasn't ended by break.",
+   "learn": "python-for-testers/break-continue-and-loop-else"
+  },
+  {
+   "id": "lxb-p13",
+   "category": "python-automation",
+   "topic": "Loops",
+   "difficulty": "Beginner",
+   "prompt": "What does this print?",
+   "code": "attempts = 0\nwhile attempts < 3:\n    attempts += 1\nprint(attempts)",
+   "options": [
+    "3",
+    "Forever",
+    "4",
+    "2"
+   ],
+   "answer": 0,
+   "explanation": "attempts goes 0 → 1 → 2 → 3, then the condition is false.",
+   "learn": "python-for-testers/while-loops"
+  },
+  {
+   "id": "lxb-p14",
+   "category": "python-automation",
+   "topic": "Loops",
+   "difficulty": "Beginner",
+   "prompt": "What does this print?",
+   "code": "f = 1\nfor i in range(1, 6):\n    f *= i\nprint(f)",
+   "options": [
+    "5",
+    "15",
+    "24",
+    "120"
+   ],
+   "answer": 3,
+   "explanation": "1 × 2 × 3 × 4 × 5.",
+   "learn": "python-for-testers/practice-loop-problems"
+  },
+  {
+   "id": "lxb-p15",
+   "category": "python-automation",
+   "topic": "Data structures",
+   "difficulty": "Intermediate",
+   "prompt": "What does this print?",
+   "code": "from collections import Counter\nprint(dict(Counter([\"a\", \"b\", \"a\"])))",
+   "options": [
+    "{'a': 1, 'b': 1}",
+    "[2, 1]",
+    "{'b': 1, 'a': 2}",
+    "{'a': 2, 'b': 1}"
+   ],
+   "answer": 3,
+   "explanation": "Counter counts each item; dict output keeps first-seen order.",
+   "learn": "python-for-testers/practice-collection-problems"
+  },
+  {
+   "id": "lxb-p16",
+   "category": "python-automation",
+   "topic": "Functions",
+   "difficulty": "Beginner",
+   "prompt": "What does this print?",
+   "code": "def greet(name=\"QA\"):\n    return \"Hi \" + name\nprint(greet())",
+   "options": [
+    "Hi Asha",
+    "Hi",
+    "An error",
+    "Hi QA"
+   ],
+   "answer": 3,
+   "explanation": "The default is used when no argument is passed.",
+   "learn": "python-for-testers/defining-and-calling-functions"
+  },
+  {
+   "id": "lxb-p17",
+   "category": "python-automation",
+   "topic": "Functions",
+   "difficulty": "Intermediate",
+   "prompt": "What does this print?",
+   "code": "x = 1\ndef change():\n    x = 2\nchange()\nprint(x)",
+   "options": [
+    "2",
+    "An error",
+    "1",
+    "None"
+   ],
+   "answer": 2,
+   "explanation": "Assigning inside the function creates a new local x; the global x is untouched.",
+   "learn": "python-for-testers/return-values-and-scope"
+  },
+  {
+   "id": "lxb-p18",
+   "category": "python-automation",
+   "topic": "Functions",
+   "difficulty": "Intermediate",
+   "prompt": "What does this print?",
+   "code": "def run(*args, **kwargs):\n    print(args, kwargs)\nrun(1, 2, env=\"qa\")",
+   "options": [
+    "1 2 env=qa",
+    "An error",
+    "[1, 2] {'env': 'qa'}",
+    "(1, 2) {'env': 'qa'}"
+   ],
+   "answer": 3,
+   "explanation": "*args collects positional values in a tuple, **kwargs keyword values in a dict.",
+   "learn": "python-for-testers/args-and-kwargs"
+  },
+  {
+   "id": "lxb-p19",
+   "category": "python-automation",
+   "topic": "Files",
+   "difficulty": "Beginner",
+   "prompt": "Which mode adds to the end of a file without erasing it?",
+   "code": null,
+   "options": [
+    "\"x\"",
+    "\"a\"",
+    "\"r\"",
+    "\"w\""
+   ],
+   "answer": 1,
+   "explanation": "\"w\" truncates the file first.",
+   "learn": "python-for-testers/reading-and-writing-files"
+  },
+  {
+   "id": "lxb-p20",
+   "category": "python-automation",
+   "topic": "Files",
+   "difficulty": "Intermediate",
+   "prompt": "What does this print?",
+   "code": "import json\nprint(json.loads('{\"role\": \"admin\"}')[\"role\"])",
+   "options": [
+    "role",
+    "{'role': 'admin'}",
+    "admin",
+    "An error"
+   ],
+   "answer": 2,
+   "explanation": "json.loads turns JSON text into a dict.",
+   "learn": "python-for-testers/json-and-csv-test-data"
+  },
+  {
+   "id": "lxb-p21",
+   "category": "python-automation",
+   "topic": "OOP",
+   "difficulty": "Beginner",
+   "prompt": "In `class LoginPage:`, `page = LoginPage()` creates…",
+   "code": null,
+   "options": [
+    "A new class",
+    "A module",
+    "A function",
+    "An object (instance) of LoginPage"
+   ],
+   "answer": 3,
+   "explanation": "Each call creates a separate object.",
+   "learn": "python-for-testers/classes-and-objects"
+  },
+  {
+   "id": "lxb-p22",
+   "category": "python-automation",
+   "topic": "OOP",
+   "difficulty": "Beginner",
+   "prompt": "What does this print?",
+   "code": "class Driver:\n    def __init__(self, browser):\n        self.browser = browser\nprint(Driver(\"chrome\").browser)",
+   "options": [
+    "None",
+    "chrome",
+    "An error",
+    "self.browser"
+   ],
+   "answer": 1,
+   "explanation": "__init__ stores the argument on the new object through self.",
+   "learn": "python-for-testers/constructors-and-self"
+  },
+  {
+   "id": "lxb-p23",
+   "category": "python-automation",
+   "topic": "OOP",
+   "difficulty": "Intermediate",
+   "prompt": "What does this print?",
+   "code": "class Duck:\n    def sound(self): return \"quack\"\nclass Robot:\n    def sound(self): return \"beep\"\nprint(*[x.sound() for x in (Duck(), Robot())])",
+   "options": [
+    "quack beep",
+    "quack quack",
+    "beep beep",
+    "An error: no shared base class"
+   ],
+   "answer": 0,
+   "explanation": "Python only needs the method to exist (duck typing).",
+   "learn": "python-for-testers/polymorphism-and-duck-typing"
+  },
+  {
+   "id": "lxb-p24",
+   "category": "python-automation",
+   "topic": "OOP",
+   "difficulty": "Intermediate",
+   "prompt": "What does a double underscore prefix (`self.__token`) do?",
+   "code": null,
+   "options": [
+    "Name-mangles it to _ClassName__token, discouraging outside access",
+    "Makes it truly private and unreachable",
+    "Makes it constant",
+    "Nothing"
+   ],
+   "answer": 0,
+   "explanation": "Python relies on convention; a single underscore means “internal”.",
+   "learn": "python-for-testers/encapsulation-protected-and-private"
+  },
+  {
+   "id": "lxb-p25",
+   "category": "python-automation",
+   "topic": "OOP",
+   "difficulty": "Intermediate",
+   "prompt": "In a Python page object, what should `login(user, pw)` typically return?",
+   "code": null,
+   "options": [
+    "True always",
+    "The locator strings",
+    "Nothing ever",
+    "The page object the user lands on next (e.g. a DashboardPage)"
+   ],
+   "answer": 3,
+   "explanation": "Returning the next page makes test flows read naturally.",
+   "learn": "python-for-testers/mini-project-a-page-object-in-python"
+  },
+  {
+   "id": "lxb-p26",
+   "category": "python-automation",
+   "topic": "Beyond basics",
+   "difficulty": "Intermediate",
+   "prompt": "What does this print?",
+   "code": "def ids():\n    for i in range(3):\n        yield i\ng = ids()\nprint(next(g), next(g))",
+   "options": [
+    "0 1",
+    "[0, 1, 2]",
+    "0 1 2",
+    "An error"
+   ],
+   "answer": 0,
+   "explanation": "next() pulls one value at a time from the generator.",
+   "learn": "python-for-testers/iterators-and-generators"
+  },
+  {
+   "id": "lxb-p27",
+   "category": "python-automation",
+   "topic": "Beyond basics",
+   "difficulty": "Intermediate",
+   "prompt": "What does `with open(path) as f:` guarantee?",
+   "code": null,
+   "options": [
+    "The file is locked",
+    "The file is closed when the block ends, even after an exception",
+    "The file exists",
+    "The file is read once"
+   ],
+   "answer": 1,
+   "explanation": "Context managers run their cleanup in __exit__.",
+   "learn": "python-for-testers/context-managers-and-the-with-statement"
+  },
+  {
+   "id": "lxb-p28",
+   "category": "python-automation",
+   "topic": "Beyond basics",
+   "difficulty": "Intermediate",
+   "prompt": "Logging level is set to INFO. Which messages appear?",
+   "code": null,
+   "options": [
+    "INFO, WARNING, ERROR and CRITICAL",
+    "DEBUG and INFO",
+    "All levels",
+    "Only INFO"
+   ],
+   "answer": 0,
+   "explanation": "Messages below the set level (DEBUG) are dropped.",
+   "learn": "python-for-testers/logging-for-test-frameworks"
+  },
+  {
+   "id": "lxb-p29",
+   "category": "python-automation",
+   "topic": "Beyond basics",
+   "difficulty": "Advanced",
+   "prompt": "Because of the GIL, which work gains most from threads in CPython?",
+   "code": null,
+   "options": [
+    "Heavy CPU calculation",
+    "Waiting on I/O such as HTTP calls",
+    "Both equally",
+    "Neither"
+   ],
+   "answer": 1,
+   "explanation": "Threads release the GIL while waiting; use processes for CPU-heavy work.",
+   "learn": "python-for-testers/threads-processes-asyncio-and-the-gil"
+  },
+  {
    "id": "manual-testing.what-software-testing-is-and-why-it-matters.1",
    "category": "manual-testing",
    "topic": "Testing fundamentals",
