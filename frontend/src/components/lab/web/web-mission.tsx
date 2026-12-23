@@ -15,6 +15,7 @@ import type { DesignResult, HuntResult, MissionDetail, Report, Row } from "@/lib
 import { BrowserFrame } from "./browser-frame";
 import { ReportForm, ReportList } from "./bug-reports";
 import { DesignTable, newRow } from "./design-table";
+import { XpGain } from "@/components/motion";
 
 type Tab = "brief" | "work" | "list";
 
@@ -150,7 +151,7 @@ export function ResultBanner({ result, isHunt }: { result: HuntResult | DesignRe
     <div className="mb-4 rounded-lg border border-accent/30 bg-accent/10 p-3 text-[13px]">
       <div className="flex items-center gap-2 font-medium text-accent-hi">
         {result.score === 100 ? <CheckCircle2 className="size-4" /> : <Sparkles className="size-4" />}
-        Score {result.score}% {result.xp_awarded > 0 && <span className="font-mono text-[12px]">+{result.xp_awarded} XP</span>}
+        Score {result.score}% {result.xp_awarded > 0 && <XpGain amount={result.xp_awarded} className="ml-1" />}
         <span className="ml-auto text-[12px] font-normal text-fg-mid">Best {result.best_score}%</span>
       </div>
       {isHunt ? (() => { const r = result as HuntResult; return (

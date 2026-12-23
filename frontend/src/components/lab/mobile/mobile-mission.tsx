@@ -20,6 +20,7 @@ import { ResultBanner } from "../web/web-mission";
 import { AppiumPanel, AppiumReference } from "./appium-panel";
 import { Inspector, strategiesFor } from "./inspector";
 import { PhoneFrame, PhoneShell } from "./phone-frame";
+import { XpGain } from "@/components/motion";
 
 type Any = (MissionDetail & { kind: "bug_hunt" }) | LocatorMission | AppiumTask;
 
@@ -196,7 +197,7 @@ function Locators({ m }: { m: LocatorMission }) {
           {result && (
             <div className="rounded-lg border border-accent/30 bg-accent/10 p-3 text-[13px] font-medium text-accent-hi">
               <span className="inline-flex items-center gap-2">{result.score === 100 ? <CheckCircle2 className="size-4" /> : <Sparkles className="size-4" />}Score {result.score}%</span>
-              {result.xp_awarded > 0 && <span className="ml-2 font-mono text-[12px]">+{result.xp_awarded} XP</span>}
+              {result.xp_awarded > 0 && <XpGain amount={result.xp_awarded} className="ml-2" />}
               <span className="ml-2 text-[12px] font-normal text-fg-mid">Best {result.best_score}%</span>
             </div>
           )}

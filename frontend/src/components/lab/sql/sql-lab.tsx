@@ -12,6 +12,7 @@ import { getInfo, getMine, parseSchema, SqlRunner, submitTask, type Mine, type R
   type SubmitResult } from "@/lib/sqllab";
 import { cn } from "@/lib/utils";
 import { ResultTable } from "./result-table";
+import { XpGain } from "@/components/motion";
 
 const LEVELS = ["Beginner", "Intermediate", "Advanced"] as const;
 const EXPLORE = "SELECT * FROM orders\nORDER BY created_at DESC\nLIMIT 10;";
@@ -254,7 +255,7 @@ function VerdictPanel({ v, task }: { v: SubmitResult; task: SqlTask }) {
       <div className="flex flex-wrap items-center gap-3">
         <h3 className="text-lg font-semibold text-fg-hi">{v.score === 100 ? "Solved" : "Not yet"}</h3>
         <Badge tone={v.score === 100 ? "accent" : v.score ? "warn" : "danger"}>Score {v.score}%</Badge>
-        {v.xp_awarded > 0 && <Badge tone="accent">+{v.xp_awarded} XP</Badge>}
+        {v.xp_awarded > 0 && <XpGain amount={v.xp_awarded} />}
         {v.score === 100 && v.xp_awarded === 0 && <span className="text-[12.5px] text-fg-lo">Already solved: no extra XP.</span>}
       </div>
       <ul className="space-y-2">

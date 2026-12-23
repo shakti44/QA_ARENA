@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { AlertTriangle, ArrowLeft, Bug, CheckCircle2, ChevronDown, Clock, Eye, Loader2, Lock, Play, RotateCcw, Send, Sparkles, XCircle } from "lucide-react";
+import { AlertTriangle, ArrowLeft, Bug, CheckCircle2, ChevronDown, Clock, Eye, Loader2, Lock, Play, RotateCcw, Send, XCircle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Markdown } from "@/components/markdown";
@@ -10,6 +10,7 @@ import { CodeEditor } from "./code-editor";
 import { api, ApiError } from "@/lib/api";
 import { useAccount } from "@/lib/account";
 import { DIFFICULTY_TONE, show, type CaseResult, type ChallengeDetail, type Language, type RunResult } from "@/lib/challenges";
+import { ActivePill, PopIn, Stagger, XpGain } from "@/components/motion";
 
 type Attempt = { id: number; language: string; status: string; score: number; passed: number; total: number; xp_awarded: number; created_at: string; code: string };
 type Mine = { best_score: number | null; xp_earned: number; completed: boolean; attempts: Attempt[] };
@@ -86,8 +87,8 @@ export function ChallengeIde({ slug }: { slug: string }) {
       <section className="flex min-h-0 flex-col border-line lg:w-[42%] lg:border-r">
         <div className="flex h-11 shrink-0 items-center gap-1 border-b border-line px-3">
           <Link href="/challenges" className="mr-2 rounded p-1 text-fg-lo hover:bg-bg-2 hover:text-fg-hi" aria-label="All challenges"><ArrowLeft className="size-4" /></Link>
-          <TabButton active={tab === "problem"} onClick={() => setTab("problem")}>Problem</TabButton>
-          {c.executable && <TabButton active={tab === "attempts"} onClick={() => setTab("attempts")}>Submissions{mine?.attempts.length ? ` (${mine.attempts.length})` : ""}</TabButton>}
+          <TabButton group="side" active={tab === "problem"} onClick={() => setTab("problem")}>Problem</TabButton>
+          {c.executable && <TabButton group="side" active={tab === "attempts"} onClick={() => setTab("attempts")}>Submissions{mine?.attempts.length ? ` (${mine.attempts.length})` : ""}</TabButton>}
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto p-5 md:p-6">
           {tab === "problem" ? (
@@ -193,8 +194,8 @@ function Console({ result, error, busy, tab, setTab, pytest }: {
   return (
     <div className="flex h-[42%] min-h-[220px] shrink-0 flex-col border-t border-line bg-bg-1">
       <div className="flex h-9 shrink-0 items-center gap-1 border-b border-line px-3">
-        <TabButton active={tab === "results"} onClick={() => setTab("results")}>Test results</TabButton>
-        <TabButton active={tab === "output"} onClick={() => setTab("output")}>Output</TabButton>
+        <TabButton group="console" active={tab === "results"} onClick={() => setTab("results")}>Test results</TabButton>
+        <TabButton group="console" active={tab === "output"} onClick={() => setTab("output")}>Output</TabButton>
         {result && <span className="ml-auto font-mono text-[11px] text-fg-lo">{result.mode === "run" ? "Run" : "Submit"} · {result.duration_ms} ms</span>}
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto p-4 text-sm">
@@ -217,10 +218,10 @@ function Results({ r, pytest }: { r: RunResult; pytest: boolean }) {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-        <span className={`flex items-center gap-1.5 font-medium ${s.tone}`}><s.icon className="size-4" /> {s.label}</span>
+        <PopIn className={`items-center gap-1.5 font-medium ${s.tone}`}><s.icon className="size-4" /> {s.label}</PopIn>
         {r.total > 0 && <span className="font-mono text-xs text-fg-mid">{r.passed}/{r.total} {pytest && r.mode === "submit" ? "bugs caught" : "tests passed"}{r.mode === "submit" ? ` · score ${r.score}%` : ""}</span>}
         {r.mode === "submit" && (r.xp_awarded > 0
-          ? <span className="flex items-center gap-1 text-xs text-accent-hi"><Sparkles className="size-3.5" /> +{r.xp_awarded} XP</span>
+          ? <XpGain amount={r.xp_awarded} />
           : r.best_score != null && <span className="text-xs text-fg-lo">No new XP (your best is {r.best_score}%)</span>)}
         {r.daily_bonus ? <span className="text-xs text-amber-300">+{r.daily_bonus} daily challenge bonus</span> : null}
       </div>
@@ -229,7 +230,7 @@ function Results({ r, pytest }: { r: RunResult; pytest: boolean }) {
       {(r.status === "compile_error" || (r.status === "error" && r.cases.every((c) => c.status === "not_run"))) && r.log && (
         <pre className="max-h-48 overflow-auto whitespace-pre-wrap rounded-md bg-bg-0 p-3 font-mono text-xs text-rose-200">{r.log}</pre>
       )}
-      <ul className="space-y-1.5">{r.cases.map((c, i) => <CaseRow key={i} c={c} n={i + 1} pytest={pytest} />)}</ul>
+      <Stagger className="space-y-1.5">{r.cases.map((c, i) => <CaseRow key={i} c={c} n={i + 1} pytest={pytest} />)}</Stagger>
     </div>
   );
 }
@@ -289,8 +290,13 @@ function Attempts({ mine, signedIn, onLoad }: { mine: Mine | null; signedIn: boo
   );
 }
 
-function TabButton({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
-  return <button onClick={onClick} className={`rounded px-2.5 py-1 text-[13px] ${active ? "bg-bg-2 text-fg-hi" : "text-fg-mid hover:text-fg-hi"}`}>{children}</button>;
+function TabButton({ group, active, onClick, children }: { group: string; active: boolean; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button onClick={onClick} className={`relative rounded px-2.5 py-1 text-[13px] transition-colors ${active ? "text-fg-hi" : "text-fg-mid hover:text-fg-hi"}`}>
+      {active && <ActivePill group={`ide-${group}`} className="bg-bg-2" />}
+      <span className="relative">{children}</span>
+    </button>
+  );
 }
 
 function Centered({ children }: { children: React.ReactNode }) {

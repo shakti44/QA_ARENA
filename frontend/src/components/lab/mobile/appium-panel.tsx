@@ -8,6 +8,7 @@ import { ApiError } from "@/lib/api";
 import { labApi } from "@/lib/lab";
 import { cn } from "@/lib/utils";
 import type { RunResult } from "@/lib/mobilelab";
+import { XpGain } from "@/components/motion";
 
 /** Appium Python in an editor, run against the simulated phone in the sandbox. */
 export function AppiumPanel({ code, setCode, starter, task, signedIn, next, onDone, children }: {
@@ -56,7 +57,7 @@ export function AppiumPanel({ code, setCode, starter, task, signedIn, next, onDo
               <p className={cn("flex items-center gap-2 font-medium", result.task.done ? "text-accent-hi" : "text-fg-hi")}>
                 {result.task.done ? <Sparkles className="size-4" /> : <Circle className="size-4 text-fg-lo" />}
                 {result.task.done ? "Task complete" : "Not done yet"}
-                {result.task.xp_awarded > 0 && <span className="font-mono text-[12px]">+{result.task.xp_awarded} XP</span>}
+                {result.task.xp_awarded > 0 && <XpGain amount={result.task.xp_awarded} className="ml-1" />}
               </p>
               {result.task.missing && <p className="mt-1 text-fg-mid">{result.task.missing}</p>}
             </div>

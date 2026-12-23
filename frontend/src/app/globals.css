@@ -104,3 +104,10 @@ body {
   .qa-pass { background: var(--accent); }
   .qa-pick { border-color: color-mix(in oklab, var(--accent) 60%, transparent); }
 }
+
+/* App-wide: a short page-enter fade (template.tsx) and a gentle flicker for a live streak. */
+@keyframes qa-page-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.qa-page-in { animation: qa-page-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes qa-flicker { 0%, 100% { transform: scale(1) rotate(0); } 30% { transform: scale(1.12) rotate(-4deg); } 60% { transform: scale(0.96) rotate(3deg); } }
+.qa-flicker { animation: qa-flicker 1.6s ease-in-out infinite; transform-origin: 50% 90%; }
+@media (prefers-reduced-motion: reduce) { .qa-page-in, .qa-flicker { animation: none; } }

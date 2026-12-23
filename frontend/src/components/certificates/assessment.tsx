@@ -12,6 +12,7 @@ import { ApiError } from "@/lib/api";
 import { getAttempt, submitAttempt, type Attempt, type AttemptResult } from "@/lib/certificates";
 import { clock } from "@/lib/contests";
 import { cn } from "@/lib/utils";
+import { Burst, PopIn } from "@/components/motion";
 
 const LETTERS = "ABCDEF";
 
@@ -122,7 +123,7 @@ function ResultView({ r }: { r: AttemptResult }) {
   return (
     <div className="mx-auto max-w-2xl space-y-5">
       <div className={cn("rounded-xl border p-8 text-center", r.passed ? "border-accent/40 bg-accent/10" : "border-line bg-bg-1")}>
-        {r.passed ? <Award className="mx-auto size-10 text-accent" /> : <XCircle className="mx-auto size-10 text-rose-300" />}
+        {r.passed ? <PopIn className="relative mx-auto"><Burst spread={2.2} /><Award className="size-10 text-accent" /></PopIn> : <XCircle className="mx-auto size-10 text-rose-300" />}
         <h2 className="mt-3 text-2xl font-semibold text-fg-hi">{r.passed ? "You passed" : r.late ? "Time ran out" : "Not this time"}</h2>
         <p className="mt-1 text-fg-mid">{r.correct} of {r.total} right: <b className="text-fg-hi">{r.score}%</b> (pass mark {r.pass_mark}%).</p>
         <div className="mt-5 flex flex-wrap justify-center gap-2">

@@ -15,6 +15,7 @@ import { SqlRunner, type RunOutcome } from "@/lib/sqllab";
 import { cn } from "@/lib/utils";
 import { BrowserFrame } from "../web/browser-frame";
 import { ResultTable } from "../sql/result-table";
+import { XpGain } from "@/components/motion";
 
 const SAVE_KEY = "qa-arena:lab:capstone:findings";
 type Pane = "ui" | "api" | "db";
@@ -119,7 +120,7 @@ export function Capstone() {
               <div className="rounded-lg border border-accent/30 bg-accent/10 p-3">
                 <p className="flex items-center gap-2 font-medium text-accent-hi">
                   {result.score === 100 ? <CheckCircle2 className="size-4" /> : <CircleDashed className="size-4" />}
-                  Score {result.score}% {result.xp_awarded > 0 && <span className="font-mono text-[12px]">+{result.xp_awarded} XP</span>}
+                  Score {result.score}% {result.xp_awarded > 0 && <XpGain amount={result.xp_awarded} className="ml-1" />}
                   <span className="ml-auto text-[12px] font-normal text-fg-mid">Best {result.best_score}%</span>
                 </p>
                 <p className="mt-1 text-fg-mid">Found {result.found} of {result.total} disagreements.{result.penalty ? ` ${result.false_findings} findings were about fields that agree (−${result.penalty}).` : ""}</p>

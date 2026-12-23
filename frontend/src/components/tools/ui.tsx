@@ -1,5 +1,6 @@
 "use client";
-import { useState, useSyncExternalStore } from "react";
+import { useId, useState, useSyncExternalStore } from "react";
+import { ActivePill } from "@/components/motion";
 import { AlertTriangle, CheckCircle2, Download, Info, XCircle } from "lucide-react";
 import { CodeBlock } from "@/components/lesson/code-block";
 import { cn } from "@/lib/utils";
@@ -39,12 +40,14 @@ export function Field({ label, children, hint }: { label: string; children: Reac
 }
 
 export function Segmented<T extends string>({ value, options, onChange, label }: { value: T; options: { value: T; label: string }[]; onChange: (v: T) => void; label: string }) {
+  const group = useId();
   return (
     <div role="radiogroup" aria-label={label} className="inline-flex shrink-0 flex-wrap rounded-[var(--radius-control)] border border-line bg-bg-2 p-0.5">
       {options.map((o) => (
         <button key={o.value} type="button" role="radio" aria-checked={value === o.value} onClick={() => onChange(o.value)}
-          className={cn("whitespace-nowrap rounded-[calc(var(--radius-control)-2px)] px-3 py-1 text-[12.5px] transition-colors", value === o.value ? "bg-bg-0 text-fg-hi shadow-sm" : "text-fg-lo hover:text-fg-hi")}>
-          {o.label}
+          className={cn("relative whitespace-nowrap rounded-[calc(var(--radius-control)-2px)] px-3 py-1 text-[12.5px] transition-colors", value === o.value ? "text-fg-hi" : "text-fg-lo hover:text-fg-hi")}>
+          {value === o.value && <ActivePill group={group} className="bg-bg-0 shadow-sm" />}
+          <span className="relative">{o.label}</span>
         </button>
       ))}
     </div>

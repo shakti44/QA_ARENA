@@ -1,7 +1,9 @@
 "use client";
 import { BookOpen, Brain, Bug, CalendarCheck, Code2, Database, Flame, Languages, Lock, Send, ShieldCheck, Smartphone, Sparkles, Star, Timer, Zap, Trophy, Award } from "lucide-react";
+import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import type { BadgeItem, NewBadge, Tier } from "@/lib/progress";
+import { Burst, FillBar } from "@/components/motion";
 
 const ICONS = { code: Code2, languages: Languages, bug: Bug, shield: ShieldCheck, send: Send, smartphone: Smartphone, book: BookOpen,
   brain: Brain, timer: Timer, calendar: CalendarCheck, flame: Flame, zap: Zap, star: Star, database: Database, trophy: Trophy, award: Award } as const;
@@ -39,7 +41,7 @@ export function BadgeGrid({ items, showLocked = true }: { items: BadgeItem[]; sh
                 <p className="mt-1 text-[11.5px] text-fg-lo">Earned {new Date(b.earned_at!).toLocaleDateString()}</p>
               ) : b.target ? (
                 <div className="mt-1.5 flex items-center gap-2" aria-label={`${b.progress} of ${b.target}`}>
-                  <div className="h-1 flex-1 rounded-full bg-bg-3"><div className="h-full rounded-full bg-accent/70" style={{ width: `${pct}%` }} /></div>
+                  <FillBar className="flex-1" pct={pct} />
                   <span className="font-mono text-[11px] text-fg-lo">{b.progress}/{b.target}</span>
                 </div>
               ) : null}
@@ -58,8 +60,11 @@ export function NewBadges({ badges }: { badges?: NewBadge[] }) {
     <div role="status" className="flex flex-wrap items-center gap-2 rounded-lg border border-amber-400/30 bg-amber-400/5 px-3 py-2 text-[13px]">
       <Sparkles className="size-4 text-amber-300" />
       <span className="text-fg-mid">Badge{badges.length > 1 ? "s" : ""} earned:</span>
-      {badges.map((b) => (
-        <span key={b.slug} className="flex items-center gap-1.5 text-fg-hi"><BadgeIcon icon={b.icon} tier={b.tier} size="sm" /> {b.title}</span>
+      {badges.map((b, i) => (
+        <motion.span key={b.slug} className="relative flex items-center gap-1.5 text-fg-hi" initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }}
+          transition={{ type: "spring", stiffness: 420, damping: 16, delay: 0.25 + i * 0.12 }}>
+          <span className="relative"><Burst color="bg-amber-300" /><BadgeIcon icon={b.icon} tier={b.tier} size="sm" /></span> {b.title}
+        </motion.span>
       ))}
     </div>
   );

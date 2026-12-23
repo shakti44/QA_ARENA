@@ -7,6 +7,7 @@ import { BadgeIcon, NewBadges } from "./badges";
 import { RevisionNudge } from "@/components/revision/revision-nudge";
 import { DailyCard } from "./daily-card";
 import { SignInPrompt, StatCard, useMyProgress } from "./progress-view";
+import { Counter, FillBar } from "@/components/motion";
 
 const PLACES = [
   { href: "/learn", icon: BookOpen, title: "Learning hub", body: "Step-by-step lessons, manual testing to CI/CD." },
@@ -29,10 +30,10 @@ export function DashboardView() {
       <h1 className="text-3xl font-semibold tracking-tight text-fg-hi">Welcome back{me ? `, ${me.display_name.split(" ")[0]}` : ""}</h1>
       <NewBadges badges={stats.new_achievements} />
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard icon={Zap} label="Total XP" value={fmt(stats.xp)} />
-        <StatCard icon={Trophy} label="Global rank" value={stats.rank ? `#${stats.rank}` : "–"} sub={stats.rank ? undefined : "Earn XP to get ranked"} />
-        <StatCard icon={Flame} label="Streak" value={`${stats.streak.current} day${stats.streak.current === 1 ? "" : "s"}`} sub={stats.streak.current ? "Keep it going today" : "Do something scored today to start one"} />
-        <StatCard icon={Code2} label="Challenges solved" value={stats.counts.challenges_solved} />
+        <StatCard icon={Zap} label="Total XP" value={<Counter value={stats.xp} format={fmt} />} />
+        <StatCard icon={Trophy} label="Global rank" value={stats.rank ? <Counter value={stats.rank} format={(n) => `#${n}`} /> : "–"} sub={stats.rank ? undefined : "Earn XP to get ranked"} />
+        <StatCard icon={Flame} iconClassName={stats.streak.current ? "qa-flicker text-amber-400" : undefined} label="Streak" value={`${stats.streak.current} day${stats.streak.current === 1 ? "" : "s"}`} sub={stats.streak.current ? "Keep it going today" : "Do something scored today to start one"} />
+        <StatCard icon={Code2} label="Challenges solved" value={<Counter value={stats.counts.challenges_solved} />} />
       </section>
       <RevisionNudge />
       <div className="grid gap-4 lg:grid-cols-[3fr_2fr]">
@@ -48,7 +49,7 @@ export function DashboardView() {
                 <BadgeIcon icon={b.icon} tier={b.tier} size="sm" />
                 <div className="min-w-0 flex-1">
                   <p className="text-[13px] text-fg-hi">{b.title} <span className="text-fg-lo">· {b.description}</span></p>
-                  <div className="mt-1 flex items-center gap-2"><div className="h-1 flex-1 rounded-full bg-bg-3"><div className="h-full rounded-full bg-accent/70" style={{ width: `${(100 * b.progress!) / b.target!}%` }} /></div>
+                  <div className="mt-1 flex items-center gap-2"><FillBar className="flex-1" pct={(100 * b.progress!) / b.target!} />
                     <span className="font-mono text-[11px] text-fg-lo">{b.progress}/{b.target}</span></div>
                 </div>
               </li>

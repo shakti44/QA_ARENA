@@ -33,10 +33,10 @@ export function useMyProgress() {
   return { status, stats, badges, error };
 }
 
-export function StatCard({ icon: Icon, label, value, sub }: { icon: React.ElementType; label: string; value: React.ReactNode; sub?: React.ReactNode }) {
+export function StatCard({ icon: Icon, label, value, sub, iconClassName }: { icon: React.ElementType; label: string; value: React.ReactNode; sub?: React.ReactNode; iconClassName?: string }) {
   return (
     <div className="rounded-xl border border-line bg-bg-1 p-4">
-      <p className="flex items-center gap-1.5 text-[12px] text-fg-lo"><Icon className="size-3.5" /> {label}</p>
+      <p className="flex items-center gap-1.5 text-[12px] text-fg-lo"><Icon className={`size-3.5 ${iconClassName ?? ""}`} /> {label}</p>
       <p className="mt-1 font-mono text-2xl text-fg-hi">{value}</p>
       {sub && <p className="mt-0.5 text-[12px] text-fg-lo">{sub}</p>}
     </div>
