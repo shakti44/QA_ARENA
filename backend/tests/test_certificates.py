@@ -31,7 +31,7 @@ async def answer_key(ids: list[str]) -> dict[str, int]:
 
 async def test_every_track_has_enough_questions(client, learner):
     d = (await client.get("/me/certificates", headers=learner)).json()
-    assert len(d["tracks"]) == 14 and all(t["available"] for t in d["tracks"]), [t["track"] for t in d["tracks"] if not t["available"]]
+    assert len(d["tracks"]) == 15 and all(t["available"] for t in d["tracks"]), [t["track"] for t in d["tracks"] if not t["available"]]
     assert d["rules"] == {"questions": 15, "minutes": 25, "pass_mark": 70, "cooldown_hours": 24}
 
 
