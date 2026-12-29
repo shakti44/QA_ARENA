@@ -1753,11 +1753,212 @@
    ]
   },
   {
+   "slug": "framework-development",
+   "title": "Framework Development from Scratch",
+   "stage": 3,
+   "level": "Advanced",
+   "position": 10,
+   "lessons": [
+    {
+     "slug": "what-a-test-automation-framework-is",
+     "title": "What a test automation framework is",
+     "module": "Framework foundations",
+     "written": true
+    },
+    {
+     "slug": "framework-types-linear-to-hybrid",
+     "title": "Framework types: linear to hybrid",
+     "module": "Framework foundations",
+     "written": true
+    },
+    {
+     "slug": "choosing-your-stack-java-or-python",
+     "title": "Choosing your stack: Java or Python",
+     "module": "Framework foundations",
+     "written": true
+    },
+    {
+     "slug": "java-project-setup-maven-folders-and-dependencies",
+     "title": "Java project setup: Maven, folders and dependencies",
+     "module": "Build it in Java",
+     "written": true
+    },
+    {
+     "slug": "java-config-and-environments",
+     "title": "Java config and environments",
+     "module": "Build it in Java",
+     "written": true
+    },
+    {
+     "slug": "java-driver-factory-and-threadlocal",
+     "title": "Java driver factory and ThreadLocal",
+     "module": "Build it in Java",
+     "written": true
+    },
+    {
+     "slug": "java-page-objects-with-a-basepage",
+     "title": "Java page objects with a BasePage",
+     "module": "Build it in Java",
+     "written": true
+    },
+    {
+     "slug": "java-data-driven-tests-dataprovider-json-and-csv",
+     "title": "Java data-driven tests: DataProvider, JSON and CSV",
+     "module": "Build it in Java",
+     "written": true
+    },
+    {
+     "slug": "java-keyword-driven-layer",
+     "title": "Java keyword-driven layer",
+     "module": "Build it in Java",
+     "written": true
+    },
+    {
+     "slug": "java-listeners-screenshots-retry-and-reports",
+     "title": "Java listeners, screenshots, retry and reports",
+     "module": "Build it in Java",
+     "written": true
+    },
+    {
+     "slug": "python-project-setup-venv-folders-and-pytest-ini",
+     "title": "Python project setup: venv, folders and pytest.ini",
+     "module": "Build it in Python",
+     "written": true
+    },
+    {
+     "slug": "python-config-and-environments",
+     "title": "Python config and environments",
+     "module": "Build it in Python",
+     "written": true
+    },
+    {
+     "slug": "python-fixtures-and-conftest-layers",
+     "title": "Python fixtures and conftest layers",
+     "module": "Build it in Python",
+     "written": true
+    },
+    {
+     "slug": "python-page-objects",
+     "title": "Python page objects",
+     "module": "Build it in Python",
+     "written": true
+    },
+    {
+     "slug": "python-data-driven-tests-parametrize-json-and-csv",
+     "title": "Python data-driven tests: parametrize, JSON and CSV",
+     "module": "Build it in Python",
+     "written": true
+    },
+    {
+     "slug": "python-keyword-driven-layer",
+     "title": "Python keyword-driven layer",
+     "module": "Build it in Python",
+     "written": true
+    },
+    {
+     "slug": "python-logging-screenshots-and-reports",
+     "title": "Python logging, screenshots and reports",
+     "module": "Build it in Python",
+     "written": true
+    },
+    {
+     "slug": "bdd-framework-in-java-cucumber-with-testng",
+     "title": "BDD framework in Java: Cucumber with TestNG",
+     "module": "BDD frameworks",
+     "written": true
+    },
+    {
+     "slug": "bdd-framework-in-python-pytest-bdd-and-behave",
+     "title": "BDD framework in Python: pytest-bdd and behave",
+     "module": "BDD frameworks",
+     "written": true
+    },
+    {
+     "slug": "sharing-state-between-steps-safely",
+     "title": "Sharing state between steps safely",
+     "module": "BDD frameworks",
+     "written": true
+    },
+    {
+     "slug": "robot-framework-basics-install-syntax-and-first-test",
+     "title": "Robot Framework basics: install, syntax and first test",
+     "module": "Robot Framework",
+     "written": true
+    },
+    {
+     "slug": "robot-framework-keywords-resources-and-page-objects",
+     "title": "Robot Framework keywords, resources and page objects",
+     "module": "Robot Framework",
+     "written": true
+    },
+    {
+     "slug": "extending-robot-framework-with-python-libraries",
+     "title": "Extending Robot Framework with Python libraries",
+     "module": "Robot Framework",
+     "written": true
+    },
+    {
+     "slug": "robot-framework-for-api-and-mobile-tests",
+     "title": "Robot Framework for API and mobile tests",
+     "module": "Robot Framework",
+     "written": true
+    },
+    {
+     "slug": "running-robot-tags-variables-reports-and-pabot",
+     "title": "Running Robot: tags, variables, reports and pabot",
+     "module": "Robot Framework",
+     "written": true
+    },
+    {
+     "slug": "adding-an-api-layer-to-the-framework",
+     "title": "Adding an API layer to the framework",
+     "module": "Beyond the browser",
+     "written": true
+    },
+    {
+     "slug": "adding-mobile-with-appium-to-the-same-framework",
+     "title": "Adding mobile with Appium to the same framework",
+     "module": "Beyond the browser",
+     "written": true
+    },
+    {
+     "slug": "running-the-framework-in-ci-jenkins-and-github-actions",
+     "title": "Running the framework in CI: Jenkins and GitHub Actions",
+     "module": "Running and growing",
+     "written": true
+    },
+    {
+     "slug": "parallel-runs-and-selenium-grid",
+     "title": "Parallel runs and Selenium Grid",
+     "module": "Running and growing",
+     "written": true
+    },
+    {
+     "slug": "framework-best-practices-and-common-mistakes",
+     "title": "Framework best practices and common mistakes",
+     "module": "Running and growing",
+     "written": true
+    },
+    {
+     "slug": "explaining-your-framework-in-an-interview",
+     "title": "Explaining your framework in an interview",
+     "module": "Running and growing",
+     "written": true
+    },
+    {
+     "slug": "project-build-a-hybrid-framework-from-scratch",
+     "title": "Project: build a hybrid framework from scratch",
+     "module": "Project",
+     "written": true
+    }
+   ]
+  },
+  {
    "slug": "git",
    "title": "Git for Testers",
    "stage": 4,
    "level": "Beginner",
-   "position": 10,
+   "position": 11,
    "lessons": [
     {
      "slug": "why-version-control",
@@ -1832,7 +2033,7 @@
    "title": "CI/CD for Testers",
    "stage": 5,
    "level": "Intermediate",
-   "position": 11,
+   "position": 12,
    "lessons": [
     {
      "slug": "what-ci-cd-is-and-where-tests-run",
@@ -1889,7 +2090,7 @@
    "title": "SDET: Framework & Strategy",
    "stage": 6,
    "level": "Expert",
-   "position": 12,
+   "position": 13,
    "lessons": [
     {
      "slug": "hybrid-framework-anatomy-and-folder-structure",
@@ -2012,7 +2213,7 @@
    "title": "Prompt Engineering",
    "stage": 6,
    "level": "Beginner",
-   "position": 13,
+   "position": 14,
    "lessons": [
     {
      "slug": "what-prompt-engineering-is",
@@ -2147,7 +2348,7 @@
    "title": "AI Quality Engineering",
    "stage": 6,
    "level": "Advanced",
-   "position": 14,
+   "position": 15,
    "lessons": [
     {
      "slug": "ai-and-llm-basics-for-testers",
@@ -2343,25 +2544,32 @@
    "position": 8
   },
   {
+   "slug": "frameworks",
+   "name": "Framework Development",
+   "blurb": "Hybrid, data-driven, keyword, BDD and Robot Framework in Java and Python.",
+   "icon": "Blocks",
+   "position": 9
+  },
+  {
    "slug": "automation-tooling",
    "name": "Git & CI/CD",
    "blurb": "Git workflows, Maven, Jenkins, GitHub Actions.",
    "icon": "GitBranch",
-   "position": 9
+   "position": 10
   },
   {
    "slug": "ai-testing",
    "name": "AI Quality Engineering",
    "blurb": "Evals, hallucinations, prompt injection, agents.",
    "icon": "Sparkles",
-   "position": 10
+   "position": 11
   },
   {
    "slug": "career",
    "name": "SDET & Leadership",
    "blurb": "Frameworks, strategy, estimation, managerial rounds.",
    "icon": "Briefcase",
-   "position": 11
+   "position": 12
   }
  ],
  "questions": [
@@ -10218,6 +10426,1060 @@
    "answer": 3,
    "explanation": "Tested and documented, like code.",
    "learn": "prompt-engineering/project-design-test-and-ship-a-prompt"
+  },
+  {
+   "id": "fw-01",
+   "category": "frameworks",
+   "topic": "Framework foundations",
+   "difficulty": "Beginner",
+   "prompt": "Which statement best describes a test automation framework?",
+   "code": null,
+   "options": [
+    "A CI server",
+    "A list of test cases in Excel",
+    "The structure, conventions and shared code built around tools so tests are easy to write, run and maintain",
+    "A tool that drives the browser"
+   ],
+   "answer": 2,
+   "explanation": "Selenium or pytest are tools; the framework organises config, drivers, pages, data, reports and execution around them.",
+   "learn": "framework-development/what-a-test-automation-framework-is"
+  },
+  {
+   "id": "fw-02",
+   "category": "frameworks",
+   "topic": "Framework foundations",
+   "difficulty": "Beginner",
+   "prompt": "What is the main weakness of a linear (record and playback) framework?",
+   "code": null,
+   "options": [
+    "It only works on Firefox",
+    "It can't click buttons",
+    "It needs Robot Framework",
+    "Steps and data are duplicated in every script, so small UI changes break many tests"
+   ],
+   "answer": 3,
+   "explanation": "Nothing is reused, so maintenance grows with every test.",
+   "learn": "framework-development/framework-types-linear-to-hybrid"
+  },
+  {
+   "id": "fw-03",
+   "category": "frameworks",
+   "topic": "Framework foundations",
+   "difficulty": "Intermediate",
+   "prompt": "A framework uses page objects, reads test data from JSON, has a Cucumber layer for business suites and shared utilities. What type is it?",
+   "code": null,
+   "options": [
+    "Hybrid",
+    "Linear",
+    "Keyword-driven only",
+    "Modular only"
+   ],
+   "answer": 0,
+   "explanation": "Combining POM, data-driven and BDD approaches is what “hybrid” means.",
+   "learn": "framework-development/framework-types-linear-to-hybrid"
+  },
+  {
+   "id": "fw-04",
+   "category": "frameworks",
+   "topic": "Framework foundations",
+   "difficulty": "Intermediate",
+   "prompt": "In a keyword-driven framework, what is separated from the code?",
+   "code": null,
+   "options": [
+    "The assertions library",
+    "The test steps, written as keyword rows",
+    "The browser",
+    "The reports"
+   ],
+   "answer": 1,
+   "explanation": "Tests become tables of keyword, target and value that an engine executes.",
+   "learn": "framework-development/framework-types-linear-to-hybrid"
+  },
+  {
+   "id": "fw-05",
+   "category": "frameworks",
+   "topic": "Framework foundations",
+   "difficulty": "Intermediate",
+   "prompt": "In a data-driven framework, what changes between runs of the same test?",
+   "code": null,
+   "options": [
+    "The steps",
+    "The test runner",
+    "The input and expected data rows",
+    "The programming language"
+   ],
+   "answer": 2,
+   "explanation": "The steps stay fixed; rows of data feed different inputs and expectations.",
+   "learn": "framework-development/framework-types-linear-to-hybrid"
+  },
+  {
+   "id": "fw-06",
+   "category": "frameworks",
+   "topic": "Framework foundations",
+   "difficulty": "Beginner",
+   "prompt": "What is the best reason to choose Java or Python for a new framework?",
+   "code": null,
+   "options": [
+    "The language the team (including developers who review tests) already uses",
+    "Whichever has more keywords",
+    "Whichever is newer",
+    "Python is always faster"
+   ],
+   "answer": 0,
+   "explanation": "Shared language means shared reviews, tooling and help.",
+   "learn": "framework-development/choosing-your-stack-java-or-python"
+  },
+  {
+   "id": "fw-07",
+   "category": "frameworks",
+   "topic": "Framework foundations",
+   "difficulty": "Beginner",
+   "prompt": "Which pair are equivalents in Java and Python frameworks?",
+   "code": null,
+   "options": [
+    "Allure ↔ pip",
+    "TestNG ↔ pytest",
+    "Rest Assured ↔ behave",
+    "Maven ↔ Selenium"
+   ],
+   "answer": 1,
+   "explanation": "Both are test runners: discovery, setup and teardown, grouping and parallel runs.",
+   "learn": "framework-development/choosing-your-stack-java-or-python"
+  },
+  {
+   "id": "fw-10",
+   "category": "frameworks",
+   "topic": "Build it in Java",
+   "difficulty": "Beginner",
+   "prompt": "In a Maven test project, where do framework classes such as DriverFactory and page objects usually live?",
+   "code": null,
+   "options": [
+    "src/main/java (or src/test/java in smaller projects)",
+    "target/classes",
+    "src/test/resources",
+    "The project root"
+   ],
+   "answer": 0,
+   "explanation": "Reusable framework code goes under java source folders; resources hold config and data files.",
+   "learn": "framework-development/java-project-setup-maven-folders-and-dependencies"
+  },
+  {
+   "id": "fw-11",
+   "category": "frameworks",
+   "topic": "Build it in Java",
+   "difficulty": "Beginner",
+   "prompt": "Since Selenium 4.6, how is the browser driver (chromedriver) usually obtained?",
+   "code": null,
+   "options": [
+    "Download it by hand into the project",
+    "Maven compiles it",
+    "TestNG ships it",
+    "Selenium Manager finds or downloads it automatically"
+   ],
+   "answer": 3,
+   "explanation": "Selenium Manager removed the need for WebDriverManager or committed driver files.",
+   "learn": "framework-development/java-project-setup-maven-folders-and-dependencies"
+  },
+  {
+   "id": "fw-12",
+   "category": "frameworks",
+   "topic": "Build it in Java",
+   "difficulty": "Intermediate",
+   "prompt": "Running `mvn test -Dbrowser=firefox` should change the browser without editing files. What must the Config class do?",
+   "code": null,
+   "options": [
+    "Read browser from testng.xml only",
+    "Ignore system properties",
+    "Restart Maven",
+    "Check System.getProperty(key) before the properties file value"
+   ],
+   "answer": 3,
+   "explanation": "System properties override file values, so CI can change settings from the command line.",
+   "learn": "framework-development/java-config-and-environments"
+  },
+  {
+   "id": "fw-13",
+   "category": "frameworks",
+   "topic": "Build it in Java",
+   "difficulty": "Intermediate",
+   "prompt": "Why should a Config class throw an error for a missing key instead of returning null?",
+   "code": null,
+   "options": [
+    "Properties can't hold null",
+    "A clear “Missing config key” message beats a NullPointerException deep in a page object",
+    "TestNG requires it",
+    "Null is slower"
+   ],
+   "answer": 1,
+   "explanation": "Failing fast with a clear message saves debugging time.",
+   "learn": "framework-development/java-config-and-environments"
+  },
+  {
+   "id": "fw-14",
+   "category": "frameworks",
+   "topic": "Build it in Java",
+   "difficulty": "Intermediate",
+   "prompt": "What does this print?",
+   "code": "import java.util.Set;\nimport java.util.concurrent.ConcurrentHashMap;\n\npublic class Main {\n    static final ThreadLocal<String> DRIVER = new ThreadLocal<>();\n    static final Set<String> SEEN = ConcurrentHashMap.newKeySet();\n\n    public static void main(String[] args) throws InterruptedException {\n        Runnable test = () -> {\n            DRIVER.set(\"driver-\" + Thread.currentThread().getName());\n            SEEN.add(DRIVER.get());\n            DRIVER.remove();\n        };\n        Thread a = new Thread(test, \"a\"), b = new Thread(test, \"b\");\n        a.start(); b.start(); a.join(); b.join();\n        System.out.println(SEEN.size());\n    }\n}",
+   "options": [
+    "It throws",
+    "1",
+    "0",
+    "2"
+   ],
+   "answer": 3,
+   "explanation": "Each thread sets and reads its own ThreadLocal value, so two different values are stored in the set.",
+   "learn": "framework-development/java-driver-factory-and-threadlocal"
+  },
+  {
+   "id": "fw-15",
+   "category": "frameworks",
+   "topic": "Build it in Java",
+   "difficulty": "Intermediate",
+   "prompt": "Which TestNG annotation setting makes sure the browser is closed even when a configuration method before it failed?",
+   "code": null,
+   "options": [
+    "@AfterMethod(alwaysRun = true)",
+    "@Test(priority = 1)",
+    "@BeforeSuite",
+    "@AfterMethod(enabled = false)"
+   ],
+   "answer": 0,
+   "explanation": "alwaysRun = true runs teardown even if earlier configuration failed or groups were filtered.",
+   "learn": "framework-development/java-driver-factory-and-threadlocal"
+  },
+  {
+   "id": "fw-16",
+   "category": "frameworks",
+   "topic": "Build it in Java",
+   "difficulty": "Intermediate",
+   "prompt": "A page method clicks Submit on the login page and the app shows the home page. What should it return?",
+   "code": null,
+   "options": [
+    "A new HomePage object",
+    "void",
+    "true",
+    "The By locator"
+   ],
+   "answer": 0,
+   "explanation": "Returning the next page object makes flows readable and checked by the compiler.",
+   "learn": "framework-development/java-page-objects-with-a-basepage"
+  },
+  {
+   "id": "fw-17",
+   "category": "frameworks",
+   "topic": "Build it in Java",
+   "difficulty": "Intermediate",
+   "prompt": "Why put explicit waits inside BasePage helpers like click() and type()?",
+   "code": null,
+   "options": [
+    "Because WebDriver can't wait",
+    "So every action waits the same way and tests never need sleeps",
+    "To skip assertions",
+    "To make tests slower"
+   ],
+   "answer": 1,
+   "explanation": "One wait strategy in one place removes most timing flakiness.",
+   "learn": "framework-development/java-page-objects-with-a-basepage"
+  },
+  {
+   "id": "fw-18",
+   "category": "frameworks",
+   "topic": "Build it in Java",
+   "difficulty": "Intermediate",
+   "prompt": "What should a page object's locator fields be?",
+   "code": null,
+   "options": [
+    "public static",
+    "private (tests use actions, not locators)",
+    "Created inside each test",
+    "Stored in testng.xml"
+   ],
+   "answer": 1,
+   "explanation": "Encapsulation keeps locator changes inside one class.",
+   "learn": "framework-development/java-page-objects-with-a-basepage"
+  },
+  {
+   "id": "fw-19",
+   "category": "frameworks",
+   "topic": "Build it in Java",
+   "difficulty": "Intermediate",
+   "prompt": "What does this print?",
+   "code": "import java.util.Arrays;\n\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(Arrays.toString(\"a,b,c,d\".split(\",\", 2)));\n    }\n}",
+   "options": [
+    "[a, b,c,d]",
+    "[a]",
+    "[a,b,c,d]",
+    "[a, b, c, d]"
+   ],
+   "answer": 0,
+   "explanation": "split(\",\", 2) splits at most once, so everything after the first comma stays in the second value. CSV readers use this to keep commas in the last column.",
+   "learn": "framework-development/java-data-driven-tests-dataprovider-json-and-csv"
+  },
+  {
+   "id": "fw-20",
+   "category": "frameworks",
+   "topic": "Build it in Java",
+   "difficulty": "Intermediate",
+   "prompt": "What does a TestNG method annotated with @DataProvider return?",
+   "code": null,
+   "options": [
+    "void",
+    "List<WebDriver>",
+    "Object[][] (one inner array per test run)",
+    "String[]"
+   ],
+   "answer": 2,
+   "explanation": "Each inner array is passed as the arguments of one invocation.",
+   "learn": "framework-development/java-data-driven-tests-dataprovider-json-and-csv"
+  },
+  {
+   "id": "fw-21",
+   "category": "frameworks",
+   "topic": "Build it in Java",
+   "difficulty": "Advanced",
+   "prompt": "What is required before using @DataProvider(parallel = true) with UI tests?",
+   "code": null,
+   "options": [
+    "A thread-safe driver (for example ThreadLocal) and independent data per row",
+    "Cucumber",
+    "A static WebDriver",
+    "Excel data"
+   ],
+   "answer": 0,
+   "explanation": "Rows run on several threads, so drivers and data must not be shared.",
+   "learn": "framework-development/java-data-driven-tests-dataprovider-json-and-csv"
+  },
+  {
+   "id": "fw-22",
+   "category": "frameworks",
+   "topic": "Build it in Java",
+   "difficulty": "Intermediate",
+   "prompt": "In a keyword-driven Java framework, what is an object repository?",
+   "code": null,
+   "options": [
+    "A list of keywords",
+    "A Git repository",
+    "The Maven local cache",
+    "A file mapping logical names (like email) to locators"
+   ],
+   "answer": 3,
+   "explanation": "Keyword rows use names; the repository resolves them to real locators.",
+   "learn": "framework-development/java-keyword-driven-layer"
+  },
+  {
+   "id": "fw-23",
+   "category": "frameworks",
+   "topic": "Build it in Java",
+   "difficulty": "Advanced",
+   "prompt": "A keyword engine meets the row `Clik | login`. What should it do?",
+   "code": null,
+   "options": [
+    "Guess Click",
+    "Restart the browser",
+    "Fail the test at that step and report the unknown keyword",
+    "Skip it silently"
+   ],
+   "answer": 2,
+   "explanation": "Silent skips hide broken tests; failing with the step number makes it easy to fix.",
+   "learn": "framework-development/java-keyword-driven-layer"
+  },
+  {
+   "id": "fw-24",
+   "category": "frameworks",
+   "topic": "Build it in Java",
+   "difficulty": "Intermediate",
+   "prompt": "Which TestNG interface is used to take a screenshot whenever a test fails?",
+   "code": null,
+   "options": [
+    "IRetryAnalyzer",
+    "IAnnotationTransformer",
+    "IReporter",
+    "ITestListener (onTestFailure)"
+   ],
+   "answer": 3,
+   "explanation": "Listeners react to test events in one place for every test.",
+   "learn": "framework-development/java-listeners-screenshots-retry-and-reports"
+  },
+  {
+   "id": "fw-25",
+   "category": "frameworks",
+   "topic": "Build it in Java",
+   "difficulty": "Advanced",
+   "prompt": "Your suite retries every failed test three times. What's the main risk?",
+   "code": null,
+   "options": [
+    "Reports get prettier",
+    "Screenshots stop working",
+    "TestNG crashes",
+    "Real intermittent bugs are hidden and runs get slower"
+   ],
+   "answer": 3,
+   "explanation": "Retry at most once, only for known infrastructure flakiness, and track retries.",
+   "learn": "framework-development/java-listeners-screenshots-retry-and-reports"
+  },
+  {
+   "id": "fw-30",
+   "category": "frameworks",
+   "topic": "Build it in Python",
+   "difficulty": "Beginner",
+   "prompt": "What does `--strict-markers` in pytest.ini do?",
+   "code": null,
+   "options": [
+    "Enables parallel runs",
+    "Turns unregistered (for example misspelled) markers into errors",
+    "Runs only marked tests",
+    "Makes tests run in order"
+   ],
+   "answer": 1,
+   "explanation": "A typo like @pytest.mark.smok fails instead of silently selecting nothing.",
+   "learn": "framework-development/python-project-setup-venv-folders-and-pytest-ini"
+  },
+  {
+   "id": "fw-31",
+   "category": "frameworks",
+   "topic": "Build it in Python",
+   "difficulty": "Beginner",
+   "prompt": "Why use a virtual environment for a Python framework?",
+   "code": null,
+   "options": [
+    "pytest requires Docker",
+    "To run Java",
+    "Each project gets its own isolated, pinned set of packages",
+    "It makes Python faster"
+   ],
+   "answer": 2,
+   "explanation": "Isolation avoids version clashes between projects and machines.",
+   "learn": "framework-development/python-project-setup-venv-folders-and-pytest-ini"
+  },
+  {
+   "id": "fw-32",
+   "category": "frameworks",
+   "topic": "Build it in Python",
+   "difficulty": "Intermediate",
+   "prompt": "How do you add a custom `--env` command-line option to a pytest framework?",
+   "code": null,
+   "options": [
+    "Add it to requirements.txt",
+    "Define pytest_addoption in conftest.py and read it with request.config.getoption",
+    "Edit pytest's source",
+    "Use sys.argv in every test"
+   ],
+   "answer": 1,
+   "explanation": "Hooks in conftest.py extend pytest's command line.",
+   "learn": "framework-development/python-config-and-environments"
+  },
+  {
+   "id": "fw-33",
+   "category": "frameworks",
+   "topic": "Build it in Python",
+   "difficulty": "Intermediate",
+   "prompt": "What does this print?",
+   "code": "events = []\n\n\ndef driver_fixture():\n    events.append(\"setup\")\n    yield \"driver\"\n    events.append(\"teardown\")\n\n\ngen = driver_fixture()\nd = next(gen)\nevents.append(\"test\")\nnext(gen, None)\nprint(\" \".join(events))",
+   "options": [
+    "setup test teardown",
+    "setup teardown test",
+    "test setup teardown",
+    "setup test"
+   ],
+   "answer": 0,
+   "explanation": "Code before yield runs first, then the test, then the code after yield.",
+   "learn": "framework-development/python-fixtures-and-conftest-layers"
+  },
+  {
+   "id": "fw-34",
+   "category": "frameworks",
+   "topic": "Build it in Python",
+   "difficulty": "Intermediate",
+   "prompt": "Where should a `driver` fixture used by every UI test be defined?",
+   "code": null,
+   "options": [
+    "In tests/conftest.py",
+    "In each test file",
+    "In requirements.txt",
+    "In pytest.ini"
+   ],
+   "answer": 0,
+   "explanation": "conftest.py fixtures are available to all tests in and below its folder, without imports.",
+   "learn": "framework-development/python-fixtures-and-conftest-layers"
+  },
+  {
+   "id": "fw-35",
+   "category": "frameworks",
+   "topic": "Build it in Python",
+   "difficulty": "Intermediate",
+   "prompt": "Which fixture scope fits a settings object that never changes during a run?",
+   "code": null,
+   "options": [
+    "class",
+    "session",
+    "It must not be a fixture",
+    "function"
+   ],
+   "answer": 1,
+   "explanation": "Session scope builds it once for the whole run.",
+   "learn": "framework-development/python-fixtures-and-conftest-layers"
+  },
+  {
+   "id": "fw-36",
+   "category": "frameworks",
+   "topic": "Build it in Python",
+   "difficulty": "Beginner",
+   "prompt": "How does a Python page object signal that a locator is internal?",
+   "code": null,
+   "options": [
+    "With @staticmethod",
+    "With ALL CAPS only",
+    "With the private keyword",
+    "With a leading underscore, like _EMAIL"
+   ],
+   "answer": 3,
+   "explanation": "A leading underscore is Python's convention for “internal, don't use from tests”.",
+   "learn": "framework-development/python-page-objects"
+  },
+  {
+   "id": "fw-37",
+   "category": "frameworks",
+   "topic": "Build it in Python",
+   "difficulty": "Intermediate",
+   "prompt": "Why is @pytest.mark.parametrize better than looping over data rows inside one test?",
+   "code": null,
+   "options": [
+    "Each row becomes its own test, so every row runs and is reported separately",
+    "It skips assertions",
+    "Loops are forbidden in pytest",
+    "It uses less memory"
+   ],
+   "answer": 0,
+   "explanation": "A loop stops at the first failing row and reports one result.",
+   "learn": "framework-development/python-data-driven-tests-parametrize-json-and-csv"
+  },
+  {
+   "id": "fw-38",
+   "category": "frameworks",
+   "topic": "Build it in Python",
+   "difficulty": "Intermediate",
+   "prompt": "What does this print?",
+   "code": "import csv\nimport io\n\nrows = list(csv.DictReader(io.StringIO('email,expected\\npriya@example.com,\"Welcome, Priya\"\\n')))\nprint(rows[0][\"expected\"])",
+   "options": [
+    "['Welcome', ' Priya']",
+    "Welcome",
+    "Welcome, Priya",
+    "\"Welcome, Priya\""
+   ],
+   "answer": 2,
+   "explanation": "csv understands quoting, so the comma inside quotes stays in one field.",
+   "learn": "framework-development/python-data-driven-tests-parametrize-json-and-csv"
+  },
+  {
+   "id": "fw-39",
+   "category": "frameworks",
+   "topic": "Build it in Python",
+   "difficulty": "Intermediate",
+   "prompt": "What does this print?",
+   "code": "KEYWORDS = {}\n\n\ndef keyword(name):\n    def register(fn):\n        KEYWORDS[name] = fn\n        return fn\n    return register\n\n\n@keyword(\"Open Page\")\ndef open_page(target):\n    pass\n\n\n@keyword(\"Click\")\ndef click(target):\n    pass\n\n\nprint(list(KEYWORDS))",
+   "options": [
+    "2",
+    "Open Page",
+    "Click",
+    "['Open Page', 'Click']"
+   ],
+   "answer": 3,
+   "explanation": "The decorator stores each function in the dictionary under its keyword name, in definition order.",
+   "learn": "framework-development/python-keyword-driven-layer"
+  },
+  {
+   "id": "fw-40",
+   "category": "frameworks",
+   "topic": "Build it in Python",
+   "difficulty": "Advanced",
+   "prompt": "Which pytest hook is the usual place to save a screenshot for every failing UI test?",
+   "code": null,
+   "options": [
+    "pytest_addoption",
+    "pytest_runtest_makereport",
+    "pytest_sessionstart",
+    "pytest_collection_modifyitems"
+   ],
+   "answer": 1,
+   "explanation": "It sees each phase's result, so it can react to failures of the test call.",
+   "learn": "framework-development/python-logging-screenshots-and-reports"
+  },
+  {
+   "id": "fw-41",
+   "category": "frameworks",
+   "topic": "Build it in Python",
+   "difficulty": "Beginner",
+   "prompt": "Why use the logging module instead of print in framework code?",
+   "code": null,
+   "options": [
+    "Levels, handlers, formats and central configuration; pytest shows logs with failures",
+    "logging is faster than print",
+    "print is deprecated",
+    "print breaks Selenium"
+   ],
+   "answer": 0,
+   "explanation": "Logging can be filtered and routed without touching the code.",
+   "learn": "framework-development/python-logging-screenshots-and-reports"
+  },
+  {
+   "id": "fw-50",
+   "category": "frameworks",
+   "topic": "BDD frameworks",
+   "difficulty": "Intermediate",
+   "prompt": "In a Cucumber-JVM framework, what does cucumber-picocontainer provide?",
+   "code": null,
+   "options": [
+    "Parallel browsers",
+    "Dependency injection of a shared context object per scenario into step classes",
+    "HTML reports",
+    "Gherkin syntax"
+   ],
+   "answer": 1,
+   "explanation": "PicoContainer creates one TestContext per scenario and passes it to step constructors.",
+   "learn": "framework-development/bdd-framework-in-java-cucumber-with-testng"
+  },
+  {
+   "id": "fw-51",
+   "category": "frameworks",
+   "topic": "BDD frameworks",
+   "difficulty": "Intermediate",
+   "prompt": "Which Cucumber runner setting runs only scenarios tagged @smoke?",
+   "code": null,
+   "options": [
+    "tags = \"@smoke\"",
+    "features = \"@smoke\"",
+    "glue = \"@smoke\"",
+    "plugin = \"@smoke\""
+   ],
+   "answer": 0,
+   "explanation": "The tags option (or -Dcucumber.filter.tags) filters scenarios.",
+   "learn": "framework-development/bdd-framework-in-java-cucumber-with-testng"
+  },
+  {
+   "id": "fw-52",
+   "category": "frameworks",
+   "topic": "BDD frameworks",
+   "difficulty": "Advanced",
+   "prompt": "How do you run Cucumber scenarios in parallel with TestNG?",
+   "code": null,
+   "options": [
+    "Override scenarios() in the AbstractTestNGCucumberTests runner with @DataProvider(parallel = true)",
+    "It isn't possible",
+    "Use two feature folders",
+    "Add Thread.sleep"
+   ],
+   "answer": 0,
+   "explanation": "The runner's data provider supplies scenarios; making it parallel runs them on several threads.",
+   "learn": "framework-development/bdd-framework-in-java-cucumber-with-testng"
+  },
+  {
+   "id": "fw-53",
+   "category": "frameworks",
+   "topic": "BDD frameworks",
+   "difficulty": "Intermediate",
+   "prompt": "In pytest-bdd, what does `target_fixture=\"result\"` on a step do?",
+   "code": null,
+   "options": [
+    "Makes the step's return value available as a fixture named result for later steps",
+    "Skips the step",
+    "Renames the scenario",
+    "Marks the step as optional"
+   ],
+   "answer": 0,
+   "explanation": "It's pytest-bdd's way of passing data between steps.",
+   "learn": "framework-development/bdd-framework-in-python-pytest-bdd-and-behave"
+  },
+  {
+   "id": "fw-54",
+   "category": "frameworks",
+   "topic": "BDD frameworks",
+   "difficulty": "Intermediate",
+   "prompt": "Where does behave look for before_scenario and after_scenario hooks?",
+   "code": null,
+   "options": [
+    "behave.ini only",
+    "steps/hooks.py",
+    "conftest.py",
+    "features/environment.py"
+   ],
+   "answer": 3,
+   "explanation": "environment.py holds behave's hooks.",
+   "learn": "framework-development/bdd-framework-in-python-pytest-bdd-and-behave"
+  },
+  {
+   "id": "fw-55",
+   "category": "frameworks",
+   "topic": "BDD frameworks",
+   "difficulty": "Intermediate",
+   "prompt": "Your team already has a large pytest framework and wants BDD. Which tool reuses the most?",
+   "code": null,
+   "options": [
+    "SpecFlow",
+    "Cucumber-JVM",
+    "behave",
+    "pytest-bdd"
+   ],
+   "answer": 3,
+   "explanation": "pytest-bdd scenarios are pytest tests, so fixtures, markers, xdist and reports carry over.",
+   "learn": "framework-development/bdd-framework-in-python-pytest-bdd-and-behave"
+  },
+  {
+   "id": "fw-56",
+   "category": "frameworks",
+   "topic": "BDD frameworks",
+   "difficulty": "Advanced",
+   "prompt": "A scenario passes alone but fails when run after another scenario. What should you check first?",
+   "code": null,
+   "options": [
+    "The report plugin",
+    "State shared across scenarios (static fields, globals, reused data)",
+    "The Gherkin keywords",
+    "The JDK version"
+   ],
+   "answer": 1,
+   "explanation": "Leftover state from an earlier scenario is the classic cause of order-dependent failures.",
+   "learn": "framework-development/sharing-state-between-steps-safely"
+  },
+  {
+   "id": "fw-60",
+   "category": "frameworks",
+   "topic": "Robot Framework",
+   "difficulty": "Beginner",
+   "prompt": "Robot Framework is written in which language?",
+   "code": null,
+   "options": [
+    "C#",
+    "JavaScript",
+    "Python",
+    "Java"
+   ],
+   "answer": 2,
+   "explanation": "It's a Python framework; custom libraries are usually Python.",
+   "learn": "framework-development/robot-framework-basics-install-syntax-and-first-test"
+  },
+  {
+   "id": "fw-61",
+   "category": "frameworks",
+   "topic": "Robot Framework",
+   "difficulty": "Beginner",
+   "prompt": "In a .robot file, `Input Text id:email priya@example.com` (with single spaces) fails. Why?",
+   "code": null,
+   "options": [
+    "Input Text doesn't exist",
+    "id: is not a locator",
+    "Keywords and arguments must be separated by at least two spaces or a tab",
+    "Emails need quotes"
+   ],
+   "answer": 2,
+   "explanation": "With single spaces Robot reads the whole line as one keyword name.",
+   "learn": "framework-development/robot-framework-basics-install-syntax-and-first-test"
+  },
+  {
+   "id": "fw-62",
+   "category": "frameworks",
+   "topic": "Robot Framework",
+   "difficulty": "Beginner",
+   "prompt": "In Robot Framework, what is `@{USERS}`?",
+   "code": null,
+   "options": [
+    "A single value",
+    "A dictionary variable",
+    "A list variable",
+    "An environment variable"
+   ],
+   "answer": 2,
+   "explanation": "${} is a scalar, @{} a list, &{} a dictionary, %{} an environment variable.",
+   "learn": "framework-development/robot-framework-basics-install-syntax-and-first-test"
+  },
+  {
+   "id": "fw-63",
+   "category": "frameworks",
+   "topic": "Robot Framework",
+   "difficulty": "Intermediate",
+   "prompt": "What is the Robot Framework equivalent of a page object?",
+   "code": null,
+   "options": [
+    "log.html",
+    "A resource file holding one page's locators and keywords",
+    "A variable file",
+    "A test suite"
+   ],
+   "answer": 1,
+   "explanation": "Resource files group a page's variables and user keywords.",
+   "learn": "framework-development/robot-framework-keywords-resources-and-page-objects"
+  },
+  {
+   "id": "fw-64",
+   "category": "frameworks",
+   "topic": "Robot Framework",
+   "difficulty": "Intermediate",
+   "prompt": "What does the [Template] setting do in a Robot test case?",
+   "code": null,
+   "options": [
+    "Formats the report",
+    "Runs one keyword for each data row in the test, making it data-driven",
+    "Marks the test as a draft",
+    "Imports a library"
+   ],
+   "answer": 1,
+   "explanation": "Templates turn rows of arguments into repeated keyword calls.",
+   "learn": "framework-development/robot-framework-keywords-resources-and-page-objects"
+  },
+  {
+   "id": "fw-65",
+   "category": "frameworks",
+   "topic": "Robot Framework",
+   "difficulty": "Intermediate",
+   "prompt": "A Python library method `price_should_include_tax` is used in Robot as…",
+   "code": null,
+   "options": [
+    "price_should_include_tax()",
+    "PriceShouldIncludeTax",
+    "It must be registered in XML first",
+    "Price Should Include Tax"
+   ],
+   "answer": 3,
+   "explanation": "Robot matches keyword names ignoring case, spaces and underscores.",
+   "learn": "framework-development/extending-robot-framework-with-python-libraries"
+  },
+  {
+   "id": "fw-66",
+   "category": "frameworks",
+   "topic": "Robot Framework",
+   "difficulty": "Intermediate",
+   "prompt": "How does a custom Python keyword make a Robot test fail?",
+   "code": null,
+   "options": [
+    "Raise an exception, such as AssertionError, with a clear message",
+    "Print FAIL",
+    "Call exit(0)",
+    "Return False"
+   ],
+   "answer": 0,
+   "explanation": "The exception fails the keyword and its message appears in log.html.",
+   "learn": "framework-development/extending-robot-framework-with-python-libraries"
+  },
+  {
+   "id": "fw-67",
+   "category": "frameworks",
+   "topic": "Robot Framework",
+   "difficulty": "Intermediate",
+   "prompt": "Which Robot library is used for REST API tests?",
+   "code": null,
+   "options": [
+    "RequestsLibrary",
+    "SeleniumLibrary",
+    "OperatingSystem",
+    "AppiumLibrary"
+   ],
+   "answer": 0,
+   "explanation": "RequestsLibrary wraps Python's requests with keywords like GET On Session.",
+   "learn": "framework-development/robot-framework-for-api-and-mobile-tests"
+  },
+  {
+   "id": "fw-68",
+   "category": "frameworks",
+   "topic": "Robot Framework",
+   "difficulty": "Intermediate",
+   "prompt": "Which command runs only Robot tests tagged smoke?",
+   "code": null,
+   "options": [
+    "robot --include smoke tests/",
+    "robot --tag smoke tests/",
+    "robot -m smoke tests/",
+    "robot --only smoke tests/"
+   ],
+   "answer": 0,
+   "explanation": "--include and --exclude select tests by tag.",
+   "learn": "framework-development/running-robot-tags-variables-reports-and-pabot"
+  },
+  {
+   "id": "fw-69",
+   "category": "frameworks",
+   "topic": "Robot Framework",
+   "difficulty": "Intermediate",
+   "prompt": "Which tool runs Robot Framework suites in parallel?",
+   "code": null,
+   "options": [
+    "rebot",
+    "pytest-xdist",
+    "Selenium Grid alone",
+    "pabot"
+   ],
+   "answer": 3,
+   "explanation": "pabot splits suites across processes; rebot only merges results.",
+   "learn": "framework-development/running-robot-tags-variables-reports-and-pabot"
+  },
+  {
+   "id": "fw-70",
+   "category": "frameworks",
+   "topic": "Robot Framework",
+   "difficulty": "Beginner",
+   "prompt": "Which Robot output shows every keyword, argument and screenshot for debugging?",
+   "code": null,
+   "options": [
+    "robot.log",
+    "log.html",
+    "output.xml",
+    "report.html"
+   ],
+   "answer": 1,
+   "explanation": "log.html has the keyword-level detail; report.html is the summary.",
+   "learn": "framework-development/running-robot-tags-variables-reports-and-pabot"
+  },
+  {
+   "id": "fw-80",
+   "category": "frameworks",
+   "topic": "Beyond the browser",
+   "difficulty": "Intermediate",
+   "prompt": "Why wrap HTTP calls in API client classes instead of calling requests or Rest Assured in tests?",
+   "code": null,
+   "options": [
+    "URLs, headers and auth live in one place; tests read like business actions",
+    "It disables logging",
+    "It's required by the libraries",
+    "It makes calls asynchronous"
+   ],
+   "answer": 0,
+   "explanation": "Same reasoning as page objects, applied to the API.",
+   "learn": "framework-development/adding-an-api-layer-to-the-framework"
+  },
+  {
+   "id": "fw-81",
+   "category": "frameworks",
+   "topic": "Beyond the browser",
+   "difficulty": "Advanced",
+   "prompt": "A UI checkout test spends two minutes creating a user and filling a cart through screens. What's the framework fix?",
+   "code": null,
+   "options": [
+    "Run it less often",
+    "Create the user and cart through the API, then test checkout in the UI",
+    "Increase the timeout",
+    "Use Excel data"
+   ],
+   "answer": 1,
+   "explanation": "API setup is fast and stable; keep the UI for the behaviour under test.",
+   "learn": "framework-development/adding-an-api-layer-to-the-framework"
+  },
+  {
+   "id": "fw-82",
+   "category": "frameworks",
+   "topic": "Beyond the browser",
+   "difficulty": "Intermediate",
+   "prompt": "In a framework that tests web and mobile, what decides whether an Appium or a browser session is created?",
+   "code": null,
+   "options": [
+    "The test name",
+    "The report",
+    "Gherkin tags only",
+    "Config (platform, device, app) read by the driver factory"
+   ],
+   "answer": 3,
+   "explanation": "The factory reads config and builds the right driver; tests don't change.",
+   "learn": "framework-development/adding-mobile-with-appium-to-the-same-framework"
+  },
+  {
+   "id": "fw-83",
+   "category": "frameworks",
+   "topic": "Running and growing",
+   "difficulty": "Intermediate",
+   "prompt": "A common CI setup for a framework is…",
+   "code": null,
+   "options": [
+    "Smoke tests on every pull request and full regression nightly",
+    "Regression once a release",
+    "Only manual runs",
+    "Full regression on every commit, nothing at night"
+   ],
+   "answer": 0,
+   "explanation": "Fast feedback on PRs and wide coverage overnight.",
+   "learn": "framework-development/running-the-framework-in-ci-jenkins-and-github-actions"
+  },
+  {
+   "id": "fw-84",
+   "category": "frameworks",
+   "topic": "Running and growing",
+   "difficulty": "Intermediate",
+   "prompt": "How should a framework get the staging admin password in CI?",
+   "code": null,
+   "options": [
+    "From a properties file in Git",
+    "From the test report",
+    "Hard-coded in BaseTest",
+    "From an environment variable set from the CI secret store"
+   ],
+   "answer": 3,
+   "explanation": "Secrets stay out of the repository and are injected at run time.",
+   "learn": "framework-development/running-the-framework-in-ci-jenkins-and-github-actions"
+  },
+  {
+   "id": "fw-85",
+   "category": "frameworks",
+   "topic": "Running and growing",
+   "difficulty": "Intermediate",
+   "prompt": "What changes in the framework to run the same tests on Selenium Grid?",
+   "code": null,
+   "options": [
+    "The assertions",
+    "The test data",
+    "Only driver creation: RemoteWebDriver / webdriver.Remote with the Grid URL",
+    "Every page object"
+   ],
+   "answer": 2,
+   "explanation": "A well-layered framework isolates the change to the driver factory.",
+   "learn": "framework-development/parallel-runs-and-selenium-grid"
+  },
+  {
+   "id": "fw-86",
+   "category": "frameworks",
+   "topic": "Running and growing",
+   "difficulty": "Advanced",
+   "prompt": "pytest-xdist runs tests in separate processes. Which problem can still break parallel runs?",
+   "code": null,
+   "options": [
+    "Tests changing the same server-side data, such as one shared user account",
+    "Function-scoped fixtures",
+    "pytest.ini markers",
+    "Fixtures being shared between processes"
+   ],
+   "answer": 0,
+   "explanation": "Processes isolate memory, not the application's data; give each test its own data.",
+   "learn": "framework-development/parallel-runs-and-selenium-grid"
+  },
+  {
+   "id": "fw-87",
+   "category": "frameworks",
+   "topic": "Running and growing",
+   "difficulty": "Intermediate",
+   "prompt": "Which of these belongs in a test, not a page object?",
+   "code": null,
+   "options": [
+    "Typing into the password field",
+    "Waiting for the button to be clickable",
+    "The email field locator",
+    "Assert that the heading equals “Welcome, Priya”"
+   ],
+   "answer": 3,
+   "explanation": "Pages expose actions and data; tests decide pass or fail.",
+   "learn": "framework-development/framework-best-practices-and-common-mistakes"
+  },
+  {
+   "id": "fw-88",
+   "category": "frameworks",
+   "topic": "Running and growing",
+   "difficulty": "Advanced",
+   "prompt": "Asked “what would you improve in your framework?”, which answer is strongest?",
+   "code": null,
+   "options": [
+    "“Rewrite it in another language”",
+    "A specific change with a measured result, such as moving data setup to the API and cutting the run from 90 to 35 minutes",
+    "“Add more tools”",
+    "“Nothing, it's perfect”"
+   ],
+   "answer": 1,
+   "explanation": "Interviewers look for concrete, measured impact.",
+   "learn": "framework-development/explaining-your-framework-in-an-interview"
   },
   {
    "id": "manual-testing.what-software-testing-is-and-why-it-matters.1",
@@ -19317,6 +20579,941 @@
    "answer": 1,
    "explanation": "-e with an output folder -o.",
    "learn": "performance-testing/running-jmeter-in-non-gui-mode-and-ci"
+  },
+  {
+   "id": "framework-development.what-a-test-automation-framework-is.1",
+   "category": "frameworks",
+   "topic": "Framework foundations",
+   "difficulty": "Advanced",
+   "prompt": "Which of these is a framework concern rather than a tool feature?",
+   "code": null,
+   "options": [
+    "Clicking a button",
+    "Where locators live and how environments are switched",
+    "Sending an HTTP request",
+    "Launching Chrome"
+   ],
+   "answer": 1,
+   "explanation": "Tools perform actions; the framework decides structure and configuration.",
+   "learn": "framework-development/what-a-test-automation-framework-is"
+  },
+  {
+   "id": "framework-development.what-a-test-automation-framework-is.2",
+   "category": "frameworks",
+   "topic": "Framework foundations",
+   "difficulty": "Advanced",
+   "prompt": "A login flow is copied into 40 tests. What framework piece fixes that?",
+   "code": null,
+   "options": [
+    "More assertions",
+    "A new browser",
+    "A page object or reusable step",
+    "A bigger timeout"
+   ],
+   "answer": 2,
+   "explanation": "Put the flow in one place and call it.",
+   "learn": "framework-development/what-a-test-automation-framework-is"
+  },
+  {
+   "id": "framework-development.framework-types-linear-to-hybrid.1",
+   "category": "frameworks",
+   "topic": "Framework foundations",
+   "difficulty": "Advanced",
+   "prompt": "The same login steps run with 20 rows from a CSV file. Which type is that?",
+   "code": null,
+   "options": [
+    "Linear",
+    "Keyword-driven",
+    "Record and playback",
+    "Data-driven"
+   ],
+   "answer": 3,
+   "explanation": "One set of steps, many data rows.",
+   "learn": "framework-development/framework-types-linear-to-hybrid"
+  },
+  {
+   "id": "framework-development.framework-types-linear-to-hybrid.2",
+   "category": "frameworks",
+   "topic": "Framework foundations",
+   "difficulty": "Advanced",
+   "prompt": "Manual testers want to build tests from a table of actions without writing code. What fits best?",
+   "code": null,
+   "options": [
+    "Linear scripts",
+    "Load tests",
+    "Keyword-driven (for example Robot Framework)",
+    "Unit tests"
+   ],
+   "answer": 2,
+   "explanation": "Keywords turn actions into readable building blocks.",
+   "learn": "framework-development/framework-types-linear-to-hybrid"
+  },
+  {
+   "id": "framework-development.choosing-your-stack-java-or-python.1",
+   "category": "frameworks",
+   "topic": "Framework foundations",
+   "difficulty": "Advanced",
+   "prompt": "What is the Python equivalent of TestNG in a framework?",
+   "code": null,
+   "options": [
+    "pytest",
+    "behave",
+    "requests",
+    "openpyxl"
+   ],
+   "answer": 0,
+   "explanation": "pytest is the runner: discovery, fixtures, parametrize, markers.",
+   "learn": "framework-development/choosing-your-stack-java-or-python"
+  },
+  {
+   "id": "framework-development.choosing-your-stack-java-or-python.2",
+   "category": "frameworks",
+   "topic": "Framework foundations",
+   "difficulty": "Advanced",
+   "prompt": "Which Java tool manages dependencies in a pom.xml?",
+   "code": null,
+   "options": [
+    "Ant",
+    "Gradle",
+    "npm",
+    "Maven"
+   ],
+   "answer": 3,
+   "explanation": "Maven reads pom.xml; Gradle uses build.gradle.",
+   "learn": "framework-development/choosing-your-stack-java-or-python"
+  },
+  {
+   "id": "framework-development.java-project-setup-maven-folders-and-dependencies.1",
+   "category": "frameworks",
+   "topic": "Build it in Java",
+   "difficulty": "Advanced",
+   "prompt": "Where do config and test-data files usually go in a Maven test project?",
+   "code": null,
+   "options": [
+    "target/",
+    "src/test/resources",
+    "src/main/java",
+    "The project root"
+   ],
+   "answer": 1,
+   "explanation": "Resources are copied to the test classpath from src/test/resources.",
+   "learn": "framework-development/java-project-setup-maven-folders-and-dependencies"
+  },
+  {
+   "id": "framework-development.java-project-setup-maven-folders-and-dependencies.2",
+   "category": "frameworks",
+   "topic": "Build it in Java",
+   "difficulty": "Advanced",
+   "prompt": "What does the Surefire plugin do?",
+   "code": null,
+   "options": [
+    "Formats code",
+    "Writes Allure reports",
+    "Runs the tests during `mvn test`",
+    "Downloads browsers"
+   ],
+   "answer": 2,
+   "explanation": "Surefire is Maven's test runner plugin.",
+   "learn": "framework-development/java-project-setup-maven-folders-and-dependencies"
+  },
+  {
+   "id": "framework-development.java-config-and-environments.1",
+   "category": "frameworks",
+   "topic": "Build it in Java",
+   "difficulty": "Advanced",
+   "prompt": "CI must run the same suite on Firefox without editing files. How?",
+   "code": null,
+   "options": [
+    "Use Thread.sleep",
+    "Pass -Dbrowser=firefox and let it override the file",
+    "Change the default in the code",
+    "Copy the suite"
+   ],
+   "answer": 1,
+   "explanation": "System properties override config values.",
+   "learn": "framework-development/java-config-and-environments"
+  },
+  {
+   "id": "framework-development.java-config-and-environments.2",
+   "category": "frameworks",
+   "topic": "Build it in Java",
+   "difficulty": "Advanced",
+   "prompt": "Where should the admin password for staging come from?",
+   "code": null,
+   "options": [
+    "staging.properties in Git",
+    "An environment variable set from CI secrets",
+    "The test name",
+    "A constant in BaseTest"
+   ],
+   "answer": 1,
+   "explanation": "Secrets stay out of the repository.",
+   "learn": "framework-development/java-config-and-environments"
+  },
+  {
+   "id": "framework-development.java-driver-factory-and-threadlocal.1",
+   "category": "frameworks",
+   "topic": "Build it in Java",
+   "difficulty": "Advanced",
+   "prompt": "Why is a plain static WebDriver a problem in parallel runs?",
+   "code": null,
+   "options": [
+    "It's slower",
+    "TestNG forbids it",
+    "Static fields can't hold objects",
+    "All threads share one browser and interfere"
+   ],
+   "answer": 3,
+   "explanation": "One shared browser for every thread means tests step on each other.",
+   "learn": "framework-development/java-driver-factory-and-threadlocal"
+  },
+  {
+   "id": "framework-development.java-driver-factory-and-threadlocal.2",
+   "category": "frameworks",
+   "topic": "Build it in Java",
+   "difficulty": "Advanced",
+   "prompt": "What should teardown call after driver.quit() when using ThreadLocal?",
+   "code": null,
+   "options": [
+    "Nothing",
+    "DRIVER.remove()",
+    "DRIVER.set(null) only",
+    "System.gc()"
+   ],
+   "answer": 1,
+   "explanation": "remove() clears the thread's value so pooled threads don't keep stale drivers.",
+   "learn": "framework-development/java-driver-factory-and-threadlocal"
+  },
+  {
+   "id": "framework-development.java-page-objects-with-a-basepage.1",
+   "category": "frameworks",
+   "topic": "Build it in Java",
+   "difficulty": "Advanced",
+   "prompt": "Where should `Assert.assertEquals(home.heading(), \"Welcome, Priya\")` live?",
+   "code": null,
+   "options": [
+    "In HomePage",
+    "In the test",
+    "In BasePage",
+    "In testng.xml"
+   ],
+   "answer": 1,
+   "explanation": "Pages expose data; tests decide pass or fail.",
+   "learn": "framework-development/java-page-objects-with-a-basepage"
+  },
+  {
+   "id": "framework-development.java-page-objects-with-a-basepage.2",
+   "category": "frameworks",
+   "topic": "Build it in Java",
+   "difficulty": "Advanced",
+   "prompt": "What should `loginAs(...)` return after a successful login?",
+   "code": null,
+   "options": [
+    "The WebDriver",
+    "void",
+    "The HomePage object",
+    "A boolean"
+   ],
+   "answer": 2,
+   "explanation": "Returning the next page makes flows readable and type-checked.",
+   "learn": "framework-development/java-page-objects-with-a-basepage"
+  },
+  {
+   "id": "framework-development.java-data-driven-tests-dataprovider-json-and-csv.1",
+   "category": "frameworks",
+   "topic": "Build it in Java",
+   "difficulty": "Advanced",
+   "prompt": "What does a TestNG DataProvider return?",
+   "code": null,
+   "options": [
+    "Object[][] where each inner array is one run's arguments",
+    "A WebDriver",
+    "A List<String>",
+    "A Map of results"
+   ],
+   "answer": 0,
+   "explanation": "Each row becomes the parameters of one invocation.",
+   "learn": "framework-development/java-data-driven-tests-dataprovider-json-and-csv"
+  },
+  {
+   "id": "framework-development.java-data-driven-tests-dataprovider-json-and-csv.2",
+   "category": "frameworks",
+   "topic": "Build it in Java",
+   "difficulty": "Advanced",
+   "prompt": "Your test data has users with nested addresses and payment cards. Which format fits best?",
+   "code": null,
+   "options": [
+    "CSV",
+    "JSON",
+    "A properties file",
+    "Hard-coded strings"
+   ],
+   "answer": 1,
+   "explanation": "JSON represents nested structures naturally.",
+   "learn": "framework-development/java-data-driven-tests-dataprovider-json-and-csv"
+  },
+  {
+   "id": "framework-development.java-keyword-driven-layer.1",
+   "category": "frameworks",
+   "topic": "Build it in Java",
+   "difficulty": "Advanced",
+   "prompt": "In keyword-driven testing, what does the engine do with the row `TypeText | email | priya@example.com`?",
+   "code": null,
+   "options": [
+    "Ignores it",
+    "Sends it to the API",
+    "Finds the TypeText method and calls it with target email and the value",
+    "Compiles it to Java"
+   ],
+   "answer": 2,
+   "explanation": "The engine dispatches each keyword to its implementation.",
+   "learn": "framework-development/java-keyword-driven-layer"
+  },
+  {
+   "id": "framework-development.java-keyword-driven-layer.2",
+   "category": "frameworks",
+   "topic": "Build it in Java",
+   "difficulty": "Advanced",
+   "prompt": "Where do targets like `email` get their locators in a keyword framework?",
+   "code": null,
+   "options": [
+    "From the browser history",
+    "From the test name",
+    "From an object repository file",
+    "From TestNG"
+   ],
+   "answer": 2,
+   "explanation": "The object repository maps logical names to locators.",
+   "learn": "framework-development/java-keyword-driven-layer"
+  },
+  {
+   "id": "framework-development.java-listeners-screenshots-retry-and-reports.1",
+   "category": "frameworks",
+   "topic": "Build it in Java",
+   "difficulty": "Advanced",
+   "prompt": "Which TestNG method is the natural place to take a failure screenshot?",
+   "code": null,
+   "options": [
+    "onStart",
+    "main",
+    "@BeforeSuite",
+    "ITestListener.onTestFailure"
+   ],
+   "answer": 3,
+   "explanation": "It runs exactly when a test fails.",
+   "learn": "framework-development/java-listeners-screenshots-retry-and-reports"
+  },
+  {
+   "id": "framework-development.java-listeners-screenshots-retry-and-reports.2",
+   "category": "frameworks",
+   "topic": "Build it in Java",
+   "difficulty": "Advanced",
+   "prompt": "What's the main risk of automatic retries?",
+   "code": null,
+   "options": [
+    "They make reports bigger",
+    "They can hide real intermittent bugs",
+    "They disable screenshots",
+    "They need Excel"
+   ],
+   "answer": 1,
+   "explanation": "A pass on retry can mask a genuine problem.",
+   "learn": "framework-development/java-listeners-screenshots-retry-and-reports"
+  },
+  {
+   "id": "framework-development.python-project-setup-venv-folders-and-pytest-ini.1",
+   "category": "frameworks",
+   "topic": "Build it in Python",
+   "difficulty": "Advanced",
+   "prompt": "Why register markers in pytest.ini and use --strict-markers?",
+   "code": null,
+   "options": [
+    "So a misspelled marker fails instead of silently selecting nothing",
+    "To make tests faster",
+    "To install plugins",
+    "To enable parallel runs"
+   ],
+   "answer": 0,
+   "explanation": "Strict markers turn typos into errors.",
+   "learn": "framework-development/python-project-setup-venv-folders-and-pytest-ini"
+  },
+  {
+   "id": "framework-development.python-project-setup-venv-folders-and-pytest-ini.2",
+   "category": "frameworks",
+   "topic": "Build it in Python",
+   "difficulty": "Advanced",
+   "prompt": "What does `pytest -m smoke` run?",
+   "code": null,
+   "options": [
+    "Only failed tests",
+    "Tests in a folder named smoke",
+    "Tests marked @pytest.mark.smoke",
+    "The fastest 10 tests"
+   ],
+   "answer": 2,
+   "explanation": "-m selects by marker expression.",
+   "learn": "framework-development/python-project-setup-venv-folders-and-pytest-ini"
+  },
+  {
+   "id": "framework-development.python-config-and-environments.1",
+   "category": "frameworks",
+   "topic": "Build it in Python",
+   "difficulty": "Advanced",
+   "prompt": "How should a pytest framework let you choose staging from the command line?",
+   "code": null,
+   "options": [
+    "Edit conftest.py",
+    "Rename the folder",
+    "Use print",
+    "Add a --env option with pytest_addoption and read it in a session fixture"
+   ],
+   "answer": 3,
+   "explanation": "Custom options are added in conftest.py and read via request.config.",
+   "learn": "framework-development/python-config-and-environments"
+  },
+  {
+   "id": "framework-development.python-config-and-environments.2",
+   "category": "frameworks",
+   "topic": "Build it in Python",
+   "difficulty": "Advanced",
+   "prompt": "What scope suits a settings fixture?",
+   "code": null,
+   "options": [
+    "function",
+    "module",
+    "class",
+    "session"
+   ],
+   "answer": 3,
+   "explanation": "Settings are the same for the whole run, so load them once.",
+   "learn": "framework-development/python-config-and-environments"
+  },
+  {
+   "id": "framework-development.python-fixtures-and-conftest-layers.1",
+   "category": "frameworks",
+   "topic": "Build it in Python",
+   "difficulty": "Advanced",
+   "prompt": "In a yield fixture, when does the code after `yield` run?",
+   "code": null,
+   "options": [
+    "Never",
+    "Only if the test passed",
+    "After the test, even if it failed",
+    "Before the test"
+   ],
+   "answer": 2,
+   "explanation": "Code after yield is teardown and always runs.",
+   "learn": "framework-development/python-fixtures-and-conftest-layers"
+  },
+  {
+   "id": "framework-development.python-fixtures-and-conftest-layers.2",
+   "category": "frameworks",
+   "topic": "Build it in Python",
+   "difficulty": "Advanced",
+   "prompt": "Which scope should a WebDriver fixture usually have?",
+   "code": null,
+   "options": [
+    "package",
+    "function",
+    "module",
+    "session"
+   ],
+   "answer": 1,
+   "explanation": "A fresh browser per test keeps tests independent.",
+   "learn": "framework-development/python-fixtures-and-conftest-layers"
+  },
+  {
+   "id": "framework-development.python-page-objects.1",
+   "category": "frameworks",
+   "topic": "Build it in Python",
+   "difficulty": "Advanced",
+   "prompt": "How does Python signal that a page's locator shouldn't be used by tests?",
+   "code": null,
+   "options": [
+    "A leading underscore, like _EMAIL",
+    "The private keyword",
+    "Upper-case names",
+    "A decorator"
+   ],
+   "answer": 0,
+   "explanation": "A leading underscore is the convention for internal members.",
+   "learn": "framework-development/python-page-objects"
+  },
+  {
+   "id": "framework-development.python-page-objects.2",
+   "category": "frameworks",
+   "topic": "Build it in Python",
+   "difficulty": "Advanced",
+   "prompt": "In a pytest framework, how does a test usually get a LoginPage?",
+   "code": null,
+   "options": [
+    "From a global variable",
+    "From pytest.ini",
+    "It creates the browser itself",
+    "From a fixture that takes the driver fixture"
+   ],
+   "answer": 3,
+   "explanation": "Page fixtures build on the driver fixture.",
+   "learn": "framework-development/python-page-objects"
+  },
+  {
+   "id": "framework-development.python-data-driven-tests-parametrize-json-and-csv.1",
+   "category": "frameworks",
+   "topic": "Build it in Python",
+   "difficulty": "Advanced",
+   "prompt": "Why is parametrize better than looping over rows inside one test?",
+   "code": null,
+   "options": [
+    "It's shorter",
+    "Loops are not allowed",
+    "It runs faster",
+    "Each row becomes its own test, so all rows run and report separately"
+   ],
+   "answer": 3,
+   "explanation": "A loop stops at the first assertion failure.",
+   "learn": "framework-development/python-data-driven-tests-parametrize-json-and-csv"
+  },
+  {
+   "id": "framework-development.python-data-driven-tests-parametrize-json-and-csv.2",
+   "category": "frameworks",
+   "topic": "Build it in Python",
+   "difficulty": "Advanced",
+   "prompt": "Which reader copes with a quoted value containing a comma?",
+   "code": null,
+   "options": [
+    "csv.DictReader",
+    "json.loads",
+    "line.split(',')",
+    "str.partition"
+   ],
+   "answer": 0,
+   "explanation": "The csv module understands quoting.",
+   "learn": "framework-development/python-data-driven-tests-parametrize-json-and-csv"
+  },
+  {
+   "id": "framework-development.python-keyword-driven-layer.1",
+   "category": "frameworks",
+   "topic": "Build it in Python",
+   "difficulty": "Advanced",
+   "prompt": "In the engine above, what does the @keyword(\"Click\") decorator do?",
+   "code": null,
+   "options": [
+    "Runs click immediately",
+    "Stores the function in KEYWORDS under the name Click",
+    "Opens a browser",
+    "Creates a test"
+   ],
+   "answer": 1,
+   "explanation": "It registers the function so rows can call it by name.",
+   "learn": "framework-development/python-keyword-driven-layer"
+  },
+  {
+   "id": "framework-development.python-keyword-driven-layer.2",
+   "category": "frameworks",
+   "topic": "Build it in Python",
+   "difficulty": "Advanced",
+   "prompt": "Which ready-made Python tool follows the same keyword idea?",
+   "code": null,
+   "options": [
+    "Allure",
+    "pytest-xdist",
+    "Robot Framework",
+    "requests"
+   ],
+   "answer": 2,
+   "explanation": "Robot Framework maps keyword names to library functions.",
+   "learn": "framework-development/python-keyword-driven-layer"
+  },
+  {
+   "id": "framework-development.python-logging-screenshots-and-reports.1",
+   "category": "frameworks",
+   "topic": "Build it in Python",
+   "difficulty": "Advanced",
+   "prompt": "Which pytest hook is commonly used to take screenshots on failure?",
+   "code": null,
+   "options": [
+    "pytest_runtest_makereport",
+    "pytest_collection",
+    "pytest_configure",
+    "pytest_addoption"
+   ],
+   "answer": 0,
+   "explanation": "It receives each phase's report, so you can react to failures.",
+   "learn": "framework-development/python-logging-screenshots-and-reports"
+  },
+  {
+   "id": "framework-development.python-logging-screenshots-and-reports.2",
+   "category": "frameworks",
+   "topic": "Build it in Python",
+   "difficulty": "Advanced",
+   "prompt": "What does `pytest --alluredir=reports/allure` produce?",
+   "code": null,
+   "options": [
+    "Screenshots",
+    "A JUnit XML only",
+    "A finished HTML report",
+    "Raw Allure results that `allure serve` turns into a report"
+   ],
+   "answer": 3,
+   "explanation": "Allure results are rendered by the Allure command-line tool.",
+   "learn": "framework-development/python-logging-screenshots-and-reports"
+  },
+  {
+   "id": "framework-development.bdd-framework-in-java-cucumber-with-testng.1",
+   "category": "frameworks",
+   "topic": "BDD frameworks",
+   "difficulty": "Advanced",
+   "prompt": "How should Cucumber step classes share the WebDriver?",
+   "code": null,
+   "options": [
+    "Through feature files",
+    "A new driver in each step",
+    "A public static field",
+    "A context object injected per scenario (for example PicoContainer)"
+   ],
+   "answer": 3,
+   "explanation": "Injection gives each scenario its own shared context, safe in parallel.",
+   "learn": "framework-development/bdd-framework-in-java-cucumber-with-testng"
+  },
+  {
+   "id": "framework-development.bdd-framework-in-java-cucumber-with-testng.2",
+   "category": "frameworks",
+   "topic": "BDD frameworks",
+   "difficulty": "Advanced",
+   "prompt": "What belongs in a step definition?",
+   "code": null,
+   "options": [
+    "Thread.sleep",
+    "A few page-object calls and an assertion",
+    "Locators and waits",
+    "Database setup scripts"
+   ],
+   "answer": 1,
+   "explanation": "Steps translate Gherkin to page-object calls.",
+   "learn": "framework-development/bdd-framework-in-java-cucumber-with-testng"
+  },
+  {
+   "id": "framework-development.bdd-framework-in-python-pytest-bdd-and-behave.1",
+   "category": "frameworks",
+   "topic": "BDD frameworks",
+   "difficulty": "Advanced",
+   "prompt": "In pytest-bdd, how does a When step pass its result to a Then step?",
+   "code": null,
+   "options": [
+    "The context object",
+    "It can't",
+    "target_fixture makes the return value a fixture",
+    "A global variable"
+   ],
+   "answer": 2,
+   "explanation": "target_fixture registers the return value under a fixture name.",
+   "learn": "framework-development/bdd-framework-in-python-pytest-bdd-and-behave"
+  },
+  {
+   "id": "framework-development.bdd-framework-in-python-pytest-bdd-and-behave.2",
+   "category": "frameworks",
+   "topic": "BDD frameworks",
+   "difficulty": "Advanced",
+   "prompt": "Where do behave's before/after hooks live?",
+   "code": null,
+   "options": [
+    "features/environment.py",
+    "conftest.py",
+    "pytest.ini",
+    "steps/__init__.py"
+   ],
+   "answer": 0,
+   "explanation": "behave reads hooks from environment.py.",
+   "learn": "framework-development/bdd-framework-in-python-pytest-bdd-and-behave"
+  },
+  {
+   "id": "framework-development.sharing-state-between-steps-safely.1",
+   "category": "frameworks",
+   "topic": "BDD frameworks",
+   "difficulty": "Advanced",
+   "prompt": "Scenario B fails only when it runs after scenario A. What's the likely cause?",
+   "code": null,
+   "options": [
+    "Too many tags",
+    "State shared across scenarios",
+    "Slow network",
+    "A typo in Gherkin"
+   ],
+   "answer": 1,
+   "explanation": "Leftover state from A leaks into B.",
+   "learn": "framework-development/sharing-state-between-steps-safely"
+  },
+  {
+   "id": "framework-development.robot-framework-basics-install-syntax-and-first-test.1",
+   "category": "frameworks",
+   "topic": "Robot Framework",
+   "difficulty": "Advanced",
+   "prompt": "What separates a keyword from its arguments in a .robot file?",
+   "code": null,
+   "options": [
+    "A comma",
+    "Two or more spaces or a tab",
+    "Parentheses",
+    "A semicolon"
+   ],
+   "answer": 1,
+   "explanation": "A single space is part of the keyword's name.",
+   "learn": "framework-development/robot-framework-basics-install-syntax-and-first-test"
+  },
+  {
+   "id": "framework-development.robot-framework-basics-install-syntax-and-first-test.2",
+   "category": "frameworks",
+   "topic": "Robot Framework",
+   "difficulty": "Advanced",
+   "prompt": "Which section declares SeleniumLibrary?",
+   "code": null,
+   "options": [
+    "*** Settings ***",
+    "*** Variables ***",
+    "*** Test Cases ***",
+    "*** Keywords ***"
+   ],
+   "answer": 0,
+   "explanation": "Libraries and resources are imported in Settings.",
+   "learn": "framework-development/robot-framework-basics-install-syntax-and-first-test"
+  },
+  {
+   "id": "framework-development.robot-framework-keywords-resources-and-page-objects.1",
+   "category": "frameworks",
+   "topic": "Robot Framework",
+   "difficulty": "Advanced",
+   "prompt": "What's the Robot Framework equivalent of a page object?",
+   "code": null,
+   "options": [
+    "A tag",
+    "A test case",
+    "output.xml",
+    "A resource file with a page's locators and keywords"
+   ],
+   "answer": 3,
+   "explanation": "Resource files group a page's variables and keywords.",
+   "learn": "framework-development/robot-framework-keywords-resources-and-page-objects"
+  },
+  {
+   "id": "framework-development.robot-framework-keywords-resources-and-page-objects.2",
+   "category": "frameworks",
+   "topic": "Robot Framework",
+   "difficulty": "Advanced",
+   "prompt": "What does [Template] do in a test case?",
+   "code": null,
+   "options": [
+    "Runs the named keyword once per data row",
+    "Imports a library",
+    "Skips the test",
+    "Formats the report"
+   ],
+   "answer": 0,
+   "explanation": "Templates turn a test into data-driven rows.",
+   "learn": "framework-development/robot-framework-keywords-resources-and-page-objects"
+  },
+  {
+   "id": "framework-development.extending-robot-framework-with-python-libraries.1",
+   "category": "frameworks",
+   "topic": "Robot Framework",
+   "difficulty": "Advanced",
+   "prompt": "A Python method `create_unique_email` in a library is called from Robot as…",
+   "code": null,
+   "options": [
+    "It can't be called",
+    "create-unique-email()",
+    "Create Unique Email",
+    "createUniqueEmail"
+   ],
+   "answer": 2,
+   "explanation": "Robot matches keyword names ignoring case, spaces and underscores.",
+   "learn": "framework-development/extending-robot-framework-with-python-libraries"
+  },
+  {
+   "id": "framework-development.extending-robot-framework-with-python-libraries.2",
+   "category": "frameworks",
+   "topic": "Robot Framework",
+   "difficulty": "Advanced",
+   "prompt": "How does a Python keyword make a Robot test fail?",
+   "code": null,
+   "options": [
+    "Raise an exception such as AssertionError",
+    "Call sys.exit(0)",
+    "Print FAIL",
+    "Return False"
+   ],
+   "answer": 0,
+   "explanation": "An exception fails the keyword and the test.",
+   "learn": "framework-development/extending-robot-framework-with-python-libraries"
+  },
+  {
+   "id": "framework-development.robot-framework-for-api-and-mobile-tests.1",
+   "category": "frameworks",
+   "topic": "Robot Framework",
+   "difficulty": "Advanced",
+   "prompt": "Which library adds REST API keywords to Robot Framework?",
+   "code": null,
+   "options": [
+    "AppiumLibrary",
+    "SeleniumLibrary",
+    "Collections",
+    "RequestsLibrary"
+   ],
+   "answer": 3,
+   "explanation": "RequestsLibrary wraps the Python requests package.",
+   "learn": "framework-development/robot-framework-for-api-and-mobile-tests"
+  },
+  {
+   "id": "framework-development.running-robot-tags-variables-reports-and-pabot.1",
+   "category": "frameworks",
+   "topic": "Robot Framework",
+   "difficulty": "Advanced",
+   "prompt": "Which file shows every keyword and its arguments for debugging?",
+   "code": null,
+   "options": [
+    "output.xml",
+    "report.html",
+    "robot.yaml",
+    "log.html"
+   ],
+   "answer": 3,
+   "explanation": "log.html has the full keyword-level detail.",
+   "learn": "framework-development/running-robot-tags-variables-reports-and-pabot"
+  },
+  {
+   "id": "framework-development.running-robot-tags-variables-reports-and-pabot.2",
+   "category": "frameworks",
+   "topic": "Robot Framework",
+   "difficulty": "Advanced",
+   "prompt": "What does pabot add?",
+   "code": null,
+   "options": [
+    "Parallel execution",
+    "Excel support",
+    "API mocking",
+    "Mobile keywords"
+   ],
+   "answer": 0,
+   "explanation": "pabot runs Robot suites in parallel processes.",
+   "learn": "framework-development/running-robot-tags-variables-reports-and-pabot"
+  },
+  {
+   "id": "framework-development.adding-an-api-layer-to-the-framework.1",
+   "category": "frameworks",
+   "topic": "Beyond the browser",
+   "difficulty": "Advanced",
+   "prompt": "Why create test data through the API in a UI test?",
+   "code": null,
+   "options": [
+    "To skip assertions",
+    "The UI can't create data",
+    "It's faster and less flaky than clicking through screens",
+    "APIs are more fun"
+   ],
+   "answer": 2,
+   "explanation": "API setup is quick and reliable.",
+   "learn": "framework-development/adding-an-api-layer-to-the-framework"
+  },
+  {
+   "id": "framework-development.adding-mobile-with-appium-to-the-same-framework.1",
+   "category": "frameworks",
+   "topic": "Beyond the browser",
+   "difficulty": "Advanced",
+   "prompt": "Which locator strategy most often works unchanged on Android and iOS?",
+   "code": null,
+   "options": [
+    "Class name",
+    "Accessibility id",
+    "Absolute XPath",
+    "Screen coordinates"
+   ],
+   "answer": 1,
+   "explanation": "Apps can expose the same accessibility id on both platforms.",
+   "learn": "framework-development/adding-mobile-with-appium-to-the-same-framework"
+  },
+  {
+   "id": "framework-development.running-the-framework-in-ci-jenkins-and-github-actions.1",
+   "category": "frameworks",
+   "topic": "Running and growing",
+   "difficulty": "Advanced",
+   "prompt": "Why upload reports with `if: always()`?",
+   "code": null,
+   "options": [
+    "To run tests twice",
+    "It's required by GitHub",
+    "To save storage",
+    "So reports exist even when tests fail"
+   ],
+   "answer": 3,
+   "explanation": "Failed runs are exactly when the report matters.",
+   "learn": "framework-development/running-the-framework-in-ci-jenkins-and-github-actions"
+  },
+  {
+   "id": "framework-development.parallel-runs-and-selenium-grid.1",
+   "category": "frameworks",
+   "topic": "Running and growing",
+   "difficulty": "Advanced",
+   "prompt": "What change lets the same tests run on Selenium Grid?",
+   "code": null,
+   "options": [
+    "Create a RemoteWebDriver with the Grid URL in the driver factory",
+    "Rewrite them in BDD",
+    "Add Thread.sleep",
+    "Use Excel data"
+   ],
+   "answer": 0,
+   "explanation": "Only driver creation changes; tests stay the same.",
+   "learn": "framework-development/parallel-runs-and-selenium-grid"
+  },
+  {
+   "id": "framework-development.framework-best-practices-and-common-mistakes.1",
+   "category": "frameworks",
+   "topic": "Running and growing",
+   "difficulty": "Advanced",
+   "prompt": "Which practice most improves parallel safety?",
+   "code": null,
+   "options": [
+    "One shared admin account",
+    "Each test creating its own data and its own driver",
+    "Running tests alphabetically",
+    "Longer sleeps"
+   ],
+   "answer": 1,
+   "explanation": "Isolation lets tests run at the same time.",
+   "learn": "framework-development/framework-best-practices-and-common-mistakes"
+  },
+  {
+   "id": "framework-development.explaining-your-framework-in-an-interview.1",
+   "category": "frameworks",
+   "topic": "Running and growing",
+   "difficulty": "Advanced",
+   "prompt": "What's the best way to end your framework explanation?",
+   "code": null,
+   "options": [
+    "Say it has no problems",
+    "A measurable improvement you made",
+    "List more tools",
+    "Ask the interviewer's framework"
+   ],
+   "answer": 1,
+   "explanation": "A concrete result shows impact.",
+   "learn": "framework-development/explaining-your-framework-in-an-interview"
+  },
+  {
+   "id": "framework-development.project-build-a-hybrid-framework-from-scratch.1",
+   "category": "frameworks",
+   "topic": "Project",
+   "difficulty": "Advanced",
+   "prompt": "Which check best proves the framework is parallel-safe?",
+   "code": null,
+   "options": [
+    "It has many tests",
+    "It uses BDD",
+    "It passes once on your laptop",
+    "It passes with 4 workers twice in a row"
+   ],
+   "answer": 3,
+   "explanation": "Repeated parallel passes show isolation works.",
+   "learn": "framework-development/project-build-a-hybrid-framework-from-scratch"
   },
   {
    "id": "git.why-version-control.1",

@@ -5,6 +5,7 @@ import { tracks } from "./curriculum";
 import { foundationMcqs } from "./mcq/foundations";
 import { automationMcqs } from "./mcq/automation";
 import { sdetInterviewMcqs } from "./mcq/sdet-interview";
+import { frameworkMcqs } from "./mcq/frameworks";
 import { lessonLinkedFoundationMcqs, lessonLinkedAutomationMcqs, lessonLinkedBasicsMcqs, lessonLinkedPromptMcqs } from "./mcq/lesson-linked";
 import { shuffleChoices } from "./shuffle";
 import type { Level, Mcq, McqCategory } from "./types";
@@ -19,6 +20,7 @@ export const mcqCategories: McqCategory[] = [
   { slug: "api-testing", name: "API Testing", blurb: "HTTP, REST, Postman, Rest Assured, security checks.", icon: "Webhook" },
   { slug: "appium", name: "Appium", blurb: "Android & iOS automation, capabilities, gestures.", icon: "Smartphone" },
   { slug: "performance-testing", name: "Performance Testing", blurb: "Load models, percentiles, JMeter, bottlenecks.", icon: "Gauge" },
+  { slug: "frameworks", name: "Framework Development", blurb: "Hybrid, data-driven, keyword, BDD and Robot Framework in Java and Python.", icon: "Blocks" },
   { slug: "automation-tooling", name: "Git & CI/CD", blurb: "Git workflows, Maven, Jenkins, GitHub Actions.", icon: "GitBranch" },
   { slug: "ai-testing", name: "AI Quality Engineering", blurb: "Evals, hallucinations, prompt injection, agents.", icon: "Sparkles" },
   { slug: "career", name: "SDET & Leadership", blurb: "Frameworks, strategy, estimation, managerial rounds.", icon: "Briefcase" },
@@ -43,7 +45,7 @@ const fromLessons: Mcq[] = tracks.flatMap((t) => {
   );
 });
 
-export const mcqs: Mcq[] = [...foundationMcqs, ...automationMcqs, ...sdetInterviewMcqs, ...lessonLinkedFoundationMcqs, ...lessonLinkedAutomationMcqs, ...lessonLinkedBasicsMcqs, ...lessonLinkedPromptMcqs, ...fromLessons].map((q) => shuffleChoices(q, q.id));
+export const mcqs: Mcq[] = [...foundationMcqs, ...automationMcqs, ...sdetInterviewMcqs, ...lessonLinkedFoundationMcqs, ...lessonLinkedAutomationMcqs, ...lessonLinkedBasicsMcqs, ...lessonLinkedPromptMcqs, ...frameworkMcqs, ...fromLessons].map((q) => shuffleChoices(q, q.id));
 
 export const getMcq = (id: string) => mcqs.find((q) => q.id === id);
 export const mcqsIn = (category: string) => mcqs.filter((q) => q.category === category);

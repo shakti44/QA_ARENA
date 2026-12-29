@@ -38,6 +38,9 @@ import { sdetStrategy } from "./lessons/sdet-strategy";
 import { sdetModern } from "./lessons/sdet-modern";
 import { aiTestingLessons } from "./lessons/ai-testing";
 import { bddLessons } from "./lessons/bdd-cucumber";
+import { frameworkJava } from "./lessons/framework-java";
+import { frameworkPython } from "./lessons/framework-python";
+import { frameworkMore } from "./lessons/framework-more";
 import { appiumLessons } from "./lessons/appium";
 import { appiumMore } from "./lessons/appium-more";
 import { seleniumModern } from "./lessons/selenium-modern";
@@ -71,6 +74,7 @@ const writtenByTrack: Record<string, Lesson[]> = {
   "bdd-cucumber": [...bddLessons, ...bddMore],
   appium: [...appiumLessons, ...appiumMore],
   "performance-testing": performanceLessons,
+  "framework-development": [...frameworkJava, ...frameworkPython, ...frameworkMore],
   "api-testing": [...apiHttp, ...apiRest, ...apiPostmanRestAssured, ...apiMore],
   "selenium-webdriver": [...seleniumBasics, ...seleniumInteractions, ...seleniumTestngGrid, ...seleniumModern],
   "ci-cd": [...ciCdLessons, ...ciMore],
@@ -317,6 +321,26 @@ export const tracks: Track[] = [
     modules: [
       mod("Performance concepts", "What you're measuring and why.", ["Load, stress, spike and soak tests", "Response time, throughput and percentiles", "Workload modelling"]),
       mod("JMeter", "Build and run a load test.", ["Thread groups, samplers and listeners", "Correlation and parameterization", "Assertions and timers", "Reading results and finding bottlenecks", "Running JMeter in non-GUI mode and CI"]),
+    ],
+  },
+  {
+    slug: "framework-development", stage: 3, title: "Framework Development from Scratch", icon: "Blocks", level: "Advanced", audience: "Automation",
+    summary: "Build hybrid, data-driven, keyword-driven, BDD and Robot Framework test frameworks in Java and Python, step by step.",
+    intro: {
+      forWho: "Automation testers who can write tests and now want to design and build the framework around them, in Java or Python.",
+      before: [{ text: "Java or Python from Scratch", track: "java-for-testers" }, { text: "Selenium or Playwright", track: "selenium-webdriver" }, { text: "API Testing helps", track: "api-testing" }],
+      outcomes: ["Explain linear, modular, data-driven, keyword-driven, BDD and hybrid frameworks", "Build a hybrid framework in Java (Maven, TestNG) and in Python (pytest), layer by layer", "Add Cucumber, pytest-bdd, behave and Robot Framework layers, plus API and mobile", "Run it in parallel and in CI, and explain it confidently in interviews"],
+    },
+    practiceCategory: "frameworks",
+    modules: [
+      mod("Framework foundations", "What a framework is and which kind to build.", ["What a test automation framework is", "Framework types: linear to hybrid", "Choosing your stack: Java or Python"]),
+      mod("Build it in Java", "Maven, TestNG and Selenium, one layer at a time.", ["Java project setup: Maven, folders and dependencies", "Java config and environments", "Java driver factory and ThreadLocal", "Java page objects with a BasePage", "Java data-driven tests: DataProvider, JSON and CSV", "Java keyword-driven layer", "Java listeners, screenshots, retry and reports"]),
+      mod("Build it in Python", "pytest, fixtures and Selenium, the same layers.", ["Python project setup: venv, folders and pytest.ini", "Python config and environments", "Python fixtures and conftest layers", "Python page objects", "Python data-driven tests: parametrize, JSON and CSV", "Python keyword-driven layer", "Python logging, screenshots and reports"]),
+      mod("BDD frameworks", "Cucumber, pytest-bdd and behave on top of page objects.", ["BDD framework in Java: Cucumber with TestNG", "BDD framework in Python: pytest-bdd and behave", "Sharing state between steps safely"]),
+      mod("Robot Framework", "Keyword-driven testing for web, API and mobile.", ["Robot Framework basics: install, syntax and first test", "Robot Framework keywords, resources and page objects", "Extending Robot Framework with Python libraries", "Robot Framework for API and mobile tests", "Running Robot: tags, variables, reports and pabot"]),
+      mod("Beyond the browser", "API and mobile layers in the same framework.", ["Adding an API layer to the framework", "Adding mobile with Appium to the same framework"]),
+      mod("Running and growing", "CI, parallel runs, good habits and interviews.", ["Running the framework in CI: Jenkins and GitHub Actions", "Parallel runs and Selenium Grid", "Framework best practices and common mistakes", "Explaining your framework in an interview"]),
+      mod("Project", "Put it all together.", ["Project: build a hybrid framework from scratch"]),
     ],
   },
   {

@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Learning hub" };
 
 const STAGE_NOTE: Record<number, string> = {
   2: "Pick one language and finish it before moving on. Java pairs with Selenium; Python pairs with pytest and Playwright. Then do SQL.",
-  3: "Do web automation first (Selenium or Playwright), then API testing. Mobile, BDD and performance build on those two.",
+  3: "Do web automation first (Selenium or Playwright), then API testing. Mobile, BDD and performance build on those two. Finish with Framework development to tie it all together.",
 };
 
 /** One clear order through the courses. "Choose one" steps share a number. */
@@ -26,18 +26,19 @@ const PATH: Record<string, { step: number; tag: "Required" | "Choose one" | "Opt
   appium: { step: 6, tag: "Optional" },
   "bdd-cucumber": { step: 7, tag: "Optional" },
   "performance-testing": { step: 8, tag: "Optional" },
-  git: { step: 9, tag: "Required" },
-  "ci-cd": { step: 10, tag: "Required" },
-  "sdet-engineering": { step: 11, tag: "Required" },
-  "prompt-engineering": { step: 12, tag: "Optional" },
-  "ai-testing": { step: 13, tag: "Optional" },
+  "framework-development": { step: 9, tag: "Required" },
+  git: { step: 10, tag: "Required" },
+  "ci-cd": { step: 11, tag: "Required" },
+  "sdet-engineering": { step: 12, tag: "Required" },
+  "prompt-engineering": { step: 13, tag: "Optional" },
+  "ai-testing": { step: 14, tag: "Optional" },
 };
 
 const STARTS = [
   { who: "I'm completely new to testing", go: "Start at step 1", href: "/learn/manual-testing" },
   { who: "I know manual testing, not coding", go: "Start at step 2", href: "#level-2" },
   { who: "I can code and want automation", go: "Start at step 4", href: "#level-3" },
-  { who: "I automate already and want SDET", go: "Start at step 11", href: "#level-6" },
+  { who: "I automate already and want SDET", go: "Start at step 12", href: "#level-6" },
 ];
 
 export default function LearnPage() {
