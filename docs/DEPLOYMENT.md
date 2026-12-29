@@ -62,12 +62,13 @@ to the previous commit. Nothing that failed CI is ever deployed. Log: `/var/log/
 
 ```bash
 # one-time install on the server
-cp /opt/qa-arena/deploy/systemd/qa-arena-deploy.* /etc/systemd/system/
-systemctl daemon-reload && systemctl enable --now qa-arena-deploy.timer
+cp /opt/qa-arena/deploy/systemd/qa-arena-*.{service,timer} /etc/systemd/system/
+systemctl daemon-reload && systemctl enable --now qa-arena-deploy.timer qa-arena-backup.timer
 
 /opt/qa-arena/deploy/update.sh        # deploy now instead of waiting for the timer
 /opt/qa-arena/deploy/rollback.sh      # back to the previous commit; pauses auto-deploy (deploy/.paused)
 rm /opt/qa-arena/deploy/.paused       # resume once the fix is on main
+/opt/qa-arena/deploy/backup.sh        # database backup now (daily at 02:30 UTC; last 14 days in /var/backups/qa-arena)
 ```
 
 ## Checks

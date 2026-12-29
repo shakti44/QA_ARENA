@@ -1,0 +1,9 @@
+[Unit]
+Description=QA Arena: daily database backup
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/qa-arena/deploy/backup.sh
+StandardOutput=append:/var/log/qa-arena-backup.log
+StandardError=append:/var/log/qa-arena-backup.log
