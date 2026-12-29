@@ -11,3 +11,8 @@
 	}
 	reverse_proxy api:8000
 }
+
+# www.qaarena.com → qaarena.com
+www.{$SITE_DOMAIN} {
+	redir https://{$SITE_DOMAIN}{uri} permanent
+}
