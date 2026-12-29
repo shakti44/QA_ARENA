@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { AlertTriangle, ArrowLeft, Bug, CheckCircle2, ChevronDown, Clock, Eye, Loader2, Lock, Play, RotateCcw, Send, XCircle } from "lucide-react";
+import { AlertTriangle, ArrowLeft, BookOpen, Bug, CheckCircle2, ChevronDown, Clock, Eye, Loader2, Lock, Play, RotateCcw, Send, XCircle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Markdown } from "@/components/markdown";
@@ -11,6 +11,7 @@ import { api, ApiError } from "@/lib/api";
 import { useAccount } from "@/lib/account";
 import { DIFFICULTY_TONE, show, type CaseResult, type ChallengeDetail, type Language, type RunResult } from "@/lib/challenges";
 import { ActivePill, PopIn, Stagger, XpGain } from "@/components/motion";
+import { WriteupPanel } from "./writeup";
 
 type Attempt = { id: number; language: string; status: string; score: number; passed: number; total: number; xp_awarded: number; created_at: string; code: string };
 type Mine = { best_score: number | null; xp_earned: number; completed: boolean; attempts: Attempt[] };
@@ -23,7 +24,7 @@ export function ChallengeIde({ slug }: { slug: string }) {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [lang, setLang] = useState<Language>("python");
   const [code, setCode] = useState("");
-  const [tab, setTab] = useState<"problem" | "attempts">("problem");
+  const [tab, setTab] = useState<"problem" | "attempts" | "writeup">("problem");
   const [busy, setBusy] = useState<"run" | "submit" | null>(null);
   const [result, setResult] = useState<RunResult | null>(null);
   const [runError, setRunError] = useState<string | null>(null);
@@ -89,6 +90,7 @@ export function ChallengeIde({ slug }: { slug: string }) {
           <Link href="/challenges" className="mr-2 rounded p-1 text-fg-lo hover:bg-bg-2 hover:text-fg-hi" aria-label="All challenges"><ArrowLeft className="size-4" /></Link>
           <TabButton group="side" active={tab === "problem"} onClick={() => setTab("problem")}>Problem</TabButton>
           {c.executable && <TabButton group="side" active={tab === "attempts"} onClick={() => setTab("attempts")}>Submissions{mine?.attempts.length ? ` (${mine.attempts.length})` : ""}</TabButton>}
+          {c.executable && <TabButton group="side" active={tab === "writeup"} onClick={() => setTab("writeup")}>Write-up{!mine?.completed && <Lock className="ml-1 inline size-3 text-fg-lo" />}</TabButton>}
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto p-5 md:p-6">
           {tab === "problem" ? (
@@ -134,7 +136,8 @@ export function ChallengeIde({ slug }: { slug: string }) {
                 </p>
               )}
             </>
-          ) : <Attempts mine={mine} signedIn={status === "signed-in"} onLoad={(a) => { switchLang(a.language as Language); edit(a.code); }} />}
+          ) : tab === "writeup" ? <WriteupPanel slug={slug} signedIn={status === "signed-in"} solved={status === "signed-in" ? (mine ? mine.completed : undefined) : false} />
+          : <Attempts mine={mine} signedIn={status === "signed-in"} onLoad={(a) => { switchLang(a.language as Language); edit(a.code); }} />}
         </div>
       </section>
 
@@ -172,7 +175,7 @@ export function ChallengeIde({ slug }: { slug: string }) {
           <CodeEditor value={editorValue} language={lang} onChange={showModel ? undefined : edit} readOnly={showModel} onRun={canRun ? () => go("run") : undefined} />
         </div>
         {c.executable && (
-          <Console result={result} error={runError} busy={busy} tab={consoleTab} setTab={setConsoleTab} pytest={c.kind === "pytest"} />
+          <Console result={result} error={runError} busy={busy} tab={consoleTab} setTab={setConsoleTab} pytest={c.kind === "pytest"} onWriteup={() => { setTab("writeup"); window.scrollTo({ top: 0, behavior: "smooth" }); }} />
         )}
       </section>
     </div>
@@ -188,8 +191,8 @@ const STATUS: Record<string, { label: string; tone: string; icon: typeof CheckCi
   invalid: { label: "Not ready to score", tone: "text-amber-300", icon: AlertTriangle },
 };
 
-function Console({ result, error, busy, tab, setTab, pytest }: {
-  result: RunResult | null; error: string | null; busy: string | null; tab: "results" | "output"; setTab: (t: "results" | "output") => void; pytest: boolean;
+function Console({ result, error, busy, tab, setTab, pytest, onWriteup }: {
+  result: RunResult | null; error: string | null; busy: string | null; tab: "results" | "output"; setTab: (t: "results" | "output") => void; pytest: boolean; onWriteup: () => void;
 }) {
   return (
     <div className="flex h-[42%] min-h-[220px] shrink-0 flex-col border-t border-line bg-bg-1">
@@ -207,13 +210,13 @@ function Console({ result, error, busy, tab, setTab, pytest }: {
           <p className="text-fg-lo">Run your code to see results here. <span className="font-mono text-xs">Ctrl/⌘ + Enter</span> runs the examples.</p>
         ) : tab === "output" ? (
           <pre className="whitespace-pre-wrap font-mono text-xs leading-5 text-fg-mid">{result.log || "No output."}</pre>
-        ) : <Results r={result} pytest={pytest} />}
+        ) : <Results r={result} pytest={pytest} onWriteup={onWriteup} />}
       </div>
     </div>
   );
 }
 
-function Results({ r, pytest }: { r: RunResult; pytest: boolean }) {
+function Results({ r, pytest, onWriteup }: { r: RunResult; pytest: boolean; onWriteup: () => void }) {
   const s = STATUS[r.status] ?? STATUS.failed;
   return (
     <div className="space-y-3">
@@ -224,6 +227,11 @@ function Results({ r, pytest }: { r: RunResult; pytest: boolean }) {
           ? <XpGain amount={r.xp_awarded} />
           : r.best_score != null && <span className="text-xs text-fg-lo">No new XP (your best is {r.best_score}%)</span>)}
         {r.daily_bonus ? <span className="text-xs text-amber-300">+{r.daily_bonus} daily challenge bonus</span> : null}
+        {r.mode === "submit" && r.score === 100 && (
+          <button onClick={onWriteup} className="ml-auto inline-flex items-center gap-1 rounded-md border border-accent/40 bg-accent/10 px-2.5 py-1 text-xs font-medium text-accent-hi hover:bg-accent/20">
+            Read the write-up <BookOpen className="size-3.5" />
+          </button>
+        )}
       </div>
       <NewBadges badges={r.new_achievements} />
       {r.message && <p className="text-fg-mid">{r.message}</p>}
@@ -243,7 +251,7 @@ function CaseRow({ c, n, pytest }: { c: CaseResult; n: number; pytest: boolean }
     : { passed: "Passed", wrong_answer: "Wrong answer", error: "Error", timeout: "Too slow", not_run: "Not run" }[c.status];
   const detail = !c.hidden;
   return (
-    <li className="rounded-md border border-line bg-bg-0/60">
+    <div className="rounded-md border border-line bg-bg-0/60">
       <button className="flex w-full items-center gap-2 px-3 py-2 text-left" onClick={() => detail && setOpen((o) => !o)} disabled={!detail}>
         {c.passed ? <CheckCircle2 className="size-4 text-accent" /> : <XCircle className={`size-4 ${tone}`} />}
         <span className="text-fg-hi">{label}</span>
@@ -260,7 +268,7 @@ function CaseRow({ c, n, pytest }: { c: CaseResult; n: number; pytest: boolean }
           {c.output && <Row k="Printed" v={c.output} />}
         </div>
       )}
-    </li>
+    </div>
   );
 }
 

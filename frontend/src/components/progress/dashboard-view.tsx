@@ -5,6 +5,7 @@ import { useAccount } from "@/lib/account";
 import { fmt, SOURCE_LABEL } from "@/lib/progress";
 import { BadgeIcon, NewBadges } from "./badges";
 import { RevisionNudge } from "@/components/revision/revision-nudge";
+import { SkillNudge } from "@/components/skill-check/skill-nudge";
 import { DailyCard } from "./daily-card";
 import { SignInPrompt, StatCard, useMyProgress } from "./progress-view";
 import { Counter, FillBar } from "@/components/motion";
@@ -35,6 +36,7 @@ export function DashboardView() {
         <StatCard icon={Flame} iconClassName={stats.streak.current ? "qa-flicker text-amber-400" : undefined} label="Streak" value={`${stats.streak.current} day${stats.streak.current === 1 ? "" : "s"}`} sub={stats.streak.current ? "Keep it going today" : "Do something scored today to start one"} />
         <StatCard icon={Code2} label="Challenges solved" value={<Counter value={stats.counts.challenges_solved} />} />
       </section>
+      <SkillNudge />
       <RevisionNudge />
       <div className="grid gap-4 lg:grid-cols-[3fr_2fr]">
         <DailyCard />

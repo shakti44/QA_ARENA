@@ -311,6 +311,22 @@ Tasks still count only requests to ShopLite, and Python automation stays offline
   copy link and a print layout. It reads the API from the Next.js server via `API_INTERNAL_URL` or
   `NEXT_PUBLIC_API_BASE_URL` (`lib/certificates-server.ts`). Public profiles list certificates.
 
+## Skill check (placement)
+
+`/skill-check` cuts each course's written lessons into up to six equal parts in teaching order. At build time
+`content/skill-check.ts` picks three candidate questions per part from the interview questions linked to those lessons
+(`learn`), so the page ships about 100 KB instead of the whole bank. The browser draws one question per part
+(`lib/skill-check.ts`), and the learner's starting lesson is the first lesson of the first part they miss. Answers aren't
+scored, give no XP and never leave the browser; the result is stored in localStorage (`lib/skill-check-store.ts`).
+
+## Challenge write-ups
+
+`backend/app/challenges/writeups.py` (plus `_writeups_b/c/d.py`) holds one entry per challenge: approach, time and
+space cost, written in our own words. `GET /challenges/{slug}/writeup` returns it with the reference solutions
+(Python and Java), or for test-writing challenges with the model suite and the list of planted bugs. It needs sign-in
+and a completion with `completed_at` set (a 100% submit); otherwise it returns 403. `tests/test_writeups.py` checks that every
+challenge has a write-up and that none quotes a hidden test input.
+
 ## Smart revision (spaced repetition)
 
 * `/revision`. Every interview question a learner has answered (any mode) or bookmarked joins revision. Leitner boxes

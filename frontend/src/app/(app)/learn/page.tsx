@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Compass } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { CategoryIcon } from "@/components/category-icon";
 import { ProgressBar } from "@/components/lesson/progress";
@@ -59,6 +59,11 @@ export default function LearnPage() {
             </Link>
           ))}
         </div>
+        <Link href="/skill-check" className="mt-3 flex items-center gap-3 rounded-lg border border-accent/30 bg-accent/5 p-3.5 transition-colors hover:bg-accent/10">
+          <Compass className="size-5 shrink-0 text-accent-hi" />
+          <span className="min-w-0 flex-1 text-sm text-fg-hi">Not sure? Take the skill check. A few questions per course find the exact lesson to start from.</span>
+          <ArrowRight className="size-4 shrink-0 text-accent-hi" />
+        </Link>
       </header>
 
       <ol className="relative">

@@ -255,3 +255,36 @@ async def my_completions(user: User = Depends(current_user), session: AsyncSessi
     rows = await session.scalars(select(Completion).where(Completion.user_id == user.id))
     return [CompletionOut(kind=r.kind, slug=r.slug, best_score=r.best_score, xp_earned=r.xp_earned, completed=r.completed_at is not None) for r in rows]
 
+
+
+class WriteupOut(BaseModel):
+    approach: str
+    time: str
+    space: str
+    # reference code by language ("python", "java"); for test-writing challenges, our model test suite
+    code: dict[str, str]
+    kind: Literal["solution", "tests"]
+    # test-writing challenges: the bugs a strong suite should catch (shown only after a full solve)
+    bugs: list[str] = []
+
+
+@router.get("/challenges/{slug}/writeup", response_model=WriteupOut)
+async def writeup(slug: str, user: User = Depends(current_user), session: AsyncSession = Depends(get_session)):
+    """Our approach and reference code, unlocked only once this learner has fully solved the challenge."""
+    from ..challenges import BY_SLUG, FunctionChallenge, PytestChallenge
+    from ..challenges.writeups import WRITEUPS
+    await _challenge(session, slug)
+    best = await session.get(Completion, (user.id, "challenge", slug))
+    if not (best and best.completed_at):
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Solve this challenge first to unlock its write-up")
+    spec, text = BY_SLUG.get(slug), WRITEUPS.get(slug)
+    if spec is None or text is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "This challenge has no write-up yet")
+    approach, time_cost, space_cost = text
+    if isinstance(spec, FunctionChallenge):
+        return WriteupOut(approach=approach, time=time_cost, space=space_cost, kind="solution",
+                          code={"python": spec.solution_py, "java": spec.solution_java})
+    if isinstance(spec, PytestChallenge):
+        return WriteupOut(approach=approach, time=time_cost, space=space_cost, kind="tests",
+                          code={"python": spec.model_tests}, bugs=[what for what, _ in spec.mutants])
+    raise HTTPException(status.HTTP_404_NOT_FOUND, "This challenge has no write-up yet")

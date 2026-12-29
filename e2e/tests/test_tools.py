@@ -281,7 +281,7 @@ def test_home_demo_plays_and_respects_reduced_motion(browser, base_url):
     page = ctx.new_page()
     page.goto(base_url + "/")
     page.wait_for_load_state("networkidle")
-    expect(page.get_by_text("6/6 passed")).to_be_visible(timeout=2000)  # finished state straight away
+    expect(page.get_by_text("6/6 passed")).to_be_visible(timeout=5000)  # finished state once hydrated, not after the ~9 s animation
     page.wait_for_timeout(9500)
     expect(page.get_by_role("tab", name="Coding challenge")).to_have_attribute("aria-selected", "true")  # never advances by itself
     page.get_by_role("tab", name="Interview practice").click()
