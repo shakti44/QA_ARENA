@@ -1,0 +1,11 @@
+[Unit]
+Description=QA Arena: deploy the newest green commit
+After=docker.service network-online.target
+Wants=network-online.target
+ConditionPathExists=!/opt/qa-arena/deploy/.paused
+
+[Service]
+Type=oneshot
+ExecStart=/opt/qa-arena/deploy/update.sh
+StandardOutput=append:/var/log/qa-arena-deploy.log
+StandardError=append:/var/log/qa-arena-deploy.log

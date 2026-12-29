@@ -79,4 +79,6 @@ jobs:
       - uses: actions/checkout@v5
       - run: docker build -t qa-arena-api backend
       - run: docker build -t qa-arena-exec execution-service
+      - name: Execution image can start sandbox containers
+        run: docker run --rm --entrypoint docker qa-arena-exec --version
       - run: docker build -t qa-arena-web --build-arg NEXT_PUBLIC_API_BASE_URL=https://api.example.com frontend

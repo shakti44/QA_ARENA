@@ -53,6 +53,23 @@ and the OpenAPI schema, and sends HSTS.
 - **Backups:** back up the `pg-data` volume (or use `pg_dump`) daily. Uploaded reference PDFs are in `api-storage`.
 - **Secrets** live only in `deploy/.env.production` and `deploy/.env` on the server. Both are ignored by git.
 
+## Automatic deploys and rollback (qaarena.com)
+
+The server checks GitHub every 5 minutes (`deploy/systemd/qa-arena-deploy.timer` → `deploy/update.sh`). When a newer
+commit on `main` has a **green CI run**, it checks out that commit, rebuilds the images, runs `migrate` (migrations +
+content seed) and restarts the services. If the API or site doesn't answer within about 2.5 minutes it goes straight back
+to the previous commit. Nothing that failed CI is ever deployed. Log: `/var/log/qa-arena-deploy.log`.
+
+```bash
+# one-time install on the server
+cp /opt/qa-arena/deploy/systemd/qa-arena-deploy.* /etc/systemd/system/
+systemctl daemon-reload && systemctl enable --now qa-arena-deploy.timer
+
+/opt/qa-arena/deploy/update.sh        # deploy now instead of waiting for the timer
+/opt/qa-arena/deploy/rollback.sh      # back to the previous commit; pauses auto-deploy (deploy/.paused)
+rm /opt/qa-arena/deploy/.paused       # resume once the fix is on main
+```
+
 ## Checks
 
 CI (`.github/workflows/ci.yml`) runs on every push: frontend lint, typecheck, audit and build; the sandbox tests on
