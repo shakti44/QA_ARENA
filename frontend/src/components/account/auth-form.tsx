@@ -54,7 +54,8 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
     <form onSubmit={submit} className="space-y-4">
       {register && <Field label="Name"><Input name="name" autoComplete="name" required maxLength={80} /></Field>}
       <Field label="Email"><Input name="email" type="email" autoComplete="email" required /></Field>
-      <Field label="Password" hint={register ? "At least 8 characters." : undefined}>
+      <Field label="Password" hint={register ? "At least 8 characters." : undefined}
+        action={register ? undefined : <Link className="text-xs text-accent hover:text-accent-hi" href="/forgot-password">Forgot password?</Link>}>
         <Input name="password" type="password" autoComplete={register ? "new-password" : "current-password"} required minLength={register ? 8 : undefined} />
       </Field>
       {error && <p role="alert" className="rounded-md bg-rose-500/10 px-3 py-2 text-sm text-rose-300">{error}</p>}
@@ -69,13 +70,16 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
   );
 }
 
-function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
+function Field({ label, hint, action, children }: { label: string; hint?: string; action?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <label className="block space-y-1.5">
-      <span className="text-sm font-medium text-fg-hi">{label}</span>
-      {children}
+    <div className="space-y-1.5">
+      <label className="block space-y-1.5">
+        <span className="text-sm font-medium text-fg-hi">{label}</span>
+        {children}
+      </label>
       {hint && <span className="block text-xs text-fg-lo">{hint}</span>}
-    </label>
+      {action && <div className="text-right">{action}</div>}
+    </div>
   );
 }
 

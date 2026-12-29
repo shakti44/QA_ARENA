@@ -9,6 +9,10 @@ runs learner code in throwaway Docker containers. Sign-in is Supabase Auth (host
 - Two DNS names pointing at it, for example `qa-arena.example.com` (site) and `api.qa-arena.example.com` (API).
 - A Supabase project. Under **Authentication → URL configuration** set the site URL to `https://<site domain>`
   and add `https://<site domain>/**` to the redirect URLs.
+  That pattern also covers `/reset-password`, where the "Forgot password?" email lands.
+- **Email:** Supabase's built-in email is for testing only (a few emails an hour, team addresses only).
+  Before real sign-ups, set custom SMTP under Authentication → Emails → SMTP Settings (for example Resend,
+  with `qaarena.com` verified in DNS) and raise the email rate limit under Authentication → Rate Limits.
 
 ## Steps
 
