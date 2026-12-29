@@ -2,6 +2,7 @@
 # Daily PostgreSQL backup: compressed pg_dump in /var/backups/qa-arena, keeping the last 14 days.
 # Restore: gunzip -c FILE.sql.gz | docker compose exec -T db psql -U qa_arena qa_arena
 set -euo pipefail
+umask 077
 cd "$(dirname "$0")"
 dir=/var/backups/qa-arena
 mkdir -p "$dir" && chmod 700 "$dir"

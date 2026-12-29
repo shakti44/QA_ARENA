@@ -42,7 +42,7 @@ if [ $# -eq 0 ] && ! git merge-base --is-ancestor "$current" "$target"; then
 fi
 
 log "deploying ${current:0:7} -> ${target:0:7}"
-git -c advice.detachedHead=false checkout -q "$target"
+git -c advice.detachedHead=false checkout -q -f "$target"   # -f: the server holds no hand edits; secrets are git-ignored
 echo "$current" >> "$HISTORY"
 
 cd deploy
@@ -71,7 +71,7 @@ if [ "$ok" = 1 ]; then
 else
   log "health check failed for ${target:0:7}; rolling back to ${current:0:7}"
   sed -i '$ d' "$HISTORY"
-  cd "$REPO_DIR" && git -c advice.detachedHead=false checkout -q "$current" && cd deploy
+  cd "$REPO_DIR" && git -c advice.detachedHead=false checkout -q -f "$current" && cd deploy
   docker compose build -q && docker compose up -d --remove-orphans
   exit 1
 fi
